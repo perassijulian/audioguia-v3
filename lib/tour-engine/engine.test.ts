@@ -263,6 +263,16 @@ describe("manual play", () => {
     expect(actions).toEqual([play("c"), play("a")]);
   });
 
+  it("playing the pending point by hand clears pending", () => {
+    const { state, actions } = run([...B_QUEUED, userPlay("b")]);
+    expect(actions).toEqual([play("a"), play("b")]);
+    expect(state.pendingId).toBeNull();
+  });
+
+  it("playing another point by hand keeps pending", () => {
+    expect(run([...B_QUEUED, userPlay("c")]).state.pendingId).toBe("b");
+  });
+
   it("unknown point id is ignored", () => {
     const { state, actions } = run([userPlay("zzz")]);
     expect(actions).toEqual([]);
@@ -316,12 +326,29 @@ describe("manual pause and resume", () => {
 
   it.each<{ name: string; before: EngineEvent[] }>([
     { name: "idle", before: [] },
-    { name: "paused", before: [...PLAYING_A, paused("a")] },
     { name: "blocked", before: [...arrive(A), blocked("a")] },
     { name: "failed", before: [...arrive(A), failed("a")] },
   ])("pausing while $name only holds the triggers", ({ before }) => {
     const { state } = run(before);
     expect(step(state, userPause)).toEqual({ state: { ...state, userPaused: true }, actions: [] });
+  });
+
+  it("pausing right after resuming pauses again", () => {
+    const { state, actions } = run([...PLAYING_A, userPause, paused("a"), userResume, userPause]);
+    expect(actions).toEqual([play("a"), pause, resume, pause]);
+
+    const settled = run([playing("a"), paused("a")], state);
+    expect(settled.actions).toEqual([]);
+    expect(settled.state.audio).toEqual({ status: "paused", pointId: "a" });
+    expect(settled.state.userPaused).toBe(true);
+  });
+
+  it("pausing an externally paused audio holds the triggers and keeps it paused", () => {
+    const { state } = run([...PLAYING_A, paused("a")]);
+    expect(step(state, userPause)).toEqual({
+      state: { ...state, userPaused: true },
+      actions: [pause],
+    });
   });
 
   it("resume after an external pause", () => {

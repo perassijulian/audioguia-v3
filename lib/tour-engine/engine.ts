@@ -104,10 +104,22 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
 
     case "user-play":
       if (!state.points.some((point) => point.id === event.pointId)) return unchanged;
-      return requestPlay({ ...state, userPaused: false }, event.pointId);
+      return requestPlay(
+        {
+          ...state,
+          userPaused: false,
+          pendingId: state.pendingId === event.pointId ? null : state.pendingId,
+        },
+        event.pointId,
+      );
 
     case "user-pause":
-      if (audio.status !== "requested" && audio.status !== "playing") {
+      // A resume still in flight reads as paused, so paused audio has to be paused again.
+      if (
+        audio.status !== "requested" &&
+        audio.status !== "playing" &&
+        audio.status !== "paused"
+      ) {
         return { state: { ...state, userPaused: true }, actions: [] };
       }
       return {
