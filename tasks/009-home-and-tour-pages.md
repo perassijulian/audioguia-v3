@@ -59,6 +59,13 @@ AssertionError: expected '' to contain 'tonos de prueba'
 - El mapa recibe `markers` y `showPath`. Punto activo y posición quedan para la 010.
 - `image.src` se toma como ruta dentro de `public/`, igual que los audios.
 
+**Revisión en el navegador:** dos hallazgos, arreglados después de la corrida de arriba.
+
+1. Con un globo abierto, el mapa saltaba en cada render, porque la posición de cada marcador era un array nuevo y Leaflet lo reubicaba. `NumberedMarker` ahora usa `memo` con props primitivas, y las posiciones de la línea se memorizan a partir de `markers`.
+2. A 375 px se veía una línea fina entre las montañas y el fondo. El dibujo ahora se solapa 1 px con la página.
+
+Ninguno tiene test automático: las pruebas del repo corren sin DOM. Falta repetir la mirada en el navegador con los arreglos.
+
 **Pendiente de otra tarea:** las fuentes por punto. El esquema de `claims.json` es de la 016, que las tiene que mostrar en esta página.
 
 **Sin verificar:** typecheck, lint y builds, que corren en CI. El mapa en un navegador: atribución, marcadores, teselas bloqueadas y capturas en ancho de teléfono. La imagen con su licencia, porque ningún recorrido tiene una.
