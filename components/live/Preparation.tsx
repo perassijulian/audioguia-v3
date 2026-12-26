@@ -1,14 +1,29 @@
 import Link from "next/link";
 import { MountainHeader } from "@/components/tour/MountainHeader";
+import { startOffer } from "@/lib/session/start-offer";
+import { StartActions } from "./StartActions";
 
 interface PreparationProps {
   slug: string;
   title: string;
+  heardCount: number;
+  pointCount: number;
   isReady: boolean;
   onStart: () => void;
+  onContinue: () => void;
 }
 
-export function Preparation({ slug, title, isReady, onStart }: PreparationProps) {
+export function Preparation({
+  slug,
+  title,
+  heardCount,
+  pointCount,
+  isReady,
+  onStart,
+  onContinue,
+}: PreparationProps) {
+  const { note, actions } = startOffer(heardCount, pointCount);
+
   return (
     <>
       <MountainHeader>
@@ -22,6 +37,13 @@ export function Preparation({ slug, title, isReady, onStart }: PreparationProps)
       </MountainHeader>
 
       <main className="mx-auto flex w-full max-w-xl grow flex-col gap-6 px-4 pt-2">
+        {note && (
+          <section className="flex flex-col gap-2 text-lg">
+            <h2 className="font-display text-3xl font-semibold">Ya empezaste este recorrido</h2>
+            <p>{note}</p>
+          </section>
+        )}
+
         <h2 className="font-display text-3xl font-semibold">Antes de empezar</h2>
 
         <section className="flex flex-col gap-2 text-lg">
@@ -45,16 +67,12 @@ export function Preparation({ slug, title, isReady, onStart }: PreparationProps)
           </p>
         </section>
 
-        <div className="sticky bottom-0 -mx-4 mt-auto border-t-2 border-line bg-background p-4">
-          <button
-            type="button"
-            className="min-h-16 w-full rounded-xl bg-beacon px-4 text-xl font-bold text-white disabled:opacity-50"
-            disabled={!isReady}
-            onClick={onStart}
-          >
-            Empezar
-          </button>
-        </div>
+        <StartActions
+          actions={actions}
+          isReady={isReady}
+          onStart={onStart}
+          onContinue={onContinue}
+        />
       </main>
     </>
   );

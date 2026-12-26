@@ -546,6 +546,22 @@ describe("step immutability", () => {
   });
 });
 
+describe("resumed engine", () => {
+  const resumed = createEngine([A, B, C], ["a"]);
+
+  it("a point already heard does not trigger on arrival, and the next one does", () => {
+    expect(run([...arrive(A), ...arrive(B)], resumed).actions).toEqual([play("b")]);
+  });
+
+  it("a point already heard can be repeated by hand", () => {
+    expect(run([userPlay("a")], resumed).actions).toEqual([play("a")]);
+  });
+
+  it("starts with nothing triggered by default", () => {
+    expect(createEngine([A]).triggeredIds).toEqual([]);
+  });
+});
+
 describe("public API", () => {
   it("exposes the engine and the geofence constants", () => {
     expect(publicApi).toMatchObject({

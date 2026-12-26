@@ -13,11 +13,14 @@ interface StepResult {
   actions: EngineAction[];
 }
 
-export function createEngine(points: readonly EnginePoint[]): EngineState {
+export function createEngine(
+  points: readonly EnginePoint[],
+  triggeredIds: readonly PointId[] = [],
+): EngineState {
   return {
     points,
     geofence: createGeofence(),
-    triggeredIds: [],
+    triggeredIds,
     pendingId: null,
     audio: { status: "idle" },
     userPaused: false,

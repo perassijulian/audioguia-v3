@@ -20,6 +20,7 @@ Sin verificar: la documentación dice que los service workers solo están soport
 - Incluye llegar a un punto con otro sonando.
 - A mitad de camino: sin conexión, recarga, continuar, y el punto siguiente suena.
 - Pasa en Chromium y WebKit. Si la recarga sin conexión no se puede automatizar en WebKit, queda documentado con la evidencia de la prueba corta, corre solo en Chromium, y la prueba manual en iPhone se agrega a la tarea 022.
+- `Empezar de nuevo` borra el progreso: con puntos escuchados, tocarlo, recargar sin escuchar nada y ver solo `Empezar`. Las pruebas buscan `Empezar` por nombre exacto, porque también existe `Empezar de nuevo`.
 - CI la corre en cada PR. No se usa el modo UI ni watchers.
 
 ## Cómo verificar

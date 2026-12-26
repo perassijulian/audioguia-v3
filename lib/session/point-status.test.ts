@@ -53,6 +53,11 @@ describe("pointStatus", () => {
     expect(pointStatus(state, { b: "failed" }, "b")).toBe("No se pudo reproducir");
   });
 
+  it("a point that sounded before and failed now says it failed", () => {
+    const state = stateWith({ status: "idle" });
+    expect(pointStatus(state, { a: "heard-and-failed" }, "a")).toBe("No se pudo reproducir");
+  });
+
   it("a retry paused before it sounds is still failed", () => {
     const state = stateWith({ status: "paused", pointId: "a" });
     expect(pointStatus(state, { a: "failed" }, "a")).toBe("No se pudo reproducir");
