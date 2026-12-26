@@ -51,6 +51,8 @@ Corrida final, `pnpm exec vitest run lib/geo/distance.test.ts`:
 
 CI (typecheck, lint, tests y build) en verde sobre el commit `647d136`: https://github.com/perassijulian/audioguia-v3/actions/runs/51981861424. Los commits siguientes de la rama solo tocan `.gitignore` y este archivo; su CI está en el PR.
 
+Archivos fuera del repo: la configuración global de git no se modificó (su última modificación es del 2026-06-04 y el primer commit de este repo, del 2026-12-26); la identidad personal está solo en la configuración propia del repo. `pnpm` usó su store y su caché compartidos, como en cualquier instalación. No se revisó nada más fuera del repo.
+
 `git config user.email` devuelve el noreply de GitHub. `package.json` tiene las dependencias del scaffold más `vitest` y `tsx`.
 
 Diferencias con el plan:
