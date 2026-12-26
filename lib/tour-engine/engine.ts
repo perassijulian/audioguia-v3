@@ -21,6 +21,8 @@ export function createEngine(points: readonly EnginePoint[]): EngineState {
     pendingId: null,
     audio: { status: "idle" },
     userPaused: false,
+    unconfirmedPauses: 0,
+    resumedSincePause: false,
   };
 }
 
@@ -42,7 +44,12 @@ function requestPlay(state: EngineState, pointId: PointId): StepResult {
     : [...state.triggeredIds, pointId];
 
   return {
-    state: { ...state, triggeredIds, audio: { status: "requested", pointId } },
+    state: {
+      ...state,
+      triggeredIds,
+      audio: { status: "requested", pointId },
+      unconfirmedPauses: 0,
+    },
     actions: [{ type: "play", pointId }],
   };
 }
@@ -69,20 +76,34 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
         geofence: updateGeofence(state.geofence, state.points, event.fix),
       });
 
-    case "audio-playing":
+    case "audio-playing": {
       if (event.pointId !== currentPointId(state)) return unchanged;
+      // Until the element confirms every pause, this event may predate the last one.
+      const mayPredatePause = state.unconfirmedPauses > 0;
       return {
-        state: { ...state, audio: { status: "playing", pointId: event.pointId } },
+        state: {
+          ...state,
+          audio: { status: "playing", pointId: event.pointId },
+          userPaused: state.userPaused && mayPredatePause,
+        },
         actions: [],
       };
+    }
 
-    case "audio-paused":
-      // Changing src can emit a late pause from the previous audio.
-      if (event.pointId !== currentPointId(state) || !isPlaying(state)) return unchanged;
+    case "audio-paused": {
+      if (event.pointId !== currentPointId(state)) return unchanged;
+      const confirmsUserPause = state.unconfirmedPauses > 0;
       return {
-        state: { ...state, audio: { status: "paused", pointId: event.pointId } },
+        state: {
+          ...state,
+          // Changing src can emit a late pause from the previous audio.
+          audio: isPlaying(state) ? { status: "paused", pointId: event.pointId } : audio,
+          unconfirmedPauses: Math.max(0, state.unconfirmedPauses - 1),
+          resumedSincePause: state.resumedSincePause && confirmsUserPause,
+        },
         actions: [],
       };
+    }
 
     case "audio-ended":
       if (event.pointId !== currentPointId(state)) return unchanged;
@@ -113,7 +134,7 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
         event.pointId,
       );
 
-    case "user-pause":
+    case "user-pause": {
       // A resume still in flight reads as paused, so paused audio has to be paused again.
       if (
         audio.status !== "requested" &&
@@ -122,15 +143,26 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
       ) {
         return { state: { ...state, userPaused: true }, actions: [] };
       }
+      // The element emits no pause event when it was already paused.
+      const isAlreadyPaused =
+        !state.resumedSincePause && (audio.status === "paused" || state.unconfirmedPauses > 0);
       return {
-        state: { ...state, userPaused: true, audio: { ...audio, status: "paused" } },
+        state: {
+          ...state,
+          userPaused: true,
+          audio: { ...audio, status: "paused" },
+          unconfirmedPauses: state.unconfirmedPauses + (isAlreadyPaused ? 0 : 1),
+          resumedSincePause: false,
+        },
         actions: [{ type: "pause" }],
       };
+    }
 
     case "user-resume": {
       const resumed: EngineState = { ...state, userPaused: false };
-      return audio.status === "paused"
-        ? { state: resumed, actions: [{ type: "resume" }] }
+      // A system pause while loading is ignored, so requested audio may need a resume too.
+      return audio.status === "paused" || audio.status === "requested"
+        ? { state: { ...resumed, resumedSincePause: true }, actions: [{ type: "resume" }] }
         : evaluateAutoTrigger(resumed);
     }
   }
