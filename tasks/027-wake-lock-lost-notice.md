@@ -53,3 +53,7 @@ $ pnpm exec vitest run lib/browser/wake-lock.test.ts lib/session/
 **Desvíos del plan:** `createScreenWakeLock` recibe `onLaterResult` como primer parámetro, obligatorio. Es el cambio de interfaz que anticipa el contexto.
 
 **Sin verificar:** el aviso en el navegador y en un teléfono con ahorro de batería. Typecheck, lint y build corren en CI.
+
+**Revisión adversarial:** 1 ronda, sin hallazgos dentro del alcance. Uno fuera de alcance: tarea 031.
+
+**En el navegador** (escritorio, `wakeLock.request` simulado): al volver con el pedido negado aparece el aviso, y se va cuando se concede. Falta el caso real en un teléfono con ahorro de batería.
