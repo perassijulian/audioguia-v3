@@ -6,6 +6,7 @@ import type { GeoError } from "@/lib/browser/geolocation";
 import { accuracyNotice, geoNotice } from "@/lib/session/geo-notice";
 import { announcement, headline } from "@/lib/session/headline";
 import { pauseNotice } from "@/lib/session/pause-notice";
+import { heardIdsIn } from "@/lib/session/progress";
 import type { PointOutcomes } from "@/lib/session/session";
 import type { EngineEvent, EngineState, PointId, PositionFix } from "@/lib/tour-engine";
 import { DebugPanel } from "./DebugPanel";
@@ -55,7 +56,7 @@ export function LiveView({
   const pausedText = pauseNotice(state);
   const geoText = geoNotice(geoError, lastFix);
   const accuracyText = geoText === null ? accuracyNotice(lastFix) : null;
-  const heardIds = points.map(({ id }) => id).filter((id) => outcomes[id] === "heard");
+  const heardIds = heardIdsIn(outcomes);
 
   return (
     <>

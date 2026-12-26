@@ -96,6 +96,10 @@ describe("headline", () => {
     });
   });
 
+  it("does not go back to a point that sounded and failed when repeated", () => {
+    expect(headlineAfter(...hear("a"), ...hear("b"), ...fail("b"), ...hear("a"))?.pointId).toBe("c");
+  });
+
   it("says when every point was heard", () => {
     expect(headlineAfter(...hear("a"), ...hear("b"), ...hear("c"))).toEqual({
       label: "Ya pasaste por todos los puntos",
