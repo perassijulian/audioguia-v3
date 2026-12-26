@@ -48,10 +48,14 @@ function serveSavedTours() {
 }
 
 async function removeSavedTours() {
-  const names = await worker.caches.keys();
-  const own = names.filter((name) => name.startsWith(CACHE_PREFIX));
-  await Promise.all(own.map((name) => worker.caches.delete(name)));
-  await worker.registration.unregister();
+  try {
+    const names = await worker.caches.keys();
+    const own = names.filter((name) => name.startsWith(CACHE_PREFIX));
+    await Promise.allSettled(own.map((name) => worker.caches.delete(name)));
+  } finally {
+    // A file that stays behind takes up space; a worker that stays behind keeps answering.
+    await worker.registration.unregister();
+  }
 }
 
 // It keeps nothing between requests, so replacing it in the middle of a walk changes nothing.

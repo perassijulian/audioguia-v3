@@ -84,6 +84,36 @@ describe("with the offline mode turned off", () => {
     expect(scope.registration.unregister).toHaveBeenCalledTimes(1);
   });
 
+  it.each<{ name: string; breakIt: (caches: FakeCaches) => void; left: string[] }>([
+    {
+      name: "one cache cannot be deleted",
+      breakIt: (caches) => {
+        const remove = caches.delete.bind(caches);
+        caches.delete = async (name) => {
+          if (name === cacheNameFor("centro")) throw new DOMException("", "UnknownError");
+          return remove(name);
+        };
+      },
+      left: [cacheNameFor("centro")],
+    },
+    {
+      name: "the caches cannot be read",
+      breakIt: (caches) => {
+        caches.keys = async () => {
+          throw new DOMException("", "SecurityError");
+        };
+      },
+      left: [cacheNameFor("centro"), cacheNameFor("costa")],
+    },
+  ])("unregisters itself even if $name", async ({ breakIt, left }) => {
+    await scope.caches.open(cacheNameFor("centro"));
+    await scope.caches.open(cacheNameFor("costa"));
+    breakIt(scope.caches);
+    await Promise.allSettled([scope.send("activate").waitUntil.mock.calls[0][0]]);
+    expect(scope.registration.unregister).toHaveBeenCalledTimes(1);
+    expect([...scope.caches.byName.keys()]).toEqual(left);
+  });
+
   it("answers nothing, not even a saved audio", async () => {
     await (await scope.caches.open(cacheNameFor("centro"))).put(AUDIO, new Response("0123"));
     const request = { url: AUDIO, method: "GET", headers: new Headers() };
