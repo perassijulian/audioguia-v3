@@ -5,6 +5,7 @@ class FakeDocument extends EventTarget {
   visibilityState: DocumentVisibilityState = "visible";
 }
 
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const fakeSentinel = () => ({ released: false, release: vi.fn(async () => {}) });
 
 function setup() {
@@ -48,6 +49,29 @@ describe("createScreenWakeLock", () => {
     expect(request).toHaveBeenCalledTimes(1);
     changeVisibility("visible");
     expect(request).toHaveBeenCalledTimes(2);
+  });
+
+  it("release frees the re-acquired lock", async () => {
+    const { lock, request, changeVisibility } = setup();
+    const first = { ...fakeSentinel(), released: true };
+    const second = fakeSentinel();
+    request.mockResolvedValueOnce(first).mockResolvedValueOnce(second);
+    await lock.acquire();
+    changeVisibility("visible");
+    await flush();
+    expect(second.release).not.toHaveBeenCalled();
+    await lock.release();
+    expect(second.release).toHaveBeenCalledTimes(1);
+  });
+
+  it("a previous lock that is still active is freed when the new one arrives", async () => {
+    const { lock, request, changeVisibility } = setup();
+    const first = fakeSentinel();
+    request.mockResolvedValueOnce(first);
+    await lock.acquire();
+    changeVisibility("visible");
+    await flush();
+    expect(first.release).toHaveBeenCalledTimes(1);
   });
 
   it("does not re-acquire after release", async () => {
