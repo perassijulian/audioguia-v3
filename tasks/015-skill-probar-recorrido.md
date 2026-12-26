@@ -30,26 +30,42 @@ Se detalla al empezar la fase. Vive en `.claude/skills/probar-recorrido/`. Se ap
 ## Evidencia
 
 
-**En curso.** Faltan las corridas en GitHub Actions: nada de esto corrió todavía en un navegador.
-
 **Cómo quedó:**
 
-- La skill: `SKILL.md`, los casos con acción, PASS y FAIL en `casos.md`, y la base de la guía de `--calle` en `calle.md`.
+- La skill: `SKILL.md`, los casos con acción, PASS y FAIL en `casos.md`, y la base de la guía de `--calle` en `calle.md`. La guía se entrega en el chat; al repo van las notas, después de caminar.
 - La caminata: `e2e/tourist.ts`, con `playwright.tourist.config.ts`. Reusa `e2e/walk.ts`, que ahora acepta cualquier recorrido. Los puntos, radios y audios salen de `content/`. La CI de cada PR no la corre.
 - `.github/workflows/probar-recorrido.yml`: se lanza a mano con el slug y una rama, compila como preview y sube las capturas y un registro por 3 días. Cada caso corre dos veces en Chromium y dos en WebKit.
 - La captura de un hallazgo se copia a `docs/findings/`, porque el artefacto se borra. Dentro de `tasks/`, una carpeta rompería la búsqueda del id libre de `/tomar-tarea`.
 
 **Desvío:** la tarea decía levantar un servidor con OK o usar un preview de Vercel. Corre en GitHub Actions: en la máquina no se bajan navegadores, y los previews piden login.
 
-**Comprobado en la máquina:**
+**Primera corrida**, sobre `dev-test` sin defectos, en una rama descartable con un disparador temporal: 256 capturas, 36 registros, ningún `NO PASÓ`, 4,5 minutos en total.
 
-- `playwright test --config playwright.tourist.config.ts --list`, con `TOUR_SLUG=dev-test`: `Total: 36 tests in 1 file`. Con la configuración de CI siguen siendo 10, todos de `simulated-walk.spec.ts`.
-- La validación del slug del workflow acepta `dev-test` y rechaza `a;b`, `$(id)`, `../x`, uno inexistente y uno con salto de línea.
+```
+Running 36 tests using 3 workers
+  36 passed (3.4m)
+```
+
+**Defecto plantado**, corrida 52016261322: un agente sin contexto siguió la skill y no supo qué se había roto. El defecto hacía que el encabezado nombrara el punto pendiente en vez del que sonaba.
+
+- La corrida no lo marcó: el registro salía bien y se veía solo en las capturas.
+- Lo encontró en 4-otro-sonando y 5-pausa, en los dos navegadores y las dos vueltas, sin hallazgos falsos.
+- Escribió una tarea `proposed`, "El encabezado nombra el punto que suena aunque haya otro pendiente", con pasos, esperado, obtenido y captura. `pnpm tasks --check`: 35 tareas, sin problemas. No se subió: el defecto era a propósito.
+
+**Revisión adversarial y dudas de ese agente**, corregidas después de esas corridas:
+
+- Ninguna captura mostraba a la persona en el mapa. Ahora camina entre dos puntos, y al final acerca el mapa: en un recorrido largo, los marcadores la taparían.
+- `se detiene` y `vuelve a sonar` daban PASÓ aunque los botones no hicieran nada, porque el navegador pausa antes de terminar y el corte del audio lo reinicia. Ahora no puede haber un corte ni un final después del toque. Comprobado con los cuatro registros reales de 5-pausa (dan que sí) y con los de 4-otro-sonando, donde nadie pausó (dan que no; el criterio anterior daba que sí para la pausa).
+- La búsqueda de duplicados no miraba `main`.
+- Un audio que no suena ya no hace esperar su final, y el límite total subió a 40 minutos para que una falla amplia en 10 puntos entre.
+
+**Comprobado en la máquina:** la validación del slug acepta `dev-test` y rechaza `a;b`, `$(id)`, `../x`, uno inexistente y uno con salto de línea.
 
 **Límites conocidos:**
 
 - No prueba el desbloqueo del audio: sacar una captura cuenta como un toque de la persona. Lo cubren la 013, en parte, y la guía de `--calle`.
 - De cada audio suenan los primeros 6 segundos y los últimos 4: la prueba salta el medio.
 - El play bloqueado es simulado: la prueba rechaza `play()` fuera de un toque.
+- Dos puntos del mismo recorrido con el mismo título cortan 2-gps-negado, que busca el botón `Escuchar` por título.
 
-**Falta:** la corrida sobre `dev-test` sin defecto, la del defecto plantado hasta su tarea `proposed`, y typecheck y lint en CI.
+**Falta:** una corrida y la CI con las correcciones de la revisión. Las corridas de arriba son anteriores.
