@@ -74,7 +74,7 @@ export function LiveTour({
 
   const startOver = () => {
     progress.clear();
-    start([]);
+    start(progress.heardIds);
   };
 
   const simulateFix = (fix: PositionFix) => {
