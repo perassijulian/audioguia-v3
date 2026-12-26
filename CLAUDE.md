@@ -1,0 +1,48 @@
+@AGENTS.md
+
+# Audioguía v3
+
+Audioguía web para caminar por Ushuaia: al llegar a cada punto, suena su historia.
+
+- Diseño (fuente de verdad): `docs/superpowers/specs/2026-12-26-audioguia-v3-design.md`
+- Plan: `docs/superpowers/plans/2026-12-26-audioguia-v3.md`
+- Tareas: `tasks/NNN-<slug>.md`
+
+Si existe `CLAUDE.local.md`, leelo también: tiene reglas de la máquina y no se sube.
+
+## Flujo de tareas
+
+- Estados: `proposed`, `todo`, `doing`, `review`, `done`, `blocked`.
+- La IA crea tareas en `proposed`. Solo Julián las pasa a `todo`.
+- Una rama `task/NNN-slug` y un PR por tarea. Solo Julián mergea; `done` llega con el merge.
+- Al terminar, la tarea queda en `review` con la salida real de las pruebas en "Evidencia".
+- Lo que quede fuera del alcance de una tarea se propone como tarea nueva.
+
+## Comandos
+
+- Gestor de paquetes: `pnpm`. Nunca `npx`. Los argumentos de un script van sin `--`: `pnpm tasks --check`.
+- Una prueba: `pnpm exec vitest run <archivo>`. Sin watchers: `pnpm test` corre `vitest run`.
+- Typecheck, lint y `pnpm build` corren en CI, no en la máquina local.
+- Antes de levantar `pnpm dev` (puerto 4310) o cualquier proceso largo, se le pide OK a Julián.
+
+## Código
+
+- Interfaz y contenido en español rioplatense neutro con voseo. Código e identificadores en inglés.
+- Dependencias: solo las que una tarea usa. Nada "por las dudas".
+- `lib/tour-engine/` y `lib/geo/` no importan React, DOM, Leaflet ni Node.
+- Un único elemento de audio para todo el recorrido. El estado "sonando" sale de los eventos del elemento, no de la intención de reproducir.
+- Motor: ignora lecturas con precisión peor que 50 m; entrar a un punto requiere 2 lecturas seguidas dentro del radio; cada punto se dispara solo una vez.
+
+## Contenido
+
+- Radio por defecto: 35 m. Dos puntos del mismo recorrido no superponen radios.
+- Guion de 150 a 300 palabras (se exige al publicar).
+- Un recorrido `draft` no aparece en producción. Un `published` incompleto hace fallar el build.
+- Mapa: teselas de OpenStreetMap con atribución visible, sin descarga masiva.
+
+## Secretos y aislamiento
+
+- `ELEVENLABS_API_KEY` llega por variable de entorno desde un archivo de secretos fuera del repo. No se lee ese archivo ni se imprime la clave, y nunca va al repo ni a la salida de un script.
+- CI no llama a ElevenLabs.
+- No se edita nada fuera de este repo.
+- El repo es público: sin datos personales, rutas de la máquina ni referencias a otros proyectos.
