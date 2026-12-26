@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test";
 import type { BrowserContext, Page, Response } from "@playwright/test";
-import { isFilePath } from "../lib/offline/files";
+import { isFilePath, livePathFor } from "../lib/offline/files";
 
 export interface Fix {
   lat: number;
@@ -15,12 +15,27 @@ export type WalkEntry =
   | ({ kind: "fix" } & Fix)
   | { kind: "geo-error"; code: number }
   | { kind: "activation"; hasActivation: boolean }
-  | { kind: "locked-audio"; result: string };
+  | { kind: "locked-audio"; result: string }
+  | { kind: "play-refused" }
+  | { kind: "cut"; from: number; to: number };
 
 const SILENCE = "silence";
 export const REPORT_PREFIX = "walk ";
 
+export interface WalkTour {
+  slug: string;
+  title: string;
+}
+
+export interface WalkPoint {
+  id: string;
+  title: string;
+  lat: number;
+  lng: number;
+}
+
 // From content/tours/dev-test.
+const DEV_TEST: WalkTour = { slug: "dev-test", title: "Recorrido de prueba" };
 export const [ONE, TWO, THREE] = [
   { id: "01-uno", title: "Punto uno", lat: -54.8075, lng: -68.304 },
   { id: "02-dos", title: "Punto dos", lat: -54.8075, lng: -68.306 },
@@ -28,11 +43,9 @@ export const [ONE, TWO, THREE] = [
 ] as const;
 export const AUDIO_DURATION_S = 20;
 
-type Point = typeof ONE | typeof TWO | typeof THREE;
-
 const DEGREES_PER_METER_NORTH = 1 / 111_195;
 
-export const northOf = ({ lat, lng }: Point, meters: number, accuracyM = 5): Fix => ({
+export const northOf = ({ lat, lng }: WalkPoint, meters: number, accuracyM = 5): Fix => ({
   lat: lat + meters * DEGREES_PER_METER_NORTH,
   lng,
   accuracyM,
@@ -112,7 +125,7 @@ export async function followWalk(context: BrowserContext, page: Page) {
   // Of the page that is open: a reload starts again.
   const current = () => entries.slice(entries.findLastIndex(({ kind }) => kind === "document"));
   const fixes = () => current().filter((entry) => entry.kind === "fix");
-  const audioEvents = (type: string, { id }: Point) =>
+  const audioEvents = (type: string, { id }: WalkPoint) =>
     current().filter(
       (entry) =>
         entry.kind === "audio" && entry.type === type && entry.file.startsWith(`${id}.`),
@@ -155,7 +168,7 @@ export async function followWalk(context: BrowserContext, page: Page) {
         .filter(({ file }) => file !== SILENCE)
         .map(({ file }) => file.split(".")[0]),
 
-    async expectSounding(point: Point, timeout = 10_000) {
+    async expectSounding(point: WalkPoint, timeout = 10_000) {
       await expect
         .poll(() => audioEvents("playing", point).length, {
           message: `${point.id} fires playing`,
@@ -177,17 +190,17 @@ export type Walk = Awaited<ReturnType<typeof followWalk>>;
 export const button = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true });
 
-export const listenButton = (page: Page, { title }: Point) => button(page, `Escuchar ${title}`);
+export const listenButton = (page: Page, { title }: WalkPoint) => button(page, `Escuchar ${title}`);
 
-export const pointItem = (page: Page, point: Point) =>
+export const pointItem = (page: Page, point: WalkPoint) =>
   page.getByRole("listitem").filter({ has: listenButton(page, point) });
 
 // Through the links: a visit that starts in another page once broke the download.
-export async function openPreparation(page: Page) {
+export async function openPreparation(page: Page, { slug, title }: WalkTour = DEV_TEST) {
   await page.goto("/");
-  await page.getByRole("link", { name: "Recorrido de prueba", exact: true }).click();
+  await page.getByRole("link", { name: title, exact: true }).click();
   await page.getByRole("link", { name: "Hacer el recorrido", exact: true }).click();
-  await expect(page).toHaveURL(/\/recorridos\/dev-test\/en-vivo$/);
+  await expect(page).toHaveURL(livePathFor(slug));
   await expect(button(page, "Empezar")).toBeEnabled();
 }
 

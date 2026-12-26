@@ -1,0 +1,48 @@
+name: Probar recorrido
+run-name: Probar ${{ inputs.slug }}
+
+# Lo lanza la skill /probar-recorrido. Usa el código y el contenido de la rama elegida.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Carpeta del recorrido en content/tours
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      # Los comandos lo leen del entorno: interpolado en `run`, se ejecutaría.
+      TOUR_SLUG: ${{ inputs.slug }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Tour exists
+        run: |
+          [[ "$TOUR_SLUG" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
+          test -f "content/tours/$TOUR_SLUG/tour.json"
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Sin VERCEL_ENV=production: incluye los borradores.
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps --only-shell --no-progress chromium webkit
+      - name: Walk
+        run: pnpm exec playwright test --config playwright.tourist.config.ts
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: caminata
+          path: test-results/caminata/
+          if-no-files-found: ignore
+          retention-days: 3
