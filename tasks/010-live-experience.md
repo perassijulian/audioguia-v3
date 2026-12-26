@@ -1,7 +1,7 @@
 ---
 id: "010"
 title: Preparación y pantalla en vivo completa
-status: doing
+status: review
 depends_on: ["007", "009", "027", "028", "029", "030"]
 ---
 
@@ -30,3 +30,43 @@ Se detalla al empezar la fase. Usa `createTourSession`, `EngineState` y los adap
 
 ## Evidencia
 
+**Test en rojo**, con funciones provisorias que devolvían valores equivocados (`pnpm exec vitest run` sobre los cuatro archivos de `lib/session/`):
+
+```
+AssertionError: expected { label: 'Seguir', …(1) } to deeply equal { label: 'Pausar', …(1) }
+AssertionError: expected { label: '', pointId: null } to deeply equal { label: 'Cargando...', pointId: 'b' }
+AssertionError: expected '' to contain 'permiso'
+ Test Files  4 failed (4)
+      Tests  36 failed | 15 passed (51)
+```
+
+Los casos de `Seguir` nacieron verdes. Se vieron fallar rompiendo `mainControl` a propósito para que nunca lo ofreciera: `Tests  6 failed | 30 passed (36)`.
+
+**Corrida final**, posterior a la última edición de código:
+
+```
+$ pnpm exec vitest run lib/session lib/browser lib/tour-engine
+ Test Files  11 passed (11)
+      Tests  205 passed (205)
+```
+
+**Cómo quedó:**
+
+- Preparación y En vivo son dos estados de la misma ruta. El elemento `<audio>` está fuera de las dos pantallas, así que el cambio no lo recrea.
+- Los textos y el botón principal salen de funciones puras en `lib/session/`: `playback`, `headline` y `geo-notice`.
+- Sin nada sonando, la pantalla muestra el próximo punto: el que sigue al último reproducido, y al final los salteados. No mide distancias.
+- En el mapa, el estado de cada marcador va en un atributo y no en el ícono, para no recrearlo. La posición se muestra siempre, también si el motor la ignora por imprecisa.
+- El mapa no sigue a la persona: tiene el botón `Centrar en mí`.
+- Los lectores de pantalla reciben los cambios del punto actual y los avisos nuevos. El pendiente y la mala precisión se ven pero no se anuncian, porque en el borde se repetirían.
+- Preparación dice que la app no guarda ni envía la posición: en el código no hay ningún pedido de red ni guardado con ella. También aclara que OpenStreetMap puede saber qué zona se mira.
+
+**Desvíos:** `pointStatus` suma "Cargando..." para que la lista diga lo mismo que el punto actual. Se suman avisos para la espera de la primera lectura y para la mala precisión.
+
+**Límites conocidos:**
+
+- Si el sistema pausa el audio mientras carga, el motor no lo registra: la pantalla queda en "Cargando..." y se sale con `Pausar` y `Seguir`.
+- Si se pierde el GPS, queda en el mapa la última posición, con el aviso arriba.
+
+**Render de las pantallas** con un test temporal, que no quedó en el repo, sin el mapa: Preparación, audio bloqueado, audio fallido y recorrido en pausa muestran los textos y botones esperados.
+
+**Sin verificar:** todo lo que pide un navegador: mapa, posición, foco, avisos y capturas de cada falla. Typecheck, lint y build corren en CI. Audio, GPS y pantalla en un teléfono real.
