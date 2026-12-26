@@ -23,14 +23,28 @@ Pasar tareas a `todo` y mergear son decisiones de Julián. Un pedido que nombra 
 
    Si hay un PR con `state` `MERGED` y `baseRefName` `main`, cambiá esa tarea a `done`. En cualquier otro caso queda en `review`: PR abierto, sin PR, `gh` con error o mergeado a otra rama. Si `gh` falló o no encontró ningún PR, avisalo en tu respuesta. Que el código esté en `main` o el CI esté verde no alcanza.
 
+**Frenar antes de empezar:** hasta el commit `chore: start task NNN` del paso 3, todo freno, por el motivo que sea, empieza por deshacer con `git restore` los `done` que editaste acá. Comprobá que `git status --short` salga vacío: si no, la próxima corrida no arranca.
+
 ## 2. Elegir
 
 Corré `pnpm tasks --ready`.
 
-- **Sin id:** tomá la primera. Si no hay ninguna, decilo y frená.
-- **Con id:** tomala solo si está en esa lista. Si no está, negate.
+- **Sin id:** la candidata es la primera. Si no hay ninguna, frená y decilo.
+- **Con id:** es candidata solo si está en esa lista. Si no está, negate.
 
-**Para negarte:** deshacé con `git restore` los `done` que hayas editado en el paso 1. Respondé con el motivo exacto (su estado, o qué dependencia falta, en qué estado está y qué dice su PR), cómo la destraba Julián y qué tareas están listas. No crees la rama, no escribas código y no tomes otra en su lugar.
+Que figure lista no alcanza: `doing`, `review` y `blocked` se commitean en la rama de la tarea, y en `main` sigue en `todo`. Comprobá que la candidata esté libre, con el nombre de su archivo:
+
+```bash
+git branch --list task/NNN-slug
+git ls-remote --heads origin task/NNN-slug
+gh pr list --head task/NNN-slug --state open --json number,url,isDraft
+```
+
+Está libre si los tres salen bien y no encuentran nada. Si alguno falla, frená y mostrá el error.
+
+**Si ya está empezada:** frená. Decí en qué rama está, su PR si tiene y su estado, que se lee con `git show <rama>:tasks/NNN-slug.md` (`origin/task/NNN-slug` si no hay rama local). Nombrá la siguiente de la lista que esté libre, comprobada igual, o decí que no hay. No la tomes: elige Julián.
+
+**Para negarte:** frená. Respondé con el motivo exacto (su estado, o qué dependencia falta, en qué estado está y qué dice su PR), cómo la destraba Julián y qué tareas de la lista están libres. No crees la rama, no escribas código y no tomes otra en su lugar.
 
 | Motivo | Cómo la destraba Julián |
 |---|---|
@@ -49,7 +63,7 @@ Corré `pnpm tasks --ready`.
 
 ## 3. Empezar
 
-1. `git switch -c task/NNN-slug`, con el nombre del archivo de la tarea. Si la rama ya existe, frená y mostrá qué tiene.
+1. `git switch -c task/NNN-slug`, con el nombre del archivo de la tarea. Si falla porque la rama ya existe, tratala como ya empezada (paso 2).
 2. Pasá la tarea a `doing` y commiteá ese cambio junto con los `done` del paso 1: `chore: start task NNN`.
 
 ## 4. Implementar
@@ -135,6 +149,14 @@ Si falta una decisión, algo contradice el plan o no se puede terminar: pasá la
 ## Fuera de alcance
 
 Lo que aparezca y no pertenezca a la tarea va en un archivo nuevo, `tasks/NNN-slug.md`, con el próximo id libre y `status: proposed`, commiteado en esta misma rama. No lo implementes.
+
+El id libre es el siguiente al más alto entre `main`, todas las ramas `task/*`, locales y de origin, y los archivos que todavía no commiteaste. Otra rama abierta puede haber propuesto una tarea que `main` no tiene:
+
+```bash
+git fetch origin
+git for-each-ref --format='%(refname)' refs/heads/main refs/heads/task refs/remotes/origin/main refs/remotes/origin/task |
+  xargs -I{} git ls-tree --name-only {} tasks/ | sort -u | tail -1
+```
 
 ## Límites
 

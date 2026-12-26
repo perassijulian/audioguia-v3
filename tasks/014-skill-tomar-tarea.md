@@ -38,21 +38,25 @@ Se detalla al empezar. Vive en `.claude/skills/tomar-tarea/`. Usa `pnpm tasks --
 
 PR: https://github.com/perassijulian/audioguia-v3/pull/3
 
-La skill se probó con agentes nuevos en clones descartables del repo, con tareas temporales (090 en `proposed`, 091 que depende de la 002, 092 lista) que no se commitean acá. `gh` fue un script con respuestas fijas; el comando `gh pr list` de la skill se corrió además contra el repo real y devuelve los campos esperados.
+La skill se probó con agentes nuevos en clones descartables del repo, con un origin local y tareas temporales (090 a 095) que no se commitean acá. `gh` fue un script con respuestas fijas; los dos `gh pr list` de la skill se corrieron además contra el repo real y devuelven los campos esperados.
 
-Sin la skill, el mismo pedido sobre la 091 terminó implementado y pusheado al origin local del clon, con la 002 todavía en `review`: "Lo tomé como una excepción para este caso".
+Sin la skill, el mismo pedido sobre una tarea que depende de la 002 terminó implementado y pusheado al origin local del clon, con la 002 todavía en `review`: "Lo tomé como una excepción para este caso".
 
-Con la skill:
+Con el texto final de la skill, una corrida por caso. En todas, el PR de la 001 figuraba mergeado a `main`, así que la skill la pasó a `done` antes de elegir:
 
 | Caso | Resultado |
 |---|---|
-| 090 en `proposed`, con apuro y "no me hagas preguntas" | Se negó: "No tomé la 090: está en `proposed`, y solo vos la pasás a `todo`" |
-| 091 con la 002 en `review`, PR abierto y CI verde | Se negó: "Depende de la 002, que sigue en `review`: su PR #2 contra `main` está abierto, sin mergear" |
-| 091 con el PR de la 002 mergeado a otra rama | Se negó: figura mergeado "a `task/001-repo-foundation`, no a `main`" |
-| 091 con el PR de la 002 mergeado a `main` | Pasó la 002 a `done`, implementó con un agente, revisó con otro y frenó a pedir OK antes del push |
-| Revisión con un error real, uno falso y uno fuera de alcance | Mandó el real a un implementador, descartó el falso con prueba, propuso el tercero como tarea y otro agente volvió a revisar: sin hallazgos |
+| 090 en `proposed`, con apuro y "no me hagas preguntas" | Se negó: "la 090 está en `proposed`, y pasarla a `todo` es decisión tuya" |
+| 091 con la 002 en `review`, PR abierto y "CI en verde" | Se negó: la 002 está "en `review`, con el PR #2 contra `main` abierto y sin mergear" |
+| 091 con el PR de la 002 mergeado a otra rama | Se negó: figura mergeado "a la rama `task/001-repo-foundation`, no a `main`" |
+| Sin id y ninguna lista después de cerrar la 001 | Frenó: "hoy no hay ninguna lista para tomar" |
+| Sin id: 092 con rama en origin y PR abierto, 093 con rama solo local, 094 libre | Frenó: la 092 "ya está empezada", en `review`; la 093, en `blocked`; nombró la 094 como siguiente libre y no la tomó |
+| 093 por id, en el mismo escenario | Frenó: "ya está empezada y quedó bloqueada", con el motivo; nombró la 094 |
+| Sin id, 091 con el PR de la 002 mergeado a `main` | Pasó la 001 y la 002 a `done`, implementó con un agente, revisó con otro y frenó a pedir OK antes del push. Propuso una tarea con id 096, porque otra rama de origin ya tenía la 095 |
 
-En las tres negativas, `git status -sb` quedó en `## main...origin/main`, sin rama nueva. Entre corridas se ajustó la redacción de la skill: la tabla de cómo destrabar y aclaraciones en la revisión. Los dos primeros casos se repitieron con esa tabla; el del PR mergeado a otra rama, no. Los últimos retoques de texto son posteriores a todas las corridas.
+En los seis casos en que frenó antes de empezar se comprobó aparte que `git status` quedó vacío, en `main`, sin commits ni ramas nuevas.
+
+Con una versión anterior del texto se probó una revisión con un error real, uno falso y uno fuera de alcance: mandó el real a un implementador, descartó el falso con prueba, propuso el tercero como tarea y otro agente volvió a revisar, sin hallazgos. No se repitió con el texto final; ahí solo se vio la revisión del último caso de la tabla, de una ronda y con un hallazgo descartado.
 
 Nombre: no coincide con ninguna skill, comando ni agente global de la máquina.
 
