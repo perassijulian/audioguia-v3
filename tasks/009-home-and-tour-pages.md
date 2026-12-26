@@ -1,7 +1,7 @@
 ---
 id: "009"
 title: Inicio y página del recorrido
-status: doing
+status: review
 depends_on: ["003"]
 ---
 
@@ -29,3 +29,36 @@ Se detalla al empezar la fase. Usa `listVisibleTours`, `Tour` y `distanceM`.
 
 ## Evidencia
 
+**Rojo.** Con funciones provisorias que devolvían `-1` y `""` fallaron los 24 tests, por el valor:
+
+```
+AssertionError: expected -1 to be greater than 236
+AssertionError: expected '' to be '1,3 km' // Object.is equality
+AssertionError: expected '' to contain 'tonos de prueba'
+ Test Files  2 failed (2)
+      Tests  24 failed (24)
+```
+
+**Corrida final** de `route-stats`, `labels`, `visibility`, `validate` y `make-test-tones`:
+
+```
+ Test Files  5 passed (5)
+      Tests  90 passed (90)
+```
+
+**Render de las páginas** con un test temporal, que no quedó en el repo. No cubre el mapa, que solo existe en el navegador.
+
+- Normal: Inicio lista `Recorrido de prueba` con `3 puntos · 260 m · 5 min`. El recorrido muestra puntos en orden, distancia, duración y aviso de IA.
+- `VERCEL_ENV=production`: Inicio dice `Todavía no hay recorridos publicados.`, `generateStaticParams` devuelve `[]` y la página de `dev-test` da 404.
+
+**Decisiones:**
+
+- Caminata a 4,5 km/h, distancia en línea recta entre puntos y minutos redondeados hacia arriba. La página lo aclara.
+- Con audios `test-tone`, el aviso dice que son tonos de prueba y no afirma que haya voz.
+- Un solo tema claro: se quitó el modo oscuro automático. Los colores son tokens en `globals.css`.
+- El mapa recibe `markers` y `showPath`. Punto activo y posición quedan para la 010.
+- `image.src` se toma como ruta dentro de `public/`, igual que los audios.
+
+**Pendiente de otra tarea:** las fuentes por punto. El esquema de `claims.json` es de la 016, que las tiene que mostrar en esta página.
+
+**Sin verificar:** typecheck, lint y builds, que corren en CI. El mapa en un navegador: atribución, marcadores, teselas bloqueadas y capturas en ancho de teléfono. La imagen con su licencia, porque ningún recorrido tiene una.
