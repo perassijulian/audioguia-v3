@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Claim, ClaimsFile } from "./claims";
 import { approvalHash, audioHash, reviewHash, tourApprovalHash } from "./hashes";
+import type { TourPoint } from "./schema";
 
 const claim = (subject: string): Claim => ({
   subject,
@@ -18,7 +19,7 @@ const claim = (subject: string): Claim => ({
   verdict: { status: "respaldado", note: "Lo dice", date: "2026-12-26" },
 });
 
-const point = {
+const point: TourPoint = {
   id: "01-uno",
   title: "Uno",
   summary: "Resumen",
@@ -81,7 +82,8 @@ describe("approvalHash", () => {
   });
 
   it("ignores the radius and the claims of others", () => {
-    expect(approvalHash({ ...point, radiusM: 50 }, claims)).toBe(hash);
+    const wider: TourPoint = { ...point, radiusM: 50 };
+    expect(approvalHash(wider, claims)).toBe(hash);
     expect(approvalHash(point, editClaim(1, { statement: "Otro" }))).toBe(hash);
   });
 });
@@ -119,14 +121,22 @@ describe("reviewHash", () => {
     expect(reviewHash({ ...tour, claims: changed }, "01-uno")).toBe(ofPoint);
   });
 
-  it("ignores the verdicts and the reviews, which are written with it", () => {
-    const changed: ClaimsFile = {
-      claims: claims.claims.map((item) => ({ ...item, verdict: pending })),
-      coordinates: { "01-uno": { ...place, verdict: pending } },
-      reviews: { "01-uno": { hash: ofPoint, date: "2026-12-26" } },
-    };
-    expect(reviewHash({ ...tour, claims: changed }, "01-uno")).toBe(ofPoint);
-    expect(reviewHash({ ...tour, claims: changed }, "tour")).toBe(ofTour);
+  it.each<[string, string, ClaimsFile]>([
+    ["a verdict of a point", "01-uno", editClaim(0, { verdict: pending })],
+    ["a verdict of the tour", "tour", editClaim(1, { verdict: pending })],
+    [
+      "the verdict of the location",
+      "01-uno",
+      { ...claims, coordinates: { "01-uno": { ...place, verdict: pending } } },
+    ],
+  ])("changes with %s", (_name, subject, changed) => {
+    expect(reviewHash({ ...tour, claims: changed }, subject)).not.toBe(reviewHash(tour, subject));
+  });
+
+  it("ignores the reviews, which are written after it", () => {
+    const reviews = { "01-uno": { hash: ofPoint, date: "2026-12-26" } };
+    expect(reviewHash({ ...tour, claims: { ...claims, reviews } }, "01-uno")).toBe(ofPoint);
+    expect(reviewHash({ ...tour, claims: { ...claims, reviews } }, "tour")).toBe(ofTour);
   });
 
   it("does not accept an unknown subject", () => {

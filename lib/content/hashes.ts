@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { type Claim, type ClaimsFile, claimsOf, type LocationCheck, TOUR_SUBJECT } from "./claims";
+import { type ClaimsFile, claimsOf, TOUR_SUBJECT } from "./claims";
 import type { AudioSettings, Tour, TourPoint } from "./schema";
 
 const sortKeys = (_key: string, value: unknown) =>
@@ -37,33 +37,18 @@ export function tourApprovalHash(
   return hashOf({ title, description, claims: claimsOf(claims, TOUR_SUBJECT) });
 }
 
-const withoutVerdict = (checked: Claim | LocationCheck) => ({ ...checked, verdict: undefined });
-
 /**
- * Lo que leyó el verificador de un punto, o del recorrido con `tour`: textos, datos y coordenadas
- * con sus fuentes. No cubre los veredictos ni `reviews`, así se puede calcular antes o después de
- * escribirlos.
+ * Lo que dejó verificado la revisión de un punto, o del recorrido con `tour`: lo mismo que se
+ * aprueba, veredictos incluidos. Se calcula después de escribir los veredictos.
  */
 export function reviewHash(
-  { title, description, points, claims }: Pick<Tour, "title" | "description" | "points" | "claims">,
+  tour: Pick<Tour, "title" | "description" | "points" | "claims">,
   subject: string,
 ): string {
-  const read = claimsOf(claims, subject).map(withoutVerdict);
-  if (subject === TOUR_SUBJECT) return hashOf({ title, description, claims: read });
-
-  const point = points.find(({ id }) => id === subject);
+  if (subject === TOUR_SUBJECT) return tourApprovalHash(tour, tour.claims);
+  const point = tour.points.find(({ id }) => id === subject);
   if (!point) throw new Error(`"${subject}" is not a point of this tour`);
-  const { summary, script, lat, lng } = point;
-  const location = claims.coordinates[subject];
-  return hashOf({
-    title: point.title,
-    summary,
-    script,
-    lat,
-    lng,
-    claims: read,
-    location: location ? withoutVerdict(location) : null,
-  });
+  return approvalHash(point, tour.claims);
 }
 
 export function audioHash(

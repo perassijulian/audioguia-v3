@@ -105,15 +105,15 @@
   },
   "reviews": {
     "tour": {
-      "hash": "f29ca99605404487cb783e55003879d1edca9590b6efd6de8e46d04d9f210d67",
+      "hash": "744f27dddf0b92b1339d0ccd89a54785f525066dc65198135642ea5e351e232f",
       "date": "2026-12-26"
     },
     "01-faro": {
-      "hash": "832e88589ee5379f9194deb16c79b4c277c9422b7e96baa80260e4115637ca3d",
+      "hash": "a663b6fbfe164e36c8ea5260073de8cdabc1f0522818aabd81146b21ff3d2b50",
       "date": "2026-12-26"
     },
     "02-muelle": {
-      "hash": "968625953dfb829aa900c83e04501ab814ff4523bd17c1fe0e01a99631ec2dd0",
+      "hash": "7d04a7387d8b7ce9e8cdd4a2f4800802c85fba3bc0a33d0c0a019d7be6d5f6a7",
       "date": "2026-12-26"
     }
   }

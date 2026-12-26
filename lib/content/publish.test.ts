@@ -153,12 +153,14 @@ describe("script length", () => {
   it("does not count HTML nor invisible characters as words", () => {
     expect(wordCount("Hola <!-- una nota oculta --> <b class='x y'>mundo</b>")).toBe(2);
     expect(wordCount("Hola <!-- sin cerrar uno dos")).toBe(1);
+    expect(wordCount("El <<Faro>> brilla")).toBe(3);
+    expect(wordCount("Si a <b entonces sigue")).toBe(5);
     expect(wordCount("Hola \u3164 \u200b \u3164\u3164 mun\u200bdo")).toBe(2);
   });
 });
 
 describe("script text", () => {
-  it.each(["<!-- nota -->", "<!-- sin cerrar", "<b>", "</b>", "<br/>", "<img src=x", "<!DOCTYPE html>", "<?php"])(
+  it.each(["<!-- nota -->", "<!-- sin cerrar", "<b>", "</b>", "<br/>", "<img src=x", "<!DOCTYPE html>", "<?php", "<<Faro>>", "a <b", "&nbsp;", "&#8203;", "&#x200B;"])(
     "rejects %s",
     async (html) => {
       await editPoint("01-faro", "en 1920.", `en 1920. ${html}`);
@@ -180,11 +182,62 @@ describe("script text", () => {
     },
   );
 
+  it.each(["**fuerte**", "[texto](https://example.com)", "\n\n# Título\n", "\n### Otro\n", "`código`"])(
+    "rejects the Markdown %j",
+    async (markdown) => {
+      await editPoint("01-faro", "en 1920.", `en 1920. ${markdown}`);
+      await approveEverything();
+      await generateAudio("01-faro");
+      expect(await problems()).toEqual([
+        "points/01-faro.md: the script has Markdown, it must be plain text",
+      ]);
+    },
+  );
+
+  it("accepts signs that are not markup", async () => {
+    await editPoint("01-faro", "en 1920.", "en 1920. El #1 de Tierra & Mar [según dicen] (o casi) * 2.");
+    await approveEverything();
+    await generateAudio("01-faro");
+    expect(await problems()).toEqual([]);
+  });
+
   it("accepts line breaks of any kind and a loose less-than sign", async () => {
     await editPoint("01-faro", "en 1920.", "en 1920.\r\n\r\nHace 5 < 10 grados.\n");
     await approveEverything();
     await generateAudio("01-faro");
     expect(await problems()).toEqual([]);
+  });
+});
+
+describe("other texts", () => {
+  const HIDDEN = "has invisible or control characters: \\u{3164}";
+
+  it.each([
+    ["title", "title: El faro", "title: El \u3164faro"],
+    ["summary", "summary: Una", "summary: Una\u3164"],
+  ])("rejects invisible characters in the %s of a point", async (field, from, to) => {
+    await editPoint("01-faro", from, to);
+    await approveEverything();
+    expect(await problems()).toEqual([`points/01-faro.md: the ${field} ${HIDDEN}`]);
+  });
+
+  it.each(["title", "description"])(
+    "rejects invisible characters in the %s of the tour",
+    async (field) => {
+      await editTour({ [field]: "Un\u3164 texto" });
+      await approveEverything();
+      expect(await problems()).toEqual([`tour.json: the ${field} ${HIDDEN}`]);
+    },
+  );
+
+  it("rejects invisible characters in a statement", async () => {
+    await editClaims((all) => {
+      all.claims[1].statement = "El\u3164 faro es de 1920.";
+    });
+    await approveEverything();
+    expect(await problems()).toEqual([
+      `claims.json: 01-faro: "El\u3164 faro es de 1920." ${HIDDEN}`,
+    ]);
   });
 });
 

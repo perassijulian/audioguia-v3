@@ -86,7 +86,7 @@ public/audio/<slug>/<punto>.<hash>.mp3
 - Un esquema valida todo según el estado. Un `draft` puede estar incompleto, se puede mergear y no aparece en producción. Un `published` exige fuentes, aprobaciones y audios vigentes; si falta algo, el build falla. **[Propuesta]**
 - Duración y distancia se calculan, no se escriben a mano.
 - Radio por defecto: 35 m. Dos puntos del mismo recorrido no pueden superponer sus radios.
-- Guion: 150 a 300 palabras, español rioplatense neutro con voseo, para escuchar y no para leer. Texto propio, sin copiar fuentes. Texto plano: sin HTML ni caracteres invisibles.
+- Guion: 150 a 300 palabras, español rioplatense neutro con voseo, para escuchar y no para leer. Texto propio, sin copiar fuentes. Texto plano: sin HTML, Markdown ni caracteres invisibles.
 
 ### Datos y fuentes
 
@@ -95,8 +95,8 @@ Cada entrada de `claims.json` tiene: punto, afirmación, tipo (`hecho`, `leyenda
 - Todo dato comprobable del guion, los títulos, los resúmenes o la descripción necesita una entrada.
 - Un `hecho` requiere una fuente primaria o institucional, o dos independientes.
 - `leyenda` y `disputado` se cuentan como tales en el guion.
-- Dos fuentes son independientes si las publican sitios distintos. Una copia archivada cuenta como el sitio original; un espejo que no dice qué copió no suma.
-- El verificador deja, por punto y para el recorrido, el hash y la fecha de lo que leyó. Si después cambia un texto, un dato, una fuente o una coordenada, hay que verificar de nuevo antes de aprobar o publicar.
+- Dos fuentes son independientes si las publican sitios distintos. Una copia archivada cuenta como el sitio original; un espejo o un acortador que no dice qué hay detrás no suma.
+- El verificador deja, por punto y para el recorrido, el hash y la fecha de lo que leyó, con sus veredictos. Si después cambia un texto, un dato, una fuente, un veredicto o una coordenada, hay que verificar de nuevo antes de aprobar o publicar.
 - Sin respaldo: se saca del guion.
 - Las coordenadas también se verifican, y Julián las mira en el mapa.
 

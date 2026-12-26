@@ -12,29 +12,39 @@ import { INVISIBLE, visible } from "./visible";
 export const MIN_SCRIPT_WORDS = 150;
 export const MAX_SCRIPT_WORDS = 300;
 
-const MARKUP = /<!--[^]*?(?:-->|$)|<[!?/a-z][^>]*(?:>|$)/gi;
+const HTML = /<[!?/a-z]|&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i;
+const MARKDOWN = /\*\*|`|\[[^\]]*\]\(|^ {0,3}#{1,6}(?:\s|$)/m;
+// Un signo suelto o doble (`a <b`, `<<Faro>>`) no esconde palabras: se cuentan.
+const HTML_COMMENT = /<!--[^]*?(?:-->|$)/g;
+const HTML_TAG = /(?<!<)<\/?[a-z][^<>]*>(?!>)/gi;
 
 export const wordCount = (script: string) =>
   script
-    .replace(MARKUP, " ")
+    .replace(HTML_COMMENT, " ")
+    .replace(HTML_TAG, " ")
     .split(/\s+/)
     .filter((word) => /[\p{L}\p{N}]/u.test(word.replace(INVISIBLE, ""))).length;
 
-function scriptProblems(script: string): string[] {
-  const problems: string[] = [];
+function hiddenCharProblems(name: string, text: string): string[] {
+  const hidden = new Set(text.replace(/\r?\n/g, "").match(INVISIBLE));
+  if (hidden.size === 0) return [];
+  return [`${name} has invisible or control characters: ${[...hidden].map(visible).join(", ")}`];
+}
+
+function pointTextProblems({ title, summary, script }: TourPoint): string[] {
+  const problems = [
+    ...hiddenCharProblems("the title", title),
+    ...hiddenCharProblems("the summary", summary),
+  ];
   const words = wordCount(script);
   if (words < MIN_SCRIPT_WORDS || words > MAX_SCRIPT_WORDS) {
     problems.push(
       `the script has ${words} words, it needs ${MIN_SCRIPT_WORDS} to ${MAX_SCRIPT_WORDS}`,
     );
   }
-  if (script.search(MARKUP) !== -1) problems.push("the script has HTML, it must be plain text");
-  const hidden = new Set(script.replace(/\r?\n/g, "").match(INVISIBLE));
-  if (hidden.size > 0) {
-    const list = [...hidden].map(visible).join(", ");
-    problems.push(`the script has invisible or control characters: ${list}`);
-  }
-  return problems;
+  if (HTML.test(script)) problems.push("the script has HTML, it must be plain text");
+  if (MARKDOWN.test(script)) problems.push("the script has Markdown, it must be plain text");
+  return [...problems, ...hiddenCharProblems("the script", script)];
 }
 
 const REVIEW_PROBLEMS: Record<ApprovalStatus, string[]> = {
@@ -45,7 +55,7 @@ const REVIEW_PROBLEMS: Record<ApprovalStatus, string[]> = {
 
 function claimProblems(claim: Claim): string[] {
   const { statement, type, verdict } = claim;
-  const problems: string[] = [];
+  const problems = hiddenCharProblems(`"${statement}"`, statement);
   if (!hasEnoughSources(claim)) {
     const needed =
       type === "hecho" ? "a primary or institutional source, or two independent ones" : "a source";
@@ -75,17 +85,22 @@ const issuesIn = (tour: Tour, path: string, subject: string, messages: string[])
   messages.map((message) => ({ tour: tour.slug, path, message: `${subject}: ${message}` }));
 
 /** Lo que falta para poder aprobar el título y la descripción. */
-export const tourContentIssues = (tour: Tour): ContentIssue[] =>
-  issuesIn(tour, "claims.json", TOUR_SUBJECT, [
+export const tourContentIssues = (tour: Tour): ContentIssue[] => [
+  ...[
+    ...hiddenCharProblems("the title", tour.title),
+    ...hiddenCharProblems("the description", tour.description),
+  ].map((message) => ({ tour: tour.slug, path: "tour.json", message })),
+  ...issuesIn(tour, "claims.json", TOUR_SUBJECT, [
     ...claimsOf(tour.claims, TOUR_SUBJECT).flatMap(claimProblems),
     ...REVIEW_PROBLEMS[reviewStatus(tour, TOUR_SUBJECT)],
-  ]);
+  ]),
+];
 
-/** Lo que falta para poder aprobar un punto: guion, datos, coordenadas y verificación. */
+/** Lo que falta para poder aprobar un punto: textos, datos, coordenadas y verificación. */
 export function pointContentIssues(tour: Tour, point: TourPoint): ContentIssue[] {
   const claims = claimsOf(tour.claims, point.id);
   return [
-    ...scriptProblems(point.script).map((message) => ({
+    ...pointTextProblems(point).map((message) => ({
       tour: tour.slug,
       path: `points/${point.id}.md`,
       message,

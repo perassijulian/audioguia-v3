@@ -806,8 +806,8 @@ Cada fase se detalla, con pasos y tests, cuando empieza. Acá va lo que no deber
 
 **Alcance:**
 - 016: esquemas de `claims.json` y `approvals.json`, hash de aprobación, comando interactivo de aprobación, regla de permisos, reglas completas de `published`.
-- 017: skill `/nuevo-recorrido`.
-- 018: skill `/verificar-guion` con un agente que solo recibe guion y fuentes.
+- 017: skill `/nuevo-recorrido`. El guion es texto plano: sin HTML, Markdown, espacios duros ni emojis compuestos, que la validación rechaza.
+- 018: skill `/verificar-guion` con un agente que solo recibe guion y fuentes. Ninguna lista de espejos y acortadores es completa: el verificador juzga la independencia él mismo, abre la URL final y detecta dos medios que copian el mismo cable.
 - 019: interfaz de proveedor de voz, script de generación con caché por hash, `--dry-run`, tope de gasto, y skill `/generar-audio`. Se prueba con un proveedor falso.
 - 020: cuenta y clave de ElevenLabs, comparación de 2 o 3 voces, elección de Julián.
 
@@ -815,7 +815,7 @@ Cada fase se detalla, con pasos y tests, cuando empieza. Acá va lo que no deber
 
 **Formas que se fijan al empezar la fase:** `approvalHash(point, claims)` cubre título, resumen, guion, datos con fuentes y veredictos, y coordenadas. `tourApprovalHash(tour, claims)` cubre título y descripción del recorrido con sus datos. `audioHash(text, voice, model, settings)` cubre solo eso, así una coordenada nueva vence la aprobación sin regenerar audio. Proveedor: `synthesize(text: string, voice: VoiceConfig): Promise<Uint8Array>`.
 
-**`claims.json` (016):** `claims` (`subject`, `statement`, `type`, `sources`, `verdict`), `coordinates` por punto (`lat`, `lng`, `sources`, `verdict`) y `reviews` por punto o `tour` (`hash`, `date`). La 018 escribe los veredictos y después `reviews[subject] = { hash: reviewHash(tour, subject), date }`. `reviewHash` no cubre veredictos ni `reviews`, y `approvalHash` no cubre `reviews`: no hay dependencia circular.
+**`claims.json` (016):** `claims` (`subject`, `statement`, `type`, `sources`, `verdict`), `coordinates` por punto (`lat`, `lng`, `sources`, `verdict`) y `reviews` por punto o `tour` (`hash`, `date`). La 018 escribe los veredictos y después `reviews[subject] = { hash: reviewHash(tour, subject), date }`. `reviewHash` cubre lo mismo que la aprobación, veredictos incluidos: por eso va después de escribirlos, y cambiar uno a mano obliga a verificar de nuevo. Ni `reviewHash` ni `approvalHash` cubren `reviews`: no hay dependencia circular.
 
 **Aceptación:**
 - Un `published` sin fuentes suficientes, sin aprobación vigente o sin audio vigente hace fallar `pnpm content:validate` y el build.
