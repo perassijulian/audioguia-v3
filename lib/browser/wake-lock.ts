@@ -6,6 +6,7 @@ export interface ScreenWakeLock {
 }
 
 export function createScreenWakeLock(
+  onLaterResult: (result: WakeLockResult) => void,
   nav: Navigator = navigator,
   doc: Document = document,
 ): ScreenWakeLock {
@@ -29,8 +30,13 @@ export function createScreenWakeLock(
     return "active";
   };
 
+  const reacquire = async () => {
+    const result = await requestLock();
+    if (isWanted) onLaterResult(result);
+  };
+
   const onVisibilityChange = () => {
-    if (doc.visibilityState === "visible") void requestLock();
+    if (doc.visibilityState === "visible") void reacquire();
   };
 
   return {

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   formatBoard,
   parseTask,
@@ -20,6 +20,10 @@ const task = (id: string, status: TaskStatus = "todo", dependsOn: string[] = [])
 });
 
 describe("parseTask", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it("parses a task", () => {
     const text = md('id: "003"\ntitle: X\nstatus: todo\ndepends_on: ["001"]');
     expect(parseTask("003-x.md", text)).toEqual({
@@ -39,6 +43,27 @@ describe("parseTask", () => {
   it("rejects an unknown status", () => {
     const text = md('id: "003"\ntitle: X\nstatus: wip\ndepends_on: []');
     expect(() => parseTask("003-x.md", text)).toThrow(/003-x\.md.*\bstatus\b/);
+  });
+
+  it.each(["---js", "--- js", "---JS", "---javascript", "---\rjs", "\uFEFF---js", "---json"])(
+    "rejects frontmatter opened with %j and does not run it",
+    (opening) => {
+      vi.stubGlobal("frontmatterRan", false);
+      const text = `${opening}\n(globalThis.frontmatterRan = true, { id: "003", title: "X", status: "todo", depends_on: [] })\n---\n`;
+      let message = "";
+      try {
+        parseTask("003-x.md", text);
+      } catch (error) {
+        message = String(error);
+      }
+      expect(globalThis).toHaveProperty("frontmatterRan", false);
+      expect(message).toMatch(/003-x\.md: invalid frontmatter: .*YAML/);
+    },
+  );
+
+  it("accepts frontmatter marked as YAML", () => {
+    const text = md('id: "003"\ntitle: X\nstatus: todo\ndepends_on: []').replace("---", "---yaml");
+    expect(parseTask("003-x.md", text).id).toBe("003");
   });
 });
 

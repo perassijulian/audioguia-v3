@@ -119,3 +119,65 @@ describe("audio-failed reported twice for the same point", () => {
     expect(player.play.mock.calls.map(([pointId]) => pointId)).toEqual(["a", "b"]);
   });
 });
+
+describe("point outcomes", () => {
+  it("nothing is recorded before an audio plays or fails", () => {
+    arrive(A);
+    expect(session.getOutcomes()).toEqual({});
+  });
+
+  it("a point that sounded is heard", () => {
+    arrive(A);
+    emit({ type: "audio-playing", pointId: "a" });
+    expect(session.getOutcomes()).toEqual({ a: "heard" });
+  });
+
+  it.each(["audio-failed", "audio-blocked"] as const)(
+    "%s halfway marks the point while the pending one plays",
+    (type) => {
+      arrive(A);
+      emit({ type: "audio-playing", pointId: "a" });
+      arrive(B);
+      emit({ type, pointId: "a" });
+      emit({ type: "audio-playing", pointId: "b" });
+
+      expect(player.play.mock.calls.map(([pointId]) => pointId)).toEqual(["a", "b"]);
+      expect(session.getState().audio).toEqual({ status: "playing", pointId: "b" });
+      expect(session.getOutcomes()).toEqual({ a: "failed", b: "heard" });
+    },
+  );
+
+  it("the mark stays while the point is requested again and goes away when it sounds", () => {
+    arrive(A);
+    emit({ type: "audio-failed", pointId: "a" });
+    session.dispatch({ type: "user-play", pointId: "a" });
+    expect(session.getOutcomes()).toEqual({ a: "failed" });
+    emit({ type: "audio-playing", pointId: "a" });
+    expect(session.getOutcomes()).toEqual({ a: "heard" });
+  });
+
+  it("a late event from a point that is no longer current changes nothing", () => {
+    arrive(A);
+    emit({ type: "audio-playing", pointId: "a" });
+    session.dispatch({ type: "user-play", pointId: "b" });
+    emit({ type: "audio-failed", pointId: "a" });
+    expect(session.getOutcomes()).toEqual({ a: "heard" });
+  });
+
+  it("keeps the same object while nothing changes", () => {
+    arrive(A);
+    emit({ type: "audio-playing", pointId: "a" });
+    const outcomes = session.getOutcomes();
+    session.dispatch(at(A));
+    emit({ type: "audio-playing", pointId: "a" });
+    expect(session.getOutcomes()).toBe(outcomes);
+  });
+
+  it("subscribers read the new outcome when notified", () => {
+    arrive(A);
+    const seen: unknown[] = [];
+    session.subscribe(() => seen.push(session.getOutcomes()));
+    emit({ type: "audio-failed", pointId: "a" });
+    expect(seen).toEqual([{ a: "failed" }]);
+  });
+});

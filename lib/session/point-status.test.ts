@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { createEngine } from "../tour-engine";
+import type { AudioStatus, EnginePoint, EngineState } from "../tour-engine";
+import { pointStatus } from "./point-status";
+
+const POINTS: EnginePoint[] = ["a", "b"].map((id) => ({ id, lat: 0, lng: 0, radiusM: 35 }));
+
+const stateWith = (audio: AudioStatus, pendingId: string | null = null): EngineState => ({
+  ...createEngine(POINTS),
+  audio,
+  pendingId,
+});
+
+describe("pointStatus", () => {
+  it("nothing to say about a point that was not reached", () => {
+    expect(pointStatus(stateWith({ status: "idle" }), {}, "a")).toBeNull();
+  });
+
+  it("playing", () => {
+    const state = stateWith({ status: "playing", pointId: "a" });
+    expect(pointStatus(state, { a: "heard" }, "a")).toBe("Sonando");
+  });
+
+  it("paused", () => {
+    const state = stateWith({ status: "paused", pointId: "a" });
+    expect(pointStatus(state, { a: "heard" }, "a")).toBe("En pausa");
+  });
+
+  it("pending", () => {
+    const state = stateWith({ status: "playing", pointId: "a" }, "b");
+    expect(pointStatus(state, { a: "heard" }, "b")).toBe("Pendiente");
+  });
+
+  it("heard", () => {
+    expect(pointStatus(stateWith({ status: "idle" }), { a: "heard" }, "a")).toBe("Ya sonó");
+  });
+
+  it("failed while another point plays", () => {
+    const state = stateWith({ status: "playing", pointId: "b" });
+    expect(pointStatus(state, { a: "failed", b: "heard" }, "a")).toBe("No se pudo reproducir");
+    expect(pointStatus(state, { a: "failed", b: "heard" }, "b")).toBe("Sonando");
+  });
+
+  it("a retry paused before it sounds is still failed", () => {
+    const state = stateWith({ status: "paused", pointId: "a" });
+    expect(pointStatus(state, { a: "failed" }, "a")).toBe("No se pudo reproducir");
+  });
+});

@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
+/* Un solo tema claro, sin modo oscuro: se usa caminando, a pleno sol. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f2f6f5;
+  --foreground: #0b2230;
+  --surface: #ffffff;
+  --muted: #3a5260;
+  --line: #6d8490;
+  --channel: #0f3d4f;
+  --beacon: #b4231a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-channel: var(--channel);
+  --color-beacon: var(--beacon);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-barlow-condensed);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  /* Deja lugar para el botón fijo de abajo al mover el foco con el teclado. */
+  scroll-padding-bottom: 7rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+/* Doble anillo: el blanco se ve sobre fondos oscuros y el oscuro sobre fondos claros. */
+:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #ffffff;
 }
