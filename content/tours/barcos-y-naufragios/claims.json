@@ -1,0 +1,2048 @@
+{
+  "claims": [
+    {
+      "subject": "tour",
+      "statement": "El Saint Christopher es un remolcador que quedó varado frente a la costa de Ushuaia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/folleto-esp",
+          "title": "Folleto ESP — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Entrada «St. Christopher»: remolcador varado frente a la ciudad",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/la-municipalidad-avanzara-en-un-plan-para-rescatar-al-saint-christopher/",
+          "title": "La Municipalidad avanzará en un plan para rescatar al Saint Christopher - Diario Prensa",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre el ícono paisajístico: permanece varado frente a la costa",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "tour",
+      "statement": "La Towora fue una lancha torpedera de la Armada Argentina.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafos sobre la LT A.R.A. Towora y su incorporación a la Armada",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "tour",
+      "statement": "El Monte Cervantes, el Duchess of Albany y el rastreador Fournier naufragaron.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Secciones «Canal Beagle» y «Duchess of Albany»",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.argentina.gob.ar/noticias/76deg-aniversario-del-hundimiento-del-rastreador-ara-fournier",
+          "title": "76° aniversario del hundimiento del rastreador ARA “Fournier” | Argentina.gob.ar",
+          "consultedOn": "2026-12-26",
+          "supports": "Bajada y crónica del hundimiento del Fournier",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "tour",
+      "statement": "El primer puerto de Ushuaia empezó con un espigón que figura en el plano de 1894.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafos sobre el espigón y el plano de mensura de 1894",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "La Towora fue una lancha torpedera de 23,94 metros de eslora.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo de características: eslora de 23,94 m",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "La Armada Argentina la incorporó en una compra de 10 torpederas a los Estados Unidos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo «Fueron incorporadas a la Armada en una compra de 10 lanchas»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "Las lanchas eran excedentes de la Segunda Guerra Mundial.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Mismo párrafo: excedentes de la Segunda Guerra Mundial",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "Tenía cuatro tubos lanzatorpedos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo de características: armamento",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "Su tripulación era de 15 hombres.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo de características: última frase",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "La Alakush era gemela de la Towora.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.sas.cglnm.com.ar/public/PAC/119/Breve%20historia%20de%20las%20LT%20en%20Ushuaia.pdf",
+          "title": "Breve historia de las Lanchas Torpederas en Ushuaia, de Alberto Gianola Otamendi",
+          "consultedOn": "2026-12-26",
+          "supports": "Anécdota de 1978: la otra lancha actúa en auxilio de su gemela",
+          "class": "otra"
+        },
+        {
+          "url": "http://www.eldiariodelfindelmundo.com/noticias/2009/12/09/26294-",
+          "title": "Trabajan en la recuperación de la lancha torpedera “Towora” | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre la llegada a Ushuaia: junto a su gemela",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "La Towora y la Alakush fueron las primeras unidades de combate destinadas en forma permanente a Tierra del Fuego.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo «fue la primera unidad de combate, junto a la LT A.R.A. Alakush»",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.sas.cglnm.com.ar/public/PAC/119/Breve%20historia%20de%20las%20LT%20en%20Ushuaia.pdf",
+          "title": "Breve historia de las Lanchas Torpederas en Ushuaia, de Alberto Gianola Otamendi",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre las primeras unidades con apostadero permanente",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "No hay acuerdo sobre cuándo llegaron a Ushuaia: 1961 según el Museo Marítimo, 1968 según Alberto Gianola Otamendi.",
+      "type": "disputado",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Destinadas en forma permanente «desde 1961 a 1984»",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.sas.cglnm.com.ar/public/PAC/119/Breve%20historia%20de%20las%20LT%20en%20Ushuaia.pdf",
+          "title": "Breve historia de las Lanchas Torpederas en Ushuaia, de Alberto Gianola Otamendi",
+          "consultedOn": "2026-12-26",
+          "supports": "«En 1968 se constituyeron en las primeras unidades de combate con apostadero permanente»",
+          "class": "otra"
+        },
+        {
+          "url": "http://www.eldiariodelfindelmundo.com/noticias/2009/12/09/26294-",
+          "title": "Trabajan en la recuperación de la lancha torpedera “Towora” | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-26",
+          "supports": "Tercera versión: llegó «a principios de los años 70»",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "Alberto Gianola Otamendi, marino y autor de esa historia, trabajó en la recuperación de la lancha.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Primera fase de la recuperación: a cargo de Alberto Gianola Otamendi",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.sas.cglnm.com.ar/public/PAC/119/Breve%20historia%20de%20las%20LT%20en%20Ushuaia.pdf",
+          "title": "Breve historia de las Lanchas Torpederas en Ushuaia, de Alberto Gianola Otamendi",
+          "consultedOn": "2026-12-26",
+          "supports": "Firma al pie: Cap. Alberto Gianola Otamendi",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "Las dos torpederas dejaron el servicio en 1984.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Primer párrafo: unidad radiada en 1984; más abajo, servicio de las dos hasta 1984",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.sas.cglnm.com.ar/public/PAC/119/Breve%20historia%20de%20las%20LT%20en%20Ushuaia.pdf",
+          "title": "Breve historia de las Lanchas Torpederas en Ushuaia, de Alberto Gianola Otamendi",
+          "consultedOn": "2026-12-26",
+          "supports": "«Ambas torpederas fueron desafectadas en 1984»",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "La Alakush fue usada como blanco naval y hundida en la bahía de Ushuaia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Último párrafo: empleada como blanco naval y hundida en la Bahía Ushuaia",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.sas.cglnm.com.ar/public/PAC/119/Breve%20historia%20de%20las%20LT%20en%20Ushuaia.pdf",
+          "title": "Breve historia de las Lanchas Torpederas en Ushuaia, de Alberto Gianola Otamendi",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre el final de la Alakush",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "A la Towora la desmantelaron después de 1984 y en 1994 la vararon en el predio que usa la asociación náutica AFASyN.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Primer párrafo: desmantelada y varada en 1994 en el playón concesionado a AFASyN",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "Ahí le desmontaron los mamparos interiores, le nivelaron el piso con cemento y la usaron para guardar kayaks.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Primer párrafo: pañol de kayaks y palamenta",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "En 2009 se acordó y se hizo la recuperación externa del casco, entre la Armada, la AFASyN, el Museo Marítimo y la Municipalidad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Primeros tres párrafos: recuperación de 2009 y convenio",
+          "class": "institucional"
+        },
+        {
+          "url": "http://www.eldiariodelfindelmundo.com/noticias/2009/12/09/26294-",
+          "title": "Trabajan en la recuperación de la lancha torpedera “Towora” | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre el acta firmada",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "Repararon el casco y la Towora recuperó su esquema de pintura de camuflaje.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre la primera fase: carenado y esquema enmascarado",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "Dos grúas la trasladaron a un predio en La Misión.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafos sobre la segunda etapa y el predio elegido, en la Misión",
+          "class": "institucional"
+        },
+        {
+          "url": "https://patrullerasargentinas.blogspot.com/2011/05/avanza-en-ushuaia-la-recuperacion-y.html",
+          "title": "Avanza en Ushuaia la recuperación y puesta en valor de la lancha torpedera “ARA Towora” (P-82)",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre el traslado en 2010 a un nuevo sector del predio la Misión",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "El punto está en La Misión.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "El predio elegido se encuentra en la Misión",
+          "class": "institucional"
+        },
+        {
+          "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=N5261129122&format=json",
+          "title": "ARA Towwora, Misión Baja, Ushuaia — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "La dirección ubica la lancha en Misión Baja",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "01-towora",
+      "statement": "El proyecto era construir ahí un parque temático aeronaval.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/towora",
+          "title": "Towora — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre el predio: intención de construir un parque temático aeronaval",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "El Saint Christopher está varado frente a la costa de Ushuaia y se ve desde la orilla.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/folleto-esp",
+          "title": "Folleto ESP — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Entrada «St. Christopher»: varado frente a la ciudad de Ushuaia",
+          "class": "institucional"
+        },
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Canal Beagle»: varado en la bahía a la vista de todo el mundo",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/la-municipalidad-avanzara-en-un-plan-para-rescatar-al-saint-christopher/",
+          "title": "La Municipalidad avanzará en un plan para rescatar al Saint Christopher - Diario Prensa",
+          "consultedOn": "2026-12-26",
+          "supports": "Mayo de 2026: permanece varado frente a la costa y es uno de los íconos más fotografiados",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "Trabajó en el intento de reflotar el Monte Cervantes.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Canal Beagle»: remolcador fletado por Salvamar que participó del operativo",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Cronología, 1953: trabajos de salvataje del Monte Cervantes",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "Es un remolcador de salvamento con casco de madera, de una serie construida en los Estados Unidos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Introducción: los ATR, remolcadores de salvamento con cascos de madera",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "Fue botado en 1943.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo del historial: botado el 18 de octubre de 1943",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "Se hicieron de madera para aprovechar astilleros con capacidad ociosa y ahorrar materiales estratégicos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Introducción: motivo de los cascos de madera y las máquinas de vapor",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "Sirvió en la marina británica con el nombre de Justice.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Historial: transferido a la Royal Navy en 1944 como H.M.S. Justice",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "No hay acuerdo sobre si estuvo en el desembarco de Normandía: se afirma seguido, pero Turismo Ushuaia aclara que no está confirmado.",
+      "type": "disputado",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Cronología, 1944: se informó que operó en Normandía, sin confirmar",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.noticiasmontehermoso.com.ar/mar-de-historias-una-iniciativa-que-rescata-una-ruta-de-naufragios-por-las-costas-desde-buenos-aires-a-tierra-del-fuego/",
+          "title": "“Mar de Historias”, una iniciativa que rescata una «ruta de naufragios» - Noticias Monte Hermoso",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo del Saint Christopher: incluye el desembarco de Normandía entre sus tareas",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "Leopoldo Simoncini, de Buenos Aires, lo compró después de la guerra, en 1947.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Cronología, 1947: vendido a Leopoldo Simoncini, Buenos Aires",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "Salvamar era la empresa de Simoncini y buscaba reflotar el Monte Cervantes.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Cronología, 1953: Salvamar, de Leopoldo Simoncini",
+          "class": "institucional"
+        },
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Canal Beagle»: Salvamar, dirigida por Leopoldo Simoncini, a cargo de la operación",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "El Monte Cervantes era un barco alemán de pasajeros que naufragó en el canal Beagle en 1930.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
+          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
+          "consultedOn": "2026-12-26",
+          "supports": "Primera página: pérdida del transatlántico el 22 de enero de 1930",
+          "class": "institucional"
+        },
+        {
+          "url": "https://museomaritimo.com/folleto-esp",
+          "title": "Folleto ESP — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Entrada «Monte Cervantes»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "En 1954, varios remolcadores empezaron a trasladar el Monte Cervantes.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Canal Beagle»: el intento se realizó en 1954 con remolcadores de la Armada y el St. Cristopher",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "Durante el remolque, el Monte Cervantes se hundió de nuevo, en aguas profundas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Cronología: se hundió nuevamente en aguas profundas",
+          "class": "institucional"
+        },
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "El casco se dio vuelta otra vez y fue a parar al fondo del canal",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "Salvamar quebró.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Cronología: Salvamar entró en quiebra",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "El Saint Christopher tuvo problemas de motor y de timón y quedó en Ushuaia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Cronología: problemas de motor y de timón",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "No hay acuerdo sobre cuándo quedó varado: 1954 según el Museo Marítimo, 1957 según Turismo Ushuaia.",
+      "type": "disputado",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/folleto-esp",
+          "title": "Folleto ESP — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Entrada «St. Christopher»: varado desde 1954",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Cronología, 1957: remolcado hacia la costa, encallado y abandonado",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "En 2004 le retiraron el combustible que quedaba en los tanques.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Cronología, 2004",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "02-saint-christopher",
+      "statement": "En 2010 la Prefectura y la Municipalidad de Ushuaia empezaron trabajos para preservarlo.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Barcos-y-buques.pdf",
+          "title": "Buques y cascos abandonados: Saint Christopher — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Cronología, 2010: puesta en valor para su preservación",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "Al principio Ushuaia no tenía puerto y los barcos fondeaban en la bahía.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre el primer asentamiento y párrafo «En 1888 todavía no hay puerto»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "Pasajeros, correo y carga pasaban a embarcaciones menores que los acercaban a la orilla, y de ahí a tierra firme en carros tirados por animales.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo «En 1888 todavía no hay puerto»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "En 1888 los barcos llegaban cada 4, 6 o hasta 12 meses.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo «En 1888 todavía no hay puerto»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "La construcción del puerto empezó cuando la ciudad pasó del lado sur de la bahía a la costa norte, donde hoy está el centro.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo «Cuando la ciudad pasa del lado sur de la bahía a la costa norte»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "Se ganaron los primeros metros al mar con piedra, primero con mano de obra indígena y después con presos del penal.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo «piedra sobre piedra»: mano de obra nativa y después presidiarios",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "Ese espigón quedó registrado en el primer plano de mensura de la ciudad, de 1894.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Mismo párrafo: plano de mensura de Jorge Butza, de 1894",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "El espigón estaba en línea con la actual calle 25 de Mayo.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Mismo párrafo: «en línea con la actual calle 25 de Mayo»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "En 1894 Ushuaia tenía 323 habitantes.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Nota al pie sobre el censo de 1893, que cita a Arnoldo Canclini",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "Un relleno cubrió el muelle de 1894 y dio lugar a la plaza de la ciudad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo «El primitivo muelle de 1894 fue cubierto por un relleno»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "La historia que publica Puertos no dice el nombre de esa plaza.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Mismo párrafo: solo habla de «la plaza de la ciudad»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "El muelle nuevo se construyó a unos 80 metros del anterior, a la altura de la actual calle Lasserre.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Mismo párrafo: desplazado unos ochenta metros, coincidiendo con la futura calle Comodoro Laserre",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "En enero de 1930 llegaron a Ushuaia más de 1.400 náufragos del Monte Cervantes.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
+          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
+          "consultedOn": "2026-12-26",
+          "supports": "Primera página: 1.447 personas a bordo, rescatadas; capítulo sobre los rescatados en Ushuaia: 1.117 pasajeros y 330 tripulantes",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
+          "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo de la Antigua Casa de Gobierno: más de 1.400 pasajeros a bordo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "El naufragio fue en el canal Beagle, cerca del faro Les Eclaireurs.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/folleto-esp",
+          "title": "Folleto ESP — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Entrada «Monte Cervantes»: cerca del Faro Les Eclaireurs, en el Canal Beagle",
+          "class": "institucional"
+        },
+        {
+          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
+          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
+          "consultedOn": "2026-12-26",
+          "supports": "Capítulo «Der Unfall»: al oeste de las islas Eclaireurs",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "El Monte Cervantes era un barco alemán de cruceros.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
+          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
+          "consultedOn": "2026-12-26",
+          "supports": "Introducción y capítulo sobre la clase Monte de la Hamburg-Süd",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "El 22 de enero de 1930, después de hacer escala en Ushuaia, chocó con una roca que no figuraba en las cartas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
+          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
+          "consultedOn": "2026-12-26",
+          "supports": "Capítulo «Der Unfall» y fallo del tribunal marítimo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "Los pasajeros dejaron el barco en los botes.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Canal Beagle»: los botes salvavidas",
+          "class": "institucional"
+        },
+        {
+          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
+          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
+          "consultedOn": "2026-12-26",
+          "supports": "Fallo del tribunal: desembarco rápido y seguro de los 1.117 pasajeros",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "El transporte argentino Vicente Fidel López ayudó a los náufragos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
+          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
+          "consultedOn": "2026-12-26",
+          "supports": "Fallo del tribunal: reconoce la ayuda del transporte Vicente Fidel López",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.infobae.com/sociedad/2022/01/22/el-naufragio-del-monte-cervantes-y-la-leyenda-del-capitan-que-visito-de-gala-para-hundirse-con-su-barco/",
+          "title": "El naufragio del Monte Cervantes y la leyenda del capitán que se vistió de gala para hundirse con su barco - Infobae",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre la señal de auxilio",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/lifestyle/se-hundio-dos-veces-y-no-se-supo-nada-mas-del-capitan-la-tragica-historia-del-monte-cervantes-el-nid20062022/",
+          "title": "Se hundió dos veces y no se supo nada más del capitán: la trágica historia del Monte Cervantes - LA NACION",
+          "consultedOn": "2026-12-26",
+          "supports": "Epígrafe y párrafo: el transporte nacional Vicente Fidel López",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "Los náufragos se alojaron en casas de familia, en cuarteles y en la cárcel.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Canal Beagle»: cuarteles, casas de familia y cuanto lugar hubiera",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.infobae.com/sociedad/2022/01/22/el-naufragio-del-monte-cervantes-y-la-leyenda-del-capitan-que-visito-de-gala-para-hundirse-con-su-barco/",
+          "title": "El naufragio del Monte Cervantes y la leyenda del capitán que se vistió de gala para hundirse con su barco - Infobae",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre el alojamiento: casas, cuarteles y presidio",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/lifestyle/se-hundio-dos-veces-y-no-se-supo-nada-mas-del-capitan-la-tragica-historia-del-monte-cervantes-el-nid20062022/",
+          "title": "Se hundió dos veces y no se supo nada más del capitán: la trágica historia del Monte Cervantes - LA NACION",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafos sobre los alojamientos y la cárcel",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "Los presos donaron la mitad de su ración.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.lanacion.com.ar/lifestyle/se-hundio-dos-veces-y-no-se-supo-nada-mas-del-capitan-la-tragica-historia-del-monte-cervantes-el-nid20062022/",
+          "title": "Se hundió dos veces y no se supo nada más del capitán: la trágica historia del Monte Cervantes - LA NACION",
+          "consultedOn": "2026-12-26",
+          "supports": "Cita del comunicado municipal: la mitad de su racionamiento diario",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/lo-que-nadie-sabe-del-naufragio-del-monte-cervantes/",
+          "title": "Lo que nadie sabe del naufragio del Monte Cervantes… - Diario Prensa",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre la espera del Monte Sarmiento: donaron la mitad de sus raciones",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "No hay acuerdo sobre cuántos habitantes tenía Ushuaia en 1930: hay fuentes que dicen 800 y otras, 1.400.",
+      "type": "disputado",
+      "sources": [
+        {
+          "url": "https://www.diarioprensa.com.ar/lo-que-nadie-sabe-del-naufragio-del-monte-cervantes/",
+          "title": "Lo que nadie sabe del naufragio del Monte Cervantes… - Diario Prensa",
+          "consultedOn": "2026-12-26",
+          "supports": "Una Ushuaia con 800 habitantes",
+          "class": "otra"
+        },
+        {
+          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
+          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
+          "consultedOn": "2026-12-26",
+          "supports": "Capítulo «Das Leben der Geretteten in Ushuaia»: 1.400 habitantes, sin contar soldados ni presos",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/lifestyle/se-hundio-dos-veces-y-no-se-supo-nada-mas-del-capitan-la-tragica-historia-del-monte-cervantes-el-nid20062022/",
+          "title": "Se hundió dos veces y no se supo nada más del capitán: la trágica historia del Monte Cervantes - LA NACION",
+          "consultedOn": "2026-12-26",
+          "supports": "Versión intermedia: entre 900 y 1.000 habitantes",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "El Monte Sarmiento, de la misma compañía, recogió a los náufragos días después.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
+          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
+          "consultedOn": "2026-12-26",
+          "supports": "Capítulo «Punta Arenas»: la Hamburg-Süd mandó a su gemelo Monte Sarmiento",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
+          "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo de la Antigua Casa de Gobierno: el Monte Sarmiento trasladó a los náufragos",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "El capitán, Theodor Dreyer, fue el único muerto.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
+          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
+          "consultedOn": "2026-12-26",
+          "supports": "Primera página: el capitán fue el único que perdió la vida",
+          "class": "institucional"
+        },
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Canal Beagle»: no hubo víctimas, salvo el capitán",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "El tribunal marítimo alemán concluyó que el capitán se ahogó cuando el barco se dio vuelta.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
+          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
+          "consultedOn": "2026-12-26",
+          "supports": "Reproducción del fallo del tribunal marítimo, de marzo de 1930",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "El edificio está en la avenida Maipú 465 y fue residencia del gobernador y casa de gobierno.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/actividad/museo-del-fin-del-mundo/",
+          "title": "Museo del Fin del Mundo — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre el otro edificio del museo",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/actividad/antigua-casa-de-gobierno/",
+          "title": "Antigua Casa de Gobierno — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Primer párrafo: dirección y residencia del gobernador Pedro Godoy",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "Desde 2008 es una sede del Museo del Fin del Mundo.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/actividad/antigua-casa-de-gobierno/",
+          "title": "Antigua Casa de Gobierno — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre los usos del edificio",
+          "class": "institucional"
+        },
+        {
+          "url": "http://www.eldiariodelfindelmundo.com/noticias/2026/05/20/116089-el-museo-del-fin-del-mundo-celebro-47-anos-con-actividades-abiertas",
+          "title": "El Museo del Fin del Mundo celebró 47 años con actividades abiertas | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-26",
+          "supports": "Mayo de 2026: la institución funciona en dos sedes",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
+      "statement": "El museo dedicó una de las salas más grandes de la casa a fotos y objetos del Monte Cervantes.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/actividad/antigua-casa-de-gobierno/",
+          "title": "Antigua Casa de Gobierno — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre las salas: muestra de fotos y objetos del Monte Cervantes",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
+          "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo de la Antigua Casa de Gobierno",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "El mascarón de proa del Duchess of Albany se exhibe en la sala principal del Museo del Fin del Mundo.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
+          "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre la sala principal: el mascarón como pieza impactante",
+          "class": "institucional"
+        },
+        {
+          "url": "http://www.eldiariodelfindelmundo.com/noticias/2026/05/20/116089-el-museo-del-fin-del-mundo-celebro-47-anos-con-actividades-abiertas",
+          "title": "El Museo del Fin del Mundo celebró 47 años con actividades abiertas | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-26",
+          "supports": "Mayo de 2026: entre los sectores más visitados, el mascarón",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.infobae.com/historias/2024/01/16/el-museo-encallado-historias-de-naufragios-mitos-y-tesoros-que-componen-el-patrimonio-arqueologico-subacuatico/",
+          "title": "El museo encallado: historias de naufragios, mitos y tesoros que componen el patrimonio arqueológico subacuático - Infobae",
+          "consultedOn": "2026-12-26",
+          "supports": "Último párrafo sobre el Duchess of Albany",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "El Duchess of Albany era un velero inglés de tres palos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Duchess of Albany»: tres palos, de una compañía de Liverpool",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
+          "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Nave de bandera inglesa",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "Fue construido en Liverpool en 1884.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Duchess of Albany»: construido en 1884 por T. Royden & Sons, de Liverpool",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "Naufragó en una noche de invierno de 1893, el 13 de julio.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Duchess of Albany»: noche de invierno de 1893 (13 de julio)",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "Encalló en Península Mitre, sobre la costa atlántica de Tierra del Fuego.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/folleto-eng",
+          "title": "Folleto ENG — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Entrada 21, «Clipper Duchess of Albany»: Mitre Peninsula, on the Atlantic coast",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "No se sabe con certeza por qué se acercó a la costa, pero había muy poca visibilidad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Duchess of Albany»: motivos del accidente y poca visibilidad",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "La tripulación se salvó y faltó un solo hombre: un grupo fue en botes a la subprefectura de bahía Thetis y al resto lo rescató el vapor Amadeo.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Duchess of Albany»: párrafo sobre la tripulación",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "Cuentan que un náufrago se quedó, por decisión propia, a vivir con los selk'nam.",
+      "type": "leyenda",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Duchess of Albany»: un solo desaparecido, según ciertos relatos por decisión propia, con los Onas",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.noticiasmontehermoso.com.ar/mar-de-historias-una-iniciativa-que-rescata-una-ruta-de-naufragios-por-las-costas-desde-buenos-aires-a-tierra-del-fuego/",
+          "title": "“Mar de Historias”, una iniciativa que rescata una «ruta de naufragios» - Noticias Monte Hermoso",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo del Duchess of Albany: uno se quedó a vivir con los selk'nam",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "Los restos del barco siguen en la costa donde encalló.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.infobae.com/historias/2024/01/16/el-museo-encallado-historias-de-naufragios-mitos-y-tesoros-que-componen-el-patrimonio-arqueologico-subacuatico/",
+          "title": "El museo encallado: historias de naufragios, mitos y tesoros que componen el patrimonio arqueológico subacuático - Infobae",
+          "consultedOn": "2026-12-26",
+          "supports": "Cita del investigador Cristián Murray sobre el estado del casco",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.elpatagonico.com/museo-del-fin-del-mundo-historia-naufragios-pioneros-y-convictos-n1508809",
+          "title": "Museo del Fin del Mundo: historia de naufragios, pioneros y convictos - El Patagónico",
+          "consultedOn": "2026-12-26",
+          "supports": "Los restos permanecen deteriorados donde encalló",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "No hay acuerdo sobre cuándo se rescató el mascarón: en 1950, según una versión; en 1979, por una expedición del museo, según otra.",
+      "type": "disputado",
+      "sources": [
+        {
+          "url": "https://www.elpatagonico.com/museo-del-fin-del-mundo-historia-naufragios-pioneros-y-convictos-n1508809",
+          "title": "Museo del Fin del Mundo: historia de naufragios, pioneros y convictos - El Patagónico",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre la primera sala: rescatado en 1950 en Caleta Policarpo",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.noticiasmontehermoso.com.ar/mar-de-historias-una-iniciativa-que-rescata-una-ruta-de-naufragios-por-las-costas-desde-buenos-aires-a-tierra-del-fuego/",
+          "title": "“Mar de Historias”, una iniciativa que rescata una «ruta de naufragios» - Noticias Monte Hermoso",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre la expedición de 1979 organizada por el museo",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "El museo abrió en 1979.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
+          "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Se inauguró el 18 de mayo de 1979",
+          "class": "institucional"
+        },
+        {
+          "url": "http://www.eldiariodelfindelmundo.com/noticias/2026/05/20/116089-el-museo-del-fin-del-mundo-celebro-47-anos-con-actividades-abiertas",
+          "title": "El Museo del Fin del Mundo celebró 47 años con actividades abiertas | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-26",
+          "supports": "El director recuerda la apertura en 1979",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "El monumento recuerda al rastreador Fournier, de la Armada Argentina, y a su tripulación.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Corolario: monumento en Ushuaia que recuerda al buque",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2008/09/23/18362-recordaron-a-la-tripulacion-que-naufrago-con-el-rastreador-ara-fournier",
+          "title": "Recordaron a la tripulación que naufragó con el rastreador ARA \"Fournier\" | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-26",
+          "supports": "Ceremonia de 2008 frente al monumento, en el acceso al muelle de la Base Naval",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "Los rastreadores eran buques para minado y antiminado.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Apartado «El barco»: servicios de minado y antiminado",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "El Fournier había sido buque de estación en Ushuaia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Apartado «El barco»: designado buque de estación en Ushuaia",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2008/09/23/18362-recordaron-a-la-tripulacion-que-naufrago-con-el-rastreador-ara-fournier",
+          "title": "Recordaron a la tripulación que naufragó con el rastreador ARA \"Fournier\" | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre las tareas de buque de estación en Ushuaia",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "El 21 de septiembre de 1949 zarpó de Río Gallegos hacia Ushuaia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/noticias/76deg-aniversario-del-hundimiento-del-rastreador-ara-fournier",
+          "title": "76° aniversario del hundimiento del rastreador ARA “Fournier” | Argentina.gob.ar",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo «El 21 de septiembre»",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Página 58: zarpada a las 4 del 21 de septiembre",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "Volvía a Ushuaia y podía navegar por el Atlántico o por el estrecho de Magallanes; eligió el estrecho por razones que no se conocen.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Introducción y apartado «La última navegación»: el regreso, las dos rutas y las razones desconocidas",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "Lo encontró un temporal y naufragó el 22 de septiembre de 1949.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/noticias/76deg-aniversario-del-hundimiento-del-rastreador-ara-fournier",
+          "title": "76° aniversario del hundimiento del rastreador ARA “Fournier” | Argentina.gob.ar",
+          "consultedOn": "2026-12-26",
+          "supports": "Bajada y párrafo sobre el temporal",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Introducción: ocurrido el 22 de septiembre de 1949, en un temporal",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "Naufragó cerca de Punta Cono.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Introducción: en cercanías de Punta Cono",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.argentina.gob.ar/noticias/76deg-aniversario-del-hundimiento-del-rastreador-ara-fournier",
+          "title": "76° aniversario del hundimiento del rastreador ARA “Fournier” | Argentina.gob.ar",
+          "consultedOn": "2026-12-26",
+          "supports": "Restos encontrados en Punta Cono",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "En la base de Ushuaia no sabían la fecha de zarpada ni la ruta, y la búsqueda empezó por el Atlántico.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Apartado «El operativo de búsqueda»: primeros párrafos",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "Al saberse que venía por el estrecho, las armadas de la Argentina y de Chile coordinaron la búsqueda.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Apartado «El operativo de búsqueda»: coordinación con la Armada de Chile",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.argentina.gob.ar/noticias/76deg-aniversario-del-hundimiento-del-rastreador-ara-fournier",
+          "title": "76° aniversario del hundimiento del rastreador ARA “Fournier” | Argentina.gob.ar",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre la misión de rescate",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "El 3 de octubre se encontraron restos del buque y cuerpos de tripulantes, entre ellos el del comandante.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/noticias/76deg-aniversario-del-hundimiento-del-rastreador-ara-fournier",
+          "title": "76° aniversario del hundimiento del rastreador ARA “Fournier” | Argentina.gob.ar",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo «Finalmente, el 3 de octubre»",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Apartado «El operativo de búsqueda», 3 de octubre, y lista de los cuerpos recuperados",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "El comandante era Julio Negri.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Apartado «El barco»: último comandante, el Capitán de Corbeta Julio Negri",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "No hubo sobrevivientes.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Introducción: pérdida de la totalidad de sus tripulantes",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2008/09/23/18362-recordaron-a-la-tripulacion-que-naufrago-con-el-rastreador-ara-fournier",
+          "title": "Recordaron a la tripulación que naufragó con el rastreador ARA \"Fournier\" | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-26",
+          "supports": "Naufragó sin hallarse sobrevivientes",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "No hay acuerdo sobre cuántos murieron: 77 según la Armada, 74 según un artículo del Boletín del Centro Naval.",
+      "type": "disputado",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/noticias/76deg-aniversario-del-hundimiento-del-rastreador-ara-fournier",
+          "title": "76° aniversario del hundimiento del rastreador ARA “Fournier” | Argentina.gob.ar",
+          "consultedOn": "2026-12-26",
+          "supports": "Bajada: fallecieron sus 77 tripulantes",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Título del artículo: 74 tripulantes",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "El monumento tiene forma de ola.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Corolario: monumento en forma de ola",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "06-ara-fournier",
+      "statement": "Todos los años se hace una ceremonia en la fecha del hundimiento.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
+          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "consultedOn": "2026-12-26",
+          "supports": "Corolario: ceremonia anual en la fecha del hundimiento",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2008/09/23/18362-recordaron-a-la-tripulacion-que-naufrago-con-el-rastreador-ara-fournier",
+          "title": "Recordaron a la tripulación que naufragó con el rastreador ARA \"Fournier\" | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-26",
+          "supports": "Acto por el 59.º aniversario ante el monumento",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    }
+  ],
+  "coordinates": {
+    "01-towora": {
+      "lat": -54.8146997,
+      "lng": -68.3094278,
+      "sources": [
+        {
+          "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=N5261129122&format=json",
+          "title": "ARA Towwora, Misión Baja, Ushuaia — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Ubicación de la lancha: -54.8144529, -68.3092386. El punto se corrió 30 m al sur, a la calle, porque la lancha está del otro lado de una cerca",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/13424849220",
+          "title": "Nodo 13424849220 — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Cruce de Luis Pedro Fique y Teniente Miguel Berraz, donde quedó el punto",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    "02-saint-christopher": {
+      "lat": -54.809212,
+      "lng": -68.3085726,
+      "sources": [
+        {
+          "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=W386347722&format=json",
+          "title": "Saint Christopher, Ushuaia — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Ubicación del casco: -54.8096819, -68.3080158. El punto se corrió 63 m al noroeste, a un mirador de la costa, porque el casco está en el agua",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/5249829425",
+          "title": "Nodo 5249829425, mirador — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Mirador de la costa donde quedó el punto",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    "03-plaza-25-de-mayo": {
+      "lat": -54.807624,
+      "lng": -68.3048122,
+      "sources": [
+        {
+          "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=N7738856585&format=json",
+          "title": "Plaza 25 de Mayo, Ushuaia — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Nodo de la plaza, un espacio abierto donde la persona se puede parar; no hizo falta correrlo",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    "04-casa-de-gobierno": {
+      "lat": -54.8071661,
+      "lng": -68.3039143,
+      "sources": [
+        {
+          "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=W829042866&format=json",
+          "title": "Ex Casa de Gobierno, Avenida Maipú 465 — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Ubicación del edificio: -54.8069522, -68.3040846. El punto se corrió 26 m al sur, al espacio peatonal del otro lado de la avenida Maipú, porque el centro cae dentro del edificio",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/6980498452",
+          "title": "Nodo 6980498452 — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Borde del espacio peatonal, sobre la vía 745840618, donde quedó el punto",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    "05-museo-del-fin-del-mundo": {
+      "lat": -54.806288,
+      "lng": -68.3003856,
+      "sources": [
+        {
+          "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=W828331442&format=json",
+          "title": "Museo del Fin del Mundo, Avenida Maipú 173 — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Ubicación del edificio: -54.8059649, -68.3002588. El punto se corrió 37 m al sur, a la vereda peatonal del otro lado de la avenida Maipú, porque el centro cae dentro del edificio",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/6980284974",
+          "title": "Nodo 6980284974 — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Vereda peatonal, sobre la vía 745788850, donde quedó el punto",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    "06-ara-fournier": {
+      "lat": -54.8054678,
+      "lng": -68.2964956,
+      "sources": [
+        {
+          "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=N11994799849&format=json",
+          "title": "Rastreador A.R.A. \"Fournier\", Ushuaia — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Ubicación del monumento: -54.8055207, -68.2965468. El punto se corrió 7 m al noreste, al sendero peatonal que pasa al lado, para no dejarlo sobre la escultura",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/6980284723",
+          "title": "Nodo 6980284723 — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Sendero peatonal, sobre la vía 745788840, donde quedó el punto",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    }
+  }
+}

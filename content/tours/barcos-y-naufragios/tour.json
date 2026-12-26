@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "title": "Barcos y naufragios de Ushuaia",
+  "description": "Seis historias de barcos en Ushuaia: una torpedera, un remolcador que quedó varado frente a la costa, el primer puerto y tres naufragios.",
+  "language": "es",
+  "order": [
+    "01-towora",
+    "02-saint-christopher",
+    "03-plaza-25-de-mayo",
+    "04-casa-de-gobierno",
+    "05-museo-del-fin-del-mundo",
+    "06-ara-fournier"
+  ]
+}
