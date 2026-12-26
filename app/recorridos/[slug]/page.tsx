@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { TourMap } from "@/components/map/TourMap";
 import { MountainHeader } from "@/components/tour/MountainHeader";
 import { NumberBadge } from "@/components/tour/NumberBadge";
+import { Sources } from "@/components/tour/Sources";
+import { claimEntries, TOUR_SUBJECT } from "@/lib/content/claims";
 import { aiNotice, formatDistance, formatDuration } from "@/lib/content/labels";
 import { routeDistanceM, tourDurationS, WALKING_SPEED_KMH } from "@/lib/content/route-stats";
 import type { Tour } from "@/lib/content/schema";
@@ -31,7 +33,7 @@ export async function generateMetadata({
 }
 
 export default async function TourPage({ params }: PageProps<"/recorridos/[slug]">) {
-  const { slug, title, description, image, points, audio } = await findVisibleTour(
+  const { slug, title, description, image, points, audio, claims } = await findVisibleTour(
     (await params).slug,
   );
 
@@ -57,7 +59,7 @@ export default async function TourPage({ params }: PageProps<"/recorridos/[slug]
             <div className="relative aspect-3/2 overflow-hidden rounded-xl">
               <Image
                 src={`/${image.src}`}
-                alt={`Imagen del recorrido ${title}`}
+                alt={image.alt}
                 fill
                 sizes="(max-width: 36rem) 100vw, 36rem"
                 className="object-cover"
@@ -86,6 +88,8 @@ export default async function TourPage({ params }: PageProps<"/recorridos/[slug]
 
         <p className="border-l-8 border-beacon bg-surface p-3 text-lg">{aiNotice(audio)}</p>
 
+        <Sources title="Fuentes del recorrido" entries={claimEntries(claims, TOUR_SUBJECT)} />
+
         <TourMap label="Mapa con los puntos del recorrido" markers={points.map(toMarker)} showPath />
 
         <section aria-labelledby="puntos" className="flex flex-col gap-3">
@@ -102,6 +106,7 @@ export default async function TourPage({ params }: PageProps<"/recorridos/[slug]
                 <div className="flex min-w-0 flex-col gap-1 pb-6">
                   <h3 className="font-display text-2xl leading-9 font-semibold">{point.title}</h3>
                   <p className="text-lg">{point.summary}</p>
+                  <Sources title="Fuentes" entries={claimEntries(claims, point.id)} />
                 </div>
               </li>
             ))}
