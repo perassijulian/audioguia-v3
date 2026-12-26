@@ -3,10 +3,18 @@ import { createAudioPlayer } from "./audio-player";
 import type { AudioPlayer, AudioPlayerEvent } from "./audio-player";
 
 class FakeAudio extends EventTarget {
-  src = "";
+  assignedSrcs: string[] = [];
   ended = false;
   pause = vi.fn();
   play = vi.fn(async (): Promise<void> => {});
+
+  get src() {
+    return this.assignedSrcs.at(-1) ?? "";
+  }
+
+  set src(value: string) {
+    this.assignedSrcs.push(value);
+  }
 }
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -114,11 +122,58 @@ describe("createAudioPlayer", () => {
     expect(el.pause).not.toHaveBeenCalled();
   });
 
+  it("unlock silences the point that was playing before", async () => {
+    player.play("a", "/a.wav");
+    const unlocked = player.unlock();
+    el.dispatchEvent(new Event("playing"));
+    expect(await unlocked).toBe(true);
+    expect(el.pause).toHaveBeenCalledTimes(1);
+    el.dispatchEvent(new Event("pause"));
+    expect(onEvent).not.toHaveBeenCalled();
+  });
+
+  it("pause reaches the element", () => {
+    player.play("a", "/a.wav");
+    player.pause();
+    expect(el.pause).toHaveBeenCalledTimes(1);
+  });
+
+  it("resume plays again without changing src", () => {
+    player.play("a", "/a.wav");
+    player.pause();
+    player.resume();
+    expect(el.play).toHaveBeenCalledTimes(2);
+    expect(el.assignedSrcs).toEqual(["/a.wav"]);
+  });
+
+  it("NotAllowedError on resume maps to audio-blocked", async () => {
+    player.play("a", "/a.wav");
+    await flush();
+    el.play.mockRejectedValueOnce(rejection("NotAllowedError"));
+    player.resume();
+    await flush();
+    expect(onEvent.mock.calls).toEqual([[{ type: "audio-blocked", pointId: "a" }]]);
+  });
+
   it("dispose removes listeners", () => {
     player.play("a", "/a.wav");
     player.dispose();
     el.dispatchEvent(new Event("playing"));
     expect(onEvent).not.toHaveBeenCalled();
     expect(el.pause).toHaveBeenCalledTimes(1);
+  });
+
+  it("dispose detaches every listener it attached", () => {
+    const fresh = new FakeAudio();
+    const added = vi.spyOn(fresh, "addEventListener");
+    const removed = vi.spyOn(fresh, "removeEventListener");
+    createAudioPlayer(fresh as unknown as HTMLAudioElement, onEvent).dispose();
+    expect(added.mock.calls.map(([type]) => type).sort()).toEqual([
+      "ended",
+      "error",
+      "pause",
+      "playing",
+    ]);
+    expect(removed.mock.calls).toEqual(added.mock.calls);
   });
 });
