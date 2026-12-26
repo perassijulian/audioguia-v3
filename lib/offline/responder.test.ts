@@ -28,7 +28,7 @@ const store = async (url: string, body: string) =>
 
 beforeEach(() => {
   caches = new FakeCaches();
-  fetch = vi.fn(async (_request: Request) => new Response("network"));
+  fetch = vi.fn(async () => new Response("network"));
   respond = createResponder({ origin: ORIGIN, caches: caches.asCacheStorage(), fetch });
 });
 
