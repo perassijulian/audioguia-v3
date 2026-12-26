@@ -108,3 +108,9 @@ $ pnpm exec vitest run lib/session lib/browser lib/tour-engine
 ```
 
 **Sin verificar:** en el navegador, los arreglos de la revisión, el almacenamiento bloqueado y dos pestañas. Typecheck, lint y build corren en CI.
+
+**Segunda ronda de revisión:** sin hallazgos abiertos.
+
+**Segunda prueba en el navegador** (375 px, fallas simuladas): cuando otro documento del mismo sitio guarda progreso, la oferta pasa de `Empezar` a `Continuar` y `Empezar de nuevo` sin recargar; un punto escuchado que falla al repetirlo dice "No se pudo reproducir", sigue guardado, y al recargar se ofrece continuar.
+
+**Sin verificar:** almacenamiento bloqueado en un navegador real y desbloqueo del audio con `Continuar` en iOS.
