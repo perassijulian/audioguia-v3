@@ -1,7 +1,7 @@
 ---
 id: "019"
 title: Generación de audio
-status: doing
+status: review
 depends_on: ["016"]
 ---
 
@@ -29,3 +29,48 @@ Se detalla al empezar la fase. La documentación de la API de ElevenLabs se cons
 
 ## Evidencia
 
+**Rojo.** Hash del contenido, antes de tocar el esquema: fallaron, entre otras, `reports a file replaced under the same name` y `needs the hash of the file`. Medidor, adaptador, generación y comando fallaron porque sus módulos no existían (`Cannot find module './elevenlabs'`, `'./fake'`, `'./generate'`). Como ese rojo dice poco, después se rompió el código a propósito, sin commitearlo:
+
+```
+sin exigir aprobación:    × refuses a script without approval, with ["faro"]            5 failed | 70 passed
+sin el freno de CI:       × refuses the real provider with CI=true                      2 failed | 73 passed
+sin el tope:              × refuses to exceed it without a terminal                     6 failed | 69 passed
+sin tapar la clave:       × hides the key when the provider sends it back complete      4 failed | 71 passed
+sin contar lo dudoso:     × keeps what was paid and counts the attempt that may ...     2 failed | 73 passed
+```
+
+**Corrida final** (`pnpm exec vitest run lib/audio lib/content scripts`):
+
+```
+ Test Files  18 passed (18)
+      Tests  435 passed (435)
+```
+
+`pnpm content:validate`: `1 tours, no problems`. La clave inventada de los tests no aparece en su salida, y en el repo está solo en esos tests.
+
+**Otras comprobaciones**
+
+- Pregunta del tope, en una pseudoterminal, sobre una copia temporal del fixture y con la red bloqueada: "no" no generó nada; "si" siguió, falló por la red y dejó el intento contado.
+- Duración: el medidor coincide con la cuenta de cuadros de `afinfo` en un MP3 del sistema (1253 cuadros, 32,73 s) y en el del proveedor falso (3828 cuadros).
+
+**Decisiones y desvíos**
+
+- `audio.json` suma `fileHash`. `content:validate` lo comprueba en todos los recorridos, también en borradores.
+- Se exige aprobación y verificación vigentes de todos los puntos: con uno pendiente no se genera ninguno. La aprobación del título y la descripción no se exige, porque no se leen en el audio.
+- Configuración en `content/voice.json`, con voz, modelo y suscripción en `null`: el proveedor real se niega hasta completarlos. Registro en `content/voice-spend.json`; si falta, el script se niega en vez de contar desde cero.
+- El gasto se anota antes de pedir el audio. Se descuenta solo si el proveedor rechazó el pedido con un 4xx, salvo 408.
+- Se suma el precio de lista de cada audio y además la suscripción, aunque ella incluya caracteres: el acumulado queda por encima de lo real.
+- Un MP3 ya pagado que quedó sin su entrada se anota sin volver a pagarlo. Uno que no coincide con lo registrado frena el script.
+- Los MP3 de una voz o un guion anterior no se borran.
+- `--fake` usa el proveedor falso, exige las mismas aprobaciones y no reemplaza audios con voz real.
+- Sin dependencias nuevas: la duración se mide sumando los cuadros del MP3.
+
+**Documentación de ElevenLabs**, consultada el 2026-12-26: pedido, formatos y ajustes ([API](https://elevenlabs.io/docs/api-reference/text-to-speech/convert)), forma de los errores ([errores](https://elevenlabs.io/docs/eleven-api/resources/errors)), modelos ([modelos](https://elevenlabs.io/docs/overview/models)) y precios ([precios](https://elevenlabs.io/pricing/api)).
+
+**Sin verificar**
+
+- Nunca se llamó a la API real: falta comprobar un MP3 suyo.
+- La documentación no dice si un pedido fallido se cobra, ni si un 4xx nunca se cobra. Tampoco si los caracteres se cuentan como en JavaScript.
+- Los precios no incluyen impuestos. La página nombra los modelos por su nombre comercial; la correspondencia con los identificadores de `voice.json` es una lectura propia. Los confirma la 020.
+- La skill no se probó en una sesión.
+- Typecheck, lint y build: corren en CI.
