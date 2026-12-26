@@ -26,6 +26,12 @@ describe("pointStatus", () => {
     expect(pointStatus(state, { a: "heard" }, "a")).toBe("En pausa");
   });
 
+  it("loading, also when it was heard before", () => {
+    const state = stateWith({ status: "requested", pointId: "a" });
+    expect(pointStatus(state, {}, "a")).toBe("Cargando...");
+    expect(pointStatus(state, { a: "heard" }, "a")).toBe("Cargando...");
+  });
+
   it("pending", () => {
     const state = stateWith({ status: "playing", pointId: "a" }, "b");
     expect(pointStatus(state, { a: "heard" }, "b")).toBe("Pendiente");
@@ -39,6 +45,12 @@ describe("pointStatus", () => {
     const state = stateWith({ status: "playing", pointId: "b" });
     expect(pointStatus(state, { a: "failed", b: "heard" }, "a")).toBe("No se pudo reproducir");
     expect(pointStatus(state, { a: "failed", b: "heard" }, "b")).toBe("Sonando");
+  });
+
+  it("a retry is loading, like the headline says", () => {
+    const state = stateWith({ status: "requested", pointId: "a" });
+    expect(pointStatus(state, { a: "failed" }, "a")).toBe("Cargando...");
+    expect(pointStatus(state, { b: "failed" }, "b")).toBe("No se pudo reproducir");
   });
 
   it("a retry paused before it sounds is still failed", () => {
