@@ -2,6 +2,7 @@ import { copyFile, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { z } from "zod";
+import { TOUR_SUBJECT } from "../lib/content/claims";
 import { listTourSlugs, loadTour } from "../lib/content/load";
 import {
   expiredApprovals,
@@ -70,10 +71,12 @@ async function readCopy(folder: string): Promise<Verification> {
 }
 
 async function open(tour: Tour, args: string[]): Promise<number> {
-  const subjects = checkSubjects(tour, args);
+  const named = checkSubjects(tour, args);
+  // El título y la descripción resumen los puntos: si uno cambia, pueden quedar viejos.
+  const subjects = [TOUR_SUBJECT, ...named.filter((subject) => subject !== TOUR_SUBJECT)];
   const copy = await writeCopy(tour, subjects);
   await saveJson(path.join(tourDir(tour.slug), "claims.json"), reopen(tour.claims, subjects));
-  console.log(copy);
+  console.log(`Sujetos: ${subjects.join(", ")}\n${copy}`);
   return 0;
 }
 

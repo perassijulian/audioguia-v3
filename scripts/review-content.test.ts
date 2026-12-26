@@ -51,7 +51,7 @@ const open = (...subjects: string[]) => {
   const { status, stdout, stderr } = run("open", "faro", ...subjects);
   expect(stderr).toBe("");
   expect(status).toBe(0);
-  return stdout.trim();
+  return stdout.trim().split("\n").at(-1)!;
 };
 
 const backAll = () =>
@@ -71,13 +71,29 @@ beforeEach(() => {
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 describe("pnpm content:review open", () => {
-  it("resets only the named subjects", () => {
-    open("01-faro");
+  it("resets a point together with the tour, that sums it up, and says so", () => {
+    const { stdout } = run("open", "faro", "01-faro");
+    expect(stdout).toMatch(/^Sujetos: tour, 01-faro\n.*guion-\w+\n$/);
+    const copy = stdout.trim().split("\n")[1];
+    expect(JSON.parse(readFileSync(path.join(copy, "subjects.json"), "utf8"))).toEqual(["tour", "01-faro"]);
     const { claims, coordinates, reviews } = readClaims();
-    expect(claims.map(({ verdict }) => verdict.status)).toEqual(["respaldado", "pendiente", "respaldado"]);
+    expect(claims.map(({ verdict }) => verdict.status)).toEqual(["pendiente", "pendiente", "respaldado"]);
     expect(coordinates["01-faro"].verdict.status).toBe("pendiente");
     expect(coordinates["02-muelle"].verdict.status).toBe("respaldado");
-    expect(Object.keys(reviews)).toEqual(["tour", "02-muelle"]);
+    expect(Object.keys(reviews)).toEqual(["02-muelle"]);
+  });
+
+  it("does not reopen any point when only the tour is named", () => {
+    expect(run("open", "faro", "tour").stdout).toMatch(/^Sujetos: tour\n/);
+    expect(reviewed()).toEqual(["01-faro", "02-muelle"]);
+  });
+
+  it("takes the review away from a recorded point, and the tour can keep its own pass", () => {
+    const copy = open("tour");
+    open("01-faro");
+    backAll();
+    expect(run("record", "faro", copy, "tour").status).toBe(0);
+    expect(run("status", "faro").stdout).toContain("Sin revisión vigente: 01-faro\n");
   });
 
   it("gives the verifier a copy without verdicts, reviews, approvals or stray files", () => {
