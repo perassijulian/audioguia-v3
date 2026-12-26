@@ -72,4 +72,6 @@ Running 36 tests using 3 workers
 
 **Segunda revisión:** en un recorrido de más de 1,5 km, dos `Acercar` no alcanzaban. El mapa abriría en zoom 13 y quedaría en 15, a 2,75 m por píxel: con los dos primeros puntos a 100 m, la persona quedaría a 18 px de cada marcador, tapada en parte, y daría un FAIL falso. Ahora son tres, hasta 16. El mapa nunca abre a más de 16, tampoco con un solo punto, y su máximo es 19: los tres toques encuentran el botón habilitado. Desde unos 3 km abre más lejos, y podría volver a pasar.
 
-**Sin verificar:** el tercer `Acercar` no corrió todavía en un navegador. Tampoco un recorrido con audios reales, ni `gh workflow run`, que necesita el workflow en `main`.
+**Tercera corrida**, 52018612558, sobre `dev-test` con el tercer `Acercar` (commit `8064e9d`): 36 de 36 en 3,5 minutos, 260 capturas, ningún `NO PASÓ`. La persona se ve en `cerca-en-el-mapa` en los dos navegadores. La CI de ese commit, 52018613553, verde.
+
+**Sin verificar:** un recorrido con audios reales, y `gh workflow run`, que necesita el workflow en `main`.
