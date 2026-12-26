@@ -1,7 +1,7 @@
 ---
 id: "013"
 title: Caminata simulada con Playwright
-status: todo
+status: doing
 depends_on: ["011", "012"]
 ---
 
