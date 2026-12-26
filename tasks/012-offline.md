@@ -1,7 +1,7 @@
 ---
 id: "012"
 title: Uso sin conexión
-status: todo
+status: doing
 depends_on: ["010"]
 ---
 
