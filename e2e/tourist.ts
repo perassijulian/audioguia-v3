@@ -195,9 +195,10 @@ async function followTourist(context: BrowserContext, page: Page, info: TestInfo
       await walk.move(betweenPoints(stops, farAway));
     },
 
-    // In a long tour the markers cover the person until the map is closer.
+    // In a long tour the markers cover the person until the map is closer. The map opens at zoom 16 or
+    // less and ends at 19, so three taps always find the button enabled.
     async zoomOnPerson() {
-      for (const name of ["Centrar en mí", "Acercar", "Acercar"]) {
+      for (const name of ["Centrar en mí", "Acercar", "Acercar", "Acercar"]) {
         await tap(name);
         // The map ignores a tap during its animation, which lasts a quarter of a second.
         await page.waitForTimeout(500);

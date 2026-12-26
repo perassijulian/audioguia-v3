@@ -70,7 +70,7 @@ Un hallazgo reproducido es una tarea. Varias pantallas con la misma causa aparen
 1. **Rama nueva:** `git fetch origin` y `git switch --no-track -c task/hallazgos-<slug>-<id de la corrida> origin/main`. Empieza con `task/` para que la búsqueda de ids libres la vea.
 2. **Buscá si ya existe**, en cualquier estado. Leé los títulos de `pnpm tasks` y buscá, en `main` y en las ramas abiertas, las palabras de tu título y de la parte de la pantalla afectada: `git grep -il <palabra> $(git for-each-ref --format='%(refname)' refs/remotes/origin/main refs/heads/task refs/remotes/origin/task) -- tasks/`. Abrí las parecidas. Si existe, no crees otra: informá cuál es y su estado. Si está en `done`, decí que volvió a pasar. Si no queda ningún hallazgo nuevo, volvé a donde estabas, borrá la rama y pasá al informe.
 3. **Id libre:** con el comando de "Fuera de alcance" de `/tomar-tarea`.
-4. **Captura:** copiá la que más muestre, o dos si la contradicción no entra en una, a `docs/findings/NNN-<slug de la tarea>.png`. El artefacto se borra a los 3 días. El repo es público: solo capturas de esta corrida, que tienen ubicaciones simuladas y contenido del repo. Nunca una de un teléfono real.
+4. **Captura:** copiá la que más muestre, o dos si la contradicción no entra en una, a `docs/findings/NNN-<slug de la tarea>.png`; la segunda termina en `-2.png`. El artefacto se borra a los 3 días. El repo es público: solo capturas de esta corrida, que tienen ubicaciones simuladas y contenido del repo. Nunca una de un teléfono real.
 5. **Tarea:** `tasks/NNN-<slug de la tarea>.md`:
 
    ```markdown
@@ -121,7 +121,7 @@ No prueba nada ni lanza ninguna corrida.
 2. Buscá en `tasks/` los hallazgos abiertos de este recorrido y las tareas que piden una prueba en teléfono. Agregá un caso solo si la guía no lo cubre. Tiene que entrar en una pantalla o dos.
 3. Dásela a Julián entera en el chat, para que la lleve en el teléfono. No crees archivos en el repo.
 
-Cuando vuelva con las notas, escribí la guía completa en `docs/field-tests/<fecha>-<slug>.md`, en una rama nueva, y commiteala: `docs: add field test notes of <slug>`. Lo que falló dos veces sigue el paso 5, sin captura.
+Cuando vuelva con las notas, escribí la guía completa en `docs/field-tests/<fecha>-<slug>.md`, en una rama nueva, y commiteala: `docs: add field test notes of <slug>`. Lo que falló dos veces sigue el paso 5, sin captura y con la fecha en lugar del id de la corrida, en la rama y en la tarea.
 
 ## Límites
 

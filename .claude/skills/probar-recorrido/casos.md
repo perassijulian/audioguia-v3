@@ -14,7 +14,7 @@ Incumplir algo de acá alcanza para que el caso sea FAIL, aunque su propio PASS 
 ## 1-camino (los de audio, 1 o más)
 
 - **Acción:** mira Inicio, el recorrido y Preparación. Empieza lejos y va a cada punto, en orden, esperando que termine cada audio. Después del primero camina hacia el segundo, fuera de los radios. Al final vuelve ahí y acerca el mapa.
-- **PASS:** cada pantalla muestra los datos esperados. Lejos no suena nada y el próximo es el primer punto. Cada punto suena solo al llegar, y al terminar se anuncia el siguiente. En `entre-puntos` no suena nada. En `cerca-en-el-mapa` se ve a la persona, separada de los puntos y donde corresponde. Al final, ya pasó por todos.
+- **PASS:** cada pantalla muestra los datos esperados. Lejos no suena nada y el próximo es el primer punto. Cada punto suena solo al llegar, y al terminar se anuncia el siguiente. En `entre-puntos` no suena nada y la persona está camino al segundo; en un recorrido largo la puede tapar un marcador. En `cerca-en-el-mapa` se ve a la persona, y los puntos pueden quedar fuera de cuadro. Al final, ya pasó por todos.
 - **FAIL:** algo suena lejos o con una sola lectura; suena otro punto, o el mismo dos veces; la persona no está en el mapa o está en otro lado; hay que tocar algo para que suene.
 
 ## 2-gps-negado (1 con audio)
