@@ -1,7 +1,7 @@
 ---
 id: "021"
 title: Producir el recorrido de Ushuaia
-status: proposed
+status: doing
 depends_on: ["017", "018", "019", "020"]
 ---
 
@@ -28,3 +28,4 @@ Decisiones de Julián: el tema, los puntos, y la aprobación de cada guion con e
 
 ## Evidencia
 
+**2026-12-26:** Julián pidió empezarla y eligió los 6 puntos: Towora, Saint Christopher desde la costa, Plaza 25 de Mayo, Antigua Casa de Gobierno (Monte Cervantes), Museo del Fin del Mundo y ARA Fournier. La 020 sigue abierta: alcanza para escribir y verificar, y el audio la espera.
