@@ -1,7 +1,7 @@
 ---
 id: "029"
 title: Mostrar que el recorrido está pausado aunque no suene nada
-status: doing
+status: review
 depends_on: ["007"]
 ---
 
@@ -20,3 +20,28 @@ Si la persona toca `Pausar` sin ningún audio sonando, el motor frena los dispar
 - En el navegador: `Empezar`, `Pausar`, `Simular llegada` del punto 1. Se ve el aviso y no suena nada. `Seguir`: suena el punto 1 y el aviso se va.
 
 ## Evidencia
+
+**Test en rojo**, con `pauseNotice` devolviendo siempre `null`, con `pnpm exec vitest run lib/session/pause-notice.test.ts`:
+
+```
+× says the tour is paused and how to go on when nothing was playing
+× stays when the person reaches a point
+× shows when an audio was playing
+     Tests  3 failed | 4 passed (7)
+```
+
+Los otros 4 comprueban que el aviso no aparezca. Se vieron fallar rompiendo el código a propósito para que lo devolviera siempre: `Tests  4 failed | 3 passed (7)`.
+
+**Corrida final**, posterior a la última edición de código:
+
+```
+$ pnpm exec vitest run lib/session/pause-notice.test.ts lib/session/session.test.ts
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+```
+
+El texto sale de `lib/session/pause-notice.ts` y depende solo de `userPaused`. Una pausa que no pidió la persona (una llamada, por ejemplo) no lo muestra. `lib/tour-engine/` no se tocó.
+
+**Desvíos:** ninguno.
+
+**Sin verificar:** la prueba en el navegador de "Cómo verificar". Typecheck, lint y build corren en CI.
