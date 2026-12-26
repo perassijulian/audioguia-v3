@@ -4,7 +4,7 @@ import "leaflet/dist/leaflet.css";
 import "./map.css";
 import { divIcon } from "leaflet";
 import Link from "next/link";
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import {
   AttributionControl,
   MapContainer,
@@ -54,7 +54,8 @@ function createNumberIcon(number: number, title: string) {
   });
 }
 
-function NumberedMarker({ number, title, lat, lng, href }: MapMarker) {
+// Sin memo, cada render pasa otra posición y Leaflet reubica el globo abierto: el mapa salta.
+const NumberedMarker = memo(function NumberedMarker({ number, title, lat, lng, href }: MapMarker) {
   // Un ícono nuevo hace que Leaflet recree el marcador y pierda el foco.
   const icon = useMemo(() => createNumberIcon(number, title), [number, title]);
 
@@ -71,10 +72,13 @@ function NumberedMarker({ number, title, lat, lng, href }: MapMarker) {
       </Popup>
     </Marker>
   );
-}
+});
 
 export default function MapCanvas({ markers, showPath = false }: MapCanvasProps) {
-  const positions = markers.map(({ lat, lng }): [number, number] => [lat, lng]);
+  const positions = useMemo(
+    () => markers.map(({ lat, lng }): [number, number] => [lat, lng]),
+    [markers],
+  );
 
   return (
     <MapContainer
