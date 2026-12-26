@@ -1,7 +1,7 @@
 ---
 id: "002"
 title: Tablero de tareas
-status: proposed
+status: todo
 depends_on: ["001"]
 ---
 
