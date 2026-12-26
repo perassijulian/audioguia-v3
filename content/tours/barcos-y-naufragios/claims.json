@@ -898,44 +898,6 @@
     },
     {
       "subject": "03-plaza-25-de-mayo",
-      "statement": "La construcción del puerto empezó cuando la ciudad pasó del lado sur de la bahía a la costa norte, donde hoy está el centro.",
-      "type": "hecho",
-      "sources": [
-        {
-          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
-          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
-          "consultedOn": "2026-12-26",
-          "supports": "Párrafo «Cuando la ciudad pasa del lado sur de la bahía a la costa norte»",
-          "class": "institucional"
-        }
-      ],
-      "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Párrafo «Cuando la ciudad pasa del lado sur de la bahía a la costa norte».",
-        "date": "2026-12-26"
-      }
-    },
-    {
-      "subject": "03-plaza-25-de-mayo",
-      "statement": "La Dirección Provincial de Puertos deduce que los primeros trabajadores del puerto fueron indígenas yámanas y que después los reemplazaron presos.",
-      "type": "hecho",
-      "sources": [
-        {
-          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
-          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
-          "consultedOn": "2026-12-26",
-          "supports": "Párrafo sobre la mano de obra: lo presenta como conclusión, no como dato documentado",
-          "class": "institucional"
-        }
-      ],
-      "verdict": {
-        "status": "sin-respaldo",
-        "note": "La nota de la fuente dice que solo aparece como conclusión, y la página también lo afirma.",
-        "date": "2026-12-26"
-      }
-    },
-    {
-      "subject": "03-plaza-25-de-mayo",
       "statement": "En 1888 había tres muelles, pero todavía no había puerto.",
       "type": "hecho",
       "sources": [
@@ -1583,7 +1545,7 @@
     },
     {
       "subject": "05-museo-del-fin-del-mundo",
-      "statement": "No hay acuerdo sobre la causa: hay quienes la atribuyen a la niebla densa y a errores de navegación; el Museo Marítimo dice que es casi imposible contestarlo con certeza.",
+      "statement": "No hay acuerdo sobre la causa: hay quienes la atribuyen a la niebla densa y a errores de navegación; el Museo Marítimo no da ninguna por segura.",
       "type": "disputado",
       "sources": [
         {
@@ -1694,58 +1656,6 @@
       "verdict": {
         "status": "respaldado",
         "note": "Lo dice: Cita del investigador Cristián Murray sobre el estado del casco; Los restos permanecen deteriorados donde encalló.",
-        "date": "2026-12-26"
-      }
-    },
-    {
-      "subject": "05-museo-del-fin-del-mundo",
-      "statement": "No hay acuerdo sobre cuándo se rescató el mascarón: en 1950, según una versión; en 1979, por una expedición del museo, según otra.",
-      "type": "disputado",
-      "sources": [
-        {
-          "url": "https://www.elpatagonico.com/museo-del-fin-del-mundo-historia-naufragios-pioneros-y-convictos-n1508809",
-          "title": "Museo del Fin del Mundo: historia de naufragios, pioneros y convictos - El Patagónico",
-          "consultedOn": "2026-12-26",
-          "supports": "Párrafo sobre la primera sala: rescatado en 1950 en Caleta Policarpo",
-          "class": "otra"
-        },
-        {
-          "url": "https://www.noticiasmontehermoso.com.ar/mar-de-historias-una-iniciativa-que-rescata-una-ruta-de-naufragios-por-las-costas-desde-buenos-aires-a-tierra-del-fuego/",
-          "title": "“Mar de Historias”, una iniciativa que rescata una «ruta de naufragios» - Noticias Monte Hermoso",
-          "consultedOn": "2026-12-26",
-          "supports": "Párrafo sobre la expedición de 1979 organizada por el museo",
-          "class": "otra"
-        }
-      ],
-      "verdict": {
-        "status": "sin-respaldo",
-        "note": "Falta una versión: un artículo de 1980 atribuye el rescate a personal de la Armada.",
-        "date": "2026-12-26"
-      }
-    },
-    {
-      "subject": "05-museo-del-fin-del-mundo",
-      "statement": "El museo abrió en 1979.",
-      "type": "hecho",
-      "sources": [
-        {
-          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
-          "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
-          "consultedOn": "2026-12-26",
-          "supports": "Se inauguró el 18 de mayo de 1979",
-          "class": "institucional"
-        },
-        {
-          "url": "http://www.eldiariodelfindelmundo.com/noticias/2026/05/20/116089-el-museo-del-fin-del-mundo-celebro-47-anos-con-actividades-abiertas",
-          "title": "El Museo del Fin del Mundo celebró 47 años con actividades abiertas | Diario del Fin del Mundo",
-          "consultedOn": "2026-12-26",
-          "supports": "El director recuerda la apertura en 1979",
-          "class": "otra"
-        }
-      ],
-      "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Se inauguró el 18 de mayo de 1979; El director recuerda la apertura en 1979.",
         "date": "2026-12-26"
       }
     },

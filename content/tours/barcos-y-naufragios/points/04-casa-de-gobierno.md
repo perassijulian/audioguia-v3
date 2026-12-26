@@ -14,4 +14,4 @@ En la ciudad hubo que buscar techo para todos. Durmieron en casas de familia, en
 
 Murió una persona: el capitán Dreyer. El tribunal marítimo alemán que investigó el caso concluyó que se ahogó cuando el barco se dio vuelta.
 
-El edificio de la avenida Maipú cuatrocientos sesenta y cinco fue residencia del gobernador y casa de gobierno. Después pasó a ser una sede del Museo del Fin del Mundo, que le dio al Monte Cervantes una sala propia, de las más amplias de la casa, con objetos y fotos. Por eso la historia se cuenta en este lugar.
+El edificio de la avenida Maipú cuatrocientos sesenta y cinco fue residencia del gobernador y casa de gobierno. Después pasó a ser una sede del Museo del Fin del Mundo, que le dio al Monte Cervantes una sala, de las más amplias de la casa, con objetos y fotos. Por eso la historia se cuenta en este lugar.
