@@ -1,7 +1,7 @@
 ---
 id: "003"
 title: Esquema de contenido y recorrido de prueba
-status: todo
+status: doing
 depends_on: ["001"]
 ---
 

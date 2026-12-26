@@ -1,7 +1,7 @@
 ---
 id: "002"
 title: Tablero de tareas
-status: review
+status: done
 depends_on: ["001"]
 ---
 
