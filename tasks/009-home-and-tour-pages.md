@@ -1,7 +1,7 @@
 ---
 id: "009"
 title: Inicio y página del recorrido
-status: todo
+status: doing
 depends_on: ["003"]
 ---
 
