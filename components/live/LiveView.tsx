@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import type { LiveTourData } from "@/app/recorridos/[slug]/en-vivo/page";
+import type { LiveTourData } from "@/lib/content/live-tour";
 import { TourMap } from "@/components/map/TourMap";
 import { MountainHeader } from "@/components/tour/MountainHeader";
 import type { GeoError } from "@/lib/browser/geolocation";
@@ -24,6 +24,8 @@ interface LiveViewProps {
   geoError: GeoError | null;
   lastFix: PositionFix | null;
   canScreenTurnOff: boolean;
+  downloadNotice: string | null;
+  onDismissDownloadNotice: () => void;
   onEvent: (event: EngineEvent) => void;
   onSimulateFix: (fix: PositionFix) => void;
 }
@@ -37,6 +39,8 @@ export function LiveView({
   geoError,
   lastFix,
   canScreenTurnOff,
+  downloadNotice,
+  onDismissDownloadNotice,
   onEvent,
   onSimulateFix,
 }: LiveViewProps) {
@@ -103,6 +107,27 @@ export function LiveView({
               heardIds={heardIds}
               position={lastFix}
             />
+            {/* Over the map, next to its zoom: it arrives in the middle of the walk and must not move
+                the buttons. */}
+            <div role="status" className="absolute top-3 right-3 left-20">
+              {downloadNotice && (
+                <div className="flex items-start gap-2 rounded-lg border-2 border-beacon bg-surface pl-3 leading-snug">
+                  <p className="grow py-2">{downloadNotice}</p>
+                  <button
+                    type="button"
+                    className="min-h-12 shrink-0 px-3 font-semibold underline"
+                    aria-label="Cerrar el aviso de la descarga"
+                    onClick={() => {
+                      // This button goes away with the tap, and the focus would go with it.
+                      headingRef.current?.focus();
+                      onDismissDownloadNotice();
+                    }}
+                  >
+                    Cerrar
+                  </button>
+                </div>
+              )}
+            </div>
             {/* Accuracy comes and goes: over the map it moves no button, and it is not announced
                 because it would repeat all along the walk. */}
             {accuracyText && (

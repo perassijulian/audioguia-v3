@@ -41,6 +41,7 @@ describe("filePathsIn", () => {
 
 describe("hasEveryFile", () => {
   const manifest = {
+    version: "v1",
     files: [
       { url: "/_next/static/chunks/%5Broot%5D.js", bytes: 1 },
       { url: "/audio/centro/01-uno.aaaaaaaa.mp3", bytes: 1 },

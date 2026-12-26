@@ -1,7 +1,8 @@
 // Runs after `next build`: checks that the list of files of each tour matches what was built.
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { listVisibleTours } from "../lib/content/visibility";
+import { liveTourVersion, toLiveTourData } from "../lib/content/live-tour";
+import { listVisibleTours, showDrafts } from "../lib/content/visibility";
 import { filePathsIn, hasEveryFile, livePathFor, manifestPathFor } from "../lib/offline/files";
 import type { OfflineManifest } from "../lib/offline/files";
 import { listOfflineFiles } from "../lib/offline/list-files";
@@ -24,8 +25,13 @@ async function main(): Promise<number> {
     const manifest = JSON.parse(list) as OfflineManifest;
     const files = await listOfflineFiles(tour, { staticDir, publicDir: path.join(root, "public") });
 
-    if (list !== JSON.stringify({ files })) {
+    const version = liveTourVersion(toLiveTourData(tour, showDrafts()));
+
+    if (list !== JSON.stringify({ version, files })) {
       problems.push(`${tour.slug}: the list differs from the build`);
+    }
+    if (!html.includes(version)) {
+      problems.push(`${tour.slug}: the page has other data than the list`);
     }
     if (!hasEveryFile(manifest, filePathsIn(html), ANY_ORIGIN)) {
       problems.push(`${tour.slug}: the page uses files that are not in the list`);

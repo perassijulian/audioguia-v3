@@ -40,6 +40,14 @@ export class FakeCaches {
     return cache;
   }
 
+  async keys() {
+    return [...this.byName.keys()];
+  }
+
+  async delete(name: string) {
+    return this.byName.delete(name);
+  }
+
   async has(name: string) {
     return this.byName.has(name);
   }

@@ -1,5 +1,6 @@
 import path from "node:path";
-import { listVisibleTours } from "@/lib/content/visibility";
+import { liveTourVersion, toLiveTourData } from "@/lib/content/live-tour";
+import { listVisibleTours, showDrafts } from "@/lib/content/visibility";
 import type { OfflineManifest } from "@/lib/offline/files";
 import { listOfflineFiles } from "@/lib/offline/list-files";
 
@@ -22,6 +23,7 @@ export async function GET(
   if (!tour) return new Response(null, { status: 404 });
 
   const manifest: OfflineManifest = {
+    version: liveTourVersion(toLiveTourData(tour, showDrafts())),
     files: await listOfflineFiles(tour, {
       // Without the comment, the bundler would take the whole build as input of this route.
       staticDir: path.join(/* turbopackIgnore: true */ process.cwd(), ".next/static"),

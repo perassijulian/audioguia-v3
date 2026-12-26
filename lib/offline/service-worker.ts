@@ -1,5 +1,7 @@
+import { CACHE_PREFIX } from "./files";
 import { TAKE_CONTROL } from "./messages";
 import { createResponder } from "./responder";
+import { IS_OFFLINE_ENABLED } from "./switch";
 
 // The project is typed for the page, and TypeScript cannot mix those types with the worker ones.
 interface WorkerEvent extends Event {
@@ -15,6 +17,7 @@ interface WorkerScope {
   location: { origin: string };
   caches: CacheStorage;
   clients: { claim(): Promise<void> };
+  registration: { unregister(): Promise<boolean> };
   fetch(request: Request): Promise<Response>;
   skipWaiting(): Promise<void>;
   addEventListener(type: "install" | "activate", listener: (event: WorkerEvent) => void): void;
@@ -27,19 +30,31 @@ interface WorkerScope {
 
 const worker = self as unknown as WorkerScope;
 
-const respond = createResponder({
-  origin: worker.location.origin,
-  caches: worker.caches,
-  fetch: (request) => worker.fetch(request),
-});
+function serveSavedTours() {
+  const respond = createResponder({
+    origin: worker.location.origin,
+    caches: worker.caches,
+    fetch: (request) => worker.fetch(request),
+  });
+
+  worker.addEventListener("activate", (event) => event.waitUntil(worker.clients.claim()));
+  worker.addEventListener("message", (event) => {
+    if (event.data === TAKE_CONTROL) event.waitUntil(worker.clients.claim());
+  });
+  worker.addEventListener("fetch", (event) => {
+    const response = respond(event.request);
+    if (response !== null) event.respondWith(response);
+  });
+}
+
+async function removeSavedTours() {
+  const names = await worker.caches.keys();
+  const own = names.filter((name) => name.startsWith(CACHE_PREFIX));
+  await Promise.all(own.map((name) => worker.caches.delete(name)));
+  await worker.registration.unregister();
+}
 
 // It keeps nothing between requests, so replacing it in the middle of a walk changes nothing.
 worker.addEventListener("install", () => void worker.skipWaiting());
-worker.addEventListener("activate", (event) => event.waitUntil(worker.clients.claim()));
-worker.addEventListener("message", (event) => {
-  if (event.data === TAKE_CONTROL) event.waitUntil(worker.clients.claim());
-});
-worker.addEventListener("fetch", (event) => {
-  const response = respond(event.request);
-  if (response !== null) event.respondWith(response);
-});
+if (IS_OFFLINE_ENABLED) serveSavedTours();
+else worker.addEventListener("activate", (event) => event.waitUntil(removeSavedTours()));

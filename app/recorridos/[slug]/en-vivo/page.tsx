@@ -1,22 +1,9 @@
 import { notFound } from "next/navigation";
 import { LiveTour } from "@/components/live/LiveTour";
+import { liveTourVersion, toLiveTourData } from "@/lib/content/live-tour";
 import { listVisibleTours, showDrafts } from "@/lib/content/visibility";
 
 export const dynamicParams = false;
-
-export interface LiveTourData {
-  slug: string;
-  title: string;
-  debug: boolean;
-  points: {
-    id: string;
-    title: string;
-    lat: number;
-    lng: number;
-    radiusM: number;
-    audioSrc: string | null;
-  }[];
-}
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const tours = await listVisibleTours();
@@ -28,19 +15,6 @@ export default async function LiveTourPage({ params }: PageProps<"/recorridos/[s
   const tour = (await listVisibleTours()).find((visible) => visible.slug === slug);
   if (!tour) notFound();
 
-  const data: LiveTourData = {
-    slug,
-    title: tour.title,
-    debug: showDrafts(),
-    points: tour.points.map(({ id, title, lat, lng, radiusM }) => ({
-      id,
-      title,
-      lat,
-      lng,
-      radiusM,
-      audioSrc: id in tour.audio ? `/${tour.audio[id].file}` : null,
-    })),
-  };
-
-  return <LiveTour {...data} />;
+  const data = toLiveTourData(tour, showDrafts());
+  return <LiveTour {...data} version={liveTourVersion(data)} />;
 }

@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import { liveTourVersion, toLiveTourData } from "./live-tour";
+import type { Tour } from "./schema";
+
+const point = (id: string, lat: number) => ({
+  id,
+  title: `Punto ${id}`,
+  summary: "Resumen",
+  lat,
+  lng: -68.3,
+  radiusM: 35,
+  script: "Guion",
+});
+
+const tour: Tour = {
+  slug: "centro",
+  status: "draft",
+  title: "Centro",
+  description: "Descripción",
+  language: "es",
+  points: [point("01-uno", -54.8), point("02-dos", -54.81)],
+  audio: {
+    "01-uno": {
+      file: "audio/centro/01-uno.aaaaaaaa.mp3",
+      hash: "aaaaaaaa",
+      durationS: 1,
+      voice: "v",
+      model: "m",
+    },
+  },
+};
+
+const versionOf = (changed: Partial<Tour>, debug = false) =>
+  liveTourVersion(toLiveTourData({ ...tour, ...changed }, debug));
+const withFirstPoint = (changed: Partial<Tour["points"][number]>) => ({
+  points: [{ ...tour.points[0], ...changed }, tour.points[1]],
+});
+
+describe("liveTourVersion", () => {
+  it("is the same for the same data", () => {
+    expect(versionOf({})).toMatch(/^[0-9a-f]{16}$/);
+    expect(versionOf({})).toBe(versionOf({}));
+  });
+
+  it.each<{ name: string; changed: Partial<Tour> }>([
+    { name: "the title", changed: { title: "Otro" } },
+    { name: "a coordinate", changed: withFirstPoint({ lat: -54.8001 }) },
+    { name: "a radius", changed: withFirstPoint({ radiusM: 40 }) },
+    { name: "the title of a point", changed: withFirstPoint({ title: "Otro" }) },
+    { name: "the order", changed: { points: [...tour.points].reverse() } },
+    { name: "an audio", changed: { audio: {} } },
+  ])("changes with $name", ({ changed }) => {
+    expect(versionOf(changed)).not.toBe(versionOf({}));
+  });
+
+  it("does not change with what the live page does not use", () => {
+    expect(versionOf(withFirstPoint({ script: "Otro guion" }))).toBe(versionOf({}));
+  });
+});

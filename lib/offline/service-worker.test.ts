@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TAKE_CONTROL } from "./messages";
 import { FakeCaches } from "./fake-caches";
 import { cacheNameFor } from "./files";
@@ -10,6 +10,7 @@ class FakeScope extends EventTarget {
   location = { origin: ORIGIN };
   caches = new FakeCaches();
   fetch = vi.fn(async () => new Response("network"));
+  registration = { unregister: vi.fn(async () => true) };
   clients = { claim: vi.fn(async () => {}) };
   skipWaiting = vi.fn(async () => {});
 
@@ -26,14 +27,19 @@ class FakeScope extends EventTarget {
 
 let scope: FakeScope;
 
-beforeEach(async () => {
+async function load() {
   scope = new FakeScope();
   vi.stubGlobal("self", scope);
   vi.resetModules();
   await import("./service-worker");
-});
+}
 
-afterEach(() => vi.unstubAllGlobals());
+beforeEach(load);
+
+afterEach(() => {
+  vi.doUnmock("./switch");
+  vi.unstubAllGlobals();
+});
 
 it("a new worker replaces the old one without waiting for the tabs to close", () => {
   scope.send("install");
@@ -59,4 +65,28 @@ it("answers a saved audio", async () => {
 it("does not answer for a map tile", () => {
   const request = { url: "https://tile.openstreetmap.org/1/1/1.png", method: "GET" };
   expect(scope.send("fetch", { request }).respondWith).not.toHaveBeenCalled();
+});
+
+describe("with the offline mode turned off", () => {
+  beforeEach(async () => {
+    vi.doMock("./switch", () => ({ IS_OFFLINE_ENABLED: false }));
+    await load();
+  });
+
+  it("replaces the old worker, deletes the saved tours and unregisters itself", async () => {
+    await scope.caches.open(cacheNameFor("centro"));
+    await scope.caches.open(cacheNameFor("costa"));
+    await scope.caches.open("other-app");
+    scope.send("install");
+    expect(scope.skipWaiting).toHaveBeenCalled();
+    await scope.send("activate").waitUntil.mock.calls[0][0];
+    expect([...scope.caches.byName.keys()]).toEqual(["other-app"]);
+    expect(scope.registration.unregister).toHaveBeenCalledTimes(1);
+  });
+
+  it("answers nothing, not even a saved audio", async () => {
+    await (await scope.caches.open(cacheNameFor("centro"))).put(AUDIO, new Response("0123"));
+    const request = { url: AUDIO, method: "GET", headers: new Headers() };
+    expect(scope.send("fetch", { request }).respondWith).not.toHaveBeenCalled();
+  });
 });

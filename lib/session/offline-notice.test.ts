@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { OfflineStatus } from "../browser/tour-download";
-import { offlineNotice, progressText } from "./offline-notice";
+import { downloadFailureNotice, offlineNotice, progressText } from "./offline-notice";
 
 type StatusType = OfflineStatus["type"];
 
@@ -26,7 +26,7 @@ describe("offlineNotice", () => {
     { type: "checking", label: undefined },
     { type: "unsupported", label: undefined },
     { type: "missing", label: "Descargar" },
-    { type: "stale", label: "Descargar de nuevo" },
+    { type: "stale", label: "Descargar la nueva" },
     { type: "downloading", label: undefined },
     { type: "ready", label: undefined },
     { type: "failed", label: "Reintentar" },
@@ -47,6 +47,18 @@ describe("offlineNotice", () => {
       expect(offlineNotice(type).text).toMatch(/empezar igual|empezá igual/);
     },
   );
+});
+
+it("a newer version is called that, not a change of the tour", () => {
+  expect(offlineNotice("stale").text).toContain("Hay una versión más nueva");
+});
+
+describe("downloadFailureNotice", () => {
+  it("speaks only when the download did not finish", () => {
+    const spoken = ALL.filter((type) => downloadFailureNotice(type) !== null);
+    expect(spoken).toEqual(["unsupported", "failed", "no-space"]);
+    expect(downloadFailureNotice("failed")).toContain("se escuchan con conexión");
+  });
 });
 
 describe("progressText", () => {

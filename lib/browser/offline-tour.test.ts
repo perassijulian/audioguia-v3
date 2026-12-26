@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { FakeCaches } from "../offline/fake-caches";
 import { cacheNameFor } from "../offline/files";
 import { createOfflineTour } from "./offline-tour";
-import type { OfflineTour, SaveProgress } from "./offline-tour";
+import type { OfflineTour, OpenPage, SaveProgress } from "./offline-tour";
 
 const ORIGIN = "https://guia.test";
 const PAGE = "/recorridos/centro/en-vivo";
@@ -15,10 +15,16 @@ const DOS = "/audio/centro/02-dos.bbbbbbbb.mp3";
 const UNO_NEW = "/audio/centro/01-uno.cccccccc.mp3";
 const APP_NEW = "/_next/static/chunks/app2.js";
 
-const USED = [`${ORIGIN}${APP}`, UNO, DOS];
-const USED_NEW = [`${ORIGIN}${APP_NEW}`, UNO_NEW, DOS];
+const V1 = "1111111111111111";
+const V2 = "2222222222222222";
 
-const html = (...urls: string[]) => urls.map((url) => `<script src="${url}"></script>`).join("");
+const USED: OpenPage = { version: V1, urls: [`${ORIGIN}${APP}`, UNO, DOS] };
+const USED_NEW: OpenPage = { version: V2, urls: [`${ORIGIN}${APP_NEW}`, UNO_NEW, DOS] };
+const FILES = [APP, MAP, FONT, UNO, DOS];
+
+const html = (version: string, ...urls: string[]) =>
+  `<main data-version="${version}"></main>` +
+  urls.map((url) => `<script src="${url}"></script>`).join("");
 
 let site: Record<string, () => Response>;
 let caches: FakeCaches;
@@ -28,14 +34,18 @@ let onProgress: ReturnType<typeof vi.fn<(progress: SaveProgress) => void>>;
 let tour: OfflineTour;
 
 // Every file weighs 4 bytes.
-function publish(page: string, files: string[]) {
+function publish(version: string, page: string, files: string[]) {
   site = Object.fromEntries(files.map((url) => [url, () => new Response("file")]));
   site[PAGE] = () => new Response(page, { headers: { Vary: "rsc" } });
-  site[LIST] = () => Response.json({ files: files.map((url) => ({ url, bytes: 4 })) });
+  site[LIST] = () => 
+    Response.json({ version, files: files.map((url) => ({ url, bytes: 4 })) });
 }
 
-const publishFirst = () => publish(html(APP, UNO, DOS), [APP, MAP, FONT, UNO, DOS]);
-const publishSecond = () => publish(html(APP_NEW, UNO_NEW, DOS), [APP_NEW, MAP, FONT, UNO_NEW, DOS]);
+const publishFirst = () => publish(V1, html(V1, APP, UNO, DOS), FILES);
+const publishSecond = () =>
+  publish(V2, html(V2, APP_NEW, UNO_NEW, DOS), [APP_NEW, MAP, FONT, UNO_NEW, DOS]);
+// A coordinate or a title changed: no file has another name.
+const publishOnlyData = () => publish(V2, html(V2, APP, UNO, DOS), FILES);
 
 const save = (used = USED, signal = new AbortController().signal) =>
   tour.save(used, onProgress, signal);
@@ -123,7 +133,7 @@ describe("incomplete downloads", () => {
 
   it("stops at the first problem", async () => {
     const files = Array.from({ length: 40 }, (_, i) => `/_next/static/chunks/${i}.js`);
-    publish(html(), files);
+    publish(V1, html(V1), files);
     fetch.mockImplementation(async (url) => {
       if (url.includes("/_next/")) throw new TypeError("network");
       return site[url.slice(ORIGIN.length)]();
@@ -133,13 +143,19 @@ describe("incomplete downloads", () => {
   });
 
   it("a page of another version than the list is not saved", async () => {
-    site[PAGE] = () => new Response(html(APP_NEW));
+    site[PAGE] = () => new Response(html(V1, APP_NEW));
+    expect(await save()).toBe("failed");
+    expect(await tour.check(USED)).toBe("missing");
+  });
+
+  it("a page with other data than the list is not saved", async () => {
+    site[PAGE] = () => new Response(html(V2, APP, UNO, DOS));
     expect(await save()).toBe("failed");
     expect(await tour.check(USED)).toBe("missing");
   });
 
   it("a page that redirects, like a login, is not saved", async () => {
-    site[PAGE] = () => Object.defineProperty(new Response(html(APP)), "redirected", { value: true });
+    site[PAGE] = () => Object.defineProperty(new Response(html(V1, APP)), "redirected", { value: true });
     expect(await save()).toBe("failed");
   });
 
@@ -212,7 +228,7 @@ describe("a new version", () => {
     delete site[UNO_NEW];
     expect(await save(USED_NEW)).toBe("failed");
     expect(await tour.check(USED)).toBe("ready");
-    expect(await cache().entries.get(ORIGIN + PAGE)?.clone().text()).toBe(html(APP, UNO, DOS));
+    expect(await cache().entries.get(ORIGIN + PAGE)?.clone().text()).toBe(html(V1, APP, UNO, DOS));
   });
 
   it.each([PAGE, LIST])("a failure writing %s deletes no file", async (path) => {
@@ -233,5 +249,35 @@ describe("a new version", () => {
     });
     expect(await save(USED_NEW, aborter.signal)).toBe("failed");
     expect(savedPaths()).toEqual(expect.arrayContaining([APP, UNO]));
+  });
+});
+
+describe("a new version that only changes the data of the tour", () => {
+  const open = (version: string): OpenPage => ({ ...USED, version });
+
+  beforeEach(async () => {
+    await save();
+    publishOnlyData();
+    fetch.mockClear();
+  });
+
+  it("the saved one is stale for a page with the new data", async () => {
+    expect(await tour.check(open(V2))).toBe("stale");
+  });
+
+  it("the saved one is ready for the page that was opened from it, without asking the network", async () => {
+    fetch.mockRejectedValue(new TypeError("offline"));
+    expect(await tour.check(open(V1))).toBe("ready");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("saving again only downloads the page and the list", async () => {
+    expect(await save(open(V2))).toBe("ready");
+    expect(fetchedPaths().sort()).toEqual([PAGE, LIST].sort());
+    expect(await tour.check(open(V2))).toBe("ready");
+  });
+
+  it("a page with the old data is told that there is a newer one", async () => {
+    expect(await save(open(V1))).toBe("updated");
   });
 });

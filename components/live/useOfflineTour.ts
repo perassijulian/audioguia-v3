@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { holdFiles } from "@/lib/browser/files-in-use";
 import { createOfflineTour } from "@/lib/browser/offline-tour";
-import { connectWorker, registerWorker } from "@/lib/browser/offline-worker";
+import { connectWorker, registerWorker, removeAppWorkers } from "@/lib/browser/offline-worker";
 import { createTourDownload } from "@/lib/browser/tour-download";
 import type { OfflineStatus } from "@/lib/browser/tour-download";
+import { IS_OFFLINE_ENABLED } from "@/lib/offline/switch";
 
 const canSaveTours = () =>
-  process.env.NODE_ENV === "production" && "serviceWorker" in navigator && "caches" in window;
+  IS_OFFLINE_ENABLED &&
+  process.env.NODE_ENV === "production" &&
+  "serviceWorker" in navigator &&
+  "caches" in window;
 
-// What this page is already running, which may be older than what the server has now.
 const getLoadedUrls = () => [
   ...Array.from(document.querySelectorAll<HTMLScriptElement>("script[src]"), ({ src }) => src),
   ...Array.from(
@@ -19,9 +22,19 @@ const getLoadedUrls = () => [
 
 // Lives as long as the live page, not only during the preparation: the download goes on after
 // starting, and the files stay in use for the whole walk.
-export function useOfflineTour(slug: string, points: readonly { audioSrc: string | null }[]) {
+export function useOfflineTour(
+  slug: string,
+  version: string,
+  points: readonly { audioSrc: string | null }[],
+) {
   const [status, setStatus] = useState<OfflineStatus>({ type: "checking" });
   const downloadRef = useRef<ReturnType<typeof createTourDownload> | null>(null);
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === "development" && "serviceWorker" in navigator) {
+      void removeAppWorkers();
+    }
+  }, []);
 
   useEffect(() => {
     const closing = new AbortController();
@@ -37,10 +50,11 @@ export function useOfflineTour(slug: string, points: readonly { audioSrc: string
       }),
       register: registerWorker,
       connect: () => connectWorker(),
-      getUsedUrls: () => [
-        ...getLoadedUrls(),
-        ...points.flatMap(({ audioSrc }) => audioSrc ?? []),
-      ],
+      getOpenPage: () => ({
+        version,
+        urls: [...getLoadedUrls(), ...points.flatMap(({ audioSrc }) => audioSrc ?? [])],
+      }),
+      persist: async () => navigator.storage?.persist?.(),
       onStatus: setStatus,
       signal: closing.signal,
     });
@@ -52,7 +66,7 @@ export function useOfflineTour(slug: string, points: readonly { audioSrc: string
       files.release();
       downloadRef.current = null;
     };
-  }, [slug, points]);
+  }, [slug, version, points]);
 
   return { status, download: () => void downloadRef.current?.start() };
 }

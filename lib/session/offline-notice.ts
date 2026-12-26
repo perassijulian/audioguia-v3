@@ -11,13 +11,13 @@ const RETRY = { type: "download", label: "Reintentar" } as const;
 const NOTICE_BY_STATUS: Readonly<Record<OfflineStatus["type"], OfflineNotice>> = {
   checking: { text: null, action: null },
   unsupported: {
-    text: "Este navegador no permite guardar el recorrido. Podés empezar igual: los audios se escuchan con conexión.",
+    text: "Ahora no se puede guardar el recorrido en este dispositivo. Podés empezar igual: los audios se escuchan con conexión.",
     action: null,
   },
   missing: { text: null, action: { type: "download", label: "Descargar" } },
   stale: {
-    text: "El recorrido cambió desde que lo descargaste. Descargalo de nuevo para tenerlo completo sin conexión.",
-    action: { type: "download", label: "Descargar de nuevo" },
+    text: "Hay una versión más nueva del recorrido. Descargala para tenerla completa sin conexión.",
+    action: { type: "download", label: "Descargar la nueva" },
   },
   downloading: { text: "Descargando el recorrido. Podés empezar igual.", action: null },
   ready: { text: "Recorrido descargado. Ya funciona sin conexión.", action: null },
@@ -43,4 +43,11 @@ const megabytes = (bytes: number) =>
 export function progressText({ savedBytes, totalBytes }: { savedBytes: number; totalBytes: number }) {
   if (totalBytes === 0) return "Preparando la descarga...";
   return `${megabytes(savedBytes)} de ${megabytes(totalBytes)} MB`;
+}
+
+// For who started without waiting for the download.
+export function downloadFailureNotice(type: OfflineStatus["type"]): string | null {
+  return type === "failed" || type === "no-space" || type === "unsupported"
+    ? `La descarga no se completó: ${WITH_CONNECTION}`
+    : null;
 }

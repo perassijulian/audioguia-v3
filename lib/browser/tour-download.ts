@@ -1,4 +1,4 @@
-import type { OfflineTour, SavedState, SaveProgress, SaveResult } from "./offline-tour";
+import type { OfflineTour, OpenPage, SavedState, SaveProgress, SaveResult } from "./offline-tour";
 
 export type OfflineStatus =
   | { type: "checking" | "unsupported" }
@@ -10,7 +10,8 @@ export interface TourDownloadDeps {
   tour: OfflineTour;
   register: () => Promise<unknown>;
   connect: () => Promise<boolean>;
-  getUsedUrls: () => string[];
+  getOpenPage: () => OpenPage;
+  persist: () => Promise<unknown>;
   onStatus: (status: OfflineStatus) => void;
   signal: AbortSignal;
 }
@@ -21,7 +22,8 @@ export function createTourDownload({
   tour,
   register,
   connect,
-  getUsedUrls,
+  getOpenPage,
+  persist,
   onStatus,
   signal,
 }: TourDownloadDeps) {
@@ -40,7 +42,7 @@ export function createTourDownload({
     }
     if (!(await connect())) return { type: "failed" };
     const type = await tour.save(
-      getUsedUrls(),
+      getOpenPage(),
       (progress) => report({ type: "downloading", ...progress }),
       signal,
     );
@@ -50,7 +52,7 @@ export function createTourDownload({
   return {
     async check() {
       if (!isSupported()) return report({ type: "unsupported" });
-      const saved = await tour.check(getUsedUrls());
+      const saved = await tour.check(getOpenPage());
       const isUsable = saved !== "ready" || (await connect());
       report({ type: isUsable ? saved : "missing" });
     },
@@ -58,6 +60,8 @@ export function createTourDownload({
       if (!isSupported()) return report({ type: "unsupported" });
       if (isDownloading) return;
       isDownloading = true;
+      // Only lowers the chance that the browser deletes the files: some ask, others refuse.
+      persist().catch(() => {});
       report({ type: "downloading", savedBytes: 0, totalBytes: 0 });
       report(await download());
       isDownloading = false;

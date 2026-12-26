@@ -39,8 +39,15 @@ describe("what it leaves to the browser", () => {
     { name: "a map tile", req: request("https://tile.openstreetmap.org/16/1/2.png") },
     { name: "an audio of another site", req: request("https://otro.test/audio/centro/x.mp3") },
     { name: "a post", req: request(CHUNK, { method: "POST" }) },
-    { name: "another page", req: request(`${ORIGIN}/recorridos/centro`, { mode: "navigate" }) },
-    { name: "page data", req: request(`${PAGE}?_rsc=1`, { mode: "cors" }) },
+    { name: "the home", req: request(`${ORIGIN}/`, { mode: "navigate" }) },
+    { name: "the tour page", req: request(`${ORIGIN}/recorridos/centro`, { mode: "navigate" }) },
+    { name: "data of the home", req: request(`${ORIGIN}/?_rsc=1`, { mode: "cors" }) },
+    {
+      name: "data of the tour page",
+      req: request(`${ORIGIN}/recorridos/centro?_rsc=1`, { mode: "cors" }),
+    },
+    { name: "data of the live page", req: request(`${PAGE}?_rsc=1`, { mode: "cors" }) },
+    { name: "an optimized image", req: request(`${ORIGIN}/_next/image?url=x&w=1`) },
     {
       name: "the file list",
       req: request(`${ORIGIN}/recorridos/centro/archivos.json`, { mode: "cors" }),

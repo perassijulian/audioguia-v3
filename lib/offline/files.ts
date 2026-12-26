@@ -5,10 +5,13 @@ export interface OfflineFile {
 
 // Every file that a tour needs to open and play without a connection, except its page.
 export interface OfflineManifest {
+  // Of the data that the live page receives, which is also written in that page.
+  version: string;
   files: OfflineFile[];
 }
 
-export const cacheNameFor = (slug: string) => `audioguia:offline:v1:${slug}`;
+export const CACHE_PREFIX = "audioguia:offline:";
+export const cacheNameFor = (slug: string) => `${CACHE_PREFIX}v1:${slug}`;
 export const livePathFor = (slug: string) => `/recorridos/${slug}/en-vivo`;
 export const manifestPathFor = (slug: string) => `/recorridos/${slug}/archivos.json`;
 

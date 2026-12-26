@@ -17,6 +17,12 @@ export interface SaveProgress {
   totalBytes: number;
 }
 
+// The page that is running, which may be older or newer than the saved one.
+export interface OpenPage {
+  version: string;
+  urls: readonly string[];
+}
+
 export interface OfflineTourDeps {
   origin: string;
   caches: CacheStorage;
@@ -26,9 +32,9 @@ export interface OfflineTourDeps {
 }
 
 export interface OfflineTour {
-  check(usedUrls: readonly string[]): Promise<SavedState>;
+  check(openPage: OpenPage): Promise<SavedState>;
   save(
-    usedUrls: readonly string[],
+    openPage: OpenPage,
     onProgress: (progress: SaveProgress) => void,
     signal: AbortSignal,
   ): Promise<SaveResult>;
@@ -55,6 +61,13 @@ async function forEachInParallel<T>(items: readonly T[], run: (item: T) => Promi
 const copyOf = (body: Blob | string, type: string) =>
   new Response(body, { headers: { "Content-Type": type } });
 
+// The version is written in the page: this ties its data to the list, and not only its files.
+const belongTogether = (page: string, manifest: OfflineManifest, origin: string) =>
+  page.includes(manifest.version) && hasEveryFile(manifest, filePathsIn(page), origin);
+
+const isRunning = (manifest: OfflineManifest, { version, urls }: OpenPage, origin: string) =>
+  manifest.version === version && hasEveryFile(manifest, urls, origin);
+
 export function createOfflineTour(
   slug: string,
   { origin, caches, fetch, isShared }: OfflineTourDeps,
@@ -80,7 +93,7 @@ export function createOfflineTour(
     const [page, list] = await Promise.all([cache.match(pageUrl), cache.match(manifestUrl)]);
     if (!page || !list) return null;
     const manifest = (await list.json()) as OfflineManifest;
-    if (!hasEveryFile(manifest, filePathsIn(await page.text()), origin)) return null;
+    if (!belongTogether(await page.text(), manifest, origin)) return null;
     const saved = await savedUrls(cache);
     return manifest.files.every(({ url }) => saved.has(absolute(url))) ? manifest : null;
   };
@@ -100,7 +113,7 @@ export function createOfflineTour(
     await cache.put(absolute(url), copyOf(body, response.headers.get("Content-Type") ?? ""));
   };
 
-  const saveAll: OfflineTour["save"] = async (usedUrls, onProgress, signal) => {
+  const saveAll: OfflineTour["save"] = async (openPage, onProgress, signal) => {
     const cache = await caches.open(cacheName);
     const current: RequestInit = { cache: "no-cache", signal };
     const [page, list] = await Promise.all([
@@ -108,7 +121,7 @@ export function createOfflineTour(
       download(manifestUrl, current).then((response) => response.text()),
     ]);
     const manifest = JSON.parse(list) as OfflineManifest;
-    if (!hasEveryFile(manifest, filePathsIn(page), origin)) {
+    if (!belongTogether(page, manifest, origin)) {
       throw new Error("the page and its list are from different versions");
     }
 
@@ -131,28 +144,28 @@ export function createOfflineTour(
     await cache.put(manifestUrl, copyOf(list, "application/json"));
     if ((await readWhole(cache)) === null) return "failed";
     // This page runs another version: it still needs the files that would be deleted.
-    if (!hasEveryFile(manifest, usedUrls, origin)) return "updated";
+    if (!isRunning(manifest, openPage, origin)) return "updated";
     await deleteUnused(cache, manifest);
     return "ready";
   };
 
   return {
-    async check(usedUrls) {
+    async check(openPage) {
       try {
         if (!(await caches.has(cacheName))) return "missing";
         const cache = await caches.open(cacheName);
         const manifest = await readWhole(cache);
         if (manifest === null) return "missing";
-        if (!hasEveryFile(manifest, usedUrls, origin)) return "stale";
+        if (!isRunning(manifest, openPage, origin)) return "stale";
         await deleteUnused(cache, manifest);
         return "ready";
       } catch {
         return "missing";
       }
     },
-    async save(usedUrls, onProgress, signal) {
+    async save(openPage, onProgress, signal) {
       try {
-        return await saveAll(usedUrls, onProgress, signal);
+        return await saveAll(openPage, onProgress, signal);
       } catch (error) {
         const isFull = error instanceof Error && error.name === "QuotaExceededError";
         return isFull ? "no-space" : "failed";
