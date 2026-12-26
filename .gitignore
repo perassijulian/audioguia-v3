@@ -33,5 +33,10 @@ npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# generación de audio: bloqueo, audios pagos sin guardar y archivos a medio escribir
+/content/.voice-spend.lock
+/.voice-recovery/
+.*.tmp
+
 # reglas locales de la máquina
 CLAUDE.local.md

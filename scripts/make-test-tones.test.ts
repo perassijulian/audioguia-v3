@@ -12,7 +12,7 @@ const HEADER_BYTES = 44;
 const SAMPLE_RATE = 8000;
 
 let dir: string;
-let audio: { points: Record<string, { file: string; hash: string; durationS: number }> };
+let audio: { points: Record<string, { file: string; hash: string; fileHash: string; durationS: number }> };
 
 const readWav = (id: string) => readFileSync(path.join(dir, "public", audio.points[id].file));
 
@@ -69,8 +69,9 @@ describe("pnpm content:test-tones", () => {
   });
 
   it("names each file after its own content", () => {
-    for (const [id, { file, hash }] of Object.entries(audio.points)) {
-      expect(createHash("sha256").update(readWav(id)).digest("hex")).toBe(hash);
+    for (const [id, { file, hash, fileHash }] of Object.entries(audio.points)) {
+      expect(createHash("sha256").update(readWav(id)).digest("hex")).toBe(fileHash);
+      expect(hash).toBe(fileHash);
       expect(file).toBe(`audio/dev-test/${id}.${hash.slice(0, 8)}.wav`);
     }
   });

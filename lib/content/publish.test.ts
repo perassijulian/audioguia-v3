@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { cp, mkdtemp, readFile, rm, truncate, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -74,9 +75,10 @@ const generateAudio = async (id: string, changes: Partial<AudioEntry> = {}) => {
   const entry = { ...tour!.audio[id], ...changes };
   const hash = audioHash(script, entry.voice, entry.model, entry.settings);
   const file = `audio/faro/${id}.${shortHash(hash)}.mp3`;
+  const fileHash = createHash("sha256").update("audio").digest("hex");
   await writeFile(path.join(publicDir, file), "audio");
   await editAudio((points) => {
-    points[id] = { ...entry, hash, file };
+    points[id] = { ...entry, hash, file, fileHash };
   });
 };
 
@@ -442,6 +444,20 @@ describe("audio", () => {
   it("rejects test tones even with the right hash", async () => {
     await generateAudio("01-faro", { voice: "test-tone" });
     expect(await problems()).toEqual(["audio.json: 01-faro: is a test tone, not a voice"]);
+  });
+
+  it("rejects the voice of the fake provider even with the right hash", async () => {
+    await generateAudio("01-faro", { voice: "fake" });
+    expect(await problems()).toEqual(["audio.json: 01-faro: was made by the fake provider, not a voice"]);
+  });
+
+  it("rejects an MP3 replaced under the same name", async () => {
+    const { tour } = await loadTour("faro", contentDir);
+    const { file } = tour!.audio["01-faro"];
+    await writeFile(path.join(publicDir, file), "otro audio");
+    expect(await problems()).toEqual([
+      `audio.json: 01-faro: ${file} is not the file that was generated, its content changed`,
+    ]);
   });
 
   it("needs the file in public/", async () => {

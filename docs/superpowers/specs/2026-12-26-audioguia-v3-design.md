@@ -79,8 +79,10 @@ content/tours/<slug>/
   points/01-<slug>.md  frontmatter: título, resumen, lat, lng, radio; cuerpo: guion
   claims.json          datos y coordenadas con fuentes y veredicto, y hash de lo que se verificó
   approvals.json       hash de lo aprobado en el recorrido y en cada punto, fecha
-  audio.json           generado: archivo, hash, duración real, voz, modelo
+  audio.json           generado: archivo, hash de lo pedido, hash del contenido, duración real, voz, modelo
 public/audio/<slug>/<punto>.<hash>.mp3
+content/voice.json     voz, modelo, ajustes, precios con fuente y fecha, tope, suscripción pagada
+content/voice-spend.json  registro de cada gasto en voz
 ```
 
 - Un esquema valida todo según el estado. Un `draft` puede estar incompleto, se puede mergear y no aparece en producción. Un `published` exige fuentes, aprobaciones y audios vigentes; si falta algo, el build falla. **[Propuesta]**

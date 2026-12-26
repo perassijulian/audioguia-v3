@@ -1,7 +1,6 @@
-import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { shortHash } from "../lib/content/hashes";
+import { fileHash, shortHash } from "../lib/content/hashes";
 import { type AudioEntry, TEST_TONE_VOICE } from "../lib/content/schema";
 
 const TOUR_SLUG = "dev-test";
@@ -58,12 +57,14 @@ const points: Record<string, AudioEntry> = {};
 POINT_IDS.forEach((id, i) => {
   const samples = beepSamples(i + 1);
   const wav = encodeWav(samples);
-  const hash = createHash("sha256").update(wav).digest("hex");
+  const hash = fileHash(wav);
   const file = `audio/${TOUR_SLUG}/${id}.${shortHash(hash)}.wav`;
   writeFileSync(path.join("public", file), wav);
   points[id] = {
     file,
+    // Sin guion ni voz que describir, los dos hashes son el del archivo.
     hash,
+    fileHash: hash,
     durationS: samples.length / SAMPLE_RATE,
     voice: TEST_TONE_VOICE,
     model: "none",
