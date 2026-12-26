@@ -486,6 +486,8 @@ export interface EngineState {
   pendingId: PointId | null          // llegó mientras sonaba otro
   audio: AudioStatus
   userPaused: boolean
+  unconfirmedPauses: number          // pausas pedidas que el elemento todavía no confirmó con audio-paused
+  resumedSincePause: boolean         // se pidió retomar después de la última pausa
 }
 ```
 
@@ -507,9 +509,14 @@ Reglas de `step`. "Ocupado" significa `audio.status` en `requested`, `playing` o
   - Con candidato, libre y sin `userPaused`: acción `play`, el punto entra en `triggeredIds`, `audio = requested`, `pendingId = null`.
 - `position`: actualiza `geofence` y evalúa el disparo.
 - `audio-playing`, `audio-paused`, `audio-ended`, `audio-blocked`, `audio-failed`: si `pointId` no es el de `audio`, se ignora. Si coincide: `playing`, `paused`, `idle`, `blocked` o `failed`, respectivamente. Excepción: `audio-paused` solo se aplica si `audio.status` es `playing`. Al cambiar `src` el elemento puede emitir un `pause` del audio anterior, y no tiene que pisar un `requested`.
-- `user-play`: id desconocido se ignora. Si no: acción `play` aunque esté sonando otro, el punto entra en `triggeredIds`, `audio = requested`, `userPaused = false`.
-- `user-pause`: `userPaused = true`. Si `audio` está en `requested` o `playing`, acción `pause` y `audio.status` pasa a `paused` en el acto (así una pausa pedida antes del evento `playing` no deja el estado trabado).
-- `user-resume`: `userPaused = false`. Si `audio` está en `paused`, acción `resume`. Si no, evalúa el disparo.
+- `audio-playing` que coincide, además: si `unconfirmedPauses` es 0, `userPaused = false`. Retomar con los auriculares o la pantalla de bloqueo cuenta como "Seguir" (decisión de Julián, 028). Si queda una pausa sin confirmar, el evento puede ser anterior a la pausa y no la levanta.
+- `audio-paused` que coincide, además, en cualquier estado: resta 1 a `unconfirmedPauses`, con mínimo 0. Si ya era 0, la pausa vino de afuera y `resumedSincePause = false`.
+- `user-play`: id desconocido se ignora. Si no: acción `play` aunque esté sonando otro, el punto entra en `triggeredIds`, `audio = requested`, `userPaused = false`. Si `pendingId` es ese punto, pasa a `null`.
+- Toda acción `play` pone `unconfirmedPauses` en 0: cargar otro audio descarta los eventos del anterior.
+- `user-pause`: `userPaused = true`. Si `audio` está en `requested`, `playing` o `paused`, acción `pause` y `audio.status` pasa a `paused` en el acto (así una pausa pedida antes del evento `playing` no deja el estado trabado). En `paused` también se emite, porque puede haber un `resume` en camino.
+  - Suma 1 a `unconfirmedPauses`, salvo que el audio ya esté pausado: en ese caso el elemento no emite otro `pause`. Ya está pausado si `resumedSincePause` es `false` y además `audio` está en `paused` o `unconfirmedPauses` es mayor que 0.
+  - `resumedSincePause = false`.
+- `user-resume`: `userPaused = false`. Si `audio` está en `paused` o `requested`, acción `resume` y `resumedSincePause = true`. En `requested` hace falta porque una pausa del sistema durante la carga se ignora. Si no, evalúa el disparo.
 - Nunca muta `state` ni lanza.
 
 - [ ] **Step 1: tests que fallan.** Mismos `A`, `B`, `FAR` y `fix` que en Task 004, más `C` en `-54.8075, -68.308` y:
@@ -555,6 +562,11 @@ const ended = (id: string): EngineEvent => ({ type: 'audio-ended', pointId: id }
 | 25 | step does not mutate | estado congelado en profundidad, todos los eventos del caso 10 | no lanza |
 | 26 | a pause event before playing is ignored | `arrive(A)`, `audio-paused a` | `audio` sigue en `{ status: 'requested', pointId: 'a' }` |
 | 27 | pausing a requested play can be resumed | `arrive(A)`, `user-pause`, `user-resume` | acciones `play a`, `pause`, `resume`; después de `user-pause`, `audio.status === 'paused'` |
+| 28 | resuming from outside lifts a manual pause | `arrive(A)`, `playing('a')`, `user-pause`, `audio-paused a`, `playing('a')`, `arrive(B)`, `ended('a')` | `userPaused === false` desde el segundo `playing('a')`; última acción `play b` |
+| 29 | same, over an already paused audio | `arrive(A)`, `playing('a')`, `audio-paused a`, `user-pause`, `playing('a')` | `userPaused === false` |
+| 30 | a playing event in flight does not lift the pause | `arrive(A)`, `playing('a')`, `user-pause`, `playing('a')`, `audio-paused a` | `userPaused === true`; `audio.status === 'paused'` |
+| 31 | same, right after resuming | `arrive(A)`, `playing('a')`, `audio-paused a`, `user-resume`, `user-pause`, `playing('a')`, `audio-paused a` | `userPaused === true` |
+| 32 | resume works after a system pause while loading | `arrive(A)`, `audio-paused a`, `user-resume` | acciones `play a`, `resume` |
 
 - [ ] **Step 2:** `pnpm exec vitest run lib/tour-engine/engine.test.ts`. Esperado: FAIL.
 - [ ] **Step 3: implementar `engine.ts` e `index.ts`.** Una función interna `evaluateAutoTrigger(state)` concentra la regla de disparo.
