@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import matter from "gray-matter";
 import type { z } from "zod";
+import { parseYamlFrontmatter } from "../frontmatter";
 import {
   type AudioEntry,
   audioFileSchema,
@@ -14,9 +14,6 @@ import {
 
 const POINT_FILE = /^\d{2}-[a-z0-9-]+\.md$/;
 const AUDIO_FILE_SUFFIX = /^[0-9a-f]{8}\.(mp3|wav)$/;
-
-const FRONTMATTER_LANGUAGE = /^\uFEFF?---(?!-)([^\n]*)/;
-const YAML_NAMES = ["", "yaml", "yml"];
 
 type Report = (path: string, message: string) => void;
 
@@ -75,20 +72,10 @@ function parseJson<S extends z.ZodType>(
   return parseWith(schema, data, file, report);
 }
 
-// gray-matter ejecuta el frontmatter marcado como JavaScript, así que se filtra antes de llamarlo.
-function assertYamlFrontmatter(markdown: string) {
-  const language = FRONTMATTER_LANGUAGE.exec(markdown)?.[1].trim() ?? "";
-  if (!YAML_NAMES.includes(language.toLowerCase())) {
-    throw new Error(`only YAML is allowed, found "${language}"`);
-  }
-}
-
 function parsePoint(id: string, markdown: string, file: string, report: Report): TourPoint | null {
   let parsed: { data: unknown; content: string };
   try {
-    assertYamlFrontmatter(markdown);
-    // Con opciones, gray-matter no usa su caché, que oculta el error en la segunda lectura.
-    parsed = matter(markdown, {});
+    parsed = parseYamlFrontmatter(markdown);
   } catch (error) {
     report(file, `invalid frontmatter: ${firstLine(error)}`);
     return null;

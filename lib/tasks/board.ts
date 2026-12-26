@@ -1,4 +1,4 @@
-import matter from "gray-matter";
+import { parseYamlFrontmatter } from "../frontmatter";
 
 export const TASK_STATUSES = ["proposed", "todo", "doing", "review", "done", "blocked"] as const;
 export type TaskStatus = (typeof TASK_STATUSES)[number];
@@ -21,7 +21,7 @@ const byId = (a: Task, b: Task) => a.id.localeCompare(b.id);
 
 function readFrontmatter(file: string, text: string): Record<string, unknown> {
   try {
-    return matter(text).data;
+    return parseYamlFrontmatter(text).data;
   } catch (error) {
     const reason = error instanceof Error ? error.message.split("\n")[0] : String(error);
     throw new Error(`${file}: invalid frontmatter: ${reason}`);
