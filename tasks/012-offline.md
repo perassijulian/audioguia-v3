@@ -197,3 +197,30 @@ $ pnpm content:validate
 ```
 
 Lo que estaba sin verificar sigue igual: falta un navegador de punta a punta, y el typecheck, el lint y el build de este arreglo.
+
+**Cuarta ronda de revisión:** el arreglo sin conexión funciona y los 46 cortes simulados terminan bien. Dos hallazgos en el generador, consecuencia del cambio de nombre:
+
+1. Bloqueante: con el MP3 en `public/` pero sin su entrada ni su cargo (generar, no commitear y restaurar `content/`), se pagaba de nuevo sin avisar. Ahora, si un punto va a generarse, se buscan sus MP3 cuyo contenido no figure en ninguna entrada con voz real ni en ningún cargo, de cualquier voz. Si hay alguno, el script lo nombra y frena, también con `--dry-run`: se restauran `audio.json` y `voice-spend.json`, o se borra el MP3. Los de `--fake` se reconocen por su contenido, no por lo que diga su entrada: no traban el paso a audios reales, ni uno pago pasa por uno de prueba.
+2. Menor: si otro archivo ocupa el nombre de un audio pago que está en `.voice-recovery/`, el mensaje decía que borrarlo era pagarlo de nuevo. Ahora dice que se recupera sin pagar.
+
+En rojo, antes del arreglo:
+
+```
+× stops and names it, with ["faro"]
+× stops and names it, with ["faro","--dry-run"]
+× stops also when it is from another voice
+× does not take a paid one for a fake one
+× does not write over another file that has the name of the new audio
+      Tests  5 failed | 72 passed (77)
+```
+
+**Corrida final**, posterior a la última edición de código, que reemplaza a las anteriores (mismo comando):
+
+```
+ Test Files  43 passed (43)
+      Tests  785 passed (785)
+$ pnpm content:validate
+1 tours, no problems
+```
+
+La reproducción del revisor ahora frena sin pagar. Algunos tests del generador borran antes los audios del fixture: no tienen cargo y, al reemplazar su entrada, el script frena, como corresponde.
