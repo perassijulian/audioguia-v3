@@ -52,7 +52,7 @@ export function LiveTour({ title, debug, points }: LiveTourData) {
 
     // Unlocking has to happen inside the tap, so nothing can be awaited before it.
     void live.player.unlock();
-    const wakeLock = createScreenWakeLock();
+    const wakeLock = createScreenWakeLock(setWakeLockResult);
     void wakeLock.acquire().then(setWakeLockResult);
     const stopWatching = watchPosition((fix) => {
       setGeoError(null);
