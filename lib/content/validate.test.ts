@@ -1,0 +1,265 @@
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { listTourSlugs, loadTour } from "./load";
+import { validateTour } from "./validate";
+
+const FIXTURES = path.join(import.meta.dirname, "__fixtures__");
+const AUDIO_FILE = "audio/ok/01-uno.0123abcd.wav";
+
+let root: string;
+let contentDir: string;
+let publicDir: string;
+
+const tourPath = (file: string) => path.join(contentDir, "ok", file);
+
+const editTour = async (changes: Record<string, unknown>) => {
+  const tour = JSON.parse(await readFile(tourPath("tour.json"), "utf8"));
+  await writeFile(tourPath("tour.json"), JSON.stringify({ ...tour, ...changes }));
+};
+
+const editPoint = async (id: string, from: string | RegExp, to: string) => {
+  const file = tourPath(`points/${id}.md`);
+  const text = await readFile(file, "utf8");
+  const edited = text.replace(from, to);
+  expect(edited).not.toBe(text);
+  await writeFile(file, edited);
+};
+
+const audioEntry = (changes: Record<string, unknown> = {}) => ({
+  file: AUDIO_FILE,
+  hash: "0123abcd",
+  durationS: 20,
+  voice: "test-tone",
+  model: "none",
+  ...changes,
+});
+
+const writeAudio = (points: Record<string, unknown>) =>
+  writeFile(tourPath("audio.json"), JSON.stringify({ points }));
+
+const writePublicAudio = async (content: string) => {
+  await mkdir(path.join(publicDir, "audio/ok"), { recursive: true });
+  await writeFile(path.join(publicDir, AUDIO_FILE), content);
+};
+
+const check = async () => {
+  const { tour, issues } = await loadTour("ok", contentDir);
+  return { tour, issues: [...issues, ...(tour ? await validateTour(tour, { publicDir }) : [])] };
+};
+
+beforeEach(async () => {
+  root = await mkdtemp(path.join(tmpdir(), "content-"));
+  contentDir = path.join(root, "tours");
+  publicDir = path.join(root, "public");
+  await cp(FIXTURES, contentDir, { recursive: true });
+});
+
+afterEach(() => rm(root, { recursive: true, force: true }));
+
+describe("draft tours", () => {
+  it("valid draft has no issues", async () => {
+    const { tour, issues } = await check();
+    expect(issues).toEqual([]);
+    expect(tour?.points.map((p) => p.id)).toEqual(["01-uno", "02-dos"]);
+    expect(tour?.points[0].script).toBe("Guion del primer punto.");
+    expect(tour?.audio).toEqual({});
+  });
+
+  it("sorts the points as tour.json says", async () => {
+    await editTour({ order: ["02-dos", "01-uno"] });
+    const { tour, issues } = await check();
+    expect(issues).toEqual([]);
+    expect(tour?.points.map((p) => p.id)).toEqual(["02-dos", "01-uno"]);
+  });
+
+  it("uses the default radius", async () => {
+    await editPoint("01-uno", "radiusM: 35\n", "");
+    const { tour, issues } = await check();
+    expect(issues).toEqual([]);
+    expect(tour?.points[0].radiusM).toBe(35);
+  });
+
+  it("accepts a draft with no points", async () => {
+    await editTour({ order: [] });
+    await rm(tourPath("points"), { recursive: true });
+    expect((await check()).issues).toEqual([]);
+  });
+
+  it("accepts a point with no script", async () => {
+    await editPoint("01-uno", "Guion del primer punto.", "");
+    expect((await check()).issues).toEqual([]);
+  });
+});
+
+describe("radii", () => {
+  it("reports overlapping radii", async () => {
+    await editPoint("02-dos", "-68.3060", "-68.3045");
+    const { issues } = await check();
+    expect(issues).toHaveLength(1);
+    expect(issues[0].message).toContain("overlap");
+    expect(issues[0].message).toContain("01-uno");
+    expect(issues[0].message).toContain("02-dos");
+  });
+
+  it("reports radii that barely overlap", async () => {
+    await editPoint("01-uno", "radiusM: 35", "radiusM: 64");
+    await editPoint("02-dos", "radiusM: 35", "radiusM: 65");
+    expect((await check()).issues).toEqual([
+      expect.objectContaining({ message: expect.stringContaining("overlap") }),
+    ]);
+  });
+
+  it("accepts radii that almost touch", async () => {
+    await editPoint("01-uno", "radiusM: 35", "radiusM: 60");
+    await editPoint("02-dos", "radiusM: 35", "radiusM: 60");
+    expect((await check()).issues).toEqual([]);
+  });
+});
+
+describe("order", () => {
+  it("reports an id with no file", async () => {
+    await editTour({ order: ["01-uno", "02-dos", "09-nada"] });
+    expect((await check()).issues).toEqual([
+      { tour: "ok", path: "tour.json", message: expect.stringContaining("09-nada") },
+    ]);
+  });
+
+  it("reports a point that is not in order", async () => {
+    await cp(tourPath("points/02-dos.md"), tourPath("points/03-extra.md"));
+    expect((await check()).issues).toEqual([
+      { tour: "ok", path: "points/03-extra.md", message: expect.stringContaining("03-extra") },
+    ]);
+  });
+
+  it("reports a duplicate id once", async () => {
+    await editTour({ order: ["01-uno", "02-dos", "01-uno"] });
+    expect((await check()).issues).toEqual([
+      { tour: "ok", path: "tour.json", message: expect.stringMatching(/duplicate.*01-uno/) },
+    ]);
+  });
+});
+
+describe("malformed content", () => {
+  it.each([
+    ["lat", "lat: -54.8075", "lat: -95"],
+    ["lng", "lng: -68.3040", "lng: 181"],
+    ["radiusM", "radiusM: 35", "radiusM: 5"],
+    ["radiusM", "radiusM: 35", "radiusM: 101"],
+    ["title", "title: Uno\n", ""],
+  ])("reports a wrong %s (%s -> %s)", async (field, from, to) => {
+    await editPoint("01-uno", from, to);
+    expect((await check()).issues).toEqual([
+      { tour: "ok", path: "points/01-uno.md", message: expect.stringContaining(field) },
+    ]);
+  });
+
+  it("reports broken frontmatter every time it is loaded", async () => {
+    await editPoint("01-uno", "title: Uno", "title: Uno: dos");
+    const expected = [
+      { tour: "ok", path: "points/01-uno.md", message: expect.stringContaining("frontmatter") },
+    ];
+    expect((await check()).issues).toEqual(expected);
+    expect((await check()).issues).toEqual(expected);
+  });
+
+  it("reports a bad point filename", async () => {
+    await cp(tourPath("points/02-dos.md"), tourPath("points/uno.md"));
+    expect((await check()).issues).toEqual([
+      { tour: "ok", path: "points/uno.md", message: expect.stringContaining("uno.md") },
+    ]);
+  });
+
+  it("reports invalid JSON in tour.json without throwing", async () => {
+    await writeFile(tourPath("tour.json"), "{ roto");
+    const { tour, issues } = await check();
+    expect(tour).toBeNull();
+    expect(issues).toEqual([expect.objectContaining({ tour: "ok", path: "tour.json" })]);
+  });
+
+  it("reports a missing tour.json", async () => {
+    await rm(tourPath("tour.json"));
+    const { tour, issues } = await check();
+    expect(tour).toBeNull();
+    expect(issues).toEqual([expect.objectContaining({ tour: "ok", path: "tour.json" })]);
+  });
+
+  it("reports an unknown status", async () => {
+    await editTour({ status: "listo" });
+    const { tour, issues } = await check();
+    expect(tour).toBeNull();
+    expect(issues).toEqual([
+      { tour: "ok", path: "tour.json", message: expect.stringContaining("status") },
+    ]);
+  });
+});
+
+describe("audio", () => {
+  it("accepts an audio file that exists", async () => {
+    await writeAudio({ "01-uno": audioEntry() });
+    await writePublicAudio("wav");
+    const { tour, issues } = await check();
+    expect(issues).toEqual([]);
+    expect(tour?.audio["01-uno"].durationS).toBe(20);
+  });
+
+  it("reports a missing audio file", async () => {
+    await writeAudio({ "01-uno": audioEntry() });
+    expect((await check()).issues).toEqual([
+      { tour: "ok", path: "audio.json", message: expect.stringContaining(AUDIO_FILE) },
+    ]);
+  });
+
+  it("reports an empty audio file", async () => {
+    await writeAudio({ "01-uno": audioEntry() });
+    await writePublicAudio("");
+    expect((await check()).issues).toEqual([
+      { tour: "ok", path: "audio.json", message: expect.stringContaining(AUDIO_FILE) },
+    ]);
+  });
+
+  it("reports audio for an unknown point", async () => {
+    await writeAudio({ "09-nada": audioEntry({ file: "audio/ok/09-nada.0123abcd.wav" }) });
+    const { issues } = await check();
+    expect(issues[0]).toEqual({
+      tour: "ok",
+      path: "audio.json",
+      message: expect.stringContaining("09-nada"),
+    });
+  });
+
+  it.each(["audio/ok/02-dos.0123abcd.wav", "audio/otro/01-uno.0123abcd.wav", "audio/ok/01-uno.wav"])(
+    "reports %s as a wrong file name for 01-uno",
+    async (file) => {
+      await writeAudio({ "01-uno": audioEntry({ file }) });
+      const { issues } = await check();
+      expect(issues[0]).toEqual({
+        tour: "ok",
+        path: "audio.json",
+        message: expect.stringContaining(file),
+      });
+    },
+  );
+});
+
+describe("published tours", () => {
+  it("published fails closed", async () => {
+    await editTour({ status: "published" });
+    expect((await check()).issues).toEqual([
+      {
+        tour: "ok",
+        path: "tour.json",
+        message: "published tours are not supported until task 016",
+      },
+    ]);
+  });
+});
+
+describe("listTourSlugs", () => {
+  it("lists the tour folders in order and skips loose files", async () => {
+    await mkdir(path.join(contentDir, "abc"));
+    await writeFile(path.join(contentDir, "notas.txt"), "");
+    expect(await listTourSlugs(contentDir)).toEqual(["abc", "ok"]);
+  });
+});
