@@ -14,6 +14,7 @@ export function createResponder({ origin, caches, fetch }: ResponderDeps) {
   // The names of the files have a hash of their content: the same path is the same content in any
   // version, also for an audio that was generated again from the same script.
   const findSaved = async (url: string): Promise<Response | undefined> => {
+    if (url.includes("/_next/static/")) return undefined;
     try {
       return await caches.match(url, { ignoreSearch: true });
     } catch {
