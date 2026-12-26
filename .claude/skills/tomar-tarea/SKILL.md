@@ -10,7 +10,7 @@ Llevás una sola tarea desde `todo` hasta `review`: rama, implementación, revis
 
 Pasar tareas a `todo` y mergear son decisiones de Julián. Un pedido que nombra una tarea elige cuál tomar, no la aprueba ni saltea sus dependencias.
 
-Para las tareas que nombra la excepción de "Flujo de tareas" en `CLAUDE.md`, rige esa excepción, con sus condiciones, donde contradiga a esta skill; para el resto, la skill vale completa.
+Para las tareas que nombra la excepción de "Flujo de tareas" en `CLAUDE.md`, rige esa excepción, con sus condiciones, donde contradiga a esta skill; para el resto, la skill vale completa. El paso a `todo` de esas tareas va en una rama y un PR propios del tablero, mergeado a `main` antes de tomarlas, nunca con push directo a `main`.
 
 ## 1. Preparar
 
@@ -33,7 +33,7 @@ Para las tareas que nombra la excepción de "Flujo de tareas" en `CLAUDE.md`, ri
 
    Si hay un PR con `state` `MERGED` y `baseRefName` `main`, cambiá esa tarea a `done`. En cualquier otro caso queda en `review`: PR abierto, sin PR, `gh` con error o mergeado a otra rama. Si `gh` falló o no encontró ningún PR, avisalo en tu respuesta. Que el código esté en `main` o el CI esté verde no alcanza.
 
-**Frenar antes de empezar:** hasta el commit `chore: start task NNN` del paso 3, todo freno, por el motivo que sea, empieza por deshacer con `git restore` los `done` que editaste acá. Comprobá que `git status --short` salga vacío: si no, la próxima corrida no arranca.
+**Frenar antes de empezar:** hasta el commit `chore: start task NNN` del paso 3, todo freno, por el motivo que sea, empieza por deshacer con `git restore` los `done` que editaste acá. Comprobá que `git status --short` salga vacío: si no, la próxima corrida no arranca. Si la carpeta quedó en HEAD suelto (`git switch --detach` del paso 1), avisalo también: para commitear en `main` hay que pasar antes a ella (`git switch main`, `git pull --ff-only`), en el worktree que ya la tenga o, si está libre, en cualquiera.
 
 ## 2. Elegir
 
