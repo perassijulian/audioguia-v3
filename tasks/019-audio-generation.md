@@ -74,3 +74,32 @@ sin contar lo dudoso:     × keeps what was paid and counts the attempt that may
 - Los precios no incluyen impuestos. La página nombra los modelos por su nombre comercial; la correspondencia con los identificadores de `voice.json` es una lectura propia. Los confirma la 020.
 - La skill no se probó en una sesión.
 - Typecheck, lint y build: corren en CI.
+
+**Revisión: hallazgos y arreglos.** CI había frenado en typecheck: faltaba `fileHash` en `route-stats.test.ts` (TS2741). Tests antes del arreglo: `14 failed | 43 passed (57)` en `generate.test.ts`.
+
+| Hallazgo | Arreglo |
+|---|---|
+| Dos corridas simultáneas pagaban dos veces y pasaban el tope | Bloqueo exclusivo `content/.voice-spend.lock`, desde antes de leer el registro hasta terminar o fallar. Uno huérfano se explica y no se borra solo. Registro y tope se leen de nuevo antes de cada punto. Temporales con nombre único |
+| Si fallaba el guardado después de pagar, se perdía el audio y se pagaba otra vez sin aviso | Los bytes se guardan en `.voice-recovery/`, ignorada por git, antes de medirlos y de confirmar el cargo. La próxima corrida los usa sin pagar. Si esa carpeta no se puede escribir, no se pide nada |
+| Repetir un pedido con cargos anteriores no avisaba | El plan lo muestra, también con `--dry-run`, y exige confirmación en una terminal aunque no supere el tope |
+| Los errores de archivos mostraban rutas absolutas | Se muestra la ruta relativa y el código |
+| Una respuesta 200 cortada se aceptaba con 0,05 s | Mínimo de 1 s cada 25 caracteres. Lo que no llega o no se puede medir queda aparte, en `.voice-recovery/`, y se cuenta como gasto |
+| La skill no decía de quién es el OK | Lo escribe Julián en la conversación, después de ver el costo. Un subagente solo corre `--dry-run` |
+
+Corrida final (`pnpm exec vitest run lib/audio lib/content scripts`), que reemplaza a la de arriba:
+
+```
+ Test Files  18 passed (18)
+      Tests  449 passed (449)
+```
+
+`pnpm content:validate`: `1 tours, no problems`. Las reproducciones del revisor, repetidas: las corridas simultáneas pagan 2 audios y no 4; con la carpeta sin permiso de escritura, dos corridas hacen un solo pedido.
+
+**Límites conocidos**
+
+- Por debajo del tope y sin cargos repetidos, el OK de Julián depende solo de la skill: no hay una regla de permisos para `content:audio`. Lo decide Julián.
+- El bloqueo y el registro son de cada carpeta de trabajo: dos worktrees no se ven entre sí.
+- Un corte que deja más de un segundo cada 25 caracteres no se detecta: hay que escuchar los audios.
+- `.voice-recovery/` no está en git: si se borra, lo que no se llegó a guardar se pierde.
+
+Se propone la 033, un modo de muestra para la 020, que ahora depende de ella.
