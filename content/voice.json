@@ -1,0 +1,19 @@
+{
+  "voice": null,
+  "model": null,
+  "settings": {},
+  "budgetUsd": 15,
+  "subscriptionPaidUsd": null,
+  "pricing": {
+    "source": "https://elevenlabs.io/pricing/api",
+    "checkedOn": "2026-12-26",
+    "usdPer1000Characters": {
+      "eleven_v4": 0.08,
+      "eleven_v4_turbo": 0.04,
+      "eleven_v3": 0.08,
+      "eleven_v3_conversational": 0.04,
+      "eleven_multilingual_v2": 0.08,
+      "eleven_flash_v2_5": 0.04
+    }
+  }
+}

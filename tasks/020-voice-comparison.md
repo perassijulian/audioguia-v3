@@ -2,7 +2,7 @@
 id: "020"
 title: Cuenta de ElevenLabs y elección de voz
 status: proposed
-depends_on: ["019"]
+depends_on: ["019", "033"]
 ---
 
 ## Contexto
@@ -15,7 +15,7 @@ Requisitos previos, todos de Julián: crear la cuenta, leer los términos, contr
 
 - Julián confirmó que los términos permiten el uso público de los audios. Si no, o si la calidad no sirve, se pasa a Azure es-AR y se anota acá.
 - Precio y cuota del plan quedaron anotados con fecha.
-- Hay 2 o 3 muestras con el mismo guion corto y voces argentinas distintas, generadas con el script de 019.
+- Hay 2 o 3 muestras con el mismo guion corto y voces argentinas distintas, generadas con el modo de muestra de 033.
 - Julián eligió una voz. Voz, modelo y ajustes quedaron en la configuración del proyecto.
 - El gasto de la comparación quedó registrado contra el tope de US$15.
 - La clave no aparece en el repo ni en ninguna salida.

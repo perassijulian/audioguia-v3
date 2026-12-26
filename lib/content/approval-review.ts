@@ -109,7 +109,7 @@ function withApproval(tour: Tour, approvals: ApprovalsFile, { id, hash }: Review
   return { ...approvals, points: Object.fromEntries(points) };
 }
 
-const isYes = (answer: string) => ["si", "sí"].includes(answer.trim().normalize().toLowerCase());
+export const isYes = (answer: string) => ["si", "sí"].includes(answer.trim().normalize().toLowerCase());
 
 const STATUS_LABELS = { missing: "pendiente", stale: "vencida: el contenido cambió" };
 

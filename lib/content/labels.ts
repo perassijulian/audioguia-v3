@@ -1,4 +1,4 @@
-import { type Tour, TEST_TONE_VOICE } from "./schema";
+import { isPlaceholderVoice, type Tour } from "./schema";
 
 export function formatDistance(meters: number): string {
   const rounded = Math.round(meters / 10) * 10;
@@ -21,7 +21,7 @@ export function formatPointCount(count: number): string {
 export function aiNotice(audio: Tour["audio"]): string {
   const entries = Object.values(audio);
   const isOnlyTestTones =
-    entries.length > 0 && entries.every(({ voice }) => voice === TEST_TONE_VOICE);
+    entries.length > 0 && entries.every(({ voice }) => isPlaceholderVoice(voice));
   return isOnlyTestTones
     ? "El guion está hecho con inteligencia artificial. Los audios son tonos de prueba, sin voz."
     : "El guion y la voz de este recorrido están hechos con inteligencia artificial.";
