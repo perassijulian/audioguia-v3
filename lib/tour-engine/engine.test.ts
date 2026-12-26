@@ -364,6 +364,149 @@ describe("manual pause and resume", () => {
   });
 });
 
+describe("control from outside the app", () => {
+  const PAUSED_BY_HAND = [...PLAYING_A, userPause, paused("a")];
+
+  it("resuming from outside lifts a manual pause and plays pending", () => {
+    const resumed = run([...PAUSED_BY_HAND, playing("a")]);
+    expect(isPlaying(resumed.state)).toBe(true);
+    expect(resumed.state.userPaused).toBe(false);
+
+    const { actions } = run([...arrive(B), ended("a")], resumed.state);
+    expect(actions).toEqual([play("b")]);
+  });
+
+  it("resuming from outside lifts a manual pause over an already paused audio", () => {
+    const { state, actions } = run([
+      ...PLAYING_A,
+      paused("a"),
+      userPause,
+      playing("a"),
+      ...arrive(B),
+      ended("a"),
+    ]);
+    expect(state.userPaused).toBe(false);
+    expect(actions).toEqual([play("a"), pause, play("b")]);
+  });
+
+  it("resuming from outside lifts a pause made before the audio started", () => {
+    const { state } = run([...arrive(A), userPause, paused("a"), playing("a")]);
+    expect(state.userPaused).toBe(false);
+  });
+
+  it.each<{ name: string; before: EngineEvent[] }>([
+    { name: "while playing", before: PLAYING_A },
+    { name: "while requested", before: arrive(A) },
+    { name: "right after resuming", before: [...PAUSED_BY_HAND, userResume] },
+    {
+      name: "after resuming an external pause",
+      before: [...PLAYING_A, paused("a"), userResume],
+    },
+    {
+      name: "after resuming, with the first pause confirmed late",
+      before: [...PLAYING_A, userPause, userResume, paused("a")],
+    },
+    {
+      name: "after resuming, with the first pause still unconfirmed",
+      before: [...PLAYING_A, userPause, userResume],
+    },
+  ])("a playing event in flight does not lift a pause made $name", ({ before }) => {
+    const { state } = run([...before, userPause, playing("a")]);
+    expect(state.userPaused).toBe(true);
+
+    const settled = run([paused("a"), ...arrive(B)], state);
+    expect(settled.actions).toEqual([]);
+    expect(settled.state.audio).toEqual({ status: "paused", pointId: "a" });
+    expect(settled.state.userPaused).toBe(true);
+  });
+
+  it("each pause made in a row waits for its own confirmation", () => {
+    const { state } = run([
+      ...PLAYING_A,
+      userPause,
+      userResume,
+      userPause,
+      paused("a"),
+      playing("a"),
+    ]);
+    expect(state.userPaused).toBe(true);
+    expect(run([paused("a"), playing("a")], state).state.userPaused).toBe(false);
+  });
+
+  it("pausing again after a resume waits for both confirmations", () => {
+    const { state } = run([
+      ...PLAYING_A,
+      userPause,
+      userResume,
+      playing("a"),
+      userPause,
+      paused("a"),
+      playing("a"),
+    ]);
+    expect(state.userPaused).toBe(true);
+  });
+
+  it("resuming from outside lifts a manual pause made after the system cut a resume", () => {
+    const { state } = run([
+      ...PAUSED_BY_HAND,
+      userResume,
+      paused("a"),
+      userPause,
+      playing("a"),
+    ]);
+    expect(state.userPaused).toBe(false);
+  });
+
+  it("pausing twice after a resume waits for a single confirmation", () => {
+    const { state } = run([
+      userPlay("a"),
+      playing("a"),
+      userPause,
+      paused("a"),
+      userResume,
+      playing("a"),
+      userPause,
+      paused("a"),
+      userPause,
+      playing("a"),
+    ]);
+    expect(state.userPaused).toBe(false);
+  });
+
+  it("pausing twice around a playing event in flight waits for a single confirmation", () => {
+    const { state } = run([
+      ...PLAYING_A,
+      userPause,
+      playing("a"),
+      userPause,
+      paused("a"),
+      playing("a"),
+    ]);
+    expect(state.userPaused).toBe(false);
+  });
+
+  it("unconfirmed pauses do not carry over to the next audio", () => {
+    const { state } = run([
+      ...PLAYING_A,
+      userPause,
+      userResume,
+      userPause,
+      userPlay("b"),
+      playing("b"),
+      userPause,
+      paused("b"),
+      playing("b"),
+    ]);
+    expect(state.userPaused).toBe(false);
+  });
+
+  it("resume works after a system pause while loading", () => {
+    const { state, actions } = run([...arrive(A), paused("a"), userResume]);
+    expect(actions).toEqual([play("a"), resume]);
+    expect(state.audio).toEqual({ status: "requested", pointId: "a" });
+  });
+});
+
 describe("selectors", () => {
   it("currentPointId is null when idle and the point id otherwise", () => {
     expect(currentPointId(createEngine([A]))).toBeNull();
