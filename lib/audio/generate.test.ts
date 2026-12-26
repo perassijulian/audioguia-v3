@@ -1,0 +1,410 @@
+import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { approvalHash, reviewHash } from "../content/hashes";
+import { loadTour } from "../content/load";
+import type { AudioEntry } from "../content/schema";
+import { validateTour } from "../content/validate";
+import { createFakeProvider } from "./fake";
+import { runGenerateAudio } from "./generate";
+import { ProviderError, type VoiceProvider } from "./provider";
+
+const FIXTURE = path.join(import.meta.dirname, "../content/__fixtures_published__");
+const KEY = "sk_inventada_0123456789abcdef";
+const CONFIG = {
+  voice: "voz-nueva",
+  model: "modelo-nuevo",
+  settings: { stability: 0.5 },
+  budgetUsd: 15,
+  subscriptionPaidUsd: 6,
+  pricing: {
+    source: "https://example.com/precios",
+    checkedOn: "2026-12-26",
+    usdPer1000Characters: { "modelo-nuevo": 0.1 },
+  },
+};
+
+interface Charge {
+  point: string;
+  characters: number;
+  costUsd: number;
+  outcome: string;
+  fileHash?: string;
+}
+
+let root: string;
+let output: string[];
+let synthesize: ReturnType<typeof vi.fn<VoiceProvider["synthesize"]>>;
+
+const at = (file: string) => path.join(root, file);
+const readJson = async (file: string) => JSON.parse(await readFile(at(file), "utf8"));
+const writeJson = (file: string, data: unknown) => writeFile(at(file), JSON.stringify(data));
+const audioPoints = async (): Promise<Record<string, AudioEntry>> =>
+  (await readJson("content/tours/faro/audio.json")).points;
+const charges = async (): Promise<Charge[]> => (await readJson("content/voice-spend.json")).charges;
+const setConfig = (changes: Record<string, unknown>) =>
+  writeJson("content/voice.json", { ...CONFIG, ...changes });
+const spend = (costUsd: number) =>
+  writeJson("content/voice-spend.json", {
+    charges: [
+      {
+        id: "3f2c1f0e-7a54-4f0e-9d8f-0f8a2b1c3d4e",
+        date: "2026-12-26",
+        tour: "otro",
+        point: "01-uno",
+        hash: "0".repeat(64),
+        voice: "v",
+        model: "m",
+        characters: 10,
+        costUsd,
+        outcome: "generated",
+        fileHash: "0".repeat(64),
+      },
+    ],
+  });
+
+const run = (
+  args: string[] = ["faro"],
+  {
+    env = { ELEVENLABS_API_KEY: KEY },
+    ask,
+  }: { env?: Record<string, string>; ask?: () => Promise<string | null> } = {},
+) =>
+  runGenerateAudio(args, {
+    root,
+    env,
+    date: "2026-12-26",
+    print: (text) => output.push(text),
+    printError: (text) => output.push(text),
+    ask: ask ?? null,
+    createProvider: () => ({ synthesize }),
+  });
+
+const shown = () => output.join("\n");
+
+const editPoint = async (id: string, from: string, to: string) => {
+  const file = at(`content/tours/faro/points/${id}.md`);
+  const text = await readFile(file, "utf8");
+  expect(text).toContain(from);
+  await writeFile(file, text.replace(from, to));
+};
+
+const validationIssues = async () => {
+  const { tour, issues } = await loadTour("faro", at("content/tours"));
+  return [...issues, ...(await validateTour(tour!, { publicDir: at("public") }))];
+};
+
+beforeEach(async () => {
+  root = await mkdtemp(path.join(tmpdir(), "generate-"));
+  await cp(path.join(FIXTURE, "tours"), at("content/tours"), { recursive: true });
+  await cp(path.join(FIXTURE, "public"), at("public"), { recursive: true });
+  await setConfig({});
+  await writeJson("content/voice-spend.json", { charges: [] });
+  output = [];
+  synthesize = vi.fn(createFakeProvider().synthesize);
+});
+
+afterEach(() => rm(root, { recursive: true, force: true }));
+
+describe("generating", () => {
+  it("writes audio that can be published and records what it cost", async () => {
+    expect(await run()).toBe(0);
+    expect(await validationIssues()).toEqual([]);
+
+    const { tour } = await loadTour("faro", at("content/tours"));
+    const points = await audioPoints();
+    expect(Object.keys(points)).toEqual(["01-faro", "02-muelle"]);
+    for (const { id, script } of tour!.points) {
+      expect(points[id]).toMatchObject({
+        voice: "voz-nueva",
+        model: "modelo-nuevo",
+        settings: { stability: 0.5 },
+        durationS: expect.closeTo(script.length / 15, 1),
+      });
+      expect(points[id].file).toMatch(new RegExp(`^audio/faro/${id}\\.[0-9a-f]{8}\\.mp3$`));
+      expect(synthesize).toHaveBeenCalledWith(script, {
+        voice: "voz-nueva",
+        model: "modelo-nuevo",
+        settings: { stability: 0.5 },
+      });
+    }
+    expect(await charges()).toEqual(
+      tour!.points.map(({ id, script }) =>
+        expect.objectContaining({
+          tour: "faro",
+          point: id,
+          characters: script.length,
+          costUsd: expect.closeTo(script.length / 10_000, 6),
+          outcome: "generated",
+          fileHash: points[id].fileHash,
+        }),
+      ),
+    );
+    const files = await readdir(at("public/audio/faro"));
+    expect(files.filter((name) => !name.endsWith(".mp3"))).toEqual([]);
+  });
+
+  it("does nothing the second time", async () => {
+    await run();
+    const before = [await audioPoints(), await charges()];
+    synthesize.mockClear();
+    // Sin clave: si no hay nada para generar, no hace falta.
+    expect(await run(["faro"], { env: {} })).toBe(0);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect([await audioPoints(), await charges()]).toEqual(before);
+  });
+
+  it("generates only the point whose file is missing", async () => {
+    await run();
+    synthesize.mockClear();
+    await rm(at(`public/${(await audioPoints())["02-muelle"].file}`));
+    expect(await run()).toBe(0);
+    expect(synthesize).toHaveBeenCalledTimes(1);
+    expect(await charges()).toHaveLength(3);
+    expect(await validationIssues()).toEqual([]);
+  });
+
+  it("does not pay again for a file that was left without its entry", async () => {
+    const before = await audioPoints();
+    await run();
+    const generated = await audioPoints();
+    synthesize.mockClear();
+    await writeJson("content/tours/faro/audio.json", { points: before });
+    expect(await run()).toBe(0);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect(await audioPoints()).toEqual(generated);
+  });
+
+  it("stops at a file that was replaced, without paying or overwriting it", async () => {
+    await run();
+    synthesize.mockClear();
+    const { file } = (await audioPoints())["01-faro"];
+    await writeFile(at(`public/${file}`), "otro");
+    expect(await run()).toBe(1);
+    expect(shown()).toContain(file);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect(await readFile(at(`public/${file}`), "utf8")).toBe("otro");
+  });
+
+  it("keeps the files of the previous voice", async () => {
+    const old = Object.values(await audioPoints()).map(({ file }) => path.basename(file));
+    await run();
+    expect(await readdir(at("public/audio/faro"))).toEqual(expect.arrayContaining(old));
+  });
+
+  it("writes the entry after its file, and the charge before asking for it", async () => {
+    const seen: unknown[] = [];
+    synthesize.mockImplementation(async (text, voice) => {
+      seen.push([(await charges()).map(({ outcome }) => outcome), (await validationIssues()).length]);
+      return createFakeProvider().synthesize(text, voice);
+    });
+    await run();
+    expect(seen).toEqual([
+      [["unknown"], 0],
+      [["generated", "unknown"], 0],
+    ]);
+  });
+});
+
+describe("refusing", () => {
+  const expectRefusal = async (message: string | RegExp, args?: string[], env?: Record<string, string>) => {
+    const before = await audioPoints();
+    expect(await run(args, env && { env })).toBe(1);
+    expect(shown()).toMatch(message);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect(await audioPoints()).toEqual(before);
+    expect(await charges()).toEqual([]);
+  };
+
+  it.each([[["faro"]], [["faro", "--dry-run"]], [["faro", "--fake"]]])(
+    "refuses a script without approval, with %j",
+    async (args) => {
+      await writeJson("content/tours/faro/approvals.json", {});
+      await expectRefusal(/01-faro: is not approved/, args);
+    },
+  );
+
+  it("refuses a script that changed after its approval, even if it was verified again", async () => {
+    await editPoint("01-faro", "en 1920", "en 1921");
+    const { tour } = await loadTour("faro", at("content/tours"));
+    const claims = await readJson("content/tours/faro/claims.json");
+    claims.reviews["01-faro"].hash = reviewHash(tour!, "01-faro");
+    await writeJson("content/tours/faro/claims.json", claims);
+    await expectRefusal(/01-faro: the approval expired/);
+  });
+
+  it("refuses an approved script whose verification expired", async () => {
+    await editPoint("01-faro", "en 1920", "en 1921");
+    const { tour } = await loadTour("faro", at("content/tours"));
+    const approvals = await readJson("content/tours/faro/approvals.json");
+    approvals.points["01-faro"].hash = approvalHash(tour!.points[0], tour!.claims);
+    await writeJson("content/tours/faro/approvals.json", approvals);
+    await expectRefusal(/01-faro: changed after it was verified/);
+  });
+
+  it("refuses invalid content", async () => {
+    await writeFile(at("content/tours/faro/claims.json"), "{ roto");
+    await expectRefusal(/claims\.json: invalid JSON/);
+  });
+
+  it.each([[[]], [["no-existe"]], [["../faro"]], [["faro", "--dryrun"]], [["faro", "faro"]]])(
+    "shows how to use it with %j",
+    (args) => expectRefusal(/Uso: pnpm content:audio/, args),
+  );
+
+  it.each(["true", "1"])("refuses the real provider with CI=%s", (CI) =>
+    expectRefusal(/CI/, ["faro"], { CI, ELEVENLABS_API_KEY: KEY }));
+
+  it("names the missing key and nothing else", async () => {
+    await expectRefusal(/^Falta la variable de entorno ELEVENLABS_API_KEY\.$/m, ["faro"], {});
+    expect(output.at(-1)).toBe("Falta la variable de entorno ELEVENLABS_API_KEY.");
+  });
+
+  it.each([
+    ["without a voice", { voice: null }, /voice/],
+    ["without a model", { model: null }, /model/],
+    ["without what the subscription cost", { subscriptionPaidUsd: null }, /subscriptionPaidUsd/],
+    ["without a price for the model", { model: "otro" }, /precio.*otro/],
+    ["with the voice of the fake provider", { voice: "fake" }, /voice/],
+    ["with a misspelled setting", { settings: { stabilty: 1 } }, /stabilty/],
+  ])("refuses a configuration %s", async (_name, changes, message) => {
+    await setConfig(changes);
+    await expectRefusal(message);
+  });
+
+  it("refuses when the spending record is missing, instead of starting from zero", async () => {
+    await rm(at("content/voice-spend.json"));
+    expect(await run()).toBe(1);
+    expect(shown()).toContain("voice-spend.json");
+    expect(synthesize).not.toHaveBeenCalled();
+  });
+});
+
+describe("--dry-run", () => {
+  it("shows characters, cost and what was spent, and calls nobody", async () => {
+    await spend(1);
+    const before = [await audioPoints(), await charges(), await readdir(at("public/audio/faro"))];
+    const { tour } = await loadTour("faro", at("content/tours"));
+    const characters = tour!.points.reduce((total, { script }) => total + script.length, 0);
+
+    expect(await run(["faro", "--dry-run"], { env: {} })).toBe(0);
+    expect(shown()).toContain(`Caracteres: ${characters}`);
+    expect(shown()).toContain(`Costo estimado: US$${(characters / 10_000).toFixed(4)}`);
+    expect(shown()).toContain("https://example.com/precios, 2026-12-26");
+    expect(shown()).toContain("Gastado hasta ahora: US$7.0000");
+    expect(synthesize).not.toHaveBeenCalled();
+    expect([await audioPoints(), await charges(), await readdir(at("public/audio/faro"))]).toEqual(before);
+  });
+
+  it("says when the budget would be exceeded", async () => {
+    await spend(9);
+    expect(await run(["faro", "--dry-run"])).toBe(0);
+    expect(shown()).toMatch(/supera el tope/i);
+  });
+});
+
+describe("budget", () => {
+  it("refuses to exceed it without a terminal", async () => {
+    await spend(8.95);
+    expect(await run()).toBe(1);
+    expect(shown()).toContain("terminal interactiva");
+    expect(synthesize).not.toHaveBeenCalled();
+  });
+
+  it.each(["no", "", "s", null])("does not spend when the answer is %j", async (answer) => {
+    await spend(8.95);
+    expect(await run(["faro"], { ask: async () => answer })).toBe(1);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect(await charges()).toHaveLength(1);
+  });
+
+  it("goes on when a person confirms", async () => {
+    await spend(8.95);
+    expect(await run(["faro"], { ask: async () => "si" })).toBe(0);
+    expect(synthesize).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not ask when the total is exactly the budget", async () => {
+    const { tour } = await loadTour("faro", at("content/tours"));
+    const characters = tour!.points.reduce((total, { script }) => total + script.length, 0);
+    const exact = Number((9 - characters / 10_000).toFixed(6));
+    const ask = vi.fn(async () => "no");
+    await spend(exact);
+    expect(await run(["faro"], { ask })).toBe(0);
+    expect(ask).not.toHaveBeenCalled();
+  });
+
+  it("counts the subscription", async () => {
+    await setConfig({ subscriptionPaidUsd: 15 });
+    expect(await run()).toBe(1);
+    expect(synthesize).not.toHaveBeenCalled();
+  });
+});
+
+describe("failures", () => {
+  const failSecond = (error: Error) =>
+    synthesize.mockImplementation(async (text, voice) => {
+      if (synthesize.mock.calls.length === 2) throw error;
+      return createFakeProvider().synthesize(text, voice);
+    });
+
+  it("keeps what was paid and counts the attempt that may have been charged", async () => {
+    const old = await audioPoints();
+    failSecond(new ProviderError("ElevenLabs respondió 500", true));
+    expect(await run()).toBe(1);
+    expect(synthesize).toHaveBeenCalledTimes(2);
+    expect(shown()).toContain("ElevenLabs respondió 500");
+    expect((await charges()).map(({ point, outcome }) => [point, outcome])).toEqual([
+      ["01-faro", "generated"],
+      ["02-muelle", "unknown"],
+    ]);
+    const points = await audioPoints();
+    expect(points["01-faro"].voice).toBe("voz-nueva");
+    expect(points["02-muelle"]).toEqual(old["02-muelle"]);
+    expect(await validationIssues()).toEqual([]);
+
+    synthesize.mockClear();
+    synthesize.mockImplementation(createFakeProvider().synthesize);
+    expect(await run()).toBe(0);
+    expect(synthesize).toHaveBeenCalledTimes(1);
+    expect(await charges()).toHaveLength(3);
+  });
+
+  it("does not count a rejected attempt", async () => {
+    failSecond(new ProviderError("ElevenLabs respondió 401", false));
+    expect(await run()).toBe(1);
+    expect((await charges()).map(({ point }) => point)).toEqual(["01-faro"]);
+  });
+
+  it("counts a paid answer that is not audio, and does not save it", async () => {
+    const before = [await audioPoints(), await readdir(at("public/audio/faro"))];
+    synthesize.mockResolvedValue(new Uint8Array(Buffer.from('{"ok":true}')));
+    expect(await run()).toBe(1);
+    expect(synthesize).toHaveBeenCalledTimes(1);
+    expect((await charges()).map(({ outcome }) => outcome)).toEqual(["unknown"]);
+    expect([await audioPoints(), await readdir(at("public/audio/faro"))]).toEqual(before);
+  });
+});
+
+describe("--fake", () => {
+  it("needs no key, configuration or spending record, also in CI", async () => {
+    await rm(at("content/tours/faro/audio.json"));
+    await rm(at("content/voice.json"));
+    await rm(at("content/voice-spend.json"));
+    expect(await run(["faro", "--fake"], { env: { CI: "true" } })).toBe(0);
+    expect(Object.values(await audioPoints()).map(({ voice }) => voice)).toEqual(["fake", "fake"]);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect((await validationIssues()).map(({ message }) => message)).toEqual([
+      "01-faro: was made by the fake provider, not a voice",
+      "02-muelle: was made by the fake provider, not a voice",
+    ]);
+  });
+
+  it("does not replace audio with a real voice", async () => {
+    const before = await audioPoints();
+    expect(await run(["faro", "--fake"])).toBe(1);
+    expect(shown()).toContain("voz real");
+    expect(await audioPoints()).toEqual(before);
+  });
+});
