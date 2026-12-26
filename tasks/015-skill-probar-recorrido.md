@@ -1,7 +1,7 @@
 ---
 id: "015"
 title: Skill /probar-recorrido
-status: doing
+status: review
 depends_on: ["013", "014"]
 ---
 
@@ -68,4 +68,8 @@ Running 36 tests using 3 workers
 - El play bloqueado es simulado: la prueba rechaza `play()` fuera de un toque.
 - Dos puntos del mismo recorrido con el mismo título cortan 2-gps-negado, que busca el botón `Escuchar` por título.
 
-**Falta:** una corrida y la CI con las correcciones de la revisión. Las corridas de arriba son anteriores.
+**Segunda corrida**, 52017736540, sobre `dev-test` sin defectos y con las correcciones (commit `8682ca1`): 36 de 36 en 3,5 minutos, 260 capturas, ningún `NO PASÓ`. `se detiene` y `vuelve a sonar` dan PASÓ en las cuatro vueltas de 5-pausa. La persona se ve separada de los marcadores en `entre-puntos` y `cerca-en-el-mapa`, en los dos navegadores. La CI de ese commit, 52017735770, verde.
+
+**Segunda revisión:** en un recorrido de más de 1,5 km, dos `Acercar` no alcanzaban. El mapa abriría en zoom 13 y quedaría en 15, a 2,75 m por píxel: con los dos primeros puntos a 100 m, la persona quedaría a 18 px de cada marcador, tapada en parte, y daría un FAIL falso. Ahora son tres, hasta 16. El mapa nunca abre a más de 16, tampoco con un solo punto, y su máximo es 19: los tres toques encuentran el botón habilitado. Desde unos 3 km abre más lejos, y podría volver a pasar.
+
+**Sin verificar:** el tercer `Acercar` no corrió todavía en un navegador. Tampoco un recorrido con audios reales, ni `gh workflow run`, que necesita el workflow en `main`.
