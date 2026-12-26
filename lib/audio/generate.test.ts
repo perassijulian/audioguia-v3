@@ -1,4 +1,4 @@
-import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -159,7 +159,15 @@ describe("generating", () => {
     await run();
     synthesize.mockClear();
     await rm(at(`public/${(await audioPoints())["02-muelle"].file}`));
-    expect(await run()).toBe(0);
+
+    expect(await run(["faro", "--dry-run"])).toBe(0);
+    expect(shown()).toMatch(/02-muelle: .*ya hay 1 cargo por este mismo audio/);
+    expect(await run()).toBe(1);
+    expect(shown()).toContain("terminal interactiva");
+    expect(await run(["faro"], { ask: async () => "no" })).toBe(1);
+    expect(synthesize).not.toHaveBeenCalled();
+
+    expect(await run(["faro"], { ask: async () => "si" })).toBe(0);
     expect(synthesize).toHaveBeenCalledTimes(1);
     expect(await charges()).toHaveLength(3);
     expect(await validationIssues()).toEqual([]);
@@ -366,7 +374,9 @@ describe("failures", () => {
 
     synthesize.mockClear();
     synthesize.mockImplementation(createFakeProvider().synthesize);
-    expect(await run()).toBe(0);
+    expect(await run()).toBe(1);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect(await run(["faro"], { ask: async () => "si" })).toBe(0);
     expect(synthesize).toHaveBeenCalledTimes(1);
     expect(await charges()).toHaveLength(3);
   });
@@ -377,13 +387,129 @@ describe("failures", () => {
     expect((await charges()).map(({ point }) => point)).toEqual(["01-faro"]);
   });
 
-  it("counts a paid answer that is not audio, and does not save it", async () => {
+  it.each<[string, VoiceProvider["synthesize"]]>([
+    ["is not audio", async () => new Uint8Array(Buffer.from('{"ok":true}'))],
+    [
+      "is cut",
+      async (text, voice) =>
+        (await createFakeProvider().synthesize(text, voice)).slice(0, 417 * 1000),
+    ],
+  ])("counts a paid answer that %s, and keeps it apart", async (_name, answer) => {
     const before = [await audioPoints(), await readdir(at("public/audio/faro"))];
-    synthesize.mockResolvedValue(new Uint8Array(Buffer.from('{"ok":true}')));
+    synthesize.mockImplementation(answer);
     expect(await run()).toBe(1);
+    expect(shown()).toContain("Pudo cobrarse");
     expect(synthesize).toHaveBeenCalledTimes(1);
     expect((await charges()).map(({ outcome }) => outcome)).toEqual(["unknown"]);
     expect([await audioPoints(), await readdir(at("public/audio/faro"))]).toEqual(before);
+
+    const [kept, ...others] = await readdir(at(".voice-recovery"));
+    expect(others).toEqual([]);
+    expect(shown()).toContain(`.voice-recovery/${kept}`);
+    const [{ script }] = (await loadTour("faro", at("content/tours"))).tour!.points;
+    const { voice, model, settings } = CONFIG;
+    expect(new Uint8Array(await readFile(at(`.voice-recovery/${kept}`)))).toEqual(
+      await answer(script, { voice, model, settings }),
+    );
+
+    // No se recupera como si sirviera: volver a pedirlo es volver a pagarlo.
+    expect(await run()).toBe(1);
+    expect(synthesize).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(["public/audio/faro", "content/tours/faro/audio.json", "content/voice-spend.json"])(
+    "recovers a paid audio without paying again when %s could not be written",
+    async (blocked) => {
+      const backup = at("backup");
+      synthesize.mockImplementationOnce(async (text, voice) => {
+        await cp(at(blocked), backup, { recursive: true });
+        await rm(at(blocked), { recursive: true });
+        // Un archivo donde va la carpeta, o al revés: falla también para root.
+        await (path.extname(blocked) === "" ? writeFile(at(blocked), "") : mkdir(at(blocked)));
+        return createFakeProvider().synthesize(text, voice);
+      });
+      expect(await run()).toBe(1);
+      expect(shown()).toContain("Pudo cobrarse");
+      expect(shown()).toContain("sin pagar de nuevo");
+      expect(shown()).not.toContain(root);
+      expect(synthesize).toHaveBeenCalledTimes(1);
+
+      await rm(at(blocked), { recursive: true });
+      await cp(backup, at(blocked), { recursive: true });
+      output = [];
+      expect(await run(["faro", "--dry-run"])).toBe(0);
+      expect(shown()).toMatch(/01-faro: ya está pago/);
+      expect(await run()).toBe(0);
+      expect(synthesize).toHaveBeenCalledTimes(2);
+      expect((await charges()).map(({ point, outcome }) => [point, outcome])).toEqual([
+        ["01-faro", "generated"],
+        ["02-muelle", "generated"],
+      ]);
+      expect(await validationIssues()).toEqual([]);
+      expect(await readdir(at(".voice-recovery"))).toEqual([]);
+    },
+  );
+
+  it("does not ask for audio that it could not keep", async () => {
+    await writeFile(at(".voice-recovery"), "");
+    expect(await run()).toBe(1);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect(await charges()).toEqual([]);
+    expect(shown()).not.toContain(root);
+  });
+});
+
+describe("simultaneous runs", () => {
+  const LOCK = "content/.voice-spend.lock";
+
+  it.each([0, 30, 130])("pays once when another run starts %i ms later", async (delay) => {
+    synthesize.mockImplementation(async (text, voice) => {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      return createFakeProvider().synthesize(text, voice);
+    });
+    const second = new Promise((resolve) => setTimeout(resolve, delay)).then(() => run());
+    expect((await Promise.all([run(), second])).sort()).toEqual([0, 1]);
+    expect(synthesize).toHaveBeenCalledTimes(2);
+    expect(await charges()).toHaveLength(2);
+    expect(shown()).toContain(LOCK);
+    expect(await validationIssues()).toEqual([]);
+  });
+
+  it("explains a lock left behind, and does not remove it", async () => {
+    await writeFile(at(LOCK), "proceso 123");
+    expect(await run()).toBe(1);
+    expect(shown()).toMatch(/proceso 123[^]*voice-spend\.json[^]*borr/);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect(await readFile(at(LOCK), "utf8")).toBe("proceso 123");
+    expect(await run(["faro", "--dry-run"])).toBe(0);
+  });
+
+  it.each([
+    ["finishing", async () => run()],
+    ["refusing", async () => run(["faro"], { env: {} })],
+    [
+      "failing",
+      async () => {
+        synthesize.mockRejectedValue(new ProviderError("ElevenLabs respondió 500", true));
+        return run();
+      },
+    ],
+  ])("releases the lock after %s", async (_name, act) => {
+    await act();
+    await expect(readFile(at(LOCK))).rejects.toThrow("ENOENT");
+  });
+
+  it.each([
+    ["the budget", () => setConfig({ budgetUsd: 6.12 })],
+    ["the subscription", () => setConfig({ subscriptionPaidUsd: 14.9 })],
+  ])("checks %s again before each point", async (_name, change) => {
+    synthesize.mockImplementation(async (text, voice) => {
+      await change();
+      return createFakeProvider().synthesize(text, voice);
+    });
+    expect(await run()).toBe(1);
+    expect(synthesize).toHaveBeenCalledTimes(1);
+    expect(shown()).toContain("tope");
   });
 });
 

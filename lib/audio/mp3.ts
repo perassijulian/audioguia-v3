@@ -55,6 +55,18 @@ function isConfirmed(data: Uint8Array, at: number, { bytes }: Frame): boolean {
   return next === data.length || frameAt(data, next) !== null;
 }
 
+/** Ni la lectura más rápida pasa de 25 caracteres por segundo: con menos, el audio está cortado. */
+const MIN_S_PER_CHARACTER = 1 / 25;
+
+/** La duración de un MP3 que lee `text` entero. */
+export function spokenDurationS(data: Uint8Array, text: string): number {
+  const seconds = mp3DurationS(data);
+  if (seconds < text.length * MIN_S_PER_CHARACTER) {
+    throw new Error(`El audio está cortado: dura ${seconds.toFixed(2)} s`);
+  }
+  return seconds;
+}
+
 /** Suma lo que dura cada cuadro del archivo. No usa lo que el archivo dice de sí mismo. */
 export function mp3DurationS(data: Uint8Array): number {
   let seconds = 0;
