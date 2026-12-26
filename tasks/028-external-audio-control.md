@@ -21,6 +21,7 @@ Retomar con los auriculares o la pantalla de bloqueo cuenta como "retomar" y vue
 ## Criterios de aceptación
 
 - Si se aprueba: un `audio-playing` posterior al `audio-paused` que confirmó la pausa manual pone `userPaused` en `false`.
+- Si el audio ya estaba pausado por el sistema cuando la persona pausó, no llega otro `audio-paused`: el `audio-playing` siguiente también levanta la pausa. Se distingue de `user-resume` seguido de `user-pause`, donde puede haber un `audio-playing` en camino.
 - Un `audio-playing` que ya venía en camino cuando la persona pausó no levanta la pausa.
 - `user-resume` con el audio en `requested` emite `resume`.
 - Siguen pasando los casos 26 y 27 del plan.
@@ -28,6 +29,6 @@ Retomar con los auriculares o la pantalla de bloqueo cuenta como "retomar" y vue
 
 ## Cómo verificar
 
-- `pnpm exec vitest run lib/tour-engine/engine.test.ts`: un test por cada secuencia de arriba y uno por el `audio-playing` en camino.
+- `pnpm exec vitest run lib/tour-engine/engine.test.ts`: un test por cada secuencia de arriba, uno por el `audio-playing` en camino y uno por la pausa manual sobre un audio ya pausado.
 
 ## Evidencia
