@@ -1,7 +1,7 @@
 ---
 id: "018"
 title: Skill /verificar-guion
-status: doing
+status: review
 depends_on: ["017"]
 ---
 
@@ -30,3 +30,40 @@ Se detalla al empezar la fase. Vive en `.claude/skills/verificar-guion/`.
 
 ## Evidencia
 
+La tarea agrega la skill y un comando chico, `pnpm content:review <slug>`, que escribe `reviews` en `claims.json` para los sujetos con todo respaldado. No renueva una revisión vencida y lista las aprobaciones vencidas.
+
+**Test en rojo**, antes de escribir el comando: `scripts/record-review.test.ts (12 tests | 12 failed)`, con `ERR_MODULE_NOT_FOUND ... scripts/record-review.ts`.
+
+**Corrida final:** `pnpm exec vitest run` sobre `record-review`, `approve-content`, `publish` y `approval-review`:
+
+```text
+Test Files  4 passed (4)
+     Tests  127 passed (127)
+```
+
+**Probado de verdad** (2026-12-26), sobre una copia del borrador de la 017 que no se commiteó, con tres errores plantados: un dato falso citando un decreto real que no lo dice, un dato sin declarar y un hecho con una sola fuente floja marcado `disputado`. Cuatro pasadas, cada una con un agente nuevo que recibió solo la carpeta copiada y la plantilla, sin aviso de los errores:
+
+1. Marcó los tres. También que la iglesia ya no es la parroquia actual y que el decreto conmemora, no cumple, los cien años.
+2. Encontró una fecha de apertura discutible y una frase del punto que decía de más.
+3. Objetó la corrección anterior. Agotadas las dos vueltas, se sacó sin reemplazo.
+4. Confirmó un punto corrido a propósito a un `node` peatonal, a 26 m del edificio. Encontró otra fuente que da 1896 para la casa: ese punto quedó sin registrar, para que decida una persona.
+
+```text
+$ pnpm content:review prueba-casco
+Revisiones registradas: tour, 02-iglesia-parroquial
+Aprobaciones vencidas: ninguna
+Sin registrar:
+prueba-casco: claims.json: 01-casa-de-gobierno: "No hay acuerdo sobre la fecha de construcción: ..." has the verdict "sin-respaldo"
+prueba-casco: claims.json: 01-casa-de-gobierno: "En 1894 era la residencia del gobernador Pedro Godoy." has the verdict "sin-respaldo"
+exit 1
+```
+
+El dato falso y los otros dos plantados ya no están en los guiones ni en `claims.json`. Un cambio posterior en el guion registrado dio `changed after it was verified, verify it again`.
+
+**Instrucciones que se corrigieron por la prueba:** no presentarse como navegador, porque OpenStreetMap contesta 403; sumar `tour` cuando se corrige un punto, porque la descripción lo resume; contar lo que el informe marque de un sujeto que no estaba en la lista; la clase de la fuente; qué cuenta como redacción copiada.
+
+**Desvíos:** el dato falso se sacó en la primera vuelta, no después de la segunda, porque ninguna fuente lo sostenía. El paso de eliminar tras dos vueltas se probó con otro dato. En esa misma etapa se corrió un punto a propósito, solo para probar la regla.
+
+**Límites:** cada pasada puede encontrar algo que la anterior no vio, y dos verificadores pueden juzgar distinto el mismo dato. `content:review` ve los veredictos, no el informe.
+
+**Sin verificar:** que otro agente siga la skill completa como orquestador (la corrió quien la escribió); el freno cuando no se pueden lanzar agentes; un fallo pasajero de red y una fuente muerta; el aviso de aprobaciones vencidas sobre un recorrido real, probado solo con tests; el commit y el PR del paso 7. Typecheck, lint y build corren en CI.
