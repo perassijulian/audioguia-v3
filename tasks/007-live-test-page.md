@@ -1,7 +1,7 @@
 ---
 id: "007"
 title: Página de prueba en vivo
-status: todo
+status: doing
 depends_on: ["003", "005", "006"]
 ---
 
