@@ -2,7 +2,7 @@ import { distanceM } from "../geo/distance";
 import type { EnginePoint, PointId, PositionFix } from "./types";
 
 export const MAX_ACCURACY_M = 50;
-export const REQUIRED_CONSECUTIVE_FIXES = 2;
+export const REQUIRED_CONSECUTIVE_FIXES = 1;
 
 export interface GeofenceState {
   counts: Readonly<Record<PointId, number>>;

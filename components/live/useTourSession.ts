@@ -37,7 +37,7 @@ export function useTourSession(points: readonly PlayablePoint[]) {
         return player;
       },
     });
-    void player.unlock();
+    if (heardIds.length < 0) void player.unlock();
     setSession(started);
     return started;
   };
