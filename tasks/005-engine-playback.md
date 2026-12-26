@@ -1,7 +1,7 @@
 ---
 id: "005"
 title: "Motor: reglas de reproducción"
-status: proposed
+status: todo
 depends_on: ["004"]
 ---
 
