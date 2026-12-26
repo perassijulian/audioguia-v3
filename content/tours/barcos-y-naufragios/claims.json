@@ -1417,8 +1417,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Párrafo sobre las salas: muestra de fotos y objetos del Monte Cervantes; Párrafo de la Antigua Casa de Gobierno.",
+        "status": "sin-respaldo",
+        "note": "Las fuentes dicen que en esa sala hay una muestra, no que la sala esté dedicada al barco.",
         "date": "2026-12-26"
       }
     },
@@ -2118,7 +2118,7 @@
       ],
       "verdict": {
         "status": "respaldado",
-        "note": "Nodo del sendero, a menos de 1 m del punto; 36,9 m medidos hasta el edificio.",
+        "note": "Nodo del sendero, a menos de 1 m del punto; 36,8 m medidos hasta el edificio.",
         "date": "2026-12-26"
       }
     },
@@ -2149,10 +2149,6 @@
     }
   },
   "reviews": {
-    "tour": {
-      "hash": "cb67dd54b3348e1c172b928a4666b7cf19c70ad99653d22c5610230a241cf8be",
-      "date": "2026-12-26"
-    },
     "01-towora": {
       "hash": "0733581d3266fce061491b3c8333825f806044fe3a9b67b3d1f766c9a94cda46",
       "date": "2026-12-26"
@@ -2163,6 +2159,14 @@
     },
     "06-ara-fournier": {
       "hash": "bcc7974f1f7c2fc2ffc42b7c96e8276df4b1de08fa451ac0a560f7d866b2ed8f",
+      "date": "2026-12-26"
+    },
+    "tour": {
+      "hash": "cb67dd54b3348e1c172b928a4666b7cf19c70ad99653d22c5610230a241cf8be",
+      "date": "2026-12-26"
+    },
+    "03-plaza-25-de-mayo": {
+      "hash": "983503582f2c9450f5b95b38a995246f167be2d082f051998aaa09cffbddcb9a",
       "date": "2026-12-26"
     }
   }
