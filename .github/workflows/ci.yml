@@ -35,6 +35,19 @@ jobs:
         run: grep -q '"/recorridos/dev-test/en-vivo"' .next/prerender-manifest.json
       - name: Offline file lists match the build
         run: pnpm exec tsx scripts/check-offline-build.ts
+      # Con el build de preview, que incluye dev-test: el de producción lo pisa más abajo.
+      - run: pnpm exec playwright install --with-deps --only-shell --no-progress chromium webkit
+      - name: Simulated walk
+        run: pnpm exec playwright test
+      - uses: actions/upload-artifact@v7
+        if: ${{ failure() }}
+        with:
+          name: playwright
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
       - run: VERCEL_ENV=production pnpm build
       - name: Production build leaves the draft tour out
         run: |

@@ -1,7 +1,7 @@
 ---
 id: "019"
 title: Generación de audio
-status: review
+status: done
 depends_on: ["016"]
 ---
 

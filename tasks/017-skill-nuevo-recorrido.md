@@ -1,7 +1,7 @@
 ---
 id: "017"
 title: Skill /nuevo-recorrido
-status: review
+status: done
 depends_on: ["016"]
 ---
 
