@@ -1,7 +1,7 @@
 ---
 id: "016"
 title: Fuentes, aprobaciones y reglas de publicación
-status: review
+status: done
 depends_on: ["003", "009"]
 ---
 
@@ -65,7 +65,7 @@ Hashes, datos, revisión y comando fallaron antes porque sus módulos no existí
 
 **Sin verificar**
 
-- Que la regla de permisos bloquee desde Claude Code: lo comprueba quien orquesta.
+- Regla de permisos: quien orquesta intentó crear `content/tours/dev-test/approvals.json` con la herramienta de escritura de Claude Code y la regla lo bloqueó; no se creó nada. No se probó escribirlo desde la terminal.
 - Typecheck, lint y build: corren en CI.
 
 **Revisión: hallazgos y arreglos.** Los tests se escribieron antes del arreglo, uno por variante: `106 failed | 182 passed (288)`. Muchas de las de `publish.test.ts` son tests anteriores, cuya preparación ahora también calcula la verificación.

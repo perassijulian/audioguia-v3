@@ -1,7 +1,7 @@
 ---
 id: "011"
 title: Progreso guardado y continuar
-status: review
+status: done
 depends_on: ["010"]
 ---
 
