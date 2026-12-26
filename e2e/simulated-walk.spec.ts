@@ -5,6 +5,7 @@ import {
   AUDIO_DURATION_S,
   button,
   download,
+  expectFromWorker,
   FAR_AWAY,
   followWalk,
   goOffline,
@@ -103,15 +104,20 @@ test("walks the three points, with a reload without connection in the middle", a
     );
   });
 
-  await test.step("without connection, the page reloads and offers to continue", async () => {
-    await goOffline(page);
+  const files = await test.step("without connection, the page reloads and continues", async () => {
+    const answers = await goOffline(page);
     await reloadFromSavedCopy(page);
     await expect(page.getByText("Escuchaste 2 de 3 puntos.")).toBeVisible();
     await button(page, "Continuar").click();
+    return answers;
   });
 
   await test.step("a point already heard does not start again", async () => {
     await walk.waitForFix(northOf(TWO, 10));
+    expect
+      .soft(walk.plays(), "Continuar unlocks the audio inside the tap")
+      .toMatchObject([{ file: "silence", isInsideClick: true }]);
+    await expect(pointItem(page, ONE)).toContainText("Ya sonó");
     await walk.move(northOf(TWO, 14));
     expect(walk.asked()).toStrictEqual([]);
   });
@@ -122,6 +128,8 @@ test("walks the three points, with a reload without connection in the middle", a
     await walk.expectSounding(THREE);
     expect(walk.asked()).toStrictEqual([THREE.id]);
     await expect(pointItem(page, THREE)).toContainText("Sonando");
+    expectFromWorker(files, "/_next/static/");
+    expectFromWorker(files, `/audio/dev-test/${THREE.id}.`);
   });
 
   // If the map stopped asking for tiles, that no other site answers would prove nothing.
@@ -188,6 +196,10 @@ test("Empezar de nuevo forgets the points already heard", async ({ page, walk })
   await button(page, "Empezar de nuevo").click();
   await walk.waitForFix(FAR_AWAY);
   expect(walk.asked()).toStrictEqual([]);
+  await expect(pointItem(page, ONE)).toBeVisible();
+  await expect(pointItem(page, ONE), "the walk starts with nothing heard").not.toContainText(
+    "Ya sonó",
+  );
 
   await page.reload();
   await expect(button(page, "Empezar")).toBeEnabled();
@@ -247,8 +259,9 @@ test("a saved copy of another version is replaced by the new one", async ({ page
   await expect(readyNotice(page)).toBeVisible({ timeout: 30_000 });
   expect(await readSaved()).toStrictEqual(current);
 
-  await goOffline(page);
+  const files = await goOffline(page);
   await reloadFromSavedCopy(page);
   await expect(readyNotice(page)).toBeVisible();
+  expectFromWorker(files, "/_next/static/");
   await expect(page.locator("audio")).toHaveAttribute("data-tour-version", version!);
 });

@@ -95,3 +95,11 @@ Después de esa corrida solo se sacó una línea de log y se agregó un comentar
 - Las teselas nunca cargan en estas pruebas: el mapa se prueba sin fondo.
 - Entre lecturas, el Chromium de Playwright informa un error de posición (código 2). Es del simulador, y la app sigue con la lectura siguiente.
 - La copia de otra versión se arma cambiando la guardada, no publicando dos builds.
+
+**Revisión adversarial:** sin bloqueantes. Tres huecos por los que un defecto habría quedado en verde, cerrados en `e2e/` sin tocar la app:
+
+1. `Continuar` sin desbloqueo. Ahora, después de tocarlo, lo primero y único que se reproduce es el silencio, dentro del toque.
+2. `Empezar de nuevo` que borra lo guardado pero arranca con los puntos escuchados. Ahora el punto uno no puede decir "Ya sonó". Que ese texto aparece cuando corresponde se comprueba en la caminata.
+3. Sin conexión solo se miraba quién respondía la página. Ahora también los archivos de `/_next/static/` y el audio del punto tres tienen que venir del worker, no de la caché del navegador. En WebKit cada audio trae antes una respuesta vacía con estado 0, que se descarta.
+
+**Sin verificar:** estos tres arreglos no corrieron todavía en CI, ni en verde ni con la app rota.

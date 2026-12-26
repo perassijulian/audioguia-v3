@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test";
 import type { BrowserContext, Page } from "@playwright/test";
+import { isFilePath } from "../lib/offline/files";
 
 export interface Fix {
   lat: number;
@@ -200,6 +201,43 @@ export async function download(page: Page) {
 
 const SERVER_HEADER = "x-powered-by";
 
+interface FileAnswer {
+  path: string;
+  from: "worker" | "somewhere else" | "nobody";
+}
+
+// The code, styles, fonts and audios that the page asks for from now on, and who answers them. The
+// cache of the browser could also answer, and that one does not last.
+function followFiles(page: Page): FileAnswer[] {
+  const answers: FileAnswer[] = [];
+  const add = (url: string, from: FileAnswer["from"]) => {
+    const { pathname: path } = new URL(url);
+    if (isFilePath(path)) answers.push({ path, from });
+  };
+  page.on("response", (response) => {
+    // WebKit reports an empty answer with status 0 before the real one of an audio.
+    if (response.status() === 0) return;
+    add(response.url(), response.fromServiceWorker() ? "worker" : "somewhere else");
+  });
+  page.on("requestfailed", (request) => {
+    // Browsers cancel and repeat the requests of an audio, and its sound is checked apart.
+    if (!request.url().endsWith(".wav")) add(request.url(), "nobody");
+  });
+  return answers;
+}
+
+// Soft, so that it does not hide what comes next.
+export function expectFromWorker(answers: readonly FileAnswer[], pathStart: string) {
+  const asked = answers.filter(({ path }) => path.startsWith(pathStart));
+  expect.soft(asked.length, `the page asks for ${pathStart}`).toBeGreaterThan(0);
+  expect
+    .soft(
+      asked.filter(({ from }) => from !== "worker"),
+      `the worker answers ${pathStart}`,
+    )
+    .toStrictEqual([]);
+}
+
 export async function goOffline(page: Page) {
   // Without this, the missing header in the saved copy would prove nothing.
   const online = await page.request.get(page.url());
@@ -213,6 +251,7 @@ export async function goOffline(page: Page) {
     ),
   );
   expect(home, "without connection, what is not saved fails").toBe("failed");
+  return followFiles(page);
 }
 
 export async function reloadFromSavedCopy(page: Page) {
