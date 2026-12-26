@@ -72,6 +72,15 @@ describe("createTourSession", () => {
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
+  it("subscribers read the new state when notified", () => {
+    arrive(A);
+    const seenStatuses: string[] = [];
+    session.subscribe(() => seenStatuses.push(session.getState().audio.status));
+    emit({ type: "audio-playing", pointId: "a" });
+    emit({ type: "audio-ended", pointId: "a" });
+    expect(seenStatuses).toEqual(["playing", "idle"]);
+  });
+
   it("unsubscribe stops notifications", () => {
     const listener = vi.fn();
     const unsubscribe = session.subscribe(listener);
