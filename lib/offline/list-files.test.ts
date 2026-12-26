@@ -13,7 +13,15 @@ const write = (file: string, body: string) => {
   writeFileSync(path.join(dir, file), body);
 };
 
-const entry = (file: string) => ({ file, hash: "x", durationS: 1, voice: "v", model: "m" });
+const entry = (file: string) => ({
+  file,
+  hash: "x",
+  fileHash: "x",
+  durationS: 1,
+  voice: "v",
+  model: "m",
+  settings: {},
+});
 
 const tour = {
   points: [{ id: "01-uno" }, { id: "02-dos" }, { id: "03-tres" }],

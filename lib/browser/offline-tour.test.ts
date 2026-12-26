@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { FakeCaches } from "../offline/fake-caches";
+import { fakePage } from "../offline/fake-page";
 import { cacheNameFor } from "../offline/files";
 import { createOfflineTour } from "./offline-tour";
 import type { OfflineTour, OpenPage, SaveProgress } from "./offline-tour";
@@ -23,8 +24,11 @@ const USED_NEW: OpenPage = { version: V2, urls: [`${ORIGIN}${APP_NEW}`, UNO_NEW,
 const FILES = [APP, MAP, FONT, UNO, DOS];
 
 const html = (version: string, ...urls: string[]) =>
-  `<main data-version="${version}"></main>` +
-  urls.map((url) => `<script src="${url}"></script>`).join("");
+  fakePage({
+    version,
+    scripts: urls.filter((url) => url.startsWith("/_next/")),
+    data: JSON.stringify({ version, urls }),
+  });
 
 let site: Record<string, () => Response>;
 let caches: FakeCaches;
@@ -37,7 +41,7 @@ let tour: OfflineTour;
 function publish(version: string, page: string, files: string[]) {
   site = Object.fromEntries(files.map((url) => [url, () => new Response("file")]));
   site[PAGE] = () => new Response(page, { headers: { Vary: "rsc" } });
-  site[LIST] = () => 
+  site[LIST] = () =>
     Response.json({ version, files: files.map((url) => ({ url, bytes: 4 })) });
 }
 
@@ -99,6 +103,14 @@ describe("saving a tour", () => {
     await save();
     expect(cache().entries.get(ORIGIN + PAGE)?.headers.get("Vary")).toBeNull();
   });
+});
+
+it("saves a tour whose data takes several blocks, cut in the middle of a path", async () => {
+  const audios = Array.from({ length: 200 }, (_, i) => `/audio/centro/${i}-punto.aaaaaaaa.mp3`);
+  const page = html(V1, APP, ...audios);
+  expect(page.match(/__next_f/g)?.length).toBeGreaterThan(1);
+  publish(V1, page, [APP, ...audios]);
+  expect(await save({ version: V1, urls: [APP, ...audios] })).toBe("ready");
 });
 
 describe("incomplete downloads", () => {

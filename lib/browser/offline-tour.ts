@@ -1,9 +1,9 @@
 import {
   cacheNameFor,
-  filePathsIn,
   hasEveryFile,
   livePathFor,
   manifestPathFor,
+  pageProblem,
 } from "../offline/files";
 import type { OfflineFile, OfflineManifest } from "../offline/files";
 
@@ -61,10 +61,6 @@ async function forEachInParallel<T>(items: readonly T[], run: (item: T) => Promi
 const copyOf = (body: Blob | string, type: string) =>
   new Response(body, { headers: { "Content-Type": type } });
 
-// The version is written in the page: this ties its data to the list, and not only its files.
-const belongTogether = (page: string, manifest: OfflineManifest, origin: string) =>
-  page.includes(manifest.version) && hasEveryFile(manifest, filePathsIn(page), origin);
-
 const isRunning = (manifest: OfflineManifest, { version, urls }: OpenPage, origin: string) =>
   manifest.version === version && hasEveryFile(manifest, urls, origin);
 
@@ -93,7 +89,7 @@ export function createOfflineTour(
     const [page, list] = await Promise.all([cache.match(pageUrl), cache.match(manifestUrl)]);
     if (!page || !list) return null;
     const manifest = (await list.json()) as OfflineManifest;
-    if (!belongTogether(await page.text(), manifest, origin)) return null;
+    if (pageProblem(await page.text(), manifest, origin) !== null) return null;
     const saved = await savedUrls(cache);
     return manifest.files.every(({ url }) => saved.has(absolute(url))) ? manifest : null;
   };
@@ -121,9 +117,8 @@ export function createOfflineTour(
       download(manifestUrl, current).then((response) => response.text()),
     ]);
     const manifest = JSON.parse(list) as OfflineManifest;
-    if (!belongTogether(page, manifest, origin)) {
-      throw new Error("the page and its list are from different versions");
-    }
+    const problem = pageProblem(page, manifest, origin);
+    if (problem !== null) throw new Error(problem);
 
     const saved = await savedUrls(cache);
     const missing = manifest.files.filter(({ url }) => !saved.has(absolute(url)));

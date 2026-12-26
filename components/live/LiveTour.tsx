@@ -85,7 +85,8 @@ export function LiveTour({
   return (
     <>
       {/* Outside both screens: the element unlocked by the tap has to survive the change. */}
-      <audio ref={audioRef} preload="auto" playsInline />
+      {/* The offline download reads the version from the HTML, and only an attribute is whole there. */}
+      <audio ref={audioRef} data-tour-version={version} preload="auto" playsInline />
       {session !== null && state !== null ? (
         <LiveView
           title={title}

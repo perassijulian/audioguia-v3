@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { NO_APPROVALS } from "./approvals";
+import { EMPTY_CLAIMS } from "./claims";
 import { liveTourVersion, toLiveTourData } from "./live-tour";
 import type { Tour } from "./schema";
 
@@ -22,12 +24,16 @@ const tour: Tour = {
   audio: {
     "01-uno": {
       file: "audio/centro/01-uno.aaaaaaaa.mp3",
-      hash: "aaaaaaaa",
+      hash: "a".repeat(64),
+      fileHash: "b".repeat(64),
       durationS: 1,
       voice: "v",
       model: "m",
+      settings: {},
     },
   },
+  claims: EMPTY_CLAIMS,
+  approvals: NO_APPROVALS,
 };
 
 const versionOf = (changed: Partial<Tour>, debug = false) =>

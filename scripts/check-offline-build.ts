@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { liveTourVersion, toLiveTourData } from "../lib/content/live-tour";
 import { listVisibleTours, showDrafts } from "../lib/content/visibility";
-import { filePathsIn, hasEveryFile, livePathFor, manifestPathFor } from "../lib/offline/files";
+import { livePathFor, manifestPathFor, pageProblem } from "../lib/offline/files";
 import type { OfflineManifest } from "../lib/offline/files";
 import { listOfflineFiles } from "../lib/offline/list-files";
 
@@ -24,18 +24,13 @@ async function main(): Promise<number> {
     const list = await readBuilt(`${manifestPathFor(tour.slug)}.body`);
     const manifest = JSON.parse(list) as OfflineManifest;
     const files = await listOfflineFiles(tour, { staticDir, publicDir: path.join(root, "public") });
-
     const version = liveTourVersion(toLiveTourData(tour, showDrafts()));
 
     if (list !== JSON.stringify({ version, files })) {
       problems.push(`${tour.slug}: the list differs from the build`);
     }
-    if (!html.includes(version)) {
-      problems.push(`${tour.slug}: the page has other data than the list`);
-    }
-    if (!hasEveryFile(manifest, filePathsIn(html), ANY_ORIGIN)) {
-      problems.push(`${tour.slug}: the page uses files that are not in the list`);
-    }
+    const problem = pageProblem(html, manifest, ANY_ORIGIN);
+    if (problem !== null) problems.push(`${tour.slug}: ${problem}`);
   }
 
   for (const problem of problems) console.error(problem);
