@@ -26,6 +26,12 @@ describe("pointStatus", () => {
     expect(pointStatus(state, { a: "heard" }, "a")).toBe("En pausa");
   });
 
+  it("loading, also when it was heard before", () => {
+    const state = stateWith({ status: "requested", pointId: "a" });
+    expect(pointStatus(state, {}, "a")).toBe("Cargando...");
+    expect(pointStatus(state, { a: "heard" }, "a")).toBe("Cargando...");
+  });
+
   it("pending", () => {
     const state = stateWith({ status: "playing", pointId: "a" }, "b");
     expect(pointStatus(state, { a: "heard" }, "b")).toBe("Pendiente");
