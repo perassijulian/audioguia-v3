@@ -90,7 +90,8 @@ nombra, sus secciones del plan y del diseño.
 - Test primero: mirá cómo falla por el motivo esperado antes de escribir el código.
 - Corré solo archivos de test puntuales: pnpm exec vitest run <archivo>.
   Sin watchers, servidores, typecheck, lint ni build.
-- Solo lo que piden los criterios de aceptación. Lo demás, anotalo como propuesta.
+- Solo lo que piden los criterios de aceptación. Lo demás va como propuesta en
+  el informe: no crees archivos en tasks/.
 - Commits chicos en la rama. Sin push, PR ni merge. No toques el estado de la tarea.
 - Si la tarea o el plan no coinciden con la realidad, o falta una decisión de
   producto, frená e informá. No improvises.
@@ -131,6 +132,8 @@ Después, una ronda es:
 
 1. **Comprobá cada hallazgo** contra la línea citada y su escenario. Marcalo confirmado o descartado, con el motivo. Los ciertos que excedan la tarea van a "Fuera de alcance", no al implementador.
 2. **Mandá los confirmados al mismo implementador.** Usá uno nuevo, con la plantilla del paso 4 más los hallazgos, si entendió mal la tarea, si un hallazgo sobrevivió a una ronda, si su contexto ya está muy cargado o si ya no está disponible.
+
+   Si el hallazgo es un test que falta y el código ya es correcto, el test nuevo nace en verde y todavía no prueba nada. Pedile que rompa el código a propósito, vea fallar el test, revierta y pegue la línea del fallo en su informe. Nada de esa rotura se commitea.
 3. **Pedile al mismo revisor**, o a uno nuevo si ya no está disponible, que vuelva a mirar el diff completo.
 
 Máximo 2 rondas. Sin hallazgos confirmados, la revisión está limpia y seguís. Lo que quede abierto después de la segunda se lo informás a Julián y el PR queda en draft.
@@ -163,6 +166,8 @@ Si falta una decisión, algo contradice el plan o no se puede terminar: pasá la
 ## Fuera de alcance
 
 Lo que aparezca y no pertenezca a la tarea va en un archivo nuevo, `tasks/NNN-slug.md`, con el próximo id libre y `status: proposed`, commiteado en esta misma rama. No lo implementes.
+
+Creá y commiteá ese archivo solo con el implementador detenido, porque comparten carpeta y un commit puede llevarse lo del otro, y antes de que el revisor mire el diff, para que no quede sin revisar. Si surge cuando ya no queda otra mirada del revisor, no crees el archivo: contá la propuesta en el informe a Julián.
 
 El id libre es el siguiente al más alto entre `main`, todas las ramas `task/*`, locales y de origin, y los archivos de `tasks/` de todos los worktrees, commiteados o no. Otra rama abierta u otra sesión puede haber propuesto una tarea que `main` no tiene:
 
