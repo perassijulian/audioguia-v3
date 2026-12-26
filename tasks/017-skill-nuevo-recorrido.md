@@ -61,8 +61,43 @@ La tarea agrega solo la skill, sin código ni tests nuevos.
 
 **Instrucciones que resultaron ambiguas y se corrigieron en la skill:** cuándo corresponde `disputado` y qué hacer con una estimación; qué cuenta como un solo dato; que el guion no agregue orden ni continuidad; que cada guion se entienda solo; comprobar las frases contra el texto crudo; qué hacer si dos páginas de la misma institución no coinciden.
 
-**Simulado:** la elección de Julián se dio por hecha con esos dos puntos. No se armó la propuesta con puntos de más.
+**Simulado:** la elección de Julián se dio por hecha con esos dos puntos. Esa corrida no armó la propuesta con puntos de más: eso lo cubre la del agente sin contexto, más abajo.
 
-**Sin verificar:** que otro agente, sin este contexto, frene en la etapa 2; la creación de rama y worktree, el commit y el PR del paso 6; `leyenda`, que no apareció en la prueba; las coordenadas en el lugar.
+**Sin verificar:** la creación de rama y worktree, el commit y el PR del paso 6; `leyenda`, que no apareció en la prueba; las coordenadas en el lugar.
 
 **Desvíos del plan:** ninguno.
+
+### Segunda vuelta: revisión y agente sin contexto
+
+**Corrida de un agente sin contexto** (la lanzó e informó quien orquesta): etapas 1 y 2 con el tema "barcos y naufragios", sobre la versión anterior a estos arreglos. Frenó bien: 9 candidatos, dudas señaladas, avisó que la 021 está en `proposed` y no dejó archivos en el repo.
+
+**Arreglado:**
+
+- Dos bloqueantes: qué cuenta como elección de Julián, y que sin una tarea en `todo` o `doing` no hay rama ni archivos.
+- El punto va donde la persona se puede parar, con el corrimiento declarado y citado.
+- `curl` con comillas y User-Agent genérico, Overpass, URL canónica, `git fetch`, dependencias para medir, distancias en línea recta, alternativas, vigencia de lo que se ve, `primaria` respecto del dato, remate, descripción y OK antes del push y el PR.
+- El control del paso 5 también marca lo que la skill no puede escribir.
+
+**Control nuevo del paso 5**, copiado de la skill y corrido sobre el mismo borrador temporal. Sano, imprime solo el conteo:
+
+```text
+01-casa-de-gobierno 182 words
+02-iglesia-parroquial 197 words
+```
+
+Con fallas puestas a propósito:
+
+```text
+status is published
+claims.json has reviews
+unexpected file audio.json
+verdict respaldado Los dos edificios están sobre la avenida Maipú, en el 465 y el 939.
+verdict sin-respaldo No hay acuerdo sobre la fecha de construcción: se estima entre 1886 y 1890, o entre 1886 y 1893.
+verdict respaldado 02-iglesia-parroquial
+```
+
+`approvals.json` pasa por el mismo control que `audio.json`; no se creó uno para probarlo, porque el proyecto lo prohíbe.
+
+**Punto corrido:** con la iglesia movida a un `node` de OpenStreetMap y las mismas coordenadas en el punto y en `claims.json`, `pnpm content:validate` y el paso 5 pasan. El validador compara esas dos, no la distancia a la fuente. Los comandos de Overpass y de `lookup` se corrieron y devolvieron datos.
+
+**Sin verificar en esta vuelta:** los arreglos no se volvieron a correr con un agente sin contexto.
