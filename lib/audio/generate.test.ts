@@ -81,6 +81,12 @@ const run = (
     createProvider: () => ({ synthesize }),
   });
 
+/** Los audios del fixture no tienen cargo: al reemplazar su entrada, parecen pagos sin registrar. */
+const removeFixtureAudio = async () => {
+  await rm(at("content/tours/faro/audio.json"));
+  await rm(at("public/audio/faro"), { recursive: true });
+};
+
 const shown = () => output.join("\n");
 
 const editPoint = async (id: string, from: string, to: string) => {
@@ -156,6 +162,7 @@ describe("generating", () => {
   });
 
   it("generates only the point whose file is missing", async () => {
+    await removeFixtureAudio();
     await run();
     synthesize.mockClear();
     await rm(at(`public/${(await audioPoints())["02-muelle"].file}`));
@@ -215,13 +222,107 @@ describe("generating", () => {
   });
 });
 
-describe("the same script paid twice", () => {
-  /** Otra toma del mismo texto: dura igual y suena distinto. */
-  const take = (mark: number) => async (text: string, voice: VoiceConfig) => {
-    const mp3 = await createFakeProvider().synthesize(text, voice);
-    mp3[mp3.length - 1] = mark;
-    return mp3;
+/** Otra toma del mismo texto: dura igual y suena distinto. */
+const take = (mark: number) => async (text: string, voice: VoiceConfig) => {
+  const mp3 = await createFakeProvider().synthesize(text, voice);
+  mp3[mp3.length - 1] = mark;
+  return mp3;
+};
+
+describe("an MP3 without an entry or a charge", () => {
+  const AUDIO = "content/tours/faro/audio.json";
+  const SPEND = "content/voice-spend.json";
+
+  /** Lo que queda si se generó, no se commiteó y se restauró `content/`. */
+  const generateAndRestore = async () => {
+    const before = [await readFile(at(AUDIO)), await readFile(at(SPEND))];
+    synthesize.mockImplementation(take(1));
+    await run();
+    const generated = await audioPoints();
+    const paid = [await readFile(at(AUDIO)), await readFile(at(SPEND))];
+    await writeFile(at(AUDIO), before[0]);
+    await writeFile(at(SPEND), before[1]);
+    synthesize.mockClear();
+    output = [];
+    return { generated, paid };
   };
+
+  it.each([[["faro"]], [["faro", "--dry-run"]]])("stops and names it, with %j", async (args) => {
+    const { generated } = await generateAndRestore();
+    expect(await run(args, { ask: async () => "si" })).toBe(1);
+    for (const { file } of Object.values(generated)) expect(shown()).toContain(`public/${file}`);
+    expect(shown()).toMatch(/[Rr]estaurá.*audio\.json.*voice-spend\.json.*borrá/);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect(await charges()).toEqual([]);
+  });
+
+  it("stops also when it is from another voice", async () => {
+    await generateAndRestore();
+    await setConfig({ voice: "otra-voz" });
+    expect(await run()).toBe(1);
+    expect(synthesize).not.toHaveBeenCalled();
+  });
+
+  it("goes on after restoring both files, without paying", async () => {
+    const { generated, paid } = await generateAndRestore();
+    await writeFile(at(AUDIO), paid[0]);
+    await writeFile(at(SPEND), paid[1]);
+    expect(await run()).toBe(0);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect(await audioPoints()).toEqual(generated);
+  });
+
+  it("goes on after deleting it, and pays", async () => {
+    const { generated } = await generateAndRestore();
+    for (const { file } of Object.values(generated)) await rm(at(`public/${file}`));
+    expect(await run()).toBe(0);
+    expect(synthesize).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not stop at audio of another point whose id starts the same", async () => {
+    await writeFile(at("public/audio/faro/01-faro-viejo.0123abcd.mp3"), "otro");
+    expect(await run()).toBe(0);
+  });
+
+  it("does not stop at an older voice that has its charge", async () => {
+    await removeFixtureAudio();
+    await run();
+    await setConfig({ voice: "otra-voz" });
+    expect(await run()).toBe(0);
+    expect(synthesize).toHaveBeenCalledTimes(4);
+  });
+
+  it("goes from fake to real audio, even with fake files that nobody names", async () => {
+    await removeFixtureAudio();
+    await run(["faro", "--fake"]);
+    const fakes = await readdir(at("public/audio/faro"));
+    await rm(at(AUDIO));
+    synthesize.mockImplementation(take(1));
+    expect(await run()).toBe(0);
+    expect(synthesize).toHaveBeenCalledTimes(2);
+    expect(await readdir(at("public/audio/faro"))).toEqual(expect.arrayContaining(fakes));
+  });
+
+  it("does not take a paid one for a fake one", async () => {
+    const { generated } = await generateAndRestore();
+    await rm(at(AUDIO));
+    expect(await run(["faro", "--fake"])).toBe(0);
+    expect(await run()).toBe(1);
+    expect(shown()).toContain(`public/${generated["01-faro"].file}`);
+
+    // Tampoco si una entrada dice que es de prueba.
+    const fakes = await audioPoints();
+    const { file, fileHash: contentHash } = generated["01-faro"];
+    fakes["01-faro"] = { ...fakes["01-faro"], file, fileHash: contentHash };
+    await writeJson(AUDIO, { points: fakes });
+    output = [];
+    expect(await run()).toBe(1);
+    expect(shown()).toContain(`public/${file}`);
+    expect(synthesize).not.toHaveBeenCalled();
+  });
+});
+
+describe("the same script paid twice", () => {
   const publicFiles = () => readdir(at("public/audio/faro"));
   const entryOf = async (id: string) => (await audioPoints())[id];
   const confirmed = { ask: async () => "si" };
@@ -229,6 +330,7 @@ describe("the same script paid twice", () => {
   let first: AudioEntry;
 
   beforeEach(async () => {
+    await removeFixtureAudio();
     synthesize.mockImplementation(take(1));
     await run();
     first = await entryOf("01-faro");
@@ -344,6 +446,12 @@ describe("the same script paid twice", () => {
     expect(await run(["faro"], confirmed)).toBe(1);
     expect(shown()).toContain(taken);
     expect(await readFile(at(taken), "utf8")).toBe("otro");
+
+    output = [];
+    expect(await run(["faro"], confirmed)).toBe(1);
+    expect(shown()).toContain(taken);
+    expect(shown()).toContain("sin pagar de nuevo");
+    expect(shown()).not.toContain("para pagarlo");
 
     await rm(at(taken));
     expect(await run()).toBe(0);

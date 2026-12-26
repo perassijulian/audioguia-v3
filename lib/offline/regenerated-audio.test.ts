@@ -64,7 +64,7 @@ async function publish() {
 beforeEach(async () => {
   root = await mkdtemp(path.join(tmpdir(), "regenerated-"));
   await cp(path.join(FIXTURE, "tours"), at("content/tours"), { recursive: true });
-  await cp(path.join(FIXTURE, "public"), at("public"), { recursive: true });
+  await rm(at("content/tours/faro/audio.json"));
   const config = {
     voice: "voz-nueva",
     model: "modelo-nuevo",
