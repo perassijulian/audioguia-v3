@@ -101,3 +101,7 @@ verdict respaldado 02-iglesia-parroquial
 **Punto corrido:** con la iglesia movida a un `node` de OpenStreetMap y las mismas coordenadas en el punto y en `claims.json`, `pnpm content:validate` y el paso 5 pasan. El validador compara esas dos, no la distancia a la fuente. Los comandos de Overpass y de `lookup` se corrieron y devolvieron datos.
 
 **Sin verificar en esta vuelta:** los arreglos no se volvieron a correr con un agente sin contexto.
+
+**Segunda ronda de revisión:** sin bloqueantes. Un menor, corregido por quien orquesta después de esa revisión: la consulta de Overpass para correr un punto devolvía nodos de toda la calle, algunos a cientos de metros; ahora solo los que están a 100 m o menos.
+
+**Sin verificar:** el freno corregido, con el caso "dale", no se volvió a correr con un agente sin contexto. Se mira en el primer uso real.
