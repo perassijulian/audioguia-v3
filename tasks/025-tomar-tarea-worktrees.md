@@ -1,7 +1,7 @@
 ---
 id: "025"
 title: Skill /tomar-tarea en un worktree
-status: todo
+status: doing
 depends_on: ["014"]
 ---
 
