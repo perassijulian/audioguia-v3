@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AudioPlayerEvent } from "../browser/audio-player";
 import { isPlaying } from "../tour-engine";
 import type { EngineEvent, EnginePoint } from "../tour-engine";
+import { headline } from "./headline";
 import { createTourSession } from "./session";
 import type { TourSession } from "./session";
 
@@ -143,7 +144,7 @@ describe("point outcomes", () => {
 
       expect(player.play.mock.calls.map(([pointId]) => pointId)).toEqual(["a", "b"]);
       expect(session.getState().audio).toEqual({ status: "playing", pointId: "b" });
-      expect(session.getOutcomes()).toEqual({ a: "failed", b: "heard" });
+      expect(session.getOutcomes()).toEqual({ a: "heard-and-failed", b: "heard" });
     },
   );
 
@@ -152,6 +153,17 @@ describe("point outcomes", () => {
     emit({ type: "audio-failed", pointId: "a" });
     session.dispatch({ type: "user-play", pointId: "a" });
     expect(session.getOutcomes()).toEqual({ a: "failed" });
+    emit({ type: "audio-playing", pointId: "a" });
+    expect(session.getOutcomes()).toEqual({ a: "heard" });
+  });
+
+  it("goes back to heard when it sounds again after failing", () => {
+    arrive(A);
+    emit({ type: "audio-playing", pointId: "a" });
+    emit({ type: "audio-failed", pointId: "a" });
+    emit({ type: "audio-failed", pointId: "a" });
+    expect(session.getOutcomes()).toEqual({ a: "heard-and-failed" });
+    session.dispatch({ type: "user-play", pointId: "a" });
     emit({ type: "audio-playing", pointId: "a" });
     expect(session.getOutcomes()).toEqual({ a: "heard" });
   });
@@ -179,5 +191,37 @@ describe("point outcomes", () => {
     session.subscribe(() => seen.push(session.getOutcomes()));
     emit({ type: "audio-failed", pointId: "a" });
     expect(seen).toEqual([{ a: "failed" }]);
+  });
+});
+
+describe("resumed session", () => {
+  beforeEach(() => {
+    session = createTourSession({
+      points: [A, B],
+      heardIds: ["a"],
+      srcFor: (pointId) => pointId,
+      createPlayer: (onEvent) => {
+        emit = onEvent;
+        return player;
+      },
+    });
+  });
+
+  it("starts with the saved points as heard", () => {
+    expect(session.getOutcomes()).toEqual({ a: "heard" });
+  });
+
+  it("only the points not heard yet play on arrival", () => {
+    arrive(A);
+    expect(player.play).not.toHaveBeenCalled();
+    arrive(B);
+    expect(player.play.mock.calls).toEqual([["b", "b"]]);
+  });
+
+  it("the next point is the one after the saved ones", () => {
+    expect(headline(session.getState(), session.getOutcomes())).toEqual({
+      label: "Próximo punto",
+      pointId: "b",
+    });
   });
 });

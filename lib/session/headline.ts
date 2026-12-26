@@ -1,5 +1,6 @@
 import type { AudioStatus, EnginePoint, EngineState, PointId } from "../tour-engine";
 import { isStarting } from "./playback";
+import { isHeard } from "./session";
 import type { PointOutcomes } from "./session";
 
 export interface Headline {
@@ -19,8 +20,8 @@ const LABEL_BY_STATUS: Readonly<Record<Exclude<AudioStatus["status"], "idle">, s
 function nextPoint({ points }: EngineState, outcomes: PointOutcomes): Headline | null {
   if (points.length === 0) return null;
 
-  const isHeard = ({ id }: EnginePoint) => outcomes[id] === "heard";
-  const next = points[points.findLastIndex(isHeard) + 1] ?? points.find((p) => !isHeard(p));
+  const wasHeard = ({ id }: EnginePoint) => isHeard(outcomes[id]);
+  const next = points[points.findLastIndex(wasHeard) + 1] ?? points.find((p) => !wasHeard(p));
   return next
     ? { label: "Próximo punto", pointId: next.id }
     : { label: "Ya pasaste por todos los puntos", pointId: null };
