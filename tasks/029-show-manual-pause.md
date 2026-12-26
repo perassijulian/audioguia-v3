@@ -1,7 +1,7 @@
 ---
 id: "029"
 title: Mostrar que el recorrido está pausado aunque no suene nada
-status: todo
+status: doing
 depends_on: ["007"]
 ---
 
