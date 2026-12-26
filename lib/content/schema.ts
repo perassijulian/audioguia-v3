@@ -31,12 +31,12 @@ export type AudioSettings = Record<string, string | number | boolean>;
 
 export interface AudioEntry {
   file: string;
-  /**
-   * SHA-256 completo de lo que se pidió: texto, voz, modelo y ajustes. El nombre del archivo lleva
-   * los primeros 8 caracteres.
-   */
+  /** SHA-256 de lo que se pidió: texto, voz, modelo y ajustes. */
   hash: string;
-  /** SHA-256 del contenido del archivo: detecta que lo reemplacen sin cambiarle el nombre. */
+  /**
+   * SHA-256 del contenido del archivo, que lleva en el nombre los primeros 8 caracteres. Detecta
+   * que lo reemplacen sin cambiarle el nombre.
+   */
   fileHash: string;
   durationS: number;
   voice: string;

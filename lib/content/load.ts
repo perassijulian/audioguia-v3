@@ -4,7 +4,7 @@ import type { z } from "zod";
 import { parseYamlFrontmatter } from "../frontmatter";
 import { approvalsFileSchema, NO_APPROVALS } from "./approvals";
 import { claimsFileSchema, EMPTY_CLAIMS, TOUR_SUBJECT } from "./claims";
-import { shortHash } from "./hashes";
+import { audioPath } from "./hashes";
 import {
   type AudioEntry,
   audioFileSchema,
@@ -138,7 +138,7 @@ async function loadAudio(slug: string, tourDir: string, pointIds: Set<string>, r
   const audio: Record<string, AudioEntry> = {};
 
   for (const [id, entry] of Object.entries(entries?.points ?? {})) {
-    const name = `audio/${slug}/${id}.${shortHash(entry.hash)}`;
+    const name = audioPath(slug, id, entry.fileHash);
     if (!pointIds.has(id)) {
       report(file, `"${id}" is not a point of this tour`);
     } else if (!AUDIO_EXTENSIONS.some((extension) => entry.file === `${name}.${extension}`)) {

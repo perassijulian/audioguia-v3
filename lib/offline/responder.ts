@@ -11,7 +11,8 @@ export interface ResponderDeps {
 
 // What the service worker answers. `null` leaves the request to the browser.
 export function createResponder({ origin, caches, fetch }: ResponderDeps) {
-  // The names of the files have a hash: the same path is the same content in any version.
+  // The names of the files have a hash of their content: the same path is the same content in any
+  // version, also for an audio that was generated again from the same script.
   const findSaved = async (url: string): Promise<Response | undefined> => {
     try {
       return await caches.match(url, { ignoreSearch: true });

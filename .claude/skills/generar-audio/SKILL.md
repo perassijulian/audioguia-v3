@@ -27,7 +27,7 @@ No llama al proveedor ni necesita la clave. Si sale con error, frená, mostrá e
 | Falta la voz, el modelo o lo pagado de la suscripción | Los decide o los carga Julián en `content/voice.json` |
 | Falta el precio del modelo | Buscalo en la página oficial, proponele a Julián el valor con su fuente y su fecha, y esperá su OK |
 | Existe `content/.voice-spend.lock` | Hay otra corrida o una se cortó. Mostrá el mensaje entero. No borres el bloqueo: decide Julián |
-| Un MP3 no es el que se generó | Mostrá cuál es. Julián decide si se restaura desde git o se borra y se paga de nuevo |
+| Un MP3 no es el que se generó | Mostrá cuál es. Julián decide si se restaura desde git o se borra y se paga de nuevo. El nuevo queda con otro nombre, porque el nombre sale del contenido |
 
 ## 2. Pedir el OK
 
@@ -54,7 +54,7 @@ pnpm content:audio <slug>
 
 1. `pnpm content:validate`.
 2. `git status --short`: tiene que haber cambios solo en `public/audio/<slug>/`, `content/tours/<slug>/audio.json` y `content/voice-spend.json`. Van juntos en el mismo commit: sin el registro, el próximo cálculo del gasto queda mal.
-3. Si quedaron MP3 de una voz o un guion anterior, nombralos. No los borres sin preguntar: están pagos.
+3. Si en `public/audio/<slug>/` quedaron MP3 que `audio.json` no nombra, de una voz o un guion anterior, decí cuáles son. La validación no los marca y la app no los usa, pero se suben con el sitio. No los borres sin preguntar: están pagos.
 4. Informá a Julián puntos generados, duración, gasto acumulado y que falta que los escuche.
 
 ## Probar sin gastar

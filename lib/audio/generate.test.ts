@@ -2,13 +2,13 @@ import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/pr
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { approvalHash, reviewHash } from "../content/hashes";
+import { approvalHash, fileHash, reviewHash } from "../content/hashes";
 import { loadTour } from "../content/load";
 import type { AudioEntry } from "../content/schema";
 import { validateTour } from "../content/validate";
 import { createFakeProvider } from "./fake";
 import { runGenerateAudio } from "./generate";
-import { ProviderError, type VoiceProvider } from "./provider";
+import { ProviderError, type VoiceConfig, type VoiceProvider } from "./provider";
 
 const FIXTURE = path.join(import.meta.dirname, "../content/__fixtures_published__");
 const KEY = "clave-inventada-0123456789abcdef";
@@ -122,7 +122,7 @@ describe("generating", () => {
         settings: { stability: 0.5 },
         durationS: expect.closeTo(script.length / 15, 1),
       });
-      expect(points[id].file).toMatch(new RegExp(`^audio/faro/${id}\\.[0-9a-f]{8}\\.mp3$`));
+      expect(points[id].file).toBe(`audio/faro/${id}.${points[id].fileHash.slice(0, 8)}.mp3`);
       expect(synthesize).toHaveBeenCalledWith(script, {
         voice: "voz-nueva",
         model: "modelo-nuevo",
@@ -212,6 +212,143 @@ describe("generating", () => {
       [["unknown"], 0],
       [["generated", "unknown"], 0],
     ]);
+  });
+});
+
+describe("the same script paid twice", () => {
+  /** Otra toma del mismo texto: dura igual y suena distinto. */
+  const take = (mark: number) => async (text: string, voice: VoiceConfig) => {
+    const mp3 = await createFakeProvider().synthesize(text, voice);
+    mp3[mp3.length - 1] = mark;
+    return mp3;
+  };
+  const publicFiles = () => readdir(at("public/audio/faro"));
+  const entryOf = async (id: string) => (await audioPoints())[id];
+  const confirmed = { ask: async () => "si" };
+
+  let first: AudioEntry;
+
+  beforeEach(async () => {
+    synthesize.mockImplementation(take(1));
+    await run();
+    first = await entryOf("01-faro");
+    synthesize.mockClear();
+    synthesize.mockImplementation(take(2));
+    output = [];
+  });
+
+  it("asks before paying, and the new audio has another path", async () => {
+    await rm(at(`public/${first.file}`));
+    expect(await run()).toBe(1);
+    expect(shown()).toContain("terminal interactiva");
+    expect(synthesize).not.toHaveBeenCalled();
+
+    expect(await run(["faro"], confirmed)).toBe(0);
+    const second = await entryOf("01-faro");
+    expect(second.hash).toBe(first.hash);
+    expect(second.fileHash).not.toBe(first.fileHash);
+    expect(second.file).toBe(`audio/faro/01-faro.${second.fileHash.slice(0, 8)}.mp3`);
+    expect(second.file).not.toBe(first.file);
+    expect(await validationIssues()).toEqual([]);
+
+    expect(await run()).toBe(0);
+    expect(synthesize).toHaveBeenCalledTimes(1);
+  });
+
+  it("finds each paid audio by its charge when the entries are gone", async () => {
+    const before = await audioPoints();
+    await rm(at("content/tours/faro/audio.json"));
+    expect(await run()).toBe(0);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect(await audioPoints()).toEqual(before);
+  });
+
+  it("uses the last one paid when both are there without an entry", async () => {
+    const old = await readFile(at(`public/${first.file}`));
+    await rm(at(`public/${first.file}`));
+    await run(["faro"], confirmed);
+    const second = await entryOf("01-faro");
+    await writeFile(at(`public/${first.file}`), old);
+    await rm(at("content/tours/faro/audio.json"));
+    expect(await run()).toBe(0);
+    expect(await entryOf("01-faro")).toEqual(second);
+    expect(await publicFiles()).toContain(path.basename(first.file));
+    expect(synthesize).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["between the charge and the MP3", true],
+    ["between the MP3 and its entry", false],
+  ])("does not pay a third time after a cut %s", async (_name, isMp3Missing) => {
+    await rm(at(`public/${first.file}`));
+    const cutEntries = await readFile(at("content/tours/faro/audio.json"));
+    await run(["faro"], confirmed);
+    const second = await entryOf("01-faro");
+    const [kept] = (await charges()).filter(({ fileHash }) => fileHash === second.fileHash);
+    expect(kept.outcome).toBe("generated");
+
+    // Lo que hay en el disco en ese momento: los bytes aparte y la entrada anterior.
+    const mp3 = await readFile(at(`public/${second.file}`));
+    await writeFile(at(`.voice-recovery/faro.01-faro.${second.hash}.mp3`), mp3);
+    await writeFile(at("content/tours/faro/audio.json"), cutEntries);
+    if (isMp3Missing) await rm(at(`public/${second.file}`));
+
+    expect(await run()).toBe(0);
+    expect(synthesize).toHaveBeenCalledTimes(1);
+    expect(await entryOf("01-faro")).toEqual(second);
+    expect(await charges()).toHaveLength(3);
+    expect(await readdir(at(".voice-recovery"))).toEqual([]);
+    expect(await validationIssues()).toEqual([]);
+  });
+
+  it("stops at an MP3 changed by hand, with or without its entry", async () => {
+    await writeFile(at(`public/${first.file}`), "otro");
+    expect(await run(["faro"], confirmed)).toBe(1);
+    await rm(at("content/tours/faro/audio.json"));
+    expect(await run(["faro"], confirmed)).toBe(1);
+    expect(shown().match(/no es el archivo que se generó/g)).toHaveLength(2);
+    expect(synthesize).not.toHaveBeenCalled();
+    expect(await readFile(at(`public/${first.file}`), "utf8")).toBe("otro");
+  });
+
+  it("stops at a paid MP3 changed by hand even if the entry is from the fake provider", async () => {
+    await writeFile(at(`public/${first.file}`), "otro");
+    const entry = { ...first, hash: "0".repeat(64), voice: "fake", model: "none", settings: {} };
+    await writeJson("content/tours/faro/audio.json", { points: { "01-faro": entry } });
+    expect(await run(["faro"], confirmed)).toBe(1);
+    expect(shown()).toContain("no es el archivo que se generó");
+    expect(synthesize).not.toHaveBeenCalled();
+  });
+
+  it("does not delete another paid take that is still kept apart", async () => {
+    const { voice, model, settings } = CONFIG;
+    const { script } = (await loadTour("faro", at("content/tours"))).tour!.points[0];
+    const other = await take(2)(script, { voice, model, settings });
+    const kept = `.voice-recovery/faro.01-faro.${first.hash}.mp3`;
+    await writeFile(at(kept), other);
+    await rm(at("content/tours/faro/audio.json"));
+    expect(await run()).toBe(0);
+    expect(await entryOf("01-faro")).toEqual(first);
+    expect(new Uint8Array(await readFile(at(kept)))).toEqual(other);
+  });
+
+  it("does not write over another file that has the name of the new audio", async () => {
+    await rm(at(`public/${first.file}`));
+    let taken = "";
+    synthesize.mockImplementation(async (text, voice) => {
+      const mp3 = await take(2)(text, voice);
+      taken = `public/audio/faro/01-faro.${fileHash(mp3).slice(0, 8)}.mp3`;
+      await writeFile(at(taken), "otro");
+      return mp3;
+    });
+    expect(await run(["faro"], confirmed)).toBe(1);
+    expect(shown()).toContain(taken);
+    expect(await readFile(at(taken), "utf8")).toBe("otro");
+
+    await rm(at(taken));
+    expect(await run()).toBe(0);
+    expect(synthesize).toHaveBeenCalledTimes(1);
+    expect(await validationIssues()).toEqual([]);
   });
 });
 
@@ -550,6 +687,22 @@ describe("--fake", () => {
       "01-faro: was made by the fake provider, not a voice",
       "02-muelle: was made by the fake provider, not a voice",
     ]);
+  });
+
+  it("does nothing the second time, and makes again a file that was changed", async () => {
+    await rm(at("content/tours/faro/audio.json"));
+    await run(["faro", "--fake"]);
+    const before = await audioPoints();
+    const { file, fileHash: made } = before["01-faro"];
+    expect(file).toBe(`audio/faro/01-faro.${made.slice(0, 8)}.mp3`);
+    output = [];
+    await run(["faro", "--fake"]);
+    expect(shown()).toContain("01-faro: sin cambios");
+
+    await writeFile(at(`public/${file}`), "otro");
+    expect(await run(["faro", "--fake"])).toBe(0);
+    expect(await audioPoints()).toEqual(before);
+    expect(fileHash(await readFile(at(`public/${file}`)))).toBe(made);
   });
 
   it("does not replace audio with a real voice", async () => {
