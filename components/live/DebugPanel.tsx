@@ -19,10 +19,14 @@ function describeAccuracy(fix: PositionFix | null): string {
   return `${fix.accuracyM.toFixed(1)} m${wasIgnored ? " (ignorada)" : ""}`;
 }
 
+function simulatedFixAt({ lat, lng }: LatLng): PositionFix {
+  return { lat, lng, accuracyM: SIMULATED_ACCURACY_M, timestampMs: Date.now() };
+}
+
 export function DebugPanel({ points, state, lastFix, onSimulateFix }: DebugPanelProps) {
-  const simulateArrival = ({ lat, lng }: LatLng) => {
+  const simulateArrival = (point: LatLng) => {
     for (let count = 0; count < REQUIRED_CONSECUTIVE_FIXES; count += 1) {
-      onSimulateFix({ lat, lng, accuracyM: SIMULATED_ACCURACY_M, timestampMs: Date.now() });
+      onSimulateFix(simulatedFixAt(point));
     }
   };
 
