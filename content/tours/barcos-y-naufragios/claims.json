@@ -21,9 +21,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Entrada «St. Christopher»: remolcador varado frente a la ciudad; Párrafo sobre el ícono paisajístico: permanece varado frente a la costa.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -40,9 +38,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Párrafos sobre la LT A.R.A. Towora y su incorporación a la Armada.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -66,9 +62,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Secciones «Canal Beagle» y «Duchess of Albany»; Bajada y crónica del hundimiento del Fournier.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -85,9 +79,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Párrafo «El primitivo muelle de 1894 fue cubierto por un relleno».",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1062,9 +1054,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Primera página: 1.447 personas a bordo, rescatadas; capítulo sobre los rescatados en Ushuaia: 1.117 pasajeros y 330 tripulantes.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1088,9 +1078,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Entrada «Monte Cervantes»: cerca del Faro Les Eclaireurs, en el Canal Beagle; Capítulo «Der Unfall»: al oeste de las islas Eclaireurs.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1107,9 +1095,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Introducción y capítulo sobre la clase Monte de la Hamburg-Süd.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1126,9 +1112,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Capítulo «Der Unfall» y fallo del tribunal marítimo.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1152,9 +1136,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Sección «Canal Beagle»: los botes salvavidas; Fallo del tribunal: desembarco rápido y seguro de los 1.117 pasajeros.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1185,9 +1167,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Fallo del tribunal: reconoce la ayuda del transporte Vicente Fidel López; Párrafo sobre la señal de auxilio; Epígrafe y párrafo: el transporte nacional Vicente Fidel López.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1211,9 +1191,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Sección «Canal Beagle»: cuarteles, casas de familia y cuanto lugar hubiera; Párrafo sobre el alojamiento: casas, cuarteles y presidio.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1237,9 +1215,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Párrafo sobre el alojamiento: casas, cuarteles y presidio; Párrafos sobre los alojamientos y la cárcel.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1263,14 +1239,12 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Cita del comunicado municipal: la mitad de su racionamiento diario; Párrafo sobre la espera del Monte Sarmiento: donaron la mitad de sus raciones.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
       "subject": "04-casa-de-gobierno",
-      "statement": "No hay acuerdo sobre cuántos habitantes tenía Ushuaia en 1930: las cifras van de 800 a 1.400.",
+      "statement": "No hay acuerdo sobre cuántos habitantes tenía Ushuaia en 1930: las cifras van de 800 a 1.400, y la más alta no cuenta soldados ni presos.",
       "type": "disputado",
       "sources": [
         {
@@ -1296,9 +1270,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Una Ushuaia con 800 habitantes; Capítulo «Das Leben der Geretteten in Ushuaia»: 1.400 habitantes, sin contar soldados ni presos; Versión intermedia: entre 900 y 1.000 habitantes.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1315,9 +1287,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Capítulo «Punta Arenas»: la Hamburg-Süd mandó a su gemelo Monte Sarmiento.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1334,9 +1304,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Primera página: el capitán fue el único que perdió la vida.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1353,9 +1321,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Reproducción del fallo del tribunal marítimo, de marzo de 1930.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1372,9 +1338,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Párrafo sobre el otro edificio del museo.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1391,14 +1355,12 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Párrafo sobre los usos del edificio.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
       "subject": "04-casa-de-gobierno",
-      "statement": "El museo dedicó una de las salas más grandes de la casa a fotos y objetos del Monte Cervantes.",
+      "statement": "El Museo del Fin del Mundo armó en esa casa una muestra sobre el Monte Cervantes.",
       "type": "hecho",
       "sources": [
         {
@@ -1417,9 +1379,7 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Las fuentes dicen que en esa sala hay una muestra, no que la sala esté dedicada al barco.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1443,9 +1403,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Párrafo sobre la sala principal: el mascarón como pieza impactante; Último párrafo sobre el Duchess of Albany.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1462,9 +1420,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Sección «Duchess of Albany»: tres palos, de una compañía de Liverpool.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1481,9 +1437,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Párrafo del mascarón: velero de bandera inglesa.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1500,9 +1454,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Sección «Duchess of Albany»: construido en 1884 por T. Royden & Sons, de Liverpool.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1519,9 +1471,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Sección «Duchess of Albany»: noche de invierno de 1893 (13 de julio).",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1538,9 +1488,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Nº 21, Duchess of Albany: Península Mitre, costa atlántica.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1571,9 +1519,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Sección «Duchess of Albany»: motivos del accidente, varias hipótesis; Párrafo de la Duchess of Albany: niebla y errores de cálculo; Apartado «Duchess of Albany»: niebla y errores de cálculo.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1590,33 +1536,67 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Sección «Duchess of Albany»: párrafo sobre la visibilidad y el viento.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
       "subject": "05-museo-del-fin-del-mundo",
-      "statement": "La tripulación se salvó y faltó un solo hombre: un grupo fue en botes a la subprefectura de bahía Thetis y al resto lo rescató el vapor Amadeo.",
+      "statement": "Los náufragos se separaron: un grupo salió en bote hacia bahía Thetis, donde había una subprefectura, y a otros los rescató el vapor Amadeo.",
       "type": "hecho",
       "sources": [
         {
           "url": "https://museomaritimo.com/naufragios",
           "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
           "consultedOn": "2026-12-26",
-          "supports": "Sección «Duchess of Albany»: párrafo sobre la tripulación",
+          "supports": "Sección «Duchess of Albany», último párrafo: los dos grupos y el Amadeo",
           "class": "institucional"
+        },
+        {
+          "url": "https://www.infobae.com/historias/2024/01/16/el-museo-encallado-historias-de-naufragios-mitos-y-tesoros-que-componen-el-patrimonio-arqueologico-subacuatico/",
+          "title": "El museo encallado: historias de naufragios, mitos y tesoros que componen el patrimonio arqueológico subacuático - Infobae",
+          "consultedOn": "2026-12-26",
+          "supports": "Apartado «Duchess of Albany»: los dos grupos, la subprefectura y el Amadeo",
+          "class": "otra"
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Sección «Duchess of Albany»: párrafo sobre la tripulación.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
       "subject": "05-museo-del-fin-del-mundo",
-      "statement": "Cuentan que un náufrago se quedó, por decisión propia, a vivir con los selk'nam.",
+      "statement": "No hay acuerdo sobre cuántos no volvieron: el Museo Marítimo habla de uno; otras investigaciones, de dos.",
+      "type": "disputado",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Duchess of Albany», último párrafo: un solo desaparecido",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.carlosvairo.com/duchess-of-albany",
+          "title": "Duchess of Albany — Carlos Pedro Vairo",
+          "consultedOn": "2026-12-26",
+          "supports": "Apartado «Los náufragos y los indios»: faltaban dos hombres, según documentos de 1893",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.estudiospatagonicos.com.ar/informes/naufragio_duchess_albany.htm",
+          "title": "El Naufragio del Duchess of Albany, Roberto Hilson Foot – Estudios Patagónicos",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre los rescatados: dos marineros no regresaron",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "Hay relatos de que uno de los náufragos eligió quedarse con los selk'nam.",
       "type": "leyenda",
       "sources": [
         {
@@ -1625,12 +1605,17 @@
           "consultedOn": "2026-12-26",
           "supports": "Sección «Duchess of Albany»: un solo desaparecido, según ciertos relatos por decisión propia, con los Onas",
           "class": "institucional"
+        },
+        {
+          "url": "https://www.carlosvairo.com/duchess-of-albany",
+          "title": "Duchess of Albany — Carlos Pedro Vairo",
+          "consultedOn": "2026-12-26",
+          "supports": "Apartado «Los náufragos y los indios»: testimonio selk'nam recogido por Martín Gusinde",
+          "class": "otra"
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Sección «Duchess of Albany»: un solo desaparecido, según ciertos relatos por decisión propia, con los Onas.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -1654,9 +1639,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Cita del investigador Cristián Murray sobre el estado del casco; Los restos permanecen deteriorados donde encalló.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -2092,9 +2075,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Nodo del área peatonal, a menos de 1 m del punto; 26,2 m medidos hasta el edificio.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     "05-museo-del-fin-del-mundo": {
@@ -2117,9 +2098,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Nodo del sendero, a menos de 1 m del punto; 36,8 m medidos hasta el edificio.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     "06-ara-fournier": {
@@ -2159,10 +2138,6 @@
     },
     "06-ara-fournier": {
       "hash": "bcc7974f1f7c2fc2ffc42b7c96e8276df4b1de08fa451ac0a560f7d866b2ed8f",
-      "date": "2026-12-26"
-    },
-    "tour": {
-      "hash": "cb67dd54b3348e1c172b928a4666b7cf19c70ad99653d22c5610230a241cf8be",
       "date": "2026-12-26"
     },
     "03-plaza-25-de-mayo": {
