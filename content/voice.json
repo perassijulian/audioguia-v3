@@ -1,6 +1,6 @@
 {
-  "voice": null,
-  "model": null,
+  "voice": "YLtqUTaEXb7a9MAYuJu4",
+  "model": "eleven_v4",
   "settings": {},
   "budgetUsd": 15,
   "subscriptionPaidUsd": null,

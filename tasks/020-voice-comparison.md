@@ -27,3 +27,7 @@ Requisitos previos, todos de Julián: crear la cuenta, leer los términos, contr
 
 ## Evidencia
 
+
+**Elección de Julián, 2026-12-26:** voz `YLtqUTaEXb7a9MAYuJu4` y modelo `eleven_v4`, después de escuchar un texto corto en ElevenLabs, fuera del proyecto. También le gustó `eleven_multilingual_v2`, que cuesta lo mismo. Quedaron en `content/voice.json`, sin ajustes propios.
+
+Falta: confirmar los términos de uso público, y anotar el plan, su cuota y lo pagado. Mientras `subscriptionPaidUsd` siga en `null`, el script se niega a generar.
