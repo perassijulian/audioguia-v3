@@ -109,7 +109,7 @@ Cada punto tiene una tarea que lo resuelve antes de depender de él.
 - **Escuchar a mano cuenta como disparado.** Si alguien reproduce un punto desde la lista, llegar después no lo repite.
 - **Lectura con mala precisión.** Se ignora por completo: ni suma ni corta la racha de 2 lecturas.
 - **Audio del recorrido de prueba.** Son tonos WAV generados por un script (1, 2 o 3 pitidos según el punto), no MP3 con voz. Así no hay API paga ni licencias de voces.
-- **`published` antes de la fase 4.** Hasta 016 el validador rechaza cualquier `published` con un mensaje explícito. Falla cerrado.
+- **`published` antes de la fase 4.** Hasta 016 el validador rechazaba cualquier `published`. Desde 016 rigen las reglas de `lib/content/publish.ts`.
 - **Borradores visibles.** Se muestran cuando `VERCEL_ENV` no es `production` (preview de Vercel y máquina local).
 
 ---
@@ -306,10 +306,10 @@ export const MIN_RADIUS_M = 15
 export const MAX_RADIUS_M = 100
 export type TourStatus = 'draft' | 'published'
 export interface TourPoint { id: string; title: string; summary: string; lat: number; lng: number; radiusM: number; script: string }
-export interface AudioEntry { file: string; hash: string; durationS: number; voice: string; model: string }
+export interface AudioEntry { file: string; hash: string; durationS: number; voice: string; model: string }  // 016 agrega settings
 export interface Tour {
   slug: string; status: TourStatus; title: string; description: string; language: 'es'
-  image?: { src: string; license: string; credit: string }
+  image?: { src: string; license: string; credit: string }   // 016 agrega alt, claims y approvals
   points: TourPoint[]                    // ya ordenados según tour.json
   audio: Record<string, AudioEntry>      // por id de punto; vacío si no hay audio.json
 }
@@ -340,7 +340,7 @@ Reglas de `loadTour` + `validateTour` para un `draft`:
 5. Si hay `audio.json`: cada clave es un punto existente, el archivo existe en `public/` y no está vacío.
 6. Un `draft` puede no tener puntos, guiones ni audio.
 
-Para un `published`, hasta la tarea 016: un único problema con el mensaje `published tours are not supported until task 016`.
+Para un `published`, la tarea 016 reemplazó el rechazo provisorio por las reglas de `lib/content/publish.ts`. También cambió `audio.json`: `hash` es el SHA-256 completo, el nombre del archivo lleva sus primeros 8 caracteres y `settings` guarda los ajustes de la voz.
 
 - [ ] **Step 1:** `pnpm add zod`
 
@@ -363,7 +363,7 @@ Para un `published`, hasta la tarea 016: un único problema con el mensaje `publ
 | invalid JSON in tour.json | texto roto | `tour` es `null`, un problema con `path` `tour.json`, no lanza |
 | audio file missing | `audio.json` que apunta a un archivo inexistente | problema con la ruta del archivo |
 | audio for unknown point | clave `09-nada` | problema con `09-nada` |
-| published fails closed | `status: "published"` | un problema: `published tours are not supported until task 016` |
+| published fails closed | `status: "published"` | reemplazado en 016 por `lib/content/publish.test.ts` |
 
 `lib/content/visibility.test.ts`: `showDrafts({ VERCEL_ENV: 'production' })` es `false`; con `'preview'`, `'development'` y `{}` es `true`.
 
@@ -377,7 +377,7 @@ Para un `published`, hasta la tarea 016: un único problema con el mensaje `publ
 
 - [ ] **Step 7: contenido de `dev-test`.** `tour.json` con `status: "draft"`, título `Recorrido de prueba`, `order: ["01-uno", "02-dos", "03-tres"]`. Tres puntos con radio 35 y coordenadas provisorias sobre la costanera: `-54.8075, -68.3040`, `-54.8075, -68.3060`, `-54.8075, -68.3080`. Cuerpo de cada punto: una línea que diga qué tono suena. Julián reemplaza las coordenadas antes de 008.
 
-- [ ] **Step 8: `scripts/make-test-tones.ts`.** Sin dependencias. Para el punto n (1, 2, 3) genera un WAV PCM mono de 16 bits a 8000 Hz y 20 s: grupos de n pitidos de 880 Hz (150 ms de tono, 150 ms de silencio) repetidos cada 2 s. Nombre: `public/audio/dev-test/<id>.<hash>.wav`, con `hash` igual a los primeros 8 caracteres hex del SHA-256 del archivo. Borra los WAV viejos de esa carpeta y escribe `audio.json` con `durationS` calculado como muestras / 8000, `voice: "test-tone"`, `model: "none"`. Script npm: `"content:test-tones": "tsx scripts/make-test-tones.ts"`. Correrlo y commitear lo generado (menos de 1 MB en total).
+- [ ] **Step 8: `scripts/make-test-tones.ts`.** Sin dependencias. Para el punto n (1, 2, 3) genera un WAV PCM mono de 16 bits a 8000 Hz y 20 s: grupos de n pitidos de 880 Hz (150 ms de tono, 150 ms de silencio) repetidos cada 2 s. Nombre: `public/audio/dev-test/<id>.<hash>.wav`, con los primeros 8 caracteres hex del SHA-256 del archivo. Borra los WAV viejos de esa carpeta y escribe `audio.json` con `durationS` calculado como muestras / 8000, `voice: "test-tone"`, `model: "none"`, `settings: {}`. Script npm: `"content:test-tones": "tsx scripts/make-test-tones.ts"`. Correrlo y commitear lo generado (menos de 1 MB en total).
 
 - [ ] **Step 9:** `pnpm content:validate`. Esperado: sin problemas, código 0.
 
@@ -806,14 +806,16 @@ Cada fase se detalla, con pasos y tests, cuando empieza. Acá va lo que no deber
 
 **Alcance:**
 - 016: esquemas de `claims.json` y `approvals.json`, hash de aprobación, comando interactivo de aprobación, regla de permisos, reglas completas de `published`.
-- 017: skill `/nuevo-recorrido`.
-- 018: skill `/verificar-guion` con un agente que solo recibe guion y fuentes.
+- 017: skill `/nuevo-recorrido`. El guion es texto plano: sin HTML, Markdown, espacios duros ni emojis compuestos, que la validación rechaza.
+- 018: skill `/verificar-guion` con un agente que solo recibe guion y fuentes. Ninguna lista de espejos y acortadores es completa: el verificador juzga la independencia él mismo, abre la URL final y detecta dos medios que copian el mismo cable.
 - 019: interfaz de proveedor de voz, script de generación con caché por hash, `--dry-run`, tope de gasto, y skill `/generar-audio`. Se prueba con un proveedor falso.
 - 020: cuenta y clave de ElevenLabs, comparación de 2 o 3 voces, elección de Julián.
 
-**Interfaces en las que se apoya:** `Tour`, `TourPoint`, `AudioEntry`, `loadTour`, `validateTour` (016 reemplaza el rechazo de `published` por las reglas reales), el formato de `audio.json`.
+**Interfaces en las que se apoya:** `Tour`, `TourPoint`, `AudioEntry`, `loadTour`, `validateTour` (016 reemplazó el rechazo de `published` por las reglas reales), el formato de `audio.json`. De 016: `claimsFileSchema` y `hasEnoughSources` (`claims.ts`), `pointApprovalStatus` y `tourApprovalStatus` (`approvals.ts`), `approvalHash`, `tourApprovalHash`, `audioHash`, `reviewHash` y `shortHash` (`hashes.ts`), `pointContentIssues` y `publishIssues` (`publish.ts`).
 
 **Formas que se fijan al empezar la fase:** `approvalHash(point, claims)` cubre título, resumen, guion, datos con fuentes y veredictos, y coordenadas. `tourApprovalHash(tour, claims)` cubre título y descripción del recorrido con sus datos. `audioHash(text, voice, model, settings)` cubre solo eso, así una coordenada nueva vence la aprobación sin regenerar audio. Proveedor: `synthesize(text: string, voice: VoiceConfig): Promise<Uint8Array>`.
+
+**`claims.json` (016):** `claims` (`subject`, `statement`, `type`, `sources`, `verdict`), `coordinates` por punto (`lat`, `lng`, `sources`, `verdict`) y `reviews` por punto o `tour` (`hash`, `date`). La 018 escribe los veredictos y después `reviews[subject] = { hash: reviewHash(tour, subject), date }`. `reviewHash` cubre lo mismo que la aprobación, veredictos incluidos: por eso va después de escribirlos, y cambiar uno a mano obliga a verificar de nuevo. Ni `reviewHash` ni `approvalHash` cubren `reviews`: no hay dependencia circular.
 
 **Aceptación:**
 - Un `published` sin fuentes suficientes, sin aprobación vigente o sin audio vigente hace fallar `pnpm content:validate` y el build.

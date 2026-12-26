@@ -2,24 +2,27 @@
   "points": {
     "01-uno": {
       "file": "audio/dev-test/01-uno.997c4c7b.wav",
-      "hash": "997c4c7b",
+      "hash": "997c4c7bf6734644a6c5e202c19a7ed9f86b9ea1827e5d15d1c5b8808c34ce91",
       "durationS": 20,
       "voice": "test-tone",
-      "model": "none"
+      "model": "none",
+      "settings": {}
     },
     "02-dos": {
       "file": "audio/dev-test/02-dos.7dba7f84.wav",
-      "hash": "7dba7f84",
+      "hash": "7dba7f84ac154a3a5d320abb5930a6d422d3122f1215d2428e1b4e15be1c05ef",
       "durationS": 20,
       "voice": "test-tone",
-      "model": "none"
+      "model": "none",
+      "settings": {}
     },
     "03-tres": {
       "file": "audio/dev-test/03-tres.d8ebfd82.wav",
-      "hash": "d8ebfd82",
+      "hash": "d8ebfd82e5700d8aba1cf5c650e861a5ea95ef223ae4d863484688c327f788b8",
       "durationS": 20,
       "voice": "test-tone",
-      "model": "none"
+      "model": "none",
+      "settings": {}
     }
   }
 }
