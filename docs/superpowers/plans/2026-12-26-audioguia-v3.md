@@ -340,7 +340,7 @@ Reglas de `loadTour` + `validateTour` para un `draft`:
 5. Si hay `audio.json`: cada clave es un punto existente, el archivo existe en `public/` y no está vacío.
 6. Un `draft` puede no tener puntos, guiones ni audio.
 
-Para un `published`, la tarea 016 reemplazó el rechazo provisorio por las reglas de `lib/content/publish.ts`. También cambió `audio.json`: `hash` es el SHA-256 completo, el nombre del archivo lleva sus primeros 8 caracteres y `settings` guarda los ajustes de la voz.
+Para un `published`, la tarea 016 reemplazó el rechazo provisorio por las reglas de `lib/content/publish.ts`. También cambió `audio.json`: `hash` es el SHA-256 completo, y `settings` guarda los ajustes de la voz. La 019 agregó `fileHash`, el SHA-256 del contenido del archivo, y el nombre del archivo lleva sus primeros 8 caracteres.
 
 - [ ] **Step 1:** `pnpm add zod`
 
@@ -782,6 +782,8 @@ Cada fase se detalla, con pasos y tests, cuando empieza. Acá va lo que no deber
 - La duración que se muestra sale de `audio.json` y la distancia de las coordenadas.
 - Guion y voz de IA están indicados, con las fuentes visibles.
 
+**Apagar el modo sin conexión (emergencia):** poner `IS_OFFLINE_ENABLED` en `false` en `lib/offline/switch.ts` y publicar. Se publica un worker en la misma URL y con el mismo alcance (`/`) que borra las cachés `audioguia:offline:*` y se desregistra; la app deja de ofrecer la descarga y sigue con streaming. Revertir el código no alcanza: cada teléfono conserva el worker que ya tiene. No hay que sacar la llamada a `register` de `lib/browser/offline-worker.ts`: sin ella Next.js no publica el worker. Llega a cada teléfono en su próxima visita con conexión, así que tiene que quedar publicado varios meses.
+
 ### Fase 3: Pruebas automáticas y flujo de agentes (013 y 015; 014 se adelanta a la fase 1)
 
 **Objetivo:** que la IA pueda tomar tareas, probar la app y proponer tareas nuevas sin inventarse trabajo.
@@ -811,7 +813,7 @@ Cada fase se detalla, con pasos y tests, cuando empieza. Acá va lo que no deber
 - 019: interfaz de proveedor de voz, script de generación con caché por hash, `--dry-run`, tope de gasto, y skill `/generar-audio`. Se prueba con un proveedor falso.
 - 020: cuenta y clave de ElevenLabs, comparación de 2 o 3 voces, elección de Julián.
 
-**Interfaces en las que se apoya:** `Tour`, `TourPoint`, `AudioEntry`, `loadTour`, `validateTour` (016 reemplazó el rechazo de `published` por las reglas reales), el formato de `audio.json`. De 016: `claimsFileSchema` y `hasEnoughSources` (`claims.ts`), `pointApprovalStatus` y `tourApprovalStatus` (`approvals.ts`), `approvalHash`, `tourApprovalHash`, `audioHash`, `reviewHash` y `shortHash` (`hashes.ts`), `pointContentIssues` y `publishIssues` (`publish.ts`).
+**Interfaces en las que se apoya:** `Tour`, `TourPoint`, `AudioEntry`, `loadTour`, `validateTour` (016 reemplazó el rechazo de `published` por las reglas reales), el formato de `audio.json`. De 016: `claimsFileSchema` y `hasEnoughSources` (`claims.ts`), `pointApprovalStatus` y `tourApprovalStatus` (`approvals.ts`), `approvalHash`, `tourApprovalHash`, `audioHash` y `reviewHash` (`hashes.ts`), `pointContentIssues` y `publishIssues` (`publish.ts`).
 
 **Formas que se fijan al empezar la fase:** `approvalHash(point, claims)` cubre título, resumen, guion, datos con fuentes y veredictos, y coordenadas. `tourApprovalHash(tour, claims)` cubre título y descripción del recorrido con sus datos. `audioHash(text, voice, model, settings)` cubre solo eso, así una coordenada nueva vence la aprobación sin regenerar audio. Proveedor: `synthesize(text: string, voice: VoiceConfig): Promise<Uint8Array>`.
 

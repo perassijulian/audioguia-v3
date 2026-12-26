@@ -1,7 +1,7 @@
 {
   "points": {
     "01-faro": {
-      "file": "audio/faro/01-faro.012035be.mp3",
+      "file": "audio/faro/01-faro.d517f485.mp3",
       "hash": "012035beced83b9885225ee5da36139c903e415c2e0f75879954ce083e638a65",
       "fileHash": "d517f4857fdea0b48e412af755173d6f9c5f127c7c026e59d957aab15da63eca",
       "durationS": 70,
@@ -12,7 +12,7 @@
       }
     },
     "02-muelle": {
-      "file": "audio/faro/02-muelle.ad7f367b.mp3",
+      "file": "audio/faro/02-muelle.d517f485.mp3",
       "hash": "ad7f367bb382ebaaef134edf64d7f7ac562cbc153c56efa353df999be782e171",
       "fileHash": "d517f4857fdea0b48e412af755173d6f9c5f127c7c026e59d957aab15da63eca",
       "durationS": 70,

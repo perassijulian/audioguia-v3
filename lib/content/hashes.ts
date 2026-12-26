@@ -62,5 +62,12 @@ export function audioHash(
 
 export const fileHash = (content: Uint8Array) => createHash("sha256").update(content).digest("hex");
 
-/** Parte del hash que lleva el nombre del archivo de audio. */
-export const shortHash = (hash: string) => hash.slice(0, 8);
+const shortHash = (hash: string) => hash.slice(0, 8);
+
+/**
+ * Ruta de un audio dentro de `public/`, sin extensión. Sale del contenido del archivo y no de lo
+ * que se pidió: el mismo guion pagado dos veces suena distinto, y quien ya descargó el primero
+ * tiene que ver una ruta nueva.
+ */
+export const audioPath = (slug: string, pointId: string, contentHash: string) =>
+  `audio/${slug}/${pointId}.${shortHash(contentHash)}`;

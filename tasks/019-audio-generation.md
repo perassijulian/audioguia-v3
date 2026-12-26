@@ -118,3 +118,5 @@ Rojo: `× does not use a kept audio that is not the one of its charge`, `1 faile
 ```
 
 La reproducción del revisor (`replaced-valid`) ahora sale con error, sin un segundo pago. Un audio reemplazado antes de que el cargo tenga su `fileHash` no se puede detectar.
+
+**Después del merge**, desde la 012: el nombre del MP3 pasa a salir de su contenido (`fileHash`) y no de lo que se pidió. El motivo y las pruebas están en la evidencia de la 012.
