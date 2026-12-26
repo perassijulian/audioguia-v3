@@ -1,0 +1,120 @@
+{
+  "claims": [
+    {
+      "subject": "tour",
+      "statement": "El recorrido tiene dos paradas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museo.example.org/recorrido",
+          "title": "Museo inventado",
+          "consultedOn": "2026-12-26",
+          "supports": "Lista de paradas",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "La fuente lo dice.",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "subject": "01-faro",
+      "statement": "El faro se prendió por primera vez en 1920.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://diario.example.com/faro",
+          "title": "Diario inventado",
+          "consultedOn": "2026-12-26",
+          "supports": "Primer párrafo",
+          "class": "otra"
+        },
+        {
+          "url": "https://revista.example.net/faro",
+          "title": "Revista inventada",
+          "consultedOn": "2026-12-26",
+          "supports": "Página 3",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "La fuente lo dice.",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "subject": "02-muelle",
+      "statement": "En el muelle canta un marinero.",
+      "type": "leyenda",
+      "sources": [
+        {
+          "url": "https://cuentos.example.com/muelle",
+          "title": "Cuentos inventados",
+          "consultedOn": "2026-12-26",
+          "supports": "Relato completo",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "La fuente lo dice.",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "coordinates": {
+    "01-faro": {
+      "lat": -54.8075,
+      "lng": -68.304,
+      "sources": [
+        {
+          "url": "https://mapas.example.org/faro",
+          "title": "Mapa inventado",
+          "consultedOn": "2026-12-26",
+          "supports": "Ubicación marcada",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "La fuente lo dice.",
+        "date": "2026-12-26"
+      }
+    },
+    "02-muelle": {
+      "lat": -54.8075,
+      "lng": -68.306,
+      "sources": [
+        {
+          "url": "https://mapas.example.org/muelle",
+          "title": "Mapa inventado",
+          "consultedOn": "2026-12-26",
+          "supports": "Ubicación marcada",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "La fuente lo dice.",
+        "date": "2026-12-26"
+      }
+    }
+  },
+  "reviews": {
+    "tour": {
+      "hash": "744f27dddf0b92b1339d0ccd89a54785f525066dc65198135642ea5e351e232f",
+      "date": "2026-12-26"
+    },
+    "01-faro": {
+      "hash": "a663b6fbfe164e36c8ea5260073de8cdabc1f0522818aabd81146b21ff3d2b50",
+      "date": "2026-12-26"
+    },
+    "02-muelle": {
+      "hash": "7d04a7387d8b7ce9e8cdd4a2f4800802c85fba3bc0a33d0c0a019d7be6d5f6a7",
+      "date": "2026-12-26"
+    }
+  }
+}

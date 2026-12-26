@@ -61,11 +61,11 @@ describe("listVisibleTours", () => {
     await expect(listVisibleTours(contentDir)).rejects.toThrow("overlap");
   });
 
-  it("throws in production when a tour is published", async () => {
+  it("throws in production when a published tour is incomplete", async () => {
     vi.stubEnv("VERCEL_ENV", "production");
     await replaceIn("tour.json", '"draft"', '"published"');
     await expect(listVisibleTours(contentDir)).rejects.toThrow(
-      "published tours are not supported until task 016",
+      "approvals.json: tour: is not approved",
     );
   });
 

@@ -1,0 +1,24 @@
+{
+  "points": {
+    "01-faro": {
+      "file": "audio/faro/01-faro.012035be.mp3",
+      "hash": "012035beced83b9885225ee5da36139c903e415c2e0f75879954ce083e638a65",
+      "durationS": 70,
+      "voice": "voz-de-prueba",
+      "model": "modelo-de-prueba",
+      "settings": {
+        "stability": 0.5
+      }
+    },
+    "02-muelle": {
+      "file": "audio/faro/02-muelle.ad7f367b.mp3",
+      "hash": "ad7f367bb382ebaaef134edf64d7f7ac562cbc153c56efa353df999be782e171",
+      "durationS": 70,
+      "voice": "voz-de-prueba",
+      "model": "modelo-de-prueba",
+      "settings": {
+        "stability": 0.5
+      }
+    }
+  }
+}
