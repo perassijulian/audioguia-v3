@@ -79,6 +79,8 @@ Que "suena" sale de los eventos y del tiempo del elemento, no de oírlo.
 2. Si un audio falla con otro punto pendiente, no se ve el aviso. Cierto, pero la página cumple el plan: queda como tarea 030.
 3. Ningún test comprobaba que el suscriptor viera el estado nuevo. Arreglado; el test se vio fallar rompiendo el código a propósito.
 
+**CI:** la primera corrida falló en el lint, por un `Date.now()` dentro de `DebugPanel` (`react-hooks/purity`). La lectura simulada ahora se arma fuera del componente. No cambia el comportamiento, así que no volvió al revisor. La corrida de arriba y los tests de sesión se repitieron después de ese arreglo; la prueba en el navegador es anterior.
+
 **Fuera de alcance:** la 029 propone mostrar que el recorrido está pausado aunque no suene nada.
 
 **Sin verificar:** typecheck, lint y los dos builds, que corren en CI. Audio, GPS y wake lock en un teléfono real, que son la 008.
