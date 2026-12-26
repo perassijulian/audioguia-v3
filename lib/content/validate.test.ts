@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -28,9 +29,12 @@ const editPoint = async (id: string, from: string | RegExp, to: string) => {
   await writeFile(file, edited);
 };
 
+const sha256 = (content: string) => createHash("sha256").update(content).digest("hex");
+
 const audioEntry = (changes: Record<string, unknown> = {}) => ({
   file: AUDIO_FILE,
   hash: AUDIO_HASH,
+  fileHash: sha256("wav"),
   durationS: 20,
   voice: "test-tone",
   model: "none",
@@ -306,6 +310,25 @@ describe("audio", () => {
     await writePublicAudio("");
     expect((await check()).issues).toEqual([
       { tour: "ok", path: "audio.json", message: expect.stringContaining(AUDIO_FILE) },
+    ]);
+  });
+
+  it("reports a file replaced under the same name", async () => {
+    await writeAudio({ "01-uno": audioEntry() });
+    await writePublicAudio("otro audio");
+    expect((await check()).issues).toEqual([
+      {
+        tour: "ok",
+        path: "audio.json",
+        message: `01-uno: ${AUDIO_FILE} is not the file that was generated, its content changed`,
+      },
+    ]);
+  });
+
+  it("needs the hash of the file", async () => {
+    await writeAudio({ "01-uno": audioEntry({ fileHash: undefined }) });
+    expect((await check()).issues).toEqual([
+      { tour: "ok", path: "audio.json", message: expect.stringContaining("01-uno.fileHash") },
     ]);
   });
 

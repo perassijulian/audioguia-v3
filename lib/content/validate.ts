@@ -1,6 +1,7 @@
-import { stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { distanceM } from "../geo/distance";
+import { fileHash } from "./hashes";
 import { publishIssues } from "./publish";
 import type { ContentIssue, Tour } from "./schema";
 import { visible } from "./visible";
@@ -29,15 +30,18 @@ async function isNonEmptyFile(file: string): Promise<boolean> {
   }
 }
 
-async function findMissingAudio(tour: Tour, publicDir: string): Promise<ContentIssue[]> {
+async function findBrokenAudio(tour: Tour, publicDir: string): Promise<ContentIssue[]> {
   const issues: ContentIssue[] = [];
-  for (const [id, { file }] of Object.entries(tour.audio)) {
-    if (await isNonEmptyFile(path.join(publicDir, file))) continue;
-    issues.push({
-      tour: tour.slug,
-      path: "audio.json",
-      message: `${id}: ${file} is missing or empty in public/`,
-    });
+  const report = (message: string) =>
+    issues.push({ tour: tour.slug, path: "audio.json", message });
+
+  for (const [id, entry] of Object.entries(tour.audio)) {
+    const file = path.join(publicDir, entry.file);
+    if (!(await isNonEmptyFile(file))) {
+      report(`${id}: ${entry.file} is missing or empty in public/`);
+    } else if (fileHash(await readFile(file)) !== entry.fileHash) {
+      report(`${id}: ${entry.file} is not the file that was generated, its content changed`);
+    }
   }
   return issues;
 }
@@ -54,7 +58,7 @@ export async function validateTour(
 ): Promise<ContentIssue[]> {
   return [
     ...findOverlaps(tour),
-    ...(await findMissingAudio(tour, publicDir)),
+    ...(await findBrokenAudio(tour, publicDir)),
     ...(await findMissingImage(tour, publicDir)),
     ...(tour.status === "published" ? publishIssues(tour) : []),
   ];

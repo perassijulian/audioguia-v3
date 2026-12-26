@@ -6,7 +6,7 @@ import {
 } from "./approvals";
 import { type Claim, claimsOf, hasEnoughSources, TOUR_SUBJECT } from "./claims";
 import { audioHash } from "./hashes";
-import { type ContentIssue, TEST_TONE_VOICE, type Tour, type TourPoint } from "./schema";
+import { type ContentIssue, FAKE_VOICE, TEST_TONE_VOICE, type Tour, type TourPoint } from "./schema";
 import { INVISIBLE, visible } from "./visible";
 
 export const MIN_SCRIPT_WORDS = 150;
@@ -122,10 +122,22 @@ const APPROVAL_PROBLEMS: Record<ApprovalStatus, string[]> = {
   current: [],
 };
 
+/** Lo que falta para poder generar el audio de un punto: lo mismo que exige publicarlo. */
+export const pointApprovalIssues = (tour: Tour, point: TourPoint): ContentIssue[] => [
+  ...pointContentIssues(tour, point),
+  ...issuesIn(
+    tour,
+    "approvals.json",
+    point.id,
+    APPROVAL_PROBLEMS[pointApprovalStatus(tour, point)],
+  ),
+];
+
 function audioProblems(tour: Tour, { id, script }: TourPoint): string[] {
   if (!Object.hasOwn(tour.audio, id)) return ["has no audio"];
   const { hash, voice, model, settings } = tour.audio[id];
   if (voice === TEST_TONE_VOICE) return ["is a test tone, not a voice"];
+  if (voice === FAKE_VOICE) return ["was made by the fake provider, not a voice"];
   if (hash !== audioHash(script, voice, model, settings)) {
     return ["the audio is old, the script or the voice changed"];
   }
@@ -142,13 +154,7 @@ export function publishIssues(tour: Tour): ContentIssue[] {
     ...tourContentIssues(tour),
     ...issuesIn(tour, "approvals.json", TOUR_SUBJECT, APPROVAL_PROBLEMS[tourApprovalStatus(tour)]),
     ...tour.points.flatMap((point) => [
-      ...pointContentIssues(tour, point),
-      ...issuesIn(
-        tour,
-        "approvals.json",
-        point.id,
-        APPROVAL_PROBLEMS[pointApprovalStatus(tour, point)],
-      ),
+      ...pointApprovalIssues(tour, point),
       ...issuesIn(tour, "audio.json", point.id, audioProblems(tour, point)),
     ]),
   ];

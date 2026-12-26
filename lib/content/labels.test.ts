@@ -40,6 +40,7 @@ describe("aiNotice", () => {
   const audioWith = (voice: string) => ({
     file: "audio/x/01-uno.00000000.mp3",
     hash: "00000000",
+    fileHash: "00000000",
     durationS: 20,
     voice,
     model: "m",
@@ -52,8 +53,8 @@ describe("aiNotice", () => {
     );
   });
 
-  it("does not claim a voice when the audio is only test tones", () => {
-    const notice = aiNotice({ "01-uno": audioWith("test-tone") });
+  it.each(["test-tone", "fake"])("does not claim a voice when the audio is only %s", (voice) => {
+    const notice = aiNotice({ "01-uno": audioWith(voice) });
     expect(notice).toContain("tonos de prueba");
     expect(notice).not.toContain("voz de este recorrido");
   });

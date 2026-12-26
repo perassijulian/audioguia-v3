@@ -10,6 +10,7 @@ const tres = { lat: -54.8065, lng: -68.306 };
 const audioOf = (durationS: number) => ({
   file: "audio/x/01-uno.00000000.mp3",
   hash: "00000000",
+  fileHash: "00000000",
   durationS,
   voice: "v",
   model: "m",
