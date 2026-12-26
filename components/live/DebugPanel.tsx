@@ -31,12 +31,12 @@ export function DebugPanel({ points, state, lastFix, onSimulateFix }: DebugPanel
   };
 
   return (
-    <section className="flex flex-col gap-2 rounded-lg border border-dashed p-3 font-mono text-sm">
-      <h2 className="font-bold">Debug</h2>
+    <details className="rounded-lg border border-dashed px-3 font-mono text-sm">
+      <summary className="min-h-12 content-center font-bold">Debug</summary>
       <p>Precisión: {describeAccuracy(lastFix)}</p>
       <p>audio.status: {state.audio.status}</p>
       <p>pendingId: {state.pendingId ?? "ninguno"}</p>
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-col gap-2 py-2">
         {points.map((point) => (
           <li key={point.id} className="flex items-center justify-between gap-3">
             <span>
@@ -44,7 +44,7 @@ export function DebugPanel({ points, state, lastFix, onSimulateFix }: DebugPanel
             </span>
             <button
               type="button"
-              className="min-h-12 rounded-lg border px-3 py-2"
+              className="min-h-12 scroll-mb-20 rounded-lg border px-3 py-2"
               aria-label={`Simular llegada a ${point.title}`}
               onClick={() => simulateArrival(point)}
             >
@@ -53,6 +53,6 @@ export function DebugPanel({ points, state, lastFix, onSimulateFix }: DebugPanel
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   );
 }
