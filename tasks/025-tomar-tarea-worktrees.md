@@ -89,4 +89,28 @@ Además: los pasos funcionan igual en la carpeta principal; si la carpeta de un 
 
 Desvíos: en el mismo PR se agregó una línea que remite a la excepción de merges delegados de `CLAUDE.md`. La plantilla del revisor también recibe la ruta de `CLAUDE.local.md`; antes no lo mencionaba.
 
+**Revisión:** dos hallazgos menores confirmados y arreglados en la skill.
+
+1. Al frenar antes de crear la rama, la carpeta queda en HEAD suelto y la skill le pedía a Julián commitear en `main` sin avisarlo: ese commit no llega a `main`. Ahora "Frenar antes de empezar" pide avisarlo y dice cómo pasar a `main`. Reproducido en el clon:
+
+   ```text
+   $ git switch -q --detach origin/main
+   $ git status -sb
+   ## HEAD (no branch)
+   commit en HEAD suelto: main no se movió
+   -- con el aviso
+   $ git switch main
+   Switched to branch 'main'
+   $ git pull -q --ff-only
+   $ git log --format=%s -1 main
+   chore: prueba en main
+   -- desde un worktree, con main en la principal
+   $ git switch main
+   fatal: 'main' is already used by worktree at '<principal>'
+   $ git -C <principal> pull --ff-only
+   Already up to date.
+   ```
+
+2. La línea que remite a la excepción de `CLAUDE.md` no decía por dónde entra el cambio a `todo`. Ahora dice que va en una rama y un PR propios del tablero, mergeado a `main` antes de tomar la tarea, nunca con push directo a `main`. Es un cambio de texto, sin comando que probar.
+
 Sin verificar: una corrida completa de la skill con agentes, `gh` y PR desde un worktree. Se probaron los comandos de git, no a un agente siguiéndola.
