@@ -103,3 +103,18 @@ Corrida final (`pnpm exec vitest run lib/audio lib/content scripts`), que reempl
 - `.voice-recovery/` no está en git: si se borra, lo que no se llegó a guardar se pierde.
 
 Se propone la 033, un modo de muestra para la 020, que ahora depende de ella.
+
+**Segunda ronda.** Sin bloqueantes y con CI verde. El revisor simuló 46 cortes a mitad de camino y ninguno llevó a pagar de nuevo sin avisar; las corridas simultáneas no pagaron dos veces. Quedó un hallazgo menor:
+
+| Hallazgo | Arreglo |
+|---|---|
+| Un audio de `.voice-recovery/` reemplazado por otro MP3 válido se usaba y pisaba el `fileHash` del cargo | Si no coincide con el cargo, queda aparte como `.descartado`, el registro no cambia y el script frena |
+
+Rojo: `× does not use a kept audio that is not the one of its charge`, `1 failed | 57 passed (58)`. Corrida final, que reemplaza a las anteriores:
+
+```
+ Test Files  18 passed (18)
+      Tests  450 passed (450)
+```
+
+La reproducción del revisor (`replaced-valid`) ahora sale con error, sin un segundo pago. Un audio reemplazado antes de que el cargo tenga su `fileHash` no se puede detectar.
