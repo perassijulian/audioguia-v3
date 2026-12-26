@@ -333,19 +333,6 @@ describe("audio", () => {
   );
 });
 
-describe("published tours", () => {
-  it("published fails closed", async () => {
-    await editTour({ status: "published" });
-    expect((await check()).issues).toEqual([
-      {
-        tour: "ok",
-        path: "tour.json",
-        message: "published tours are not supported until task 016",
-      },
-    ]);
-  });
-});
-
 describe("listTourSlugs", () => {
   it("lists the tour folders in order and skips loose files", async () => {
     await mkdir(path.join(contentDir, "abc"));

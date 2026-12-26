@@ -1,0 +1,369 @@
+import { cp, mkdtemp, readFile, rm, truncate, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { ClaimsFile } from "./claims";
+import { approvalHash, audioHash, shortHash, tourApprovalHash } from "./hashes";
+import { loadTour } from "./load";
+import { wordCount } from "./publish";
+import type { AudioEntry } from "./schema";
+import { validateTour } from "./validate";
+import { listVisibleTours } from "./visibility";
+
+const FIXTURE = path.join(import.meta.dirname, "__fixtures_published__");
+const REVIEWED = { note: "Nota.", date: "2026-12-26" };
+
+let root: string;
+let contentDir: string;
+let publicDir: string;
+
+const tourPath = (file: string) => path.join(contentDir, "faro", file);
+
+async function editJson<T>(file: string, edit: (data: T) => void) {
+  const data = JSON.parse(await readFile(tourPath(file), "utf8")) as T;
+  edit(data);
+  await writeFile(tourPath(file), JSON.stringify(data));
+}
+
+const editTour = (changes: Record<string, unknown>) =>
+  editJson<Record<string, unknown>>("tour.json", (tour) => Object.assign(tour, changes));
+const editClaims = (edit: (claims: ClaimsFile) => void) => editJson("claims.json", edit);
+const editAudio = (edit: (points: Record<string, AudioEntry>) => void) =>
+  editJson<{ points: Record<string, AudioEntry> }>("audio.json", ({ points }) => edit(points));
+
+const editPoint = async (id: string, from: string | RegExp, to: string) => {
+  const file = tourPath(`points/${id}.md`);
+  const text = await readFile(file, "utf8");
+  const edited = text.replace(from, to);
+  expect(edited).not.toBe(text);
+  await writeFile(file, edited);
+};
+
+const setScript = (id: string, words: number) =>
+  editPoint(id, /\n---\n[^]*$/, `\n---\n\n${"palabra ".repeat(words)}\n`);
+
+/** Deja vigentes las aprobaciones, para ver sola la regla que se rompió. */
+const approveEverything = async () => {
+  const { tour } = await loadTour("faro", contentDir);
+  const { claims, points } = tour!;
+  const approve = (hash: string) => ({ hash, date: "2026-12-26" });
+  const approvals = {
+    tour: approve(tourApprovalHash(tour!, claims)),
+    points: Object.fromEntries(points.map((p) => [p.id, approve(approvalHash(p, claims))])),
+  };
+  await writeFile(tourPath("approvals.json"), JSON.stringify(approvals));
+};
+
+const generateAudio = async (id: string, changes: Partial<AudioEntry> = {}) => {
+  const { tour } = await loadTour("faro", contentDir);
+  const { script } = tour!.points.find((point) => point.id === id)!;
+  const entry = { ...tour!.audio[id], ...changes };
+  const hash = audioHash(script, entry.voice, entry.model, entry.settings);
+  const file = `audio/faro/${id}.${shortHash(hash)}.mp3`;
+  await writeFile(path.join(publicDir, file), "audio");
+  await editAudio((points) => {
+    points[id] = { ...entry, hash, file };
+  });
+};
+
+const problems = async () => {
+  const { tour, issues } = await loadTour("faro", contentDir);
+  const all = [...issues, ...(tour ? await validateTour(tour, { publicDir }) : [])];
+  return all.map(({ path: file, message }) => `${file}: ${message}`);
+};
+
+beforeEach(async () => {
+  root = await mkdtemp(path.join(tmpdir(), "publish-"));
+  await cp(FIXTURE, root, { recursive: true });
+  contentDir = path.join(root, "tours");
+  publicDir = path.join(root, "public");
+});
+
+afterEach(async () => {
+  vi.unstubAllEnvs();
+  await rm(root, { recursive: true, force: true });
+});
+
+describe("published tours", () => {
+  it("accepts the complete fixture", async () => {
+    expect(await problems()).toEqual([]);
+  });
+
+  it("does not depend on how the JSON is formatted", async () => {
+    await editClaims(() => {});
+    expect(await problems()).toEqual([]);
+  });
+
+  it("needs at least one point", async () => {
+    await editTour({ order: [] });
+    await rm(tourPath("points"), { recursive: true });
+    await rm(tourPath("audio.json"));
+    await editClaims((claims) => {
+      claims.claims = claims.claims.filter(({ subject }) => subject === "tour");
+      claims.coordinates = {};
+    });
+    await approveEverything();
+    expect(await problems()).toEqual(["tour.json: a published tour needs at least one point"]);
+  });
+
+  it("still checks the radii", async () => {
+    await editPoint("02-muelle", "-68.306", "-68.3045");
+    await editClaims((claims) => {
+      claims.coordinates["02-muelle"].lng = -68.3045;
+    });
+    await approveEverything();
+    expect(await problems()).toEqual([expect.stringContaining("radii overlap")]);
+  });
+});
+
+describe("script length", () => {
+  it.each([
+    [149, false],
+    [150, true],
+    [300, true],
+    [301, false],
+  ])("%i words is valid: %s", async (words, isValid) => {
+    await setScript("01-faro", words);
+    await approveEverything();
+    await generateAudio("01-faro");
+    expect(await problems()).toEqual(
+      isValid ? [] : [`points/01-faro.md: the script has ${words} words, it needs 150 to 300`],
+    );
+  });
+
+  it("counts words, not loose punctuation", () => {
+    expect(wordCount("  Hola — mundo,\n\n¡en 1920!  ")).toBe(4);
+    expect(wordCount("")).toBe(0);
+  });
+});
+
+describe("claims", () => {
+  it("needs claims in every point", async () => {
+    await editClaims((claims) => {
+      claims.claims = claims.claims.filter(({ subject }) => subject !== "01-faro");
+    });
+    await approveEverything();
+    expect(await problems()).toEqual(["claims.json: 01-faro: has no claims"]);
+  });
+
+  it.each([
+    ["one source that is not primary nor institutional", (all: ClaimsFile) => all.claims[1].sources.pop()],
+    [
+      "two sources of the same site",
+      (all: ClaimsFile) => (all.claims[1].sources[1].url = "https://otro.example.com/b"),
+    ],
+  ])("rejects a fact with %s", async (_name, edit) => {
+    await editClaims(edit);
+    await approveEverything();
+    expect(await problems()).toEqual([
+      'claims.json: 01-faro: "El faro se prendió por primera vez en 1920." needs a primary or institutional source, or two independent ones',
+    ]);
+  });
+
+  it("rejects a legend with no source", async () => {
+    await editClaims((all) => (all.claims[2].sources = []));
+    await approveEverything();
+    expect(await problems()).toEqual([
+      'claims.json: 02-muelle: "En el muelle canta un marinero." needs a source',
+    ]);
+  });
+
+  it.each([{ status: "pendiente" }, { status: "sin-respaldo", ...REVIEWED }] as const)(
+    "rejects the verdict $status in a point and in the tour",
+    async (verdict) => {
+      await editClaims((all) => {
+        all.claims[0].verdict = verdict;
+        all.claims[1].verdict = verdict;
+      });
+      await approveEverything();
+      expect(await problems()).toEqual([
+        `claims.json: tour: "El recorrido tiene dos paradas." has the verdict "${verdict.status}"`,
+        `claims.json: 01-faro: "El faro se prendió por primera vez en 1920." has the verdict "${verdict.status}"`,
+      ]);
+    },
+  );
+
+  it("reports a claim about an unknown point", async () => {
+    await editClaims((all) => (all.claims[1].subject = "09-nada"));
+    expect(await problems()).toContain('claims.json: "09-nada" is not a point of this tour');
+  });
+
+  it("reports a malformed claims.json without throwing", async () => {
+    await writeFile(tourPath("claims.json"), '{ "claims": 3 }');
+    expect((await problems())[0]).toMatch(/^claims\.json: claims: /);
+  });
+});
+
+describe("coordinates", () => {
+  it.each<[string, (all: ClaimsFile) => unknown, string]>([
+    ["missing", (all) => delete all.coordinates["01-faro"], "the coordinates are not in claims.json"],
+    [
+      "of another place",
+      (all) => (all.coordinates["01-faro"].lat = -54.8),
+      "the coordinates that were checked are not the ones of the point",
+    ],
+    [
+      "with no source",
+      (all) => (all.coordinates["01-faro"].sources = []),
+      "the coordinates need a source",
+    ],
+    [
+      "not checked",
+      (all) => (all.coordinates["01-faro"].verdict = { status: "pendiente" }),
+      'the coordinates have the verdict "pendiente"',
+    ],
+  ])("rejects coordinates %s", async (_name, edit, message) => {
+    await editClaims(edit);
+    await approveEverything();
+    expect(await problems()).toEqual([`claims.json: 01-faro: ${message}`]);
+  });
+});
+
+describe("approvals", () => {
+  it("reports an expired approval when one word of the script changes", async () => {
+    await editPoint("01-faro", "en 1920", "en 1921");
+    await generateAudio("01-faro");
+    expect(await problems()).toEqual([
+      "approvals.json: 01-faro: the approval expired, the content changed",
+    ]);
+  });
+
+  it.each([
+    ["title", "title: El faro", "title: El farol"],
+    ["summary", "summary: Una torre", "summary: Otra torre"],
+  ])("expires with the %s of a point", async (_field, from, to) => {
+    await editPoint("01-faro", from, to);
+    expect(await problems()).toEqual([
+      "approvals.json: 01-faro: the approval expired, the content changed",
+    ]);
+  });
+
+  it("expires with the coordinates, and the audio stays valid", async () => {
+    await editPoint("01-faro", "-68.304", "-68.3039");
+    await editClaims((all) => (all.coordinates["01-faro"].lng = -68.3039));
+    expect(await problems()).toEqual([
+      "approvals.json: 01-faro: the approval expired, the content changed",
+    ]);
+  });
+
+  it("expires with a claim", async () => {
+    await editClaims((all) => (all.claims[1].sources[0].title = "Otro diario"));
+    expect(await problems()).toEqual([
+      "approvals.json: 01-faro: the approval expired, the content changed",
+    ]);
+  });
+
+  it.each(["title", "description"])("expires with the %s of the tour", async (field) => {
+    await editTour({ [field]: "Otro texto" });
+    expect(await problems()).toEqual([
+      "approvals.json: tour: the approval expired, the content changed",
+    ]);
+  });
+
+  it("needs the approval of the tour and of every point", async () => {
+    await rm(tourPath("approvals.json"));
+    expect(await problems()).toEqual([
+      "approvals.json: tour: is not approved",
+      "approvals.json: 01-faro: is not approved",
+      "approvals.json: 02-muelle: is not approved",
+    ]);
+  });
+
+  it("reports a malformed approvals.json without throwing", async () => {
+    await writeFile(tourPath("approvals.json"), '{ "points": { "01-faro": { "hash": "abc" } } }');
+    expect((await problems())[0]).toMatch(/^approvals\.json: points\.01-faro\.hash: /);
+  });
+});
+
+describe("audio", () => {
+  it("needs the audio of every point", async () => {
+    await editAudio((points) => delete points["01-faro"]);
+    expect(await problems()).toEqual(["audio.json: 01-faro: has no audio"]);
+  });
+
+  it("reports old audio when the script changes", async () => {
+    await editPoint("01-faro", "en 1920", "en 1921");
+    await approveEverything();
+    expect(await problems()).toEqual([
+      "audio.json: 01-faro: the audio is old, the script or the voice changed",
+    ]);
+  });
+
+  it("reports old audio when the settings change", async () => {
+    await editAudio((points) => (points["01-faro"].settings = { stability: 0.9 }));
+    expect(await problems()).toEqual([
+      "audio.json: 01-faro: the audio is old, the script or the voice changed",
+    ]);
+  });
+
+  it("rejects test tones even with the right hash", async () => {
+    await generateAudio("01-faro", { voice: "test-tone" });
+    expect(await problems()).toEqual(["audio.json: 01-faro: is a test tone, not a voice"]);
+  });
+
+  it("needs the file in public/", async () => {
+    const { tour } = await loadTour("faro", contentDir);
+    await truncate(path.join(publicDir, tour!.audio["01-faro"].file));
+    expect(await problems()).toEqual([expect.stringMatching(/^audio\.json: 01-faro: .* missing or empty/)]);
+  });
+});
+
+describe("image", () => {
+  const image = {
+    src: "images/faro/portada.png",
+    alt: "Dibujo de un faro",
+    license: "CC0",
+    credit: "Proyecto",
+  };
+
+  it.each([
+    "/images/faro/portada.png",
+    "../public/images/faro/portada.png",
+    "images/../images/faro/portada.png",
+    "./images/faro/portada.png",
+    "https://example.com/portada.png",
+    "//example.com/portada.png",
+    "images\\faro\\portada.png",
+    "images/faro/portada.png?v=1",
+  ])("rejects the path %s", async (src) => {
+    await editTour({ image: { ...image, src } });
+    expect(await problems()).toEqual([expect.stringMatching(/^tour\.json: image\.src: .*public\//)]);
+  });
+
+  it.each(["draft", "published"])("needs the file to exist in a %s", async (status) => {
+    await editTour({ status, image: { ...image, src: "images/faro/nada.png" } });
+    expect(await problems()).toEqual([
+      "tour.json: image: images/faro/nada.png is missing or empty in public/",
+    ]);
+  });
+
+  it.each([undefined, "  "])("needs its own alternative text, not %j", async (alt) => {
+    await editTour({ image: { ...image, alt } });
+    expect(await problems()).toEqual([expect.stringContaining("tour.json: image.alt: ")]);
+  });
+});
+
+describe("drafts and the build", () => {
+  const breakEverything = async () => {
+    await setScript("01-faro", 3);
+    await editClaims((all) => {
+      all.claims[1].sources = [];
+      all.coordinates = {};
+    });
+    await rm(tourPath("approvals.json"));
+  };
+
+  it("lets a draft be incomplete", async () => {
+    await breakEverything();
+    await editTour({ status: "draft" });
+    expect(await problems()).toEqual([]);
+  });
+
+  it("makes the production build fail with an incomplete published tour", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    await breakEverything();
+    await expect(listVisibleTours(contentDir)).rejects.toThrow(
+      "faro: approvals.json: 01-faro: is not approved",
+    );
+  });
+});
