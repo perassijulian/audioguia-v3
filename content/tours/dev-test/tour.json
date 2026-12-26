@@ -1,0 +1,7 @@
+{
+  "status": "draft",
+  "title": "Recorrido de prueba",
+  "description": "Tres puntos con tonos para probar la llegada y el audio en la calle.",
+  "language": "es",
+  "order": ["01-uno", "02-dos", "03-tres"]
+}

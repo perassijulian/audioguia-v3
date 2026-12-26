@@ -12,7 +12,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "tasks": "tsx scripts/tasks.ts"
+    "tasks": "tsx scripts/tasks.ts",
+    "content:test-tones": "tsx scripts/make-test-tones.ts"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
