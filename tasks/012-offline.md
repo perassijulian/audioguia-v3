@@ -224,3 +224,18 @@ $ pnpm content:validate
 ```
 
 La reproducción del revisor ahora frena sin pagar. Algunos tests del generador borran antes los audios del fixture: no tienen cargo y, al reemplazar su entrada, el script frena, como corresponde.
+
+**Preview en Chrome de escritorio** (commit `b41ee0b`, antes del cambio de nombre de los audios, que no toca la descarga):
+
+| Prueba | Resultado |
+|---|---|
+| Inicio, recorrido y En vivo por enlaces, y `Descargar` | Completa en 1,4 s: 42 archivos, 3 audios, ninguno ajeno |
+| Pedir un rango de cada audio guardado | 206, con el largo correcto |
+| Copia con otra versión (cambiada a mano en la caché) y recarga | "Hay una versión más nueva del recorrido" |
+| `Descargar la nueva` | Queda la versión de la página |
+
+Con el código anterior, el primer caso fallaba a los 10 s.
+
+**Última revisión** (nombre de los audios y pago doble): sin hallazgos abiertos.
+
+**Sin verificar:** recarga con la red cortada en un navegador real, que queda para la prueba automática de la 013, y modo avión en un teléfono.
