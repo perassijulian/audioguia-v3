@@ -79,6 +79,19 @@ describe("readyTasks", () => {
     ];
     expect(readyTasks(board).map((t) => t.id)).toEqual(["002"]);
   });
+
+  it.each(TASK_STATUSES.filter((status) => status !== "done"))(
+    "does not count a dependency in %s as done",
+    (status) => {
+      const board = [task("001", status), task("002", "todo", ["001"])];
+      expect(readyTasks(board).map((t) => t.id)).not.toContain("002");
+    },
+  );
+
+  it("sorts by id", () => {
+    const board = [task("003"), task("001"), task("002")];
+    expect(readyTasks(board).map((t) => t.id)).toEqual(["001", "002", "003"]);
+  });
 });
 
 describe("formatBoard", () => {
@@ -89,5 +102,15 @@ describe("formatBoard", () => {
     TASK_STATUSES.forEach((status, i) => {
       expect(lines[lines.indexOf(status) + 1]).toContain(`00${i + 1}`);
     });
+  });
+
+  it("sorts the tasks of each status by id", () => {
+    const lines = formatBoard([task("003"), task("001"), task("002")]).split("\n");
+    const start = lines.indexOf("todo") + 1;
+    expect(lines.slice(start, start + 3)).toEqual([
+      "  001  Tarea 001",
+      "  002  Tarea 002",
+      "  003  Tarea 003",
+    ]);
   });
 });
