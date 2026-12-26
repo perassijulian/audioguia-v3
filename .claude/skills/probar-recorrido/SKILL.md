@@ -21,10 +21,10 @@ Con `--calle`, andá directo a "La guía para la calle".
 
 ## 2. Escribir lo esperado
 
-Antes de lanzar, leé [casos.md](casos.md) y escribí, en un archivo fuera del repo, qué tiene que verse en este recorrido. Sacalo de `content/tours/<slug>/`, no de la app ni de su código:
+Antes de lanzar, leé [casos.md](casos.md) y, en `docs/superpowers/specs/`, "Experiencia", "Reglas del motor" y "Fallas". Después escribí, en un archivo fuera del repo, qué tiene que verse en este recorrido. Sacalo de `content/tours/<slug>/`, no de la app ni de su código:
 
 - Título, descripción, y títulos y resúmenes de los puntos, en el orden de `tour.json`.
-- Cuántos puntos tienen audio y cuáles no. Los casos piden 1, 2 o 3 puntos con audio: anotá los que no se van a poder probar.
+- Cuántos puntos tienen audio y cuáles no. Cada caso dice cuántos pide: anotá los que no se van a poder probar.
 - Distancia en línea recta entre puntos, y duración: los audios más esa caminata a 4,5 km/h. Una cuenta aproximada tuya alcanza.
 - Imagen, fuentes y si los audios son tonos o voz.
 
@@ -38,7 +38,7 @@ gh workflow run probar-recorrido.yml --ref <rama> -f slug=<slug>
 
 Imprime la URL de la corrida, que termina en su id. Si no la imprime, buscala con `gh run list --workflow probar-recorrido.yml --event workflow_dispatch --limit 3 --json databaseId,displayTitle,headSha,createdAt`.
 
-1. Esperá con `gh run watch <id> --exit-status` en segundo plano. Tarda unos 10 minutos. Nada de `sleep`.
+1. Esperá con `gh run watch <id> --exit-status` en segundo plano. Tarda unos 5 minutos con 3 puntos y más con un recorrido largo. Nada de `sleep`.
 2. `gh run view <id> --json headSha,conclusion`: el commit tiene que ser el de `git rev-parse HEAD`.
 3. Termine verde o roja, bajá las capturas a una carpeta nueva fuera del repo: `gh run download <id> -n caminata -D <carpeta>`. Si no hay artefacto, falló antes de caminar: mostrá `gh run view <id> --log-failed` y frená.
 
@@ -48,6 +48,8 @@ Queda `<caso>/<navegador>-<vuelta>/`, con `registro.txt` y las capturas numerada
 
 1. Leé los registros de las cuatro corridas de cada caso.
 2. Abrí con `Read` cada captura de la vuelta 1, en los dos navegadores, una por una, y comparala con el caso, con lo esperado y con su momento del registro. No deduzcas una captura de otra ni del registro.
+
+   Con 3 puntos son unas 130. Si son más, repartilas: un subagente por caso, con ese caso, lo de "En todas las capturas", lo esperado, "No son hallazgos" y sus carpetas. Que devuelva una línea por captura. Las de un FAIL abrilas vos: el veredicto es tuyo.
 3. Poné PASS, FAIL o "sin veredicto" a cada caso. Un caso que se cortó no es un PASS.
 4. Por cada FAIL, mirá la misma captura y el mismo momento en la vuelta 2 del mismo navegador. Si vuelve a pasar, está reproducido. Si no, se informa y no genera tarea.
 
@@ -56,6 +58,7 @@ Queda `<caso>/<navegador>-<vuelta>/`, con `registro.txt` y las capturas numerada
 - El mapa sin fondo: las teselas están bloqueadas.
 - El panel `Debug`: solo existe fuera de producción.
 - El salto en medio de un audio (`cut`): suenan el principio y el final, para no esperar minutos.
+- "Tu navegador no puede mantener la pantalla prendida": pasa en estos navegadores de prueba.
 - El aviso de ubicación en Chromium, si lo último en el registro es `geo-error` con código 2: el simulador lo informa entre lecturas.
 
 Tampoco es hallazgo lo que el diseño decide así (`docs/superpowers/specs/`). Si no te gusta, es una opinión: va en el informe.
@@ -64,10 +67,10 @@ Tampoco es hallazgo lo que el diseño decide así (`docs/superpowers/specs/`). S
 
 Un hallazgo reproducido es una tarea. Varias pantallas con la misma causa aparente son un solo hallazgo.
 
-1. **Buscá si ya existe**, en cualquier estado: leé los títulos de `pnpm tasks`, buscá sus palabras con `grep -ril` en `tasks/` y abrí las parecidas. Buscá también en las ramas abiertas: `git grep -il <palabra> $(git for-each-ref --format='%(refname)' refs/heads/task refs/remotes/origin/task) -- tasks/`. Si existe, no crees otra: informá cuál es y su estado. Si está en `done`, decí que volvió a pasar.
-2. **Rama nueva:** `git switch --no-track -c task/hallazgos-<slug>-<id de la corrida> origin/main`. Empieza con `task/` para que la búsqueda de ids libres la vea.
+1. **Rama nueva:** `git fetch origin` y `git switch --no-track -c task/hallazgos-<slug>-<id de la corrida> origin/main`. Empieza con `task/` para que la búsqueda de ids libres la vea.
+2. **Buscá si ya existe**, en cualquier estado. Leé los títulos de `pnpm tasks` y buscá, en `main` y en las ramas abiertas, las palabras de tu título y de la parte de la pantalla afectada: `git grep -il <palabra> $(git for-each-ref --format='%(refname)' refs/remotes/origin/main refs/heads/task refs/remotes/origin/task) -- tasks/`. Abrí las parecidas. Si existe, no crees otra: informá cuál es y su estado. Si está en `done`, decí que volvió a pasar. Si no queda ningún hallazgo nuevo, volvé a donde estabas, borrá la rama y pasá al informe.
 3. **Id libre:** con el comando de "Fuera de alcance" de `/tomar-tarea`.
-4. **Captura:** copiá una sola, la que mejor lo muestra, a `docs/findings/NNN-<slug de la tarea>.png`. El artefacto se borra a los 3 días. El repo es público: solo capturas de esta corrida, que tienen ubicaciones simuladas y contenido del repo. Nunca una de un teléfono real.
+4. **Captura:** copiá la que más muestre, o dos si la contradicción no entra en una, a `docs/findings/NNN-<slug de la tarea>.png`. El artefacto se borra a los 3 días. El repo es público: solo capturas de esta corrida, que tienen ubicaciones simuladas y contenido del repo. Nunca una de un teléfono real.
 5. **Tarea:** `tasks/NNN-<slug de la tarea>.md`:
 
    ```markdown
@@ -80,7 +83,7 @@ Un hallazgo reproducido es una tarea. Varias pantallas con la misma causa aparen
 
    ## Contexto
 
-   Salió de `/probar-recorrido <slug>`, caso <caso>, en <navegadores>, sobre <rama> en <commit>. Pasó en las dos vueltas. <A quién afecta y cuánto.>
+   Salió de `/probar-recorrido <slug>`, caso(s) <casos>, en <navegadores>, sobre <rama> en <commit>. Pasó en las dos vueltas. <A quién afecta y cuánto.>
 
    **Pasos:** <numerados, para hacerlos a mano en un teléfono>
 
@@ -96,7 +99,7 @@ Un hallazgo reproducido es una tarea. Varias pantallas con la misma causa aparen
 
    ## Cómo verificar
 
-   - `/probar-recorrido <slug>`: el caso <caso> pasa.
+   - `/probar-recorrido <slug>`: caso(s) <casos> en PASS.
 
    ## Evidencia
    ```
@@ -114,11 +117,11 @@ Recordale lo que esta prueba no ve: el desbloqueo del audio en iOS, la pantalla 
 
 No prueba nada ni lanza ninguna corrida.
 
-1. Copiá [calle.md](calle.md) a `docs/field-tests/<fecha>-<slug>.md` y completala con los puntos del recorrido, sus radios y su orden. Nombrá en los casos los puntos que conviene usar: los dos más cercanos para llegar con otro sonando, por ejemplo.
+1. Partí de [calle.md](calle.md) y completala con los puntos del recorrido, sus radios y su orden. Nombrá en los casos los puntos que conviene usar: los dos más cercanos para llegar con otro sonando, por ejemplo.
 2. Buscá en `tasks/` los hallazgos abiertos de este recorrido y las tareas que piden una prueba en teléfono. Agregá un caso solo si la guía no lo cubre. Tiene que entrar en una pantalla o dos.
-3. Mostrásela a Julián. No la commitees: se completa caminando.
+3. Dásela a Julián entera en el chat, para que la lleve en el teléfono. No crees archivos en el repo.
 
-Cuando vuelva con las notas, pasalas a ese archivo. Lo que falló dos veces sigue el paso 5, sin captura.
+Cuando vuelva con las notas, escribí la guía completa en `docs/field-tests/<fecha>-<slug>.md`, en una rama nueva, y commiteala: `docs: add field test notes of <slug>`. Lo que falló dos veces sigue el paso 5, sin captura.
 
 ## Límites
 

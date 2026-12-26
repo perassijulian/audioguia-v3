@@ -2,11 +2,11 @@
 
 Teléfono y sistema: ____ Navegador: ____ Commit o preview: ____
 
-Salí con batería, el volumen alto y el preview abierto con tu sesión de Vercel. Abrí `Debug`: muestra los metros a cada punto y la precisión.
+Salí con batería, el volumen alto y el preview abierto con tu sesión de Vercel. Tocá `Empezar` lejos del primer punto y abrí `Debug`, abajo de la lista: muestra los metros a cada punto y la precisión.
 
 ## Punto por punto
 
-Después de `Empezar`, no toques la pantalla hasta que suene el primero. En iPhone eso prueba que el toque desbloqueó el audio.
+Después de abrir `Debug`, no toques la pantalla hasta que suene el primero. En iPhone eso prueba que el toque desbloqueó el audio.
 
 | Punto | Radio | Sonó solo | A cuántos metros | Precisión | Pantalla prendida |
 |---|---|---|---|---|---|
