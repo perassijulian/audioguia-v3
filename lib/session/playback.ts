@@ -6,8 +6,8 @@ export interface MainControl {
 }
 
 // Asked to sound, with no news from the audio element yet.
-export function isStarting({ audio, userPaused, resumedSincePause }: EngineState): boolean {
-  const isResuming = audio.status === "paused" && resumedSincePause && !userPaused;
+export function isStarting({ audio, resumedSincePause }: EngineState): boolean {
+  const isResuming = audio.status === "paused" && resumedSincePause;
   return audio.status === "requested" || isResuming;
 }
 
