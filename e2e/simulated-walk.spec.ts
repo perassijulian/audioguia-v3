@@ -27,19 +27,23 @@ import type { Walk, WalkEntry } from "./walk";
 const isLocal = (url: string) => new URL(url).hostname === "localhost";
 
 const test = base.extend<{ walk: Walk; externalUrls: string[] }>({
-  walk: async ({ context, page }, provide, info) => {
-    const walk = await followWalk(context, page);
-    await walk.placeAt(FAR_AWAY);
-    await provide(walk);
-    if (info.status !== info.expectedStatus) {
-      const entries = walk.entries.filter(
-        (entry) => !(entry.kind === "audio" && entry.type === "timeupdate"),
-      );
-      const body = entries.map((entry) => JSON.stringify(entry)).join("\n");
-      await info.attach("walk.txt", { body, contentType: "text/plain" });
-      console.log(`Walk of "${info.title}" in ${info.project.name}:\n${body}`);
-    }
-  },
+  // In every test: with the permission granted and no location, WebKit delivers one made of NaN.
+  walk: [
+    async ({ context, page }, provide, info) => {
+      const walk = await followWalk(context, page);
+      await walk.placeAt(FAR_AWAY);
+      await provide(walk);
+      if (info.status !== info.expectedStatus) {
+        const entries = walk.entries.filter(
+          (entry) => !(entry.kind === "audio" && entry.type === "timeupdate"),
+        );
+        const body = entries.map((entry) => JSON.stringify(entry)).join("\n");
+        await info.attach("walk.txt", { body, contentType: "text/plain" });
+        console.log(`Walk of "${info.title}" in ${info.project.name}:\n${body}`);
+      }
+    },
+    { auto: true },
+  ],
   // The proxy of the configuration refuses every other site, like the one of the map tiles.
   externalUrls: [
     async ({ context }, provide) => {

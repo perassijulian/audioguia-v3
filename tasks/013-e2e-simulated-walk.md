@@ -120,4 +120,12 @@ Error: the worker answers /_next/static/
 
 La comprobación no se aflojó: se hace en una página nueva, abierta ya sin conexión, que no recibió antes nada del worker. Incluye el código del mapa, que se carga después. La caminata y el cambio de versión siguen recargando, y ahí no se mira de dónde sale cada archivo de `/_next/static/`.
 
-**Sin verificar:** la prueba nueva no corrió todavía en CI, ni en verde ni con el worker roto.
+**El mapa que no cargaba en WebKit** (commit `7b99c28`: 9 de 10, y 45 de 50 repitiendo todo 5 veces; siempre la prueba nueva). Era un error de la prueba, no del uso sin conexión:
+
+- El worker respondió con 200 el código y los estilos del mapa, completos. El error fue `Invalid LatLng object: (NaN, NaN)`, de Leaflet.
+- La prueba tocaba `Empezar` sin fijar una ubicación. Con el permiso dado y ninguna ubicación, el WebKit de Playwright entrega una hecha de `NaN`: el panel de debug decía `Precisión: NaN m` cuando el mapa todavía estaba cargando, y la app muestra ahí `coords.accuracy` sin tocarlo. Chromium informa un error.
+- Las demás pruebas fijan una ubicación. Ahora se fija en todas.
+
+**Límite conocido:** el motor ignora una lectura con `NaN`, pero el mapa no, y queda en "No se pudo cargar el mapa" hasta recargar. No se vio en ningún navegador real.
+
+**Sin verificar:** la prueba corregida no corrió todavía en CI, ni en verde ni con el worker roto en WebKit.
