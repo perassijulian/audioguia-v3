@@ -1,7 +1,7 @@
 ---
 id: "028"
 title: "Motor: pausar y retomar desde fuera de la app"
-status: todo
+status: doing
 depends_on: ["005"]
 ---
 
