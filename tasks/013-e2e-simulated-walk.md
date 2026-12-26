@@ -1,7 +1,7 @@
 ---
 id: "013"
 title: Caminata simulada con Playwright
-status: doing
+status: review
 depends_on: ["011", "012"]
 ---
 
@@ -44,3 +44,54 @@ Sin verificar: la documentación dice que los service workers solo están soport
 - La recarga sin conexión se automatiza en los dos, aunque la documentación de Playwright diga que los service workers solo están soportados en Chromium. El WebKit de Playwright no es Safari de iOS: la prueba manual en iPhone quedó en la 022.
 - La última fila fue un verde falso: `toEqual` da por iguales `[undefined]` y `[]`. En WebKit, las teselas que pasan por el worker se escapan de la intercepción y salieron a OpenStreetMap. Ahora no se intercepta: un proxy que no existe rechaza todo lo que no sea `localhost`, y cada prueba comprueba que ningún otro sitio respondió.
 - "El navegador ya cuenta un toque antes de Empezar" era efecto de medirlo: `page.evaluate` emula un toque en los dos navegadores. Por eso la caminata se sigue por la consola, sin preguntarle nada a la página.
+
+**En rojo**, en una rama descartable con `REQUIRED_CONSECUTIVE_FIXES = 1` y sin la llamada a `unlock()` en `Empezar` (y sin `pnpm test` en CI, que habría fallado antes). Fallan la caminata y el desbloqueo en los dos navegadores; las otras 4 pruebas siguen verdes:
+
+```
+1) [chromium] › walks the three points, with a reload without connection in the middle › a jump of the GPS starts nothing
+2) [webkit] › walks the three points, with a reload without connection in the middle › a jump of the GPS starts nothing
+    - Array []
+    + Array [
+    +   "01-uno",
+    + ]
+3) [chromium] › Empezar unlocks the audio that later sounds by itself
+    Error: 01-uno fires playing
+    Expected: > 0
+    Received:   0
+4) [webkit] › Empezar unlocks the audio that later sounds by itself
+    -   "file": "silence",
+    -   "isInsideClick": true,
+    +   "file": "01-uno.997c4c7b.wav",
+    +   "isInsideClick": false,
+```
+
+**Corrida verde** en CI, commit `6b5d55e`, con typecheck, lint y Vitest también verdes:
+
+```
+Running 8 tests using 2 workers
+  ✓  2 [chromium] › Empezar unlocks the audio that later sounds by itself (7.7s)
+  ✓  3 [chromium] › Empezar de nuevo forgets the points already heard (1.6s)
+  ✓  4 [chromium] › a saved copy of another version is replaced by the new one (788ms)
+  ✓  1 [chromium] › walks the three points, with a reload without connection in the middle (24.3s)
+  ✓  6 [webkit] › Empezar unlocks the audio that later sounds by itself (7.9s)
+  ✓  7 [webkit] › Empezar de nuevo forgets the points already heard (2.2s)
+  ✓  8 [webkit] › a saved copy of another version is replaced by the new one (1.3s)
+  ✓  5 [webkit] › walks the three points, with a reload without connection in the middle (30.7s)
+  8 passed (43.7s)
+```
+
+Después de esa corrida solo se sacó una línea de log y se agregó un comentario en `e2e/simulated-walk.spec.ts`: falta el CI de ese commit.
+
+**Cómo quedó:**
+
+- CI corre las pruebas en cada PR contra el build de preview, antes de que el de producción lo pise. Si fallan, sube informe, trazas y capturas.
+- Que algo no se dispara se afirma recién cuando la app terminó de procesar la lectura: lo que haría con ella se informa antes que la lectura. No hay esperas fijas.
+- "Suena" es `playing` del archivo de ese punto, con el tiempo avanzando.
+- Chromium corre con `--autoplay-policy=user-gesture-required`: cada elemento de audio espera su propio toque. Sin el `unlock()` de `Empezar`, el punto no suena.
+
+**Límites conocidos:**
+
+- En WebKit no se prueba que el desbloqueo haga falta. Un audio nuevo se bloquea (`NotAllowedError`), pero el de la app sonó sin `unlock()` y con el toque vencido; no se averiguó por qué. Ahí solo se comprueba que `unlock()` corre dentro del toque. El desbloqueo en iOS queda para la prueba en iPhone de la 022.
+- Las teselas nunca cargan en estas pruebas: el mapa se prueba sin fondo.
+- Entre lecturas, el Chromium de Playwright informa un error de posición (código 2). Es del simulador, y la app sigue con la lectura siguiente.
+- La copia de otra versión se arma cambiando la guardada, no publicando dos builds.
