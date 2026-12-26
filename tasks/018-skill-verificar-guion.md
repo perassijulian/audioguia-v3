@@ -1,7 +1,7 @@
 ---
 id: "018"
 title: Skill /verificar-guion
-status: review
+status: done
 depends_on: ["017"]
 ---
 
