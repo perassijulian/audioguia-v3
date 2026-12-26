@@ -782,6 +782,8 @@ Cada fase se detalla, con pasos y tests, cuando empieza. Acá va lo que no deber
 - La duración que se muestra sale de `audio.json` y la distancia de las coordenadas.
 - Guion y voz de IA están indicados, con las fuentes visibles.
 
+**Apagar el modo sin conexión (emergencia):** poner `IS_OFFLINE_ENABLED` en `false` en `lib/offline/switch.ts` y publicar. Se publica un worker en la misma URL y con el mismo alcance (`/`) que borra las cachés `audioguia:offline:*` y se desregistra; la app deja de ofrecer la descarga y sigue con streaming. Revertir el código no alcanza: cada teléfono conserva el worker que ya tiene. No hay que sacar la llamada a `register` de `lib/browser/offline-worker.ts`: sin ella Next.js no publica el worker. Llega a cada teléfono en su próxima visita con conexión, así que tiene que quedar publicado varios meses.
+
 ### Fase 3: Pruebas automáticas y flujo de agentes (013 y 015; 014 se adelanta a la fase 1)
 
 **Objetivo:** que la IA pueda tomar tareas, probar la app y proponer tareas nuevas sin inventarse trabajo.

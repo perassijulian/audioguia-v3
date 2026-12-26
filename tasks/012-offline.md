@@ -53,7 +53,7 @@ En la primera corrida fallaron 34 tests. Aparte: el worker armado, `3 failed`; n
       Tests  1 failed | 23 passed (24)
 ```
 
-**Corrida final**, posterior a la última edición de código:
+**Corrida de la primera entrega** (la final está abajo, después de la revisión):
 
 ```
 $ pnpm exec vitest run lib/offline lib/browser lib/session scripts/check-offline-build.test.ts
@@ -65,7 +65,7 @@ $ pnpm exec vitest run lib/offline lib/browser lib/session scripts/check-offline
 
 - Cada recorrido tiene su caché, `audioguia:offline:v1:<slug>`: página, lista, código, estilos, fuentes y audios. El código compartido se repite entre recorridos; a cambio, limpiar uno no toca a los demás.
 - Solo se guardan respuestas 200 completas y sin redirección; los audios, además, con el tamaño esperado. La página se guarda al final, así una actualización que falla deja entera la versión anterior. Reintentar baja solo lo que falta.
-- "Ya funciona sin conexión" exige releer lo guardado, que esté todo, que sea de una misma versión y que el worker controle la página. Se vuelve a comprobar en cada visita.
+- "Ya funciona sin conexión" exige releer lo guardado, que esté todo, que la página, la lista y la página abierta sean de la misma versión (archivos y datos del recorrido) y que el worker controle la página. Se vuelve a comprobar en cada visita.
 - El worker responde solo la página en vivo, `/_next/static/` y `/audio/`, del mismo origen. Las teselas y todo lo demás siguen directo al navegador. El worker no guarda nada: escribe solo la descarga.
 - La página en vivo prefiere la red. Usa la copia si no hay red, si el servidor da 5xx o si tarda más de 5 segundos.
 - Versión nueva: el worker se reemplaza sin recargar nada. Cada pestaña abierta marca que usa sus archivos (Web Locks) y no se borra nada mientras haya otra, ni cuando la propia página es de la versión vieja: en ese caso se ofrece `Recargar`.
@@ -74,17 +74,18 @@ $ pnpm exec vitest run lib/offline lib/browser lib/session scripts/check-offline
 
 **Desvíos:** se sumó a CI `scripts/check-offline-build.ts`, que compara la lista con el build real, porque acá no se puede correr `next build`.
 
-**Cómo probarlo.** En desarrollo el worker no se registra y Preparación dice que no se puede guardar. Hace falta un build: la preview.
+**Cómo probarlo.** En desarrollo el worker no se registra, se quita el que haya quedado de un build local y Preparación dice que no se puede guardar. Hace falta un build: la preview.
 
-1. En la preview, con Chrome, abrir `/recorridos/dev-test/en-vivo`. En DevTools, Application > Storage, `Clear site data`, y recargar.
+1. En la preview, con Chrome, abrir **Inicio** (`/`). En DevTools, Application > Storage, `Clear site data`, y recargar Inicio. Entrar al recorrido y a `Hacer el recorrido` tocando los enlaces, sin escribir la URL ni recargar.
 2. Tocar `Descargar`. Tiene que verse el avance y después "Recorrido descargado. Ya funciona sin conexión.".
-3. Application > Service workers: uno activo con alcance `/recorridos/`. Cache storage: `audioguia:offline:v1:dev-test`, con los 3 `.wav` y sin nada de `openstreetmap.org`.
+3. Application > Service workers: uno activo con alcance `/`. Cache storage: `audioguia:offline:v1:dev-test`, con los 3 `.wav` y sin nada de `openstreetmap.org`.
 4. Network > `Offline` y recargar. Tiene que abrir, habilitar `Empezar` y reproducir los 3 puntos con `Escuchar`. El mapa puede quedar sin fondo.
 5. Reintento: borrar los datos, poner Network en `Slow 3G`, tocar `Descargar` y pasar a `Offline` a mitad. Tiene que aparecer "La descarga quedó incompleta"; volver a conectar y tocar `Reintentar`.
-6. Sin esperar: con la descarga en curso, tocar `Empezar`.
+6. Sin esperar: borrar los datos, tocar `Descargar` y después `Empezar`. Con `Offline` a mitad de la descarga aparece un solo aviso sobre el mapa, que no mueve los botones y se cierra con `Cerrar`.
 7. Rangos en Safari: en un iPhone, descargar, activar modo avión, recargar y escuchar los 3 puntos completos, pausando y siguiendo.
-8. Versión nueva: con la URL de la rama (no la del commit), descargar, empezar y dejar un audio sonando. Publicar otro commit que cambie código de la app. La pestaña no se recarga y el audio sigue. Al abrir la misma URL en otra pestaña dice que el recorrido cambió; descargarlo ahí y comprobar que en la primera los 3 puntos siguen sonando.
-9. Privado: en una ventana privada de Firefox y otra de Safari, o se descarga o avisa, y `Empezar` funciona igual.
+8. Versión nueva: con la URL de la rama (no la del commit), descargar, empezar y dejar un audio sonando. Publicar otro commit que cambie código de la app. La pestaña no se recarga y el audio sigue. Al abrir la misma URL en otra pestaña dice "Hay una versión más nueva"; descargarla ahí y comprobar que en la primera los 3 puntos siguen sonando.
+9. Solo datos: publicar un commit que cambie únicamente una coordenada o un título. Al entrar con conexión tiene que decir "Hay una versión más nueva". Sin descargarla, recargar en `Offline`: abre la copia anterior y dice que funciona sin conexión.
+10. Privado: en una ventana privada de Firefox y otra de Safari, o se descarga o avisa, y `Empezar` funciona igual.
 
 Si la preview pide iniciar sesión, hay que entrar antes del paso 1. Una sesión vencida hace fallar la descarga, no la rompe.
 
@@ -94,7 +95,45 @@ Si la preview pide iniciar sesión, hay que entrar antes del paso 1. Una sesión
 - El navegador puede borrar lo guardado (Safari, tras unos días sin visitar el sitio). La próxima visita lo detecta y vuelve a ofrecer la descarga.
 - Una conexión que se cuelga sin cortarse deja la descarga detenida hasta que el navegador la da por perdida. Se puede empezar igual, o recargar y seguir desde donde quedó.
 - Quien no descargó y tiene la pestaña vieja abierta depende de que el servidor siga sirviendo los audios anteriores.
+- Señal débil con una versión nueva publicada: la página nueva puede llegar y su código no. Hay que recargar; sin red, o a los 5 segundos, abre la copia guardada.
+- Al limpiar hay una carrera angosta: una pestaña que abre la versión anterior justo entre la consulta de Web Locks y el borrado puede perder archivos. Se arregla recargando.
+- El tamaño se compara solo en los audios. Para el código, `blob()` ya viene descomprimido y CI prueba que la lista coincide con el disco al terminar el build, pero no que el servidor entregue esos mismos bytes; la preview pide sesión y no se pudo medir. Un falso positivo impediría descargar siempre, y una respuesta cortada ya hace fallar la lectura.
 - Un navegador sin Web Locks no borra archivos viejos.
 - Un recorrido despublicado queda guardado en el dispositivo hasta que se borren los datos del sitio.
 
-**Sin verificar:** nada de esto corrió en un navegador ni con un build real: ni que Turbopack compile el worker, ni la lista generada, ni la pantalla. Typecheck, lint y build corren en CI.
+**Cómo se apaga (emergencia).** Poner `IS_OFFLINE_ENABLED` en `false` en `lib/offline/switch.ts` y publicar, sin sacar la llamada a `register`. El worker nuevo ocupa la misma URL y el mismo alcance, borra `audioguia:offline:*` y se desregistra. Revertir el PR no alcanza: cada teléfono conserva el worker que tiene. Está probado con tests y anotado en el plan, fase 2.
+
+**Revisión adversarial:** dos bloqueantes y menores.
+
+1. Bloqueante: entrando por Inicio, el navegador compara el alcance con la URL de la primera página de la visita, y la descarga fallaba siempre. El alcance pasa a `/`. El worker sigue sin responder Inicio, la página del recorrido ni los pedidos `?_rsc=`.
+2. Bloqueante: un cambio de coordenadas, radio, títulos u orden no cambia ningún nombre de archivo, y se daba por buena una copia vieja. Ahora los datos que recibe la página en vivo tienen versión, en la página y en `archivos.json`, y se compara al revisar y al guardar. Se compara con la página abierta, no con la red: la que se abrió desde la copia no se da por vieja.
+3. Se agregó el apagado de emergencia.
+4. En desarrollo se quita el worker que haya quedado de un build local.
+5. Si la descarga falla después de `Empezar`, En vivo avisa una sola vez, sobre el mapa.
+6. "El recorrido cambió" pasó a "Hay una versión más nueva".
+7. Al descargar se pide `navigator.storage.persist()`. No se espera la respuesta ni se promete nada. Firefox puede preguntarle a la persona.
+
+En rojo, antes de los arreglos:
+
+```
+× its worker reaches a visit that began in /
+× the saved one is stale for a page with the new data
+× a page with other data than the list is not saved
+× replaces the old worker, deletes the saved tours and unregisters itself
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected 'ready' to be 'stale' // Object.is equality
+ Test Files  6 failed | 17 passed (23)
+      Tests  18 failed | 283 passed (301)
+```
+
+**Corrida final**, posterior a la última edición de código:
+
+```
+$ pnpm exec vitest run lib/offline lib/browser lib/session lib/content/live-tour.test.ts scripts/check-offline-build.test.ts
+ Test Files  24 passed (24)
+      Tests  306 passed (306)
+```
+
+El CI de la primera entrega pasó, con el control contra el build real. El de estos arreglos falta.
+
+**Sin verificar:** nada de esto corrió en un navegador de punta a punta: ni la descarga, ni la recarga sin conexión, ni las pantallas nuevas. Typecheck, lint y build corren en CI.
