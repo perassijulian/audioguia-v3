@@ -22,11 +22,6 @@ export type WalkEntry =
 const SILENCE = "silence";
 export const REPORT_PREFIX = "walk ";
 
-export interface WalkTour {
-  slug: string;
-  title: string;
-}
-
 export interface WalkPoint {
   id: string;
   title: string;
@@ -35,7 +30,6 @@ export interface WalkPoint {
 }
 
 // From content/tours/dev-test.
-const DEV_TEST: WalkTour = { slug: "dev-test", title: "Recorrido de prueba" };
 export const [ONE, TWO, THREE] = [
   { id: "01-uno", title: "Punto uno", lat: -54.8075, lng: -68.304 },
   { id: "02-dos", title: "Punto dos", lat: -54.8075, lng: -68.306 },
@@ -185,6 +179,19 @@ export async function followWalk(context: BrowserContext, page: Page) {
   };
 }
 
+// Whether the audio did it because of what the person tapped before `entries`. By itself it also pauses
+// before its end, and plays again when the walk cuts it.
+export function followsTap(entries: WalkEntry[], type: "pause" | "playing", { id }: WalkPoint) {
+  const isOnItsOwn = entries.some(
+    (entry) => entry.kind === "cut" || (entry.kind === "audio" && entry.type === "ended"),
+  );
+  const happened = entries.some(
+    (entry) =>
+      entry.kind === "audio" && entry.type === type && entry.file.startsWith(`${id}.`),
+  );
+  return happened && !isOnItsOwn;
+}
+
 export type Walk = Awaited<ReturnType<typeof followWalk>>;
 
 export const button = (page: Page, name: string) =>
@@ -196,9 +203,9 @@ export const pointItem = (page: Page, point: WalkPoint) =>
   page.getByRole("listitem").filter({ has: listenButton(page, point) });
 
 // Through the links: a visit that starts in another page once broke the download.
-export async function openPreparation(page: Page, { slug, title }: WalkTour = DEV_TEST) {
+export async function openPreparation(page: Page, slug = "dev-test") {
   await page.goto("/");
-  await page.getByRole("link", { name: title, exact: true }).click();
+  await page.locator(`a[href="/recorridos/${slug}"]`).click();
   await page.getByRole("link", { name: "Hacer el recorrido", exact: true }).click();
   await expect(page).toHaveURL(livePathFor(slug));
   await expect(button(page, "Empezar")).toBeEnabled();

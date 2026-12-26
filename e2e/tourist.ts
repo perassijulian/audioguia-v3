@@ -6,9 +6,12 @@ import { stripVTControlCharacters } from "node:util";
 import { expect, test as base } from "@playwright/test";
 import type { BrowserContext, Page, TestInfo } from "@playwright/test";
 import { listTourSlugs, loadTour } from "../lib/content/load";
+import { distanceM } from "../lib/geo/distance";
+import type { LatLng } from "../lib/geo/distance";
 import {
   button,
   download,
+  followsTap,
   followWalk,
   goOffline,
   listenButton,
@@ -17,7 +20,7 @@ import {
   reloadFromSavedCopy,
   REPORT_PREFIX,
 } from "./walk";
-import type { WalkPoint } from "./walk";
+import type { Fix, WalkPoint } from "./walk";
 
 interface Stop extends WalkPoint {
   radiusM: number;
@@ -25,9 +28,11 @@ interface Stop extends WalkPoint {
 
 // Real audios last minutes: only the beginning and the end of each one sound.
 const CUT = { prefix: REPORT_PREFIX, headS: 6, tailS: 4 };
-const AUDIO_END_TIMEOUT_MS = 30_000;
+const AUDIO_END_TIMEOUT_MS = 20_000;
 // Less than the screen, because the buttons at the bottom cover a part of it.
 const SCROLL_PX = 600;
+// Scrolling less than this shows the same screen again.
+const MIN_SCROLL_PX = 24;
 
 function cutLongAudios({ prefix, headS, tailS }: typeof CUT) {
   document.addEventListener(
@@ -64,6 +69,26 @@ async function loadStops() {
   return { tour, stops };
 }
 
+// Half way from the first point to the second, measured between the edges of their radii. If another
+// point covers that place, or there is no second one, next to the first.
+function betweenPoints(stops: Stop[], farAway: Fix): Fix {
+  const [first, second] = stops;
+  const isOutside = (place: LatLng) =>
+    stops.every((stop) => distanceM(stop, place) > stop.radiusM);
+  const nextToFirst = first.radiusM + 30;
+  const places = [northOf(first, nextToFirst), northOf(first, -nextToFirst)];
+  if (second !== undefined) {
+    const distance = distanceM(first, second);
+    const part = (first.radiusM + distance - second.radiusM) / 2 / distance;
+    places.unshift({
+      lat: first.lat + (second.lat - first.lat) * part,
+      lng: first.lng + (second.lng - first.lng) * part,
+      accuracyM: 5,
+    });
+  }
+  return places.find(isOutside) ?? farAway;
+}
+
 async function followTourist(context: BrowserContext, page: Page, info: TestInfo) {
   const { tour, stops } = await loadStops();
   info.setTimeout(60_000 + stops.length * 30_000);
@@ -96,6 +121,13 @@ async function followTourist(context: BrowserContext, page: Page, info: TestInfo
     note(`${happened ? "PASÓ" : "NO PASÓ"}: ${what}`);
   };
 
+  const sawAfterTap = async (what: string, name: string, type: "pause" | "playing", stop: Stop) => {
+    const tappedAt = walk.entries.length;
+    await tap(name);
+    const isDone = () => followsTap(walk.entries.slice(tappedAt), type, stop);
+    await saw(`${what} ${stop.id}`, expect.poll(isDone).toBe(true));
+  };
+
   const tap = async (name: string) => {
     note(`TOCA ${name}`);
     await button(page, name).click();
@@ -108,6 +140,7 @@ async function followTourist(context: BrowserContext, page: Page, info: TestInfo
     stops,
     note,
     saw,
+    sawAfterTap,
 
     // The whole screen, in parts, as whoever scrolls sees it.
     async shoot(name: string) {
@@ -121,7 +154,8 @@ async function followTourist(context: BrowserContext, page: Page, info: TestInfo
       const scrollablePx = await page.evaluate(
         () => document.documentElement.scrollHeight - window.innerHeight,
       );
-      for (let part = 0; part <= Math.ceil(Math.max(0, scrollablePx) / SCROLL_PX); part += 1) {
+      const lastPart = scrollablePx < MIN_SCROLL_PX ? 0 : Math.ceil(scrollablePx / SCROLL_PX);
+      for (let part = 0; part <= lastPart; part += 1) {
         await page.evaluate((top) => window.scrollTo(0, top), part * SCROLL_PX);
         await page
           .waitForFunction(() =>
@@ -139,7 +173,7 @@ async function followTourist(context: BrowserContext, page: Page, info: TestInfo
     tap,
 
     async start() {
-      await openPreparation(page, tour);
+      await openPreparation(page, tour.slug);
       await tap("Empezar");
       await walk.waitForFix(farAway);
     },
@@ -156,16 +190,33 @@ async function followTourist(context: BrowserContext, page: Page, info: TestInfo
       await walk.move(farAway);
     },
 
-    sounds: (stop: Stop) =>
-      saw(`suena ${stop.id}`, walk.expectSounding(stop, AUDIO_END_TIMEOUT_MS)),
+    async walkBetweenPoints() {
+      note("CAMINA entre dos puntos, fuera de los radios");
+      await walk.move(betweenPoints(stops, farAway));
+    },
 
-    ends: (stop: Stop) =>
-      saw(
+    // In a long tour the markers cover the person until the map is closer.
+    async zoomOnPerson() {
+      for (const name of ["Centrar en mí", "Acercar", "Acercar"]) {
+        await tap(name);
+        // The map ignores a tap during its animation, which lasts a quarter of a second.
+        await page.waitForTimeout(500);
+      }
+    },
+
+    sounds: (stop: Stop) => saw(`suena ${stop.id}`, walk.expectSounding(stop)),
+
+    async ends(stop: Stop) {
+      if (walk.audioEvents("playing", stop).length === 0) {
+        note(`NO PASÓ: termina ${stop.id}, que no sonó`);
+        return;
+      }
+      const endCount = () => walk.audioEvents("ended", stop).length;
+      await saw(
         `termina ${stop.id}`,
-        expect
-          .poll(() => walk.audioEvents("ended", stop).length, { timeout: AUDIO_END_TIMEOUT_MS })
-          .toBeGreaterThan(0),
-      ),
+        expect.poll(endCount, { timeout: AUDIO_END_TIMEOUT_MS }).toBeGreaterThan(0),
+      );
+    },
 
     async finish() {
       for (const { message } of info.errors) {
@@ -198,7 +249,7 @@ test("1-camino", async ({ page, tourist }) => {
   await shoot("inicio");
   await page.goto(`/recorridos/${tour.slug}`);
   await shoot("recorrido");
-  await openPreparation(page, tour);
+  await openPreparation(page, tour.slug);
   await shoot("preparacion");
   await tourist.start();
   await shoot("lejos");
@@ -207,9 +258,17 @@ test("1-camino", async ({ page, tourist }) => {
     await sounds(stop);
     await shoot(`suena-${stop.id}`);
     await ends(stop);
-    if (stop === stops[0]) await shoot("entre-puntos");
+    if (stop === stops[0]) {
+      await tourist.walkBetweenPoints();
+      await shoot("entre-puntos");
+    }
   }
   await shoot("final");
+  if (stops.length === 0) return;
+  await tourist.leave();
+  await tourist.walkBetweenPoints();
+  await tourist.zoomOnPerson();
+  await shoot("cerca-en-el-mapa");
 });
 
 test.describe(() => {
@@ -218,7 +277,7 @@ test.describe(() => {
   test("2-gps-negado", async ({ page, tourist }) => {
     const { tour, walk, stops, tap, saw, shoot, sounds } = tourist;
     needs(stops, 1);
-    await openPreparation(page, tour);
+    await openPreparation(page, tour.slug);
     await tap("Empezar");
     const isDenied = () =>
       walk.current().some((entry) => entry.kind === "geo-error" && entry.code === 1);
@@ -255,7 +314,10 @@ test("4-otro-sonando", async ({ tourist }) => {
   await ends(stops[0]);
   await sounds(stops[1]);
   await shoot("suena-el-segundo");
-  if (stops.length < 3) return;
+  if (stops.length < 3) {
+    tourist.note("SIN PROBAR: irse antes de que termine el otro pide 3 puntos con audio");
+    return;
+  }
   await arrive(stops[2]);
   await tourist.leave();
   await ends(stops[1]);
@@ -263,21 +325,16 @@ test("4-otro-sonando", async ({ tourist }) => {
 });
 
 test("5-pausa", async ({ tourist }) => {
-  const { stops, tap, saw, shoot, sounds, ends, arrive, walk } = tourist;
+  const { stops, sawAfterTap, shoot, sounds, ends, arrive } = tourist;
   needs(stops, 2);
   await tourist.start();
   await arrive(stops[0]);
   await sounds(stops[0]);
-  await tap("Pausar");
-  const pauses = () => walk.audioEvents("pause", stops[0]).length;
-  await saw(`se detiene ${stops[0].id}`, expect.poll(pauses).toBeGreaterThan(0));
+  await sawAfterTap("se detiene", "Pausar", "pause", stops[0]);
   await shoot("en-pausa");
   await arrive(stops[1]);
   await shoot("llega-en-pausa");
-  const starts = () => walk.audioEvents("playing", stops[0]).length;
-  const previousStarts = starts();
-  await tap("Seguir");
-  await saw(`vuelve a sonar ${stops[0].id}`, expect.poll(starts).toBeGreaterThan(previousStarts));
+  await sawAfterTap("vuelve a sonar", "Seguir", "playing", stops[0]);
   await shoot("retoma");
   await ends(stops[0]);
   await sounds(stops[1]);
@@ -306,7 +363,7 @@ test("6-recarga", async ({ page, tourist }) => {
 test("7-sin-conexion", async ({ page, tourist }) => {
   const { tour, stops, tap, saw, shoot, sounds, arrive, walk } = tourist;
   needs(stops, 2);
-  await openPreparation(page, tour);
+  await openPreparation(page, tour.slug);
   tourist.note("TOCA Descargar");
   await download(page);
   await shoot("descargado");

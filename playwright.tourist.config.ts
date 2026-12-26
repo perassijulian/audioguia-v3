@@ -8,7 +8,7 @@ export default defineConfig({
   // A finding has to happen twice.
   repeatEach: 2,
   workers: 3,
-  globalTimeout: 25 * 60_000,
+  globalTimeout: 40 * 60_000,
   reporter: "list",
   use: { ...ci.use, actionTimeout: 10_000, trace: "off", screenshot: "off" },
 });

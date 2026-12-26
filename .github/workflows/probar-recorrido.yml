@@ -16,7 +16,7 @@ permissions:
 jobs:
   walk:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     env:
       # Los comandos lo leen del entorno: interpolado en `run`, se ejecutaría.
       TOUR_SLUG: ${{ inputs.slug }}
