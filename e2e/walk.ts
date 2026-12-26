@@ -201,7 +201,12 @@ export async function download(page: Page) {
 
 const SERVER_HEADER = "x-powered-by";
 
-type AnsweredBy = "the worker" | "a cache of the server" | "a cache of the worker" | "nobody";
+type AnsweredBy =
+  | "the worker"
+  | "the worker, not from the saved copy"
+  | "a cache of the server"
+  | "a cache of the worker"
+  | "nobody";
 
 interface FileAnswer {
   path: string;
@@ -218,10 +223,15 @@ export function followFiles(page: Page): FileAnswer[] {
   };
   page.on("response", (response) => {
     // WebKit reports an empty answer with status 0 before the real one of an audio.
-    if (response.status() === 0) return;
-    // The worker does not keep the ETag of the server.
-    const reused = "etag" in response.headers() ? "a cache of the server" : "a cache of the worker";
-    add(response.url(), response.fromServiceWorker() ? "the worker" : reused);
+    if (response.status() === 0 && response.url().endsWith(".wav")) return;
+    // The server always sends an ETag and the saved copy never has it. When the worker does not find
+    // the copy it asks for the file, and the cache of the browser can answer it without connection.
+    const isFromServer = "etag" in response.headers();
+    if (response.fromServiceWorker()) {
+      add(response.url(), isFromServer ? "the worker, not from the saved copy" : "the worker");
+    } else {
+      add(response.url(), isFromServer ? "a cache of the server" : "a cache of the worker");
+    }
   });
   page.on("requestfailed", (request) => {
     // Browsers cancel and repeat the requests of an audio, and its sound is checked apart.

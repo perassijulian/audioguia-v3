@@ -150,4 +150,6 @@ Running 10 tests using 2 workers
 
 El mismo commit, con cada prueba repetida 5 veces: `50 passed (3.1m)`. En esas corridas, la página nueva de WebKit nunca reusó respuestas anteriores.
 
+**Segunda revisión:** que responda el worker no prueba que salga de lo guardado, porque si no encuentra la copia pide el archivo y puede contestarle la caché del navegador. Ahora también se exige que la respuesta no traiga `ETag`: el servidor lo manda siempre y la copia nunca lo tiene. Falta correrlo en CI, en verde y con un worker que no encuentra los archivos guardados.
+
 **Sin verificar:** nada de esto corrió en un teléfono. Safari de iOS queda para la 022.
