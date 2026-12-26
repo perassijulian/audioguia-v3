@@ -30,3 +30,17 @@ Sin verificar: la documentación dice que los service workers solo están soport
 
 ## Evidencia
 
+**Prueba corta** (Playwright 1.66.1, en CI sobre Linux, commit `66f211c`): 14 de 14, en 24 s. Ya no está en el repo.
+
+| Comprobación | Chromium | WebKit |
+|---|---|---|
+| Geolocalización: hay permiso y cada lectura llega una sola vez, con su precisión | Sí | Sí |
+| El audio llega a `playing` y el tiempo avanza, a mano y al llegar | Sí | Sí |
+| El worker controla la página y `Descargar` termina | 42 archivos | 42 archivos |
+| Recarga con `setOffline(true)`: responde el worker con la copia, y suena | Sí | Sí |
+| Lo mismo con el servidor cortado de verdad | Sí | Sí |
+| `context.route` alcanza las teselas con el worker en control | 8 de 8 | 4 de 8 |
+
+- La recarga sin conexión se automatiza en los dos, aunque la documentación de Playwright diga que los service workers solo están soportados en Chromium. El WebKit de Playwright no es Safari de iOS: la prueba manual en iPhone quedó en la 022.
+- La última fila fue un verde falso: `toEqual` da por iguales `[undefined]` y `[]`. En WebKit, las teselas que pasan por el worker se escapan de la intercepción y salieron a OpenStreetMap. Ahora no se intercepta: un proxy que no existe rechaza todo lo que no sea `localhost`, y cada prueba comprueba que ningún otro sitio respondió.
+- "El navegador ya cuenta un toque antes de Empezar" era efecto de medirlo: `page.evaluate` emula un toque en los dos navegadores. Por eso la caminata se sigue por la consola, sin preguntarle nada a la página.

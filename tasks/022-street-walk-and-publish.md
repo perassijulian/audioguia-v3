@@ -16,7 +16,8 @@ Casi todo es de Julián: escuchar, caminar, pasar a `published` y mergear.
 - Julián escuchó todos los audios completos.
 - Julián caminó el recorrido y los audios sonaron al llegar a cada punto.
 - Las coordenadas y radios corregidos tras la caminata tienen su aprobación renovada. No hizo falta regenerar audio por eso.
-- Se probó en el teléfono una recarga sin conexión a mitad de camino (obligatorio en iPhone si 013 no pudo automatizarla en WebKit).
+- Se probó en el teléfono una recarga sin conexión a mitad de camino.
+- Lo mismo a mano en un iPhone, con Safari: descargar, empezar, modo avión, recargar, `Continuar`, y que el punto siguiente suene solo al llegar. La 013 lo automatizó en el WebKit de Playwright, que no es Safari de iOS y no exige un toque para reproducir audio.
 - La caminata simulada del recorrido real pasa en Chromium y WebKit.
 - `/probar-recorrido` se corrió sobre el recorrido real, y al menos una tarea nacida de esa skill llegó a `done`.
 - El recorrido está en `published`, el build pasa y se ve en producción.

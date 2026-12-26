@@ -1,183 +1,225 @@
 import { expect } from "@playwright/test";
 import type { BrowserContext, Page } from "@playwright/test";
 
-export interface AudioRecord {
-  type: string;
-  file: string;
-  currentTime: number;
-}
-
-export interface FixRecord {
+export interface Fix {
   lat: number;
   lng: number;
   accuracyM: number;
 }
 
-export interface WalkLog {
-  audio: AudioRecord[];
-  fixes: FixRecord[];
-  geoErrors: number[];
-}
+export type WalkEntry =
+  | { kind: "document" }
+  | { kind: "play"; file: string; isInsideClick: boolean; hasActivation: boolean }
+  | { kind: "audio"; type: string; file: string; time: number }
+  | ({ kind: "fix" } & Fix)
+  | { kind: "geo-error"; code: number }
+  | { kind: "activation"; hasActivation: boolean }
+  | { kind: "locked-audio"; result: string };
 
-declare global {
-  interface Window {
-    walkLog: WalkLog;
-  }
-}
+const SILENCE = "silence";
+export const REPORT_PREFIX = "walk ";
 
 // From content/tours/dev-test.
-export const POINTS = [
+export const [ONE, TWO, THREE] = [
   { id: "01-uno", title: "Punto uno", lat: -54.8075, lng: -68.304 },
   { id: "02-dos", title: "Punto dos", lat: -54.8075, lng: -68.306 },
   { id: "03-tres", title: "Punto tres", lat: -54.8075, lng: -68.308 },
 ] as const;
+export const AUDIO_DURATION_S = 20;
 
-export const GOOD_ACCURACY_M = 5;
+type Point = typeof ONE | typeof TWO | typeof THREE;
+
 const DEGREES_PER_METER_NORTH = 1 / 111_195;
 
-export const northOf = (
-  { lat, lng }: { lat: number; lng: number },
-  meters: number,
-  accuracyM = GOOD_ACCURACY_M,
-): FixRecord => ({ lat: lat + meters * DEGREES_PER_METER_NORTH, lng, accuracyM });
+export const northOf = ({ lat, lng }: Point, meters: number, accuracyM = 5): Fix => ({
+  lat: lat + meters * DEGREES_PER_METER_NORTH,
+  lng,
+  accuracyM,
+});
 
-// Writes down what the audio element and the geolocation report, without changing it. A reading is
-// written after the app handled it, so finding it here means that it was processed.
-export async function recordWalk(context: BrowserContext) {
-  await context.addInitScript(() => {
-    const log: Window["walkLog"] = { audio: [], fixes: [], geoErrors: [] };
-    window.walkLog = log;
+export const FAR_AWAY = northOf(ONE, 300);
 
-    // Media events do not bubble, but they can be captured on their way down.
-    for (const type of ["playing", "pause", "ended", "error"]) {
-      document.addEventListener(
-        type,
-        ({ target }) => {
-          if (!(target instanceof HTMLAudioElement)) return;
-          const src = target.currentSrc || target.src;
-          log.audio.push({
-            type,
-            file: src.startsWith("data:") ? "silence" : (src.split("/").pop() ?? ""),
-            currentTime: target.currentTime,
-          });
-        },
-        true,
-      );
+// Reports from inside the page what the audio element and the geolocation do, without changing it.
+//
+// It goes through the console because asking with `page.evaluate` counts as a tap of the person in
+// both browsers, and a tap is what lets the audio play.
+function reportWalk({ prefix, silence }: { prefix: string; silence: string }) {
+  const report = (entry: WalkEntry) => console.debug(prefix + JSON.stringify(entry));
+  const fileOf = (url: string) =>
+    url.startsWith("data:") ? silence : (url.split("/").pop() ?? "");
+
+  report({ kind: "document" });
+
+  // Media events do not bubble, but they can be captured on their way down.
+  for (const type of ["playing", "timeupdate", "pause", "ended", "error"]) {
+    document.addEventListener(
+      type,
+      ({ target }) => {
+        if (!(target instanceof HTMLAudioElement)) return;
+        const { currentSrc, currentTime } = target;
+        report({ kind: "audio", type, file: fileOf(currentSrc), time: currentTime });
+      },
+      true,
+    );
+  }
+
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    if (this.isConnected) {
+      report({
+        kind: "play",
+        file: fileOf(this.src),
+        // Only while the handler of the click runs: after an `await` it is no longer there.
+        isInsideClick: window.event?.type === "click",
+        hasActivation: navigator.userActivation.isActive,
+      });
     }
+    return play.call(this);
+  };
 
-    const watchPosition = Geolocation.prototype.watchPosition;
-    Geolocation.prototype.watchPosition = function (onFix, onError, options) {
-      return watchPosition.call(
-        this,
-        (position) => {
-          onFix(position);
-          const { latitude, longitude, accuracy } = position.coords;
-          log.fixes.push({ lat: latitude, lng: longitude, accuracyM: accuracy });
-        },
-        (error) => {
-          onError?.(error);
-          log.geoErrors.push(error.code);
-        },
-        options,
-      );
-    };
-  });
+  // After the app handled it: what the app does with a reading is reported before the reading.
+  const watchPosition = Geolocation.prototype.watchPosition;
+  Geolocation.prototype.watchPosition = function (onFix, onError, options) {
+    return watchPosition.call(
+      this,
+      (position) => {
+        onFix(position);
+        const { latitude, longitude, accuracy } = position.coords;
+        report({ kind: "fix", lat: latitude, lng: longitude, accuracyM: accuracy });
+      },
+      (error) => {
+        onError?.(error);
+        report({ kind: "geo-error", code: error.code });
+      },
+      options,
+    );
+  };
 }
 
-export const TILES = "https://tile.openstreetmap.org/**";
-export const FAKE_TILE_HEADER = "x-fake-tile";
-const EMPTY_PNG = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
-  "base64",
-);
+const isSameFix = (a: Fix, b: Fix) =>
+  Math.abs(a.lat - b.lat) + Math.abs(a.lng - b.lng) + Math.abs(a.accuracyM - b.accuracyM) < 1e-6;
 
-export const fakeTiles = (context: BrowserContext) =>
-  context.route(TILES, (route) =>
-    route.fulfill({
-      contentType: "image/png",
-      headers: { [FAKE_TILE_HEADER]: "yes", "access-control-allow-origin": "*" },
-      body: EMPTY_PNG,
-    }),
-  );
+export async function followWalk(context: BrowserContext, page: Page) {
+  const entries: WalkEntry[] = [];
+  page.on("console", (message) => {
+    const text = message.text();
+    if (!text.startsWith(REPORT_PREFIX)) return;
+    entries.push(JSON.parse(text.slice(REPORT_PREFIX.length)) as WalkEntry);
+  });
+  await context.addInitScript(reportWalk, { prefix: REPORT_PREFIX, silence: SILENCE });
 
-export const startButton = (page: Page) =>
-  page.getByRole("button", { name: "Empezar", exact: true });
+  // Of the page that is open: a reload starts again.
+  const current = () => entries.slice(entries.findLastIndex(({ kind }) => kind === "document"));
+  const fixes = () => current().filter((entry) => entry.kind === "fix");
+  const audioEvents = (type: string, { id }: Point) =>
+    current().filter(
+      (entry) =>
+        entry.kind === "audio" && entry.type === type && entry.file.startsWith(`${id}.`),
+    ) as Extract<WalkEntry, { kind: "audio" }>[];
+  const plays = () => current().filter((entry) => entry.kind === "play");
 
-export async function openPreparation(page: Page, origin = "") {
-  await page.goto(`${origin}/`);
+  const placeAt = ({ lat, lng, accuracyM }: Fix) =>
+    context.setGeolocation({ latitude: lat, longitude: lng, accuracy: accuracyM });
+
+  const waitForFix = (fix: Fix, previousCount = 0) =>
+    expect
+      .poll(
+        () => {
+          const seen = fixes();
+          const last = seen.at(-1);
+          return seen.length > previousCount && last !== undefined && isSameFix(last, fix);
+        },
+        { message: `the app handles the reading ${JSON.stringify(fix)}` },
+      )
+      .toBe(true);
+
+  return {
+    entries,
+    current,
+    plays,
+    audioEvents,
+    placeAt,
+    waitForFix,
+
+    // Ends when the app has handled the reading, so what it did not start by then, it will not.
+    async move(fix: Fix) {
+      const previousCount = fixes().length;
+      await placeAt(fix);
+      await waitForFix(fix, previousCount);
+    },
+
+    // The points whose audio the app asked for, in order.
+    asked: () =>
+      plays()
+        .filter(({ file }) => file !== SILENCE)
+        .map(({ file }) => file.split(".")[0]),
+
+    async expectSounding(point: Point, timeout = 10_000) {
+      await expect
+        .poll(() => audioEvents("playing", point).length, {
+          message: `${point.id} fires playing`,
+          timeout,
+        })
+        .toBeGreaterThan(0);
+      const start = audioEvents("playing", point).at(-1)!.time;
+      await expect
+        .poll(() => audioEvents("timeupdate", point).at(-1)?.time ?? 0, {
+          message: `the time of ${point.id} moves forward`,
+        })
+        .toBeGreaterThan(start + 0.5);
+    },
+  };
+}
+
+export type Walk = Awaited<ReturnType<typeof followWalk>>;
+
+export const button = (page: Page, name: string) =>
+  page.getByRole("button", { name, exact: true });
+
+export const listenButton = (page: Page, { title }: Point) => button(page, `Escuchar ${title}`);
+
+export const pointItem = (page: Page, point: Point) =>
+  page.getByRole("listitem").filter({ has: listenButton(page, point) });
+
+// Through the links: a visit that starts in another page once broke the download.
+export async function openPreparation(page: Page) {
+  await page.goto("/");
   await page.getByRole("link", { name: "Recorrido de prueba", exact: true }).click();
   await page.getByRole("link", { name: "Hacer el recorrido", exact: true }).click();
   await expect(page).toHaveURL(/\/recorridos\/dev-test\/en-vivo$/);
-  await expect(startButton(page)).toBeEnabled();
+  await expect(button(page, "Empezar")).toBeEnabled();
 }
 
-const toGeolocation = ({ lat, lng, accuracyM }: FixRecord) => ({
-  latitude: lat,
-  longitude: lng,
-  accuracy: accuracyM,
-});
+export const readyNotice = (page: Page) =>
+  page.getByText("Recorrido descargado. Ya funciona sin conexión.", { exact: true });
 
-export const placeAt = (context: BrowserContext, fix: FixRecord) =>
-  context.setGeolocation(toGeolocation(fix));
-
-export const readLog = (page: Page) => page.evaluate(() => window.walkLog);
-
-export async function waitForFix(page: Page, fix: FixRecord) {
-  const distanceToLast = async () => {
-    const last = (await readLog(page)).fixes.at(-1);
-    if (last === undefined) return Infinity;
-    return (
-      Math.abs(last.lat - fix.lat) +
-      Math.abs(last.lng - fix.lng) +
-      Math.abs(last.accuracyM - fix.accuracyM)
-    );
-  };
-  await expect
-    .poll(distanceToLast, { message: `the app processes ${JSON.stringify(fix)}` })
-    .toBeLessThan(1e-6);
+export async function download(page: Page) {
+  await button(page, "Descargar").click();
+  await expect(readyNotice(page)).toBeVisible({ timeout: 30_000 });
 }
 
-export async function sendFix(page: Page, fix: FixRecord) {
-  await placeAt(page.context(), fix);
-  await waitForFix(page, fix);
+const SERVER_HEADER = "x-powered-by";
+
+export async function goOffline(page: Page) {
+  // Without this, the missing header in the saved copy would prove nothing.
+  const online = await page.request.get(page.url());
+  expect(online.headers()[SERVER_HEADER], "the server signs its pages").toBe("Next.js");
+
+  await page.context().setOffline(true);
+  const home = await page.evaluate(() =>
+    fetch("/", { cache: "no-store" }).then(
+      () => "answered",
+      () => "failed",
+    ),
+  );
+  expect(home, "without connection, what is not saved fails").toBe("failed");
 }
 
-const readAudio = (page: Page) =>
-  page.evaluate(() => {
-    const { currentSrc, currentTime, paused, readyState, error } =
-      document.querySelector("audio")!;
-    return {
-      file: currentSrc.startsWith("data:") ? "silence" : (currentSrc.split("/").pop() ?? ""),
-      currentTime,
-      paused,
-      readyState,
-      error: error && `${error.code} ${error.message}`,
-    };
-  });
-
-export async function audioReport(page: Page) {
-  return { element: await readAudio(page), events: (await readLog(page)).audio };
-}
-
-export async function expectSounding(page: Page, pointId: string) {
-  await expect
-    .poll(
-      async () =>
-        (await readLog(page)).audio.some(
-          ({ type, file }) => type === "playing" && file.startsWith(`${pointId}.`),
-        ),
-      { message: `${pointId} fires playing`, timeout: 15_000 },
-    )
-    .toBe(true);
-
-  const { currentTime: start } = await readAudio(page);
-  await expect
-    .poll(
-      async () => {
-        const { file, currentTime, paused } = await readAudio(page);
-        return file.startsWith(`${pointId}.`) && !paused && currentTime > start + 0.5;
-      },
-      { message: `the time of ${pointId} moves forward` },
-    )
-    .toBe(true);
+export async function reloadFromSavedCopy(page: Page) {
+  const response = await page.reload();
+  expect(response?.status()).toBe(200);
+  expect(response?.fromServiceWorker(), "the worker answers the page").toBe(true);
+  expect(Object.keys(response!.headers()), "the page is the saved copy").not.toContain(
+    SERVER_HEADER,
+  );
 }

@@ -1,0 +1,254 @@
+import { expect, test as base } from "@playwright/test";
+import { cacheNameFor, livePathFor, manifestPathFor } from "../lib/offline/files";
+import type { OfflineManifest } from "../lib/offline/files";
+import {
+  AUDIO_DURATION_S,
+  button,
+  download,
+  FAR_AWAY,
+  followWalk,
+  goOffline,
+  listenButton,
+  northOf,
+  ONE,
+  openPreparation,
+  pointItem,
+  readyNotice,
+  reloadFromSavedCopy,
+  REPORT_PREFIX,
+  THREE,
+  TWO,
+} from "./walk";
+import type { Walk, WalkEntry } from "./walk";
+
+const isLocal = (url: string) => new URL(url).hostname === "localhost";
+
+const test = base.extend<{ walk: Walk; externalUrls: string[] }>({
+  walk: async ({ context, page }, provide, info) => {
+    const walk = await followWalk(context, page);
+    await walk.placeAt(FAR_AWAY);
+    await provide(walk);
+    if (info.status !== info.expectedStatus) {
+      const entries = walk.entries.filter(
+        (entry) => !(entry.kind === "audio" && entry.type === "timeupdate"),
+      );
+      const body = entries.map((entry) => JSON.stringify(entry)).join("\n");
+      await info.attach("walk.txt", { body, contentType: "text/plain" });
+      console.log(`Walk of "${info.title}" in ${info.project.name}:\n${body}`);
+    }
+  },
+  // The proxy of the configuration refuses every other site, like the one of the map tiles.
+  externalUrls: [
+    async ({ page }, provide) => {
+      const asked: string[] = [];
+      const answered: string[] = [];
+      const isExternal = (url: string) => url.startsWith("http") && !isLocal(url);
+      page.on("request", (request) => {
+        if (isExternal(request.url())) asked.push(request.url());
+      });
+      page.on("response", (response) => {
+        if (isExternal(response.url())) answered.push(response.url());
+      });
+      await provide(asked);
+      expect(answered, "no other site answers").toStrictEqual([]);
+    },
+    { auto: true },
+  ],
+});
+
+test("walks the three points, with a reload without connection in the middle", async ({
+  page,
+  walk,
+  externalUrls,
+}) => {
+  test.setTimeout(90_000);
+  await openPreparation(page);
+  await download(page);
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+
+  await test.step("two readings with an accuracy of 80 m start nothing", async () => {
+    await walk.move(northOf(ONE, 10, 80));
+    await walk.move(northOf(ONE, 12, 80));
+    expect(walk.asked()).toStrictEqual([]);
+  });
+
+  await test.step("a jump of the GPS starts nothing", async () => {
+    await walk.move(northOf(ONE, 8));
+    expect(walk.asked()).toStrictEqual([]);
+    await walk.move(northOf(ONE, 250));
+    expect(walk.asked()).toStrictEqual([]);
+  });
+
+  await test.step("the second reading in a row inside the radius starts the point", async () => {
+    await walk.move(northOf(ONE, 20));
+    expect(walk.asked()).toStrictEqual([]);
+    await walk.move(northOf(ONE, 15));
+    expect(walk.asked()).toStrictEqual([ONE.id]);
+    await walk.expectSounding(ONE);
+    await expect(pointItem(page, ONE)).toContainText("Sonando");
+  });
+
+  await test.step("arriving while another one sounds waits for its end", async () => {
+    await walk.move(northOf(TWO, 20));
+    await walk.move(northOf(TWO, 10));
+    await expect(pointItem(page, TWO)).toContainText("Pendiente");
+    expect(walk.asked()).toStrictEqual([ONE.id]);
+
+    await walk.expectSounding(TWO, 30_000);
+    expect(walk.asked()).toStrictEqual([ONE.id, TWO.id]);
+    const [ended] = walk.audioEvents("ended", ONE);
+    expect(ended?.time, "the first one sounds until its end").toBeGreaterThan(
+      AUDIO_DURATION_S - 1,
+    );
+  });
+
+  await test.step("without connection, the page reloads and offers to continue", async () => {
+    await goOffline(page);
+    await reloadFromSavedCopy(page);
+    await expect(page.getByText("Escuchaste 2 de 3 puntos.")).toBeVisible();
+    await button(page, "Continuar").click();
+  });
+
+  await test.step("a point already heard does not start again", async () => {
+    await walk.waitForFix(northOf(TWO, 10));
+    await walk.move(northOf(TWO, 14));
+    expect(walk.asked()).toStrictEqual([]);
+  });
+
+  await test.step("the next point sounds without connection", async () => {
+    await walk.move(northOf(THREE, 20));
+    await walk.move(northOf(THREE, 10));
+    await walk.expectSounding(THREE);
+    expect(walk.asked()).toStrictEqual([THREE.id]);
+    await expect(pointItem(page, THREE)).toContainText("Sonando");
+  });
+
+  // If the map stopped asking for tiles, that no other site answers would prove nothing.
+  expect(externalUrls.some((url) => url.includes("tile.openstreetmap.org"))).toBe(true);
+});
+
+test("Empezar unlocks the audio that later sounds by itself", async ({
+  browserName,
+  context,
+  page,
+  walk,
+}) => {
+  // From here on nothing may ask the page: Playwright does it as if the person had tapped.
+  await context.addInitScript((prefix) => {
+    let hadActivation: boolean | null = null;
+    const report = (entry: WalkEntry) => console.debug(prefix + JSON.stringify(entry));
+    setInterval(() => {
+      const hasActivation = navigator.userActivation.isActive;
+      if (hasActivation === hadActivation) return;
+      hadActivation = hasActivation;
+      report({ kind: "activation", hasActivation });
+      if (hasActivation) return;
+      // One that was never played inside a tap, to know if this browser asks for the tap.
+      new Audio("/audio/none.wav").play().then(
+        () => report({ kind: "locked-audio", result: "played" }),
+        (error: Error) => report({ kind: "locked-audio", result: error.name }),
+      );
+    }, 100);
+  }, REPORT_PREFIX);
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+
+  const unlockedAt = () => walk.current().findIndex(({ kind }) => kind === "play");
+  const lockedAudioAfterTap = () =>
+    walk
+      .current()
+      .slice(unlockedAt())
+      .find((entry) => entry.kind === "locked-audio")?.result;
+  await expect
+    .poll(lockedAudioAfterTap, { message: "the tap expires", timeout: 20_000 })
+    .toBeDefined();
+
+  await walk.move(northOf(ONE, 20));
+  await walk.move(northOf(ONE, 10));
+  await walk.expectSounding(ONE);
+
+  const [unlock, arrival] = walk.plays();
+  console.log(`Audio never tapped, in ${browserName}: ${lockedAudioAfterTap()}`);
+  expect(unlock).toMatchObject({ file: "silence", isInsideClick: true });
+  expect(arrival).toMatchObject({ isInsideClick: false, hasActivation: false });
+  if (browserName === "chromium") expect(lockedAudioAfterTap()).toBe("NotAllowedError");
+});
+
+test("Empezar de nuevo forgets the points already heard", async ({ page, walk }) => {
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  await listenButton(page, ONE).click();
+  await walk.expectSounding(ONE);
+
+  await page.reload();
+  await expect(button(page, "Continuar")).toBeEnabled();
+  await expect(button(page, "Empezar")).toHaveCount(0);
+  await button(page, "Empezar de nuevo").click();
+  await walk.waitForFix(FAR_AWAY);
+  expect(walk.asked()).toStrictEqual([]);
+
+  await page.reload();
+  await expect(button(page, "Empezar")).toBeEnabled();
+  await expect(button(page, "Continuar")).toHaveCount(0);
+  await expect(button(page, "Empezar de nuevo")).toHaveCount(0);
+});
+
+const SAVED = {
+  cache: cacheNameFor("dev-test"),
+  page: livePathFor("dev-test"),
+  list: manifestPathFor("dev-test"),
+  oldFile: "/audio/dev-test/01-uno.00000000.wav",
+  oldVersion: "older-version",
+};
+
+test("a saved copy of another version is replaced by the new one", async ({ page }) => {
+  await openPreparation(page);
+  await download(page);
+  const version = await page.locator("audio").getAttribute("data-tour-version");
+  const readSaved = () =>
+    page.evaluate(async (saved) => {
+      const cache = await caches.open(saved.cache);
+      const html = await (await cache.match(saved.page))!.text();
+      const list = (await (await cache.match(saved.list))!.json()) as OfflineManifest;
+      return {
+        pageVersion: /data-tour-version="([^"]+)"/.exec(html)?.[1],
+        listVersion: list.version,
+        hasOldFile: (await cache.match(saved.oldFile)) !== undefined,
+      };
+    }, SAVED);
+  const current = { pageVersion: version, listVersion: version, hasOldFile: false };
+  expect(await readSaved()).toStrictEqual(current);
+
+  await page.evaluate(async (saved) => {
+    const cache = await caches.open(saved.cache);
+    const html = await (await cache.match(saved.page))!.text();
+    const list = (await (await cache.match(saved.list))!.json()) as OfflineManifest;
+    const older: OfflineManifest = {
+      version: saved.oldVersion,
+      files: [...list.files, { url: saved.oldFile, bytes: 3 }],
+    };
+    const headers = { "Content-Type": "text/html; charset=utf-8" };
+    const olderPage = html.replaceAll(list.version, saved.oldVersion);
+    await cache.put(saved.oldFile, new Response("old"));
+    await cache.put(saved.page, new Response(olderPage, { headers }));
+    await cache.put(saved.list, Response.json(older));
+  }, SAVED);
+  expect(await readSaved()).toStrictEqual({
+    pageVersion: SAVED.oldVersion,
+    listVersion: SAVED.oldVersion,
+    hasOldFile: true,
+  });
+
+  await page.reload();
+  await expect(page.getByText("Hay una versión más nueva del recorrido.")).toBeVisible();
+  await button(page, "Descargar la nueva").click();
+  await expect(readyNotice(page)).toBeVisible({ timeout: 30_000 });
+  expect(await readSaved()).toStrictEqual(current);
+
+  await goOffline(page);
+  await reloadFromSavedCopy(page);
+  await expect(readyNotice(page)).toBeVisible();
+  await expect(page.locator("audio")).toHaveAttribute("data-tour-version", version!);
+});
