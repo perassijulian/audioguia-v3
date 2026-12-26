@@ -15,6 +15,9 @@ import {
 const POINT_FILE = /^\d{2}-[a-z0-9-]+\.md$/;
 const AUDIO_FILE_SUFFIX = /^[0-9a-f]{8}\.(mp3|wav)$/;
 
+const FRONTMATTER_LANGUAGE = /^\uFEFF?---(?!-)([^\n]*)/;
+const YAML_NAMES = ["", "yaml", "yml"];
+
 type Report = (path: string, message: string) => void;
 
 const defaultContentDir = () => path.join(process.cwd(), "content/tours");
@@ -22,12 +25,22 @@ const defaultContentDir = () => path.join(process.cwd(), "content/tours");
 const firstLine = (error: unknown) =>
   (error instanceof Error ? error.message : String(error)).split("\n")[0];
 
-async function nullIfMissing<T>(operation: Promise<T>): Promise<T | null> {
+async function readOrReport<T>(
+  operation: Promise<T>,
+  file: string,
+  report: Report,
+  whenMissing: () => T | null = () => {
+    report(file, "file not found");
+    return null;
+  },
+): Promise<T | null> {
   try {
     return await operation;
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-    throw error;
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === "ENOENT") return whenMissing();
+    report(file, `cannot be read: ${code ?? firstLine(error)}`);
+    return null;
   }
 }
 
@@ -62,9 +75,18 @@ function parseJson<S extends z.ZodType>(
   return parseWith(schema, data, file, report);
 }
 
+// gray-matter ejecuta el frontmatter marcado como JavaScript, así que se filtra antes de llamarlo.
+function assertYamlFrontmatter(markdown: string) {
+  const language = FRONTMATTER_LANGUAGE.exec(markdown)?.[1].trim() ?? "";
+  if (!YAML_NAMES.includes(language.toLowerCase())) {
+    throw new Error(`only YAML is allowed, found "${language}"`);
+  }
+}
+
 function parsePoint(id: string, markdown: string, file: string, report: Report): TourPoint | null {
   let parsed: { data: unknown; content: string };
   try {
+    assertYamlFrontmatter(markdown);
     // Con opciones, gray-matter no usa su caché, que oculta el error en la segunda lectura.
     parsed = matter(markdown, {});
   } catch (error) {
@@ -76,7 +98,10 @@ function parsePoint(id: string, markdown: string, file: string, report: Report):
 }
 
 async function loadPoints(tourDir: string, order: string[], report: Report) {
-  const entries = (await nullIfMissing(readdir(path.join(tourDir, "points")))) ?? [];
+  const entries = await readOrReport(readdir(path.join(tourDir, "points")), "points", report, () => []);
+  // Sin poder leer la carpeta no se sabe qué puntos faltan: alcanza con ese único problema.
+  if (!entries) return { points: [], fileIds: new Set(order) };
+
   const fileNames = entries.filter((name) => !name.startsWith(".")).sort();
   const fileIds = new Set(fileNames.map((name) => path.parse(name).name));
   const pointById = new Map<string, TourPoint>();
@@ -89,8 +114,8 @@ async function loadPoints(tourDir: string, order: string[], report: Report) {
     }
     const id = path.parse(fileName).name;
     if (!order.includes(id)) report(file, `"${id}" is not in the order of tour.json`);
-    const markdown = await readFile(path.join(tourDir, file), "utf8");
-    const point = parsePoint(id, markdown, file, report);
+    const markdown = await readOrReport(readFile(path.join(tourDir, file), "utf8"), file, report);
+    const point = markdown === null ? null : parsePoint(id, markdown, file, report);
     if (point) pointById.set(id, point);
   }
 
@@ -113,7 +138,8 @@ function hasExpectedAudioName(file: string, slug: string, id: string): boolean {
 
 async function loadAudio(slug: string, tourDir: string, pointIds: Set<string>, report: Report) {
   const file = "audio.json";
-  const json = await nullIfMissing(readFile(path.join(tourDir, file), "utf8"));
+  const read = readFile(path.join(tourDir, file), "utf8");
+  const json = await readOrReport(read, file, report, () => null);
   const entries = json === null ? null : parseJson(audioFileSchema, json, file, report);
   const audio: Record<string, AudioEntry> = {};
 
@@ -145,12 +171,9 @@ export async function loadTour(
   const report: Report = (file, message) => issues.push({ tour: slug, path: file, message });
   const tourDir = path.join(contentDir, slug);
 
-  const json = await nullIfMissing(readFile(path.join(tourDir, "tour.json"), "utf8"));
-  if (json === null) {
-    report("tour.json", "file not found");
-    return { tour: null, issues };
-  }
-  const tourFile = parseJson(tourFileSchema, json, "tour.json", report);
+  const read = readFile(path.join(tourDir, "tour.json"), "utf8");
+  const json = await readOrReport(read, "tour.json", report);
+  const tourFile = json === null ? null : parseJson(tourFileSchema, json, "tour.json", report);
   if (!tourFile) return { tour: null, issues };
 
   const { order, ...details } = tourFile;

@@ -1,7 +1,7 @@
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { listTourSlugs, loadTour } from "./load";
 import { validateTour } from "./validate";
 
@@ -56,7 +56,10 @@ beforeEach(async () => {
   await cp(FIXTURES, contentDir, { recursive: true });
 });
 
-afterEach(() => rm(root, { recursive: true, force: true }));
+afterEach(async () => {
+  vi.unstubAllGlobals();
+  await rm(root, { recursive: true, force: true });
+});
 
 describe("draft tours", () => {
   it("valid draft has no issues", async () => {
@@ -186,6 +189,67 @@ describe("malformed content", () => {
     ];
     expect((await check()).issues).toEqual(expected);
     expect((await check()).issues).toEqual(expected);
+  });
+
+  it.each([
+    "---js",
+    "--- js",
+    "---JS",
+    "---javascript",
+    "---JavaScript",
+    "---\rjs",
+    "\uFEFF---js",
+    "---json",
+    "---coffee",
+  ])("rejects frontmatter opened with %j and does not run it", async (opening) => {
+    vi.stubGlobal("frontmatterRan", false);
+    await writeFile(
+      tourPath("points/01-uno.md"),
+      `${opening}\n(globalThis.frontmatterRan = true, { title: "Uno", summary: "S", lat: -54.8075, lng: -68.304 })\n---\nGuion.\n`,
+    );
+    const { issues } = await check();
+    expect(globalThis).toHaveProperty("frontmatterRan", false);
+    expect(issues).toEqual([
+      {
+        tour: "ok",
+        path: "points/01-uno.md",
+        message: expect.stringMatching(/^invalid frontmatter: .*YAML/),
+      },
+    ]);
+  });
+
+  it("accepts frontmatter marked as YAML", async () => {
+    await editPoint("01-uno", /^---/, "---yaml");
+    expect((await check()).issues).toEqual([]);
+  });
+
+  it.each(["tour.json", "audio.json", "points/01-uno.md"])(
+    "reports %s when it is a folder",
+    async (file) => {
+      await rm(tourPath(file), { force: true });
+      await mkdir(tourPath(file));
+      expect((await check()).issues).toEqual([
+        { tour: "ok", path: file, message: expect.stringContaining("EISDIR") },
+      ]);
+    },
+  );
+
+  it("reports points when it is a file", async () => {
+    await rm(tourPath("points"), { recursive: true });
+    await writeFile(tourPath("points"), "");
+    await writeAudio({ "01-uno": audioEntry() });
+    await writePublicAudio("wav");
+    expect((await check()).issues).toEqual([
+      { tour: "ok", path: "points", message: expect.stringContaining("ENOTDIR") },
+    ]);
+  });
+
+  it("reports a point that is a broken link", async () => {
+    await rm(tourPath("points/01-uno.md"));
+    await symlink(tourPath("nada.md"), tourPath("points/01-uno.md"));
+    expect((await check()).issues).toEqual([
+      { tour: "ok", path: "points/01-uno.md", message: "file not found" },
+    ]);
   });
 
   it("reports a bad point filename", async () => {
