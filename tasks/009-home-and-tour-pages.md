@@ -69,3 +69,7 @@ Ninguno tiene test automático: las pruebas del repo corren sin DOM. Falta repet
 **Pendiente de otra tarea:** las fuentes por punto. El esquema de `claims.json` es de la 016, que las tiene que mostrar en esta página.
 
 **Sin verificar:** typecheck, lint y builds, que corren en CI. El mapa en un navegador: atribución, marcadores, teselas bloqueadas y capturas en ancho de teléfono. La imagen con su licencia, porque ningún recorrido tiene una.
+
+**En el navegador** (escritorio, 375 px): Inicio y página del recorrido sin desborde, atribución visible, 3 marcadores accesibles con teclado, botones de zoom de 48 px y sin errores de la página en consola. Con las teselas caídas (URL reemplazada), quedan marcadores, atribución y lista. `/en-vivo` se lee bien con los colores nuevos.
+
+**Asignado a la 016:** mostrar las fuentes por punto y validar la imagen del recorrido.

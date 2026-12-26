@@ -2,7 +2,7 @@
 id: "016"
 title: Fuentes, aprobaciones y reglas de publicación
 status: todo
-depends_on: ["003"]
+depends_on: ["003", "009"]
 ---
 
 ## Contexto
@@ -20,6 +20,8 @@ Se detalla al empezar la fase. Define `approvalHash`, que cubre título, resumen
 - Una regla de permisos del proyecto impide que Claude corra ese comando o edite `approvals.json`.
 - Un `published` exige: todos los puntos con guion de 150 a 300 palabras, datos con fuentes suficientes y veredicto favorable, aprobación vigente, audio vigente y archivo presente. Si falta algo, `pnpm content:validate` y el build fallan.
 - Un `draft` sigue pudiendo estar incompleto.
+- La página del recorrido (`app/recorridos/[slug]/page.tsx`) muestra las fuentes de cada punto, con link, y las del recorrido. Un punto sin datos cargados no muestra una sección vacía.
+- La imagen del recorrido se valida: `src` es una ruta relativa dentro de `public/`, el archivo existe y lleva texto alternativo propio, que usa la página.
 
 ## Cómo verificar
 
