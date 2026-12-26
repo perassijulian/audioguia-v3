@@ -12,6 +12,6 @@ El barco no se hundió acá, sino en el canal Beagle, cerca del faro Les Eclaire
 
 En la ciudad hubo que buscar techo para todos. Durmieron en casas de familia, en cuarteles y hasta en la cárcel. Los presos donaron la mitad de su ración. No hay acuerdo sobre cuánta gente vivía entonces en Ushuaia: las cifras van de ochocientos a mil cuatrocientos habitantes. Días más tarde, otro barco de la misma compañía, el Monte Sarmiento, pasó a buscar a los náufragos.
 
-Murió una persona: el capitán, Theodor Dreyer. El tribunal marítimo alemán que investigó el caso concluyó que se ahogó cuando el barco se dio vuelta.
+Murió una persona: el capitán Dreyer. El tribunal marítimo alemán que investigó el caso concluyó que se ahogó cuando el barco se dio vuelta.
 
-El edificio de la avenida Maipú cuatrocientos sesenta y cinco fue residencia del gobernador y casa de gobierno. Después pasó a ser una sede del Museo del Fin del Mundo, que dedicó una de sus salas más grandes a fotos y objetos del Monte Cervantes. Por eso la historia se cuenta en este lugar.
+El edificio de la avenida Maipú cuatrocientos sesenta y cinco fue residencia del gobernador y casa de gobierno. Después pasó a ser una sede del Museo del Fin del Mundo, que le dio al Monte Cervantes una sala propia, de las más amplias de la casa, con objetos y fotos. Por eso la historia se cuenta en este lugar.

@@ -213,7 +213,7 @@
     },
     {
       "subject": "01-towora",
-      "statement": "La Towora y la Alakush fueron las primeras unidades de combate destinadas en forma permanente a Tierra del Fuego.",
+      "statement": "Antes de la Towora y la Alakush, ninguna unidad de combate había tenido destino permanente en Tierra del Fuego.",
       "type": "hecho",
       "sources": [
         {
@@ -272,22 +272,15 @@
     },
     {
       "subject": "01-towora",
-      "statement": "Alberto Gianola Otamendi, marino y autor de esa historia, trabajó en la recuperación de la lancha.",
+      "statement": "Alberto Gianola Otamendi, capitán de la Armada, estuvo a cargo de la primera fase de la recuperación.",
       "type": "hecho",
       "sources": [
         {
           "url": "https://museomaritimo.com/towora",
           "title": "Towora — Museo Marítimo de Ushuaia",
           "consultedOn": "2026-12-26",
-          "supports": "Primera fase de la recuperación: a cargo de Alberto Gianola Otamendi",
+          "supports": "Párrafo sobre la primera fase del proceso, a cargo del capitán Gianola Otamendi",
           "class": "institucional"
-        },
-        {
-          "url": "https://www.sas.cglnm.com.ar/public/PAC/119/Breve%20historia%20de%20las%20LT%20en%20Ushuaia.pdf",
-          "title": "Breve historia de las Lanchas Torpederas en Ushuaia, de Alberto Gianola Otamendi",
-          "consultedOn": "2026-12-26",
-          "supports": "Firma al pie: Cap. Alberto Gianola Otamendi",
-          "class": "otra"
         }
       ],
       "verdict": {
@@ -397,13 +390,6 @@
           "consultedOn": "2026-12-26",
           "supports": "Primeros tres párrafos: recuperación de 2009 y convenio",
           "class": "institucional"
-        },
-        {
-          "url": "http://www.eldiariodelfindelmundo.com/noticias/2009/12/09/26294-",
-          "title": "Trabajan en la recuperación de la lancha torpedera “Towora” | Diario del Fin del Mundo",
-          "consultedOn": "2026-12-26",
-          "supports": "Párrafo sobre el acta firmada",
-          "class": "otra"
         }
       ],
       "verdict": {
@@ -442,13 +428,6 @@
           "consultedOn": "2026-12-26",
           "supports": "Párrafos sobre la segunda etapa y el predio elegido, en la Misión",
           "class": "institucional"
-        },
-        {
-          "url": "https://patrullerasargentinas.blogspot.com/2011/05/avanza-en-ushuaia-la-recuperacion-y.html",
-          "title": "Avanza en Ushuaia la recuperación y puesta en valor de la lancha torpedera “ARA Towora” (P-82)",
-          "consultedOn": "2026-12-26",
-          "supports": "Párrafo sobre el traslado en 2010 a un nuevo sector del predio la Misión",
-          "class": "otra"
         }
       ],
       "verdict": {
@@ -485,7 +464,7 @@
     },
     {
       "subject": "01-towora",
-      "statement": "El proyecto era armar ahí un parque aeronaval al aire libre, con medios de la aviación naval, de la infantería de marina y otras naves de valor histórico.",
+      "statement": "El proyecto era armar ahí un parque aeronaval al aire libre, con otras naves de valor histórico.",
       "type": "hecho",
       "sources": [
         {
@@ -504,29 +483,15 @@
     },
     {
       "subject": "02-saint-christopher",
-      "statement": "El Saint Christopher está varado frente a la costa de Ushuaia y se ve desde la orilla.",
+      "statement": "El Saint Christopher está varado en la bahía de Ushuaia, a la vista.",
       "type": "hecho",
       "sources": [
-        {
-          "url": "https://museomaritimo.com/folleto-esp",
-          "title": "Folleto ESP — Museo Marítimo de Ushuaia",
-          "consultedOn": "2026-12-26",
-          "supports": "Entrada «St. Christopher»: varado frente a la ciudad de Ushuaia",
-          "class": "institucional"
-        },
         {
           "url": "https://museomaritimo.com/naufragios",
           "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
           "consultedOn": "2026-12-26",
           "supports": "Sección «Canal Beagle»: varado en la bahía a la vista de todo el mundo",
           "class": "institucional"
-        },
-        {
-          "url": "https://www.diarioprensa.com.ar/la-municipalidad-avanzara-en-un-plan-para-rescatar-al-saint-christopher/",
-          "title": "La Municipalidad avanzará en un plan para rescatar al Saint Christopher - Diario Prensa",
-          "consultedOn": "2026-12-26",
-          "supports": "Mayo de 2026: permanece varado frente a la costa y es uno de los íconos más fotografiados",
-          "class": "otra"
         }
       ],
       "verdict": {
@@ -1054,7 +1019,7 @@
           "url": "https://www.dpp.gob.ar/web/institucional/historia/",
           "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
           "consultedOn": "2026-12-26",
-          "supports": "Nota al pie sobre el censo de 1893, que cita a Arnoldo Canclini",
+          "supports": "Nota al pie sobre la población: 323 habitantes en 1894, citando a Arnoldo Canclini",
           "class": "institucional"
         }
       ],
@@ -1281,13 +1246,6 @@
           "consultedOn": "2026-12-26",
           "supports": "Párrafo sobre el alojamiento: casas, cuarteles y presidio",
           "class": "otra"
-        },
-        {
-          "url": "https://www.lanacion.com.ar/lifestyle/se-hundio-dos-veces-y-no-se-supo-nada-mas-del-capitan-la-tragica-historia-del-monte-cervantes-el-nid20062022/",
-          "title": "Se hundió dos veces y no se supo nada más del capitán: la trágica historia del Monte Cervantes - LA NACION",
-          "consultedOn": "2026-12-26",
-          "supports": "Párrafos sobre los alojamientos y la cárcel",
-          "class": "otra"
         }
       ],
       "verdict": {
@@ -1392,13 +1350,6 @@
           "consultedOn": "2026-12-26",
           "supports": "Capítulo «Punta Arenas»: la Hamburg-Süd mandó a su gemelo Monte Sarmiento",
           "class": "institucional"
-        },
-        {
-          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
-          "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
-          "consultedOn": "2026-12-26",
-          "supports": "Párrafo de la Antigua Casa de Gobierno: el Monte Sarmiento trasladó a los náufragos",
-          "class": "institucional"
         }
       ],
       "verdict": {
@@ -1409,7 +1360,7 @@
     },
     {
       "subject": "04-casa-de-gobierno",
-      "statement": "El capitán, Theodor Dreyer, fue el único muerto.",
+      "statement": "El capitán Dreyer fue el único muerto.",
       "type": "hecho",
       "sources": [
         {
@@ -1417,13 +1368,6 @@
           "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
           "consultedOn": "2026-12-26",
           "supports": "Primera página: el capitán fue el único que perdió la vida",
-          "class": "institucional"
-        },
-        {
-          "url": "https://museomaritimo.com/naufragios",
-          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
-          "consultedOn": "2026-12-26",
-          "supports": "Sección «Canal Beagle»: no hubo víctimas, salvo el capitán",
           "class": "institucional"
         }
       ],
@@ -1462,13 +1406,6 @@
           "title": "Museo del Fin del Mundo — Turismo Ushuaia",
           "consultedOn": "2026-12-26",
           "supports": "Párrafo sobre el otro edificio del museo",
-          "class": "institucional"
-        },
-        {
-          "url": "https://turismoushuaia.com/actividad/antigua-casa-de-gobierno/",
-          "title": "Antigua Casa de Gobierno — Turismo Ushuaia",
-          "consultedOn": "2026-12-26",
-          "supports": "Primer párrafo: dirección y residencia del gobernador Pedro Godoy",
           "class": "institucional"
         }
       ],
@@ -1551,7 +1488,7 @@
     },
     {
       "subject": "05-museo-del-fin-del-mundo",
-      "statement": "El Duchess of Albany era un velero inglés de tres palos.",
+      "statement": "El Duchess of Albany era un velero de tres palos.",
       "type": "hecho",
       "sources": [
         {
@@ -1566,6 +1503,23 @@
         "status": "sin-respaldo",
         "note": "Una de las fuentes citadas lo dice solo en parte.",
         "date": "2026-12-26"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "Era de bandera inglesa.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
+          "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo del mascarón: velero de bandera inglesa",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
       }
     },
     {
@@ -1707,13 +1661,6 @@
           "consultedOn": "2026-12-26",
           "supports": "Sección «Duchess of Albany»: un solo desaparecido, según ciertos relatos por decisión propia, con los Onas",
           "class": "institucional"
-        },
-        {
-          "url": "https://www.noticiasmontehermoso.com.ar/mar-de-historias-una-iniciativa-que-rescata-una-ruta-de-naufragios-por-las-costas-desde-buenos-aires-a-tierra-del-fuego/",
-          "title": "“Mar de Historias”, una iniciativa que rescata una «ruta de naufragios» - Noticias Monte Hermoso",
-          "consultedOn": "2026-12-26",
-          "supports": "Párrafo del Duchess of Albany: uno se quedó a vivir con los selk'nam",
-          "class": "otra"
         }
       ],
       "verdict": {
@@ -1802,7 +1749,7 @@
     },
     {
       "subject": "06-ara-fournier",
-      "statement": "El monumento recuerda al rastreador Fournier, de la Armada Argentina, y a su tripulación.",
+      "statement": "El monumento recuerda al rastreador Fournier, de la Armada Argentina.",
       "type": "hecho",
       "sources": [
         {
@@ -2029,7 +1976,7 @@
     },
     {
       "subject": "06-ara-fournier",
-      "statement": "El 3 de octubre se encontraron restos del buque y cuerpos de tripulantes, entre ellos el del comandante.",
+      "statement": "La búsqueda terminó el 3 de octubre. Se encontraron restos del buque en la costa y cuerpos de tripulantes, entre ellos el del comandante.",
       "type": "hecho",
       "sources": [
         {
@@ -2038,13 +1985,6 @@
           "consultedOn": "2026-12-26",
           "supports": "Párrafo «Finalmente, el 3 de octubre»",
           "class": "institucional"
-        },
-        {
-          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
-          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
-          "consultedOn": "2026-12-26",
-          "supports": "Apartado «El operativo de búsqueda», 3 de octubre, y lista de los cuerpos recuperados",
-          "class": "otra"
         }
       ],
       "verdict": {
