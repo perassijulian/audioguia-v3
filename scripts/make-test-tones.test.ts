@@ -70,8 +70,8 @@ describe("pnpm content:test-tones", () => {
 
   it("names each file after its own content", () => {
     for (const [id, { file, hash }] of Object.entries(audio.points)) {
-      expect(createHash("sha256").update(readWav(id)).digest("hex").slice(0, 8)).toBe(hash);
-      expect(file).toBe(`audio/dev-test/${id}.${hash}.wav`);
+      expect(createHash("sha256").update(readWav(id)).digest("hex")).toBe(hash);
+      expect(file).toBe(`audio/dev-test/${id}.${hash.slice(0, 8)}.wav`);
     }
   });
 });

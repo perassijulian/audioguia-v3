@@ -43,6 +43,7 @@ describe("aiNotice", () => {
     durationS: 20,
     voice,
     model: "m",
+    settings: {},
   });
 
   it("says that script and voice are made with AI", () => {

@@ -13,6 +13,7 @@ const audioOf = (durationS: number) => ({
   durationS,
   voice: "v",
   model: "m",
+  settings: {},
 });
 
 describe("routeDistanceM", () => {

@@ -2,6 +2,9 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import type { z } from "zod";
 import { parseYamlFrontmatter } from "../frontmatter";
+import { approvalsFileSchema, NO_APPROVALS } from "./approvals";
+import { claimsFileSchema, EMPTY_CLAIMS, TOUR_SUBJECT } from "./claims";
+import { shortHash } from "./hashes";
 import {
   type AudioEntry,
   audioFileSchema,
@@ -13,7 +16,7 @@ import {
 } from "./schema";
 
 const POINT_FILE = /^\d{2}-[a-z0-9-]+\.md$/;
-const AUDIO_FILE_SUFFIX = /^[0-9a-f]{8}\.(mp3|wav)$/;
+const AUDIO_EXTENSIONS = ["mp3", "wav"];
 
 type Report = (path: string, message: string) => void;
 
@@ -118,28 +121,47 @@ async function loadPoints(tourDir: string, order: string[], report: Report) {
   return { points, fileIds };
 }
 
-function hasExpectedAudioName(file: string, slug: string, id: string): boolean {
-  const prefix = `audio/${slug}/${id}.`;
-  return file.startsWith(prefix) && AUDIO_FILE_SUFFIX.test(file.slice(prefix.length));
+async function loadOptionalJson<S extends z.ZodType>(
+  schema: S,
+  tourDir: string,
+  file: string,
+  report: Report,
+): Promise<z.output<S> | null> {
+  const read = readFile(path.join(tourDir, file), "utf8");
+  const json = await readOrReport(read, file, report, () => null);
+  return json === null ? null : parseJson(schema, json, file, report);
 }
 
 async function loadAudio(slug: string, tourDir: string, pointIds: Set<string>, report: Report) {
   const file = "audio.json";
-  const read = readFile(path.join(tourDir, file), "utf8");
-  const json = await readOrReport(read, file, report, () => null);
-  const entries = json === null ? null : parseJson(audioFileSchema, json, file, report);
+  const entries = await loadOptionalJson(audioFileSchema, tourDir, file, report);
   const audio: Record<string, AudioEntry> = {};
 
   for (const [id, entry] of Object.entries(entries?.points ?? {})) {
+    const name = `audio/${slug}/${id}.${shortHash(entry.hash)}`;
     if (!pointIds.has(id)) {
       report(file, `"${id}" is not a point of this tour`);
-    } else if (!hasExpectedAudioName(entry.file, slug, id)) {
-      report(file, `${id}: "${entry.file}" must be named audio/${slug}/${id}.<8 hex>.mp3 or .wav`);
+    } else if (!AUDIO_EXTENSIONS.some((extension) => entry.file === `${name}.${extension}`)) {
+      report(file, `${id}: "${entry.file}" must be named ${name}.mp3 or .wav`);
     } else {
       audio[id] = entry;
     }
   }
   return audio;
+}
+
+async function loadClaims(tourDir: string, pointIds: Set<string>, report: Report) {
+  const file = "claims.json";
+  const claims = (await loadOptionalJson(claimsFileSchema, tourDir, file, report)) ?? EMPTY_CLAIMS;
+  const subjects = new Set([
+    ...claims.claims.map(({ subject }) => subject),
+    ...Object.keys(claims.reviews),
+  ]);
+  subjects.delete(TOUR_SUBJECT);
+  for (const id of new Set([...subjects, ...Object.keys(claims.coordinates)])) {
+    if (!pointIds.has(id)) report(file, `"${id}" is not a point of this tour`);
+  }
+  return claims;
 }
 
 export async function listTourSlugs(contentDir = defaultContentDir()): Promise<string[]> {
@@ -166,5 +188,9 @@ export async function loadTour(
   const { order, ...details } = tourFile;
   const { points, fileIds } = await loadPoints(tourDir, order, report);
   const audio = await loadAudio(slug, tourDir, fileIds, report);
-  return { tour: { slug, ...details, points, audio }, issues };
+  const claims = await loadClaims(tourDir, fileIds, report);
+  // Una aprobación de un punto borrado no es un problema: solo el comando de aprobación la quita.
+  const approvals =
+    (await loadOptionalJson(approvalsFileSchema, tourDir, "approvals.json", report)) ?? NO_APPROVALS;
+  return { tour: { slug, ...details, points, audio, claims, approvals }, issues };
 }

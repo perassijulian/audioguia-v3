@@ -1,0 +1,16 @@
+{
+  "status": "published",
+  "title": "Recorrido del faro inventado",
+  "description": "Dos paradas inventadas para probar la publicación.",
+  "language": "es",
+  "order": [
+    "01-faro",
+    "02-muelle"
+  ],
+  "image": {
+    "src": "images/faro/portada.png",
+    "alt": "Dibujo de un faro frente al mar",
+    "license": "CC0",
+    "credit": "Proyecto"
+  }
+}
