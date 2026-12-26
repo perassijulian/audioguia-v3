@@ -14,6 +14,7 @@ export const MAX_SCRIPT_WORDS = 300;
 
 const HTML = /<[!?/a-z]|&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i;
 const MARKDOWN = /\*\*|`|\[[^\]]*\]\(|^ {0,3}#{1,6}(?:\s|$)/m;
+const EMPHASIS = /(?<![\p{L}\p{N}])([*_])(?=[^\s*_])[^*_\n]*(?<=\S)\1(?![\p{L}\p{N}])/u;
 // Un signo suelto o doble (`a <b`, `<<Faro>>`) no esconde palabras: se cuentan.
 const HTML_COMMENT = /<!--[^]*?(?:-->|$)/g;
 const HTML_TAG = /(?<!<)<\/?[a-z][^<>]*>(?!>)/gi;
@@ -43,7 +44,9 @@ function pointTextProblems({ title, summary, script }: TourPoint): string[] {
     );
   }
   if (HTML.test(script)) problems.push("the script has HTML, it must be plain text");
-  if (MARKDOWN.test(script)) problems.push("the script has Markdown, it must be plain text");
+  if (MARKDOWN.test(script) || EMPHASIS.test(script)) {
+    problems.push("the script has Markdown, it must be plain text");
+  }
   return [...problems, ...hiddenCharProblems("the script", script)];
 }
 

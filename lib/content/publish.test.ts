@@ -182,7 +182,7 @@ describe("script text", () => {
     },
   );
 
-  it.each(["**fuerte**", "[texto](https://example.com)", "\n\n# Título\n", "\n### Otro\n", "`código`"])(
+  it.each(["**fuerte**", "[texto](https://example.com)", "\n\n# Título\n", "\n### Otro\n", "`código`", "*muy* lindo", "Un _faro viejo_."])(
     "rejects the Markdown %j",
     async (markdown) => {
       await editPoint("01-faro", "en 1920.", `en 1920. ${markdown}`);
@@ -195,7 +195,7 @@ describe("script text", () => {
   );
 
   it("accepts signs that are not markup", async () => {
-    await editPoint("01-faro", "en 1920.", "en 1920. El #1 de Tierra & Mar [según dicen] (o casi) * 2.");
+    await editPoint("01-faro", "en 1920.", "en 1920. El #1 de Tierra & Mar [según dicen] (o casi) * 2. Son 3 * 4 * 5 y un dato* con a_b_c.");
     await approveEverything();
     await generateAudio("01-faro");
     expect(await problems()).toEqual([]);

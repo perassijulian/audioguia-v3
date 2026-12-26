@@ -103,3 +103,6 @@ Hashes, datos, revisión y comando fallaron antes porque sus módulos no existí
 
 - Una URL de Wayback codificada en latin-1 se rechaza aunque sea válida: falla cerrado.
 - Ninguna lista de espejos y acortadores es completa: el verificador de la 018 juzga la independencia.
+- `R&B;` (un `&` seguido de letras y punto y coma) se rechaza como entidad HTML: falla cerrado y el mensaje orienta.
+
+**Confirmación final.** El revisor repitió los ataques de todas las rondas: sin bloqueantes ni regresiones. Quedaban dos menores: la cursiva de Markdown (`*muy*`, `_faro_`) pasaba, y ahora se rechaza, con test; `R&B;` queda como límite. El arreglo de la cursiva lo hizo quien orquesta, después de esa revisión.
