@@ -1,7 +1,7 @@
 ---
 id: "017"
 title: Skill /nuevo-recorrido
-status: doing
+status: review
 depends_on: ["016"]
 ---
 
@@ -29,3 +29,40 @@ Se detalla al empezar la fase. Vive en `.claude/skills/nuevo-recorrido/`. Escrib
 
 ## Evidencia
 
+La tarea agrega solo la skill, sin código ni tests nuevos.
+
+**Probado de verdad** (2026-12-26). La corrió quien la escribió, sobre un borrador temporal de dos puntos de Ushuaia que no se commiteó: la antigua Casa de Gobierno y la iglesia parroquial.
+
+- Investigación en la web con páginas abiertas: el Decreto 64/1999, la Secretaría de Turismo municipal, el Instituto Fueguino de Turismo, Wikipedia y OpenStreetMap para las coordenadas. Las frases centrales del decreto, de Turismo y de Wikipedia se buscaron también en el texto crudo de esas tres páginas.
+- Salida final del paso 5 sobre el borrador:
+
+  ```text
+  2 tours, no problems
+  exit 0
+  01-casa-de-gobierno 182 words
+  02-iglesia-parroquial 197 words
+  ```
+
+- El mismo paso, con el borrador roto a propósito:
+
+  ```text
+  prueba-casco: points/02-iglesia-parroquial.md: radii overlap: 01-casa-de-gobierno and 02-iglesia-parroquial are 0.0 m apart, their radii add up to 70 m
+  claims.json 01-casa-de-gobierno: "En 1894 era la residencia del gobernador Pedro Godoy." needs a primary or institutional source, or two independent ones
+  points/02-iglesia-parroquial.md the script has 3 words, it needs 150 to 300
+  points/02-iglesia-parroquial.md the script has Markdown, it must be plain text
+  claims.json 02-iglesia-parroquial: the coordinates that were checked are not the ones of the point
+  ```
+
+- Los dos guiones se contrastaron contra `claims.json`. La primera versión tenía fallas que los comandos no ven, y se corrigieron:
+  - decía que la Legislatura siguió en la casa después de la provincialización, y la fuente no lo dice;
+  - daba las ampliaciones como posteriores a 1894, y la fuente no las fecha;
+  - usaba `disputado` para un dato con una sola fuente débil (una placa y, después, un incendio);
+  - un guion mandaba al otro punto, aunque se pueden escuchar salteados.
+
+**Instrucciones que resultaron ambiguas y se corrigieron en la skill:** cuándo corresponde `disputado` y qué hacer con una estimación; qué cuenta como un solo dato; que el guion no agregue orden ni continuidad; que cada guion se entienda solo; comprobar las frases contra el texto crudo; qué hacer si dos páginas de la misma institución no coinciden.
+
+**Simulado:** la elección de Julián se dio por hecha con esos dos puntos. No se armó la propuesta con puntos de más.
+
+**Sin verificar:** que otro agente, sin este contexto, frene en la etapa 2; la creación de rama y worktree, el commit y el PR del paso 6; `leyenda`, que no apareció en la prueba; las coordenadas en el lugar.
+
+**Desvíos del plan:** ninguno.
