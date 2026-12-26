@@ -1360,7 +1360,7 @@
     },
     {
       "subject": "04-casa-de-gobierno",
-      "statement": "El Museo del Fin del Mundo armó en esa casa una muestra sobre el Monte Cervantes.",
+      "statement": "En la casa hay una muestra sobre el Monte Cervantes.",
       "type": "hecho",
       "sources": [
         {
@@ -1524,24 +1524,7 @@
     },
     {
       "subject": "05-museo-del-fin-del-mundo",
-      "statement": "El Museo Marítimo da por sabido que llegó a la costa con muy poca visibilidad.",
-      "type": "hecho",
-      "sources": [
-        {
-          "url": "https://museomaritimo.com/naufragios",
-          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
-          "consultedOn": "2026-12-26",
-          "supports": "Sección «Duchess of Albany»: párrafo sobre la visibilidad y el viento",
-          "class": "institucional"
-        }
-      ],
-      "verdict": {
-        "status": "pendiente"
-      }
-    },
-    {
-      "subject": "05-museo-del-fin-del-mundo",
-      "statement": "Los náufragos se separaron: un grupo salió en bote hacia bahía Thetis, donde había una subprefectura, y a otros los rescató el vapor Amadeo.",
+      "statement": "Los náufragos se separaron: un grupo salió en bote hacia bahía Thetis y a otros los rescató el vapor Amadeo.",
       "type": "hecho",
       "sources": [
         {
