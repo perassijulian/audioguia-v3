@@ -1,7 +1,7 @@
 ---
 id: "004"
 title: "Motor: detección de llegada"
-status: todo
+status: doing
 depends_on: ["001"]
 ---
 
