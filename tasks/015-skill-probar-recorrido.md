@@ -1,7 +1,7 @@
 ---
 id: "015"
 title: Skill /probar-recorrido
-status: review
+status: done
 depends_on: ["013", "014"]
 ---
 
@@ -74,4 +74,6 @@ Running 36 tests using 3 workers
 
 **Tercera corrida**, 52018612558, sobre `dev-test` con el tercer `Acercar` (commit `8064e9d`): 36 de 36 en 3,5 minutos, 260 capturas, ningún `NO PASÓ`. La persona se ve en `cerca-en-el-mapa` en los dos navegadores. La CI de ese commit, 52018613553, verde.
 
-**Sin verificar:** un recorrido con audios reales, y `gh workflow run`, que necesita el workflow en `main`.
+**Lanzada con `gh workflow run` desde `main`**, 52019625575, después del merge: 36 de 36 en 3,5 minutos, 260 capturas, ningún `NO PASÓ`.
+
+**Sin verificar:** un recorrido con audios reales.
