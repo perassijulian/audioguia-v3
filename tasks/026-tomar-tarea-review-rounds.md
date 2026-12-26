@@ -1,7 +1,7 @@
 ---
 id: "026"
 title: Rondas de revisión más claras en /tomar-tarea
-status: proposed
+status: todo
 depends_on: ["014"]
 ---
 

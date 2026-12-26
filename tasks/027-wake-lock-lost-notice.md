@@ -1,7 +1,7 @@
 ---
 id: "027"
 title: Avisar si se pierde el bloqueo de pantalla durante el recorrido
-status: proposed
+status: todo
 depends_on: ["007"]
 ---
 

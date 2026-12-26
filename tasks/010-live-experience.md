@@ -1,13 +1,13 @@
 ---
 id: "010"
 title: Preparación y pantalla en vivo completa
-status: proposed
-depends_on: ["007", "008", "009"]
+status: todo
+depends_on: ["007", "009", "027", "028", "029", "030"]
 ---
 
 ## Contexto
 
-Fase 2. Convierte la página de prueba de 007 en las pantallas Preparación y En vivo del diseño: permiso de GPS, aviso de pantalla, mapa con la posición, punto actual, play, pausa y lista. Incorpora lo aprendido en la caminata de 008. En v2 el mapa se reconstruía en cada punto.
+Fase 2. Convierte la página de prueba de 007 en las pantallas Preparación y En vivo del diseño: permiso de GPS, aviso de pantalla, mapa con la posición, punto actual, play, pausa y lista. La caminata de 008 quedó para más adelante por decisión de Julián (2026-12-26): lo que aparezca ahí entra como tareas nuevas. En v2 el mapa se reconstruía en cada punto.
 
 Se detalla al empezar la fase. Usa `createTourSession`, `EngineState` y los adaptadores de 006.
 
@@ -21,7 +21,6 @@ Se detalla al empezar la fase. Usa `createTourSession`, `EngineState` y los adap
 - Teselas sin cargar: la lista sigue funcionando.
 - Si el navegador no permite mantener la pantalla despierta, se avisa.
 - Atribución de OpenStreetMap visible en el mapa en vivo.
-- Las tareas nacidas de 008 que Julián pasó a `todo` están resueltas o enlazadas.
 
 ## Cómo verificar
 

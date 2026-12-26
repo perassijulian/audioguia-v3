@@ -2,7 +2,7 @@
 id: "022"
 title: Caminata real y publicación
 status: proposed
-depends_on: ["012", "013", "015", "021"]
+depends_on: ["008", "012", "013", "015", "021"]
 ---
 
 ## Contexto

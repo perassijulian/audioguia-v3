@@ -1,7 +1,7 @@
 ---
 id: "007"
 title: Página de prueba en vivo
-status: review
+status: done
 depends_on: ["003", "005", "006"]
 ---
 
