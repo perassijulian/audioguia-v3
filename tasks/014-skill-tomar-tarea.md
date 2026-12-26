@@ -1,7 +1,7 @@
 ---
 id: "014"
 title: Skill /tomar-tarea
-status: proposed
+status: todo
 depends_on: ["002"]
 ---
 

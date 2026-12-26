@@ -1,7 +1,7 @@
 ---
 id: "001"
 title: Base del repo
-status: proposed
+status: todo
 depends_on: []
 ---
 
