@@ -65,7 +65,7 @@ Sin verificar: la documentación dice que los service workers solo están soport
     +   "isInsideClick": false,
 ```
 
-**Corrida verde** en CI, commit `6b5d55e`, con typecheck, lint y Vitest también verdes:
+**Primera corrida verde** en CI (la final está al pie), commit `6b5d55e`, con typecheck, lint y Vitest también verdes:
 
 ```
 Running 8 tests using 2 workers
@@ -79,8 +79,6 @@ Running 8 tests using 2 workers
   ✓  5 [webkit] › walks the three points, with a reload without connection in the middle (30.7s)
   8 passed (43.7s)
 ```
-
-Después de esa corrida solo se sacó una línea de log y se agregó un comentario en `e2e/simulated-walk.spec.ts`: falta el CI de ese commit.
 
 **Cómo quedó:**
 
@@ -126,6 +124,30 @@ La comprobación no se aflojó: se hace en una página nueva, abierta ya sin con
 - La prueba tocaba `Empezar` sin fijar una ubicación. Con el permiso dado y ninguna ubicación, el WebKit de Playwright entrega una hecha de `NaN`: el panel de debug decía `Precisión: NaN m` cuando el mapa todavía estaba cargando, y la app muestra ahí `coords.accuracy` sin tocarlo. Chromium informa un error.
 - Las demás pruebas fijan una ubicación. Ahora se fija en todas.
 
-**Límite conocido:** el motor ignora una lectura con `NaN`, pero el mapa no, y queda en "No se pudo cargar el mapa" hasta recargar. No se vio en ningún navegador real.
+**Límite conocido:** el motor ignora una lectura con `NaN`, pero el mapa no, y queda en "No se pudo cargar el mapa" hasta recargar. No se vio en ningún navegador real. Queda propuesto en la tarea 034.
 
-**Sin verificar:** la prueba corregida no corrió todavía en CI, ni en verde ni con el worker roto en WebKit.
+**Con un worker que no responde los `.css`**, en una rama descartable: `2 failed`, `8 passed (49.2s)`. Falla solo la prueba nueva, en cada navegador por un camino distinto:
+
+- Chromium: `the worker answers /_next/static/`. Los dos `.css` salieron de una caché del servidor.
+- WebKit falla un paso antes, en `.leaflet-container`: sin red no pudo pedir los estilos del mapa (`ChunkLoadError: Failed to load chunk /_next/static/chunks/3-xlz9gxkxdeq.css`) y el mapa no cargó. La rotura se detecta, pero esta corrida no llegó a la comprobación de quién responde.
+
+**Corrida final** en CI, commit `d41fab0`, con typecheck, lint y Vitest también verdes:
+
+```
+Running 10 tests using 2 workers
+  ✓   1 [chromium] › Empezar unlocks the audio that later sounds by itself (7.6s)
+  ✓   3 [chromium] › Empezar de nuevo forgets the points already heard (1.6s)
+  ✓   4 [chromium] › without connection, the worker answers every file of the page (1.1s)
+  ✓   5 [chromium] › a saved copy of another version is replaced by the new one (922ms)
+  ✓   2 [chromium] › walks the three points, with a reload without connection in the middle (24.0s)
+  ✓   7 [webkit] › Empezar unlocks the audio that later sounds by itself (7.9s)
+  ✓   8 [webkit] › Empezar de nuevo forgets the points already heard (2.1s)
+  ✓   9 [webkit] › without connection, the worker answers every file of the page (1.4s)
+  ✓  10 [webkit] › a saved copy of another version is replaced by the new one (1.3s)
+  ✓   6 [webkit] › walks the three points, with a reload without connection in the middle (25.5s)
+  10 passed (38.8s)
+```
+
+El mismo commit, con cada prueba repetida 5 veces: `50 passed (3.1m)`. En esas corridas, la página nueva de WebKit nunca reusó respuestas anteriores.
+
+**Sin verificar:** nada de esto corrió en un teléfono. Safari de iOS queda para la 022.
