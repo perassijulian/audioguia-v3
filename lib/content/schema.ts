@@ -1,4 +1,7 @@
 import { z } from "zod";
+import type { ApprovalsFile } from "./approvals";
+import type { ClaimsFile } from "./claims";
+import { text } from "./text";
 
 export const DEFAULT_RADIUS_M = 35;
 export const MIN_RADIUS_M = 15;
@@ -18,12 +21,17 @@ export interface TourPoint {
   script: string;
 }
 
+/** Ajustes de la voz con los que se generó el audio. */
+export type AudioSettings = Record<string, string | number | boolean>;
+
 export interface AudioEntry {
   file: string;
+  /** SHA-256 completo. El nombre del archivo lleva los primeros 8 caracteres. */
   hash: string;
   durationS: number;
   voice: string;
   model: string;
+  settings: AudioSettings;
 }
 
 export interface Tour {
@@ -32,9 +40,11 @@ export interface Tour {
   title: string;
   description: string;
   language: "es";
-  image?: { src: string; license: string; credit: string };
+  image?: { src: string; alt: string; license: string; credit: string };
   points: TourPoint[];
   audio: Record<string, AudioEntry>;
+  claims: ClaimsFile;
+  approvals: ApprovalsFile;
 }
 
 export interface ContentIssue {
@@ -43,7 +53,10 @@ export interface ContentIssue {
   message: string;
 }
 
-const text = z.string().trim().min(1);
+const PUBLIC_PATH = /^[\w-][\w.-]*(\/[\w-][\w.-]*)*$/;
+const publicPath = z
+  .string()
+  .regex(PUBLIC_PATH, "must be a relative path inside public/, like images/tour/cover.jpg");
 
 export const tourFileSchema = z.strictObject({
   status: z.enum(["draft", "published"]),
@@ -51,7 +64,7 @@ export const tourFileSchema = z.strictObject({
   description: text,
   language: z.literal("es"),
   order: z.array(text),
-  image: z.strictObject({ src: text, license: text, credit: text }).optional(),
+  image: z.strictObject({ src: publicPath, alt: text, license: text, credit: text }).optional(),
 });
 
 export const pointFrontmatterSchema = z.strictObject({
@@ -67,10 +80,11 @@ export const audioFileSchema = z.strictObject({
     z.string(),
     z.strictObject({
       file: text,
-      hash: text,
+      hash: z.string().regex(/^[0-9a-f]{64}$/, "must be a SHA-256 in hex"),
       durationS: z.number().positive(),
       voice: text,
       model: text,
+      settings: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
     }),
   ),
 });

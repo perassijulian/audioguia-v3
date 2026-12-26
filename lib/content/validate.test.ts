@@ -6,6 +6,7 @@ import { listTourSlugs, loadTour } from "./load";
 import { validateTour } from "./validate";
 
 const FIXTURES = path.join(import.meta.dirname, "__fixtures__");
+const AUDIO_HASH = "0123abcd".repeat(8);
 const AUDIO_FILE = "audio/ok/01-uno.0123abcd.wav";
 
 let root: string;
@@ -29,10 +30,11 @@ const editPoint = async (id: string, from: string | RegExp, to: string) => {
 
 const audioEntry = (changes: Record<string, unknown> = {}) => ({
   file: AUDIO_FILE,
-  hash: "0123abcd",
+  hash: AUDIO_HASH,
   durationS: 20,
   voice: "test-tone",
   model: "none",
+  settings: {},
   ...changes,
 });
 
@@ -317,7 +319,7 @@ describe("audio", () => {
     });
   });
 
-  it.each(["audio/ok/02-dos.0123abcd.wav", "audio/otro/01-uno.0123abcd.wav", "audio/ok/01-uno.wav"])(
+  it.each(["audio/ok/02-dos.0123abcd.wav", "audio/otro/01-uno.0123abcd.wav", "audio/ok/01-uno.wav", "audio/ok/01-uno.89abcdef.wav"])(
     "reports %s as a wrong file name for 01-uno",
     async (file) => {
       await writeAudio({ "01-uno": audioEntry({ file }) });
