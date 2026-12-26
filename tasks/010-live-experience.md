@@ -1,7 +1,7 @@
 ---
 id: "010"
 title: Preparación y pantalla en vivo completa
-status: todo
+status: doing
 depends_on: ["007", "009", "027", "028", "029", "030"]
 ---
 
