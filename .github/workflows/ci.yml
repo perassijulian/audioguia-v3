@@ -31,3 +31,10 @@ jobs:
       - run: pnpm tasks --check
       - run: pnpm content:validate
       - run: pnpm build
+      - name: Preview build includes the draft tour
+        run: grep -q '"/recorridos/dev-test/en-vivo"' .next/prerender-manifest.json
+      - run: VERCEL_ENV=production pnpm build
+      - name: Production build leaves the draft tour out
+        run: |
+          test -f .next/prerender-manifest.json
+          ! grep -q 'dev-test' .next/prerender-manifest.json

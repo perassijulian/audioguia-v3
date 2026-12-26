@@ -1,7 +1,7 @@
 ---
 id: "006"
 title: Adaptadores del navegador
-status: review
+status: done
 depends_on: ["001"]
 ---
 
