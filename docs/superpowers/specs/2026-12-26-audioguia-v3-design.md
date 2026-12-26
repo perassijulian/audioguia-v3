@@ -80,7 +80,7 @@ content/tours/<slug>/
   claims.json          datos y coordenadas con fuentes y veredicto, y hash de lo que se verificó
   approvals.json       hash de lo aprobado en el recorrido y en cada punto, fecha
   audio.json           generado: archivo, hash de lo pedido, hash del contenido, duración real, voz, modelo
-public/audio/<slug>/<punto>.<hash>.mp3
+public/audio/<slug>/<punto>.<hash del contenido>.mp3
 content/voice.json     voz, modelo, ajustes, precios con fuente y fecha, tope, suscripción pagada
 content/voice-spend.json  registro de cada gasto en voz
 ```
@@ -121,7 +121,7 @@ Cada entrada de `claims.json` tiene: punto, afirmación, tipo (`hecho`, `leyenda
 - Tope de gasto en voz para la primera entrega: US$15 en total, suscripción incluida. El script frena y consulta si se va a superar. Si los términos o la calidad no sirven, se pasa a Azure. **[Propuesta]**
 - Nada de esto bloquea el motor ni la web, que avanzan con un recorrido de prueba.
 - Una interfaz chica (`texto + voz -> audio`) separa el script del proveedor.
-- El hash cubre texto, voz, modelo y ajustes. Si no cambió, no se regenera.
+- El hash de lo pedido cubre texto, voz, modelo y ajustes. Si no cambió, no se regenera. El nombre del MP3 lleva el hash de su contenido: si se vuelve a pagar el mismo guion, la ruta cambia y quien ya lo había descargado recibe el nuevo.
 - El script se niega si el guion no está aprobado o cambió después de la aprobación.
 - Antes de gastar muestra caracteres y costo estimado; `--dry-run` no llama a la API.
 

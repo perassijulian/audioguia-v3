@@ -1,4 +1,4 @@
-import type { LiveTourData } from "@/app/recorridos/[slug]/en-vivo/page";
+import type { LiveTourData } from "@/lib/content/live-tour";
 import { NumberBadge } from "@/components/tour/NumberBadge";
 import { pointStatus } from "@/lib/session/point-status";
 import type { PointOutcomes } from "@/lib/session/session";

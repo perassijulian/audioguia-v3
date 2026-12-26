@@ -1,4 +1,4 @@
-import type { LiveTourData } from "@/app/recorridos/[slug]/en-vivo/page";
+import type { LiveTourData } from "@/lib/content/live-tour";
 import { distanceM } from "@/lib/geo/distance";
 import type { LatLng } from "@/lib/geo/distance";
 import { MAX_ACCURACY_M, REQUIRED_CONSECUTIVE_FIXES } from "@/lib/tour-engine";

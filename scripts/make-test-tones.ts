@@ -1,6 +1,6 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileHash, shortHash } from "../lib/content/hashes";
+import { audioPath, fileHash } from "../lib/content/hashes";
 import { type AudioEntry, TEST_TONE_VOICE } from "../lib/content/schema";
 
 const TOUR_SLUG = "dev-test";
@@ -58,7 +58,7 @@ POINT_IDS.forEach((id, i) => {
   const samples = beepSamples(i + 1);
   const wav = encodeWav(samples);
   const hash = fileHash(wav);
-  const file = `audio/${TOUR_SLUG}/${id}.${shortHash(hash)}.wav`;
+  const file = `${audioPath(TOUR_SLUG, id, hash)}.wav`;
   writeFileSync(path.join("public", file), wav);
   points[id] = {
     file,

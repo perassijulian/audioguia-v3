@@ -8,7 +8,6 @@ import { validateTour } from "./validate";
 
 const FIXTURES = path.join(import.meta.dirname, "__fixtures__");
 const AUDIO_HASH = "0123abcd".repeat(8);
-const AUDIO_FILE = "audio/ok/01-uno.0123abcd.wav";
 
 let root: string;
 let contentDir: string;
@@ -30,6 +29,8 @@ const editPoint = async (id: string, from: string | RegExp, to: string) => {
 };
 
 const sha256 = (content: string) => createHash("sha256").update(content).digest("hex");
+
+const AUDIO_FILE = `audio/ok/01-uno.${sha256("wav").slice(0, 8)}.wav`;
 
 const audioEntry = (changes: Record<string, unknown> = {}) => ({
   file: AUDIO_FILE,
@@ -342,7 +343,13 @@ describe("audio", () => {
     });
   });
 
-  it.each(["audio/ok/02-dos.0123abcd.wav", "audio/otro/01-uno.0123abcd.wav", "audio/ok/01-uno.wav", "audio/ok/01-uno.89abcdef.wav"])(
+  // El último lleva el hash de lo que se pidió, y no el del archivo.
+  it.each([
+    AUDIO_FILE.replace("01-uno", "02-dos"),
+    AUDIO_FILE.replace("/ok/", "/otro/"),
+    "audio/ok/01-uno.wav",
+    "audio/ok/01-uno.0123abcd.wav",
+  ])(
     "reports %s as a wrong file name for 01-uno",
     async (file) => {
       await writeAudio({ "01-uno": audioEntry({ file }) });

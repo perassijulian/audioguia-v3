@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { LiveTourData } from "@/app/recorridos/[slug]/en-vivo/page";
+import type { LiveTourData } from "@/lib/content/live-tour";
 import { watchPosition } from "@/lib/browser/geolocation";
 import type { GeoError } from "@/lib/browser/geolocation";
 import { createScreenWakeLock } from "@/lib/browser/wake-lock";
 import type { WakeLockResult } from "@/lib/browser/wake-lock";
 import { onHeardChange } from "@/lib/session/progress";
+import { downloadFailureNotice } from "@/lib/session/offline-notice";
 import type { PointId, PositionFix } from "@/lib/tour-engine";
 import { LiveView } from "./LiveView";
 import { Preparation } from "./Preparation";
+import { useOfflineTour } from "./useOfflineTour";
 import { useSavedProgress } from "./useSavedProgress";
 import { useTourSession } from "./useTourSession";
 import type { PlayablePoint } from "./useTourSession";
@@ -20,7 +22,13 @@ function toPlayablePoints(points: LiveTourData["points"]): PlayablePoint[] {
   );
 }
 
-export function LiveTour({ slug, title, debug, points }: LiveTourData) {
+export function LiveTour({
+  slug,
+  title,
+  debug,
+  points,
+  version,
+}: LiveTourData & { version: string }) {
   const playablePoints = toPlayablePoints(points);
   const { audioRef, session, startSession, state, outcomes } = useTourSession(playablePoints);
   const progress = useSavedProgress(
@@ -28,6 +36,8 @@ export function LiveTour({ slug, title, debug, points }: LiveTourData) {
     playablePoints.map(({ id }) => id),
     session === null,
   );
+  const offline = useOfflineTour(slug, version, points);
+  const [startedDownloading, setStartedDownloading] = useState(false);
   const [wakeLockResult, setWakeLockResult] = useState<WakeLockResult | null>(null);
   const [geoError, setGeoError] = useState<GeoError | null>(null);
   const [lastFix, setLastFix] = useState<PositionFix | null>(null);
@@ -46,6 +56,7 @@ export function LiveTour({ slug, title, debug, points }: LiveTourData) {
     const started = startSession(heardIds);
     if (started === null) return;
 
+    setStartedDownloading(offline.status.type === "downloading");
     onHeardChange(started, progress.save);
     const wakeLock = createScreenWakeLock(setWakeLockResult);
     void wakeLock.acquire().then(setWakeLockResult);
@@ -74,7 +85,8 @@ export function LiveTour({ slug, title, debug, points }: LiveTourData) {
   return (
     <>
       {/* Outside both screens: the element unlocked by the tap has to survive the change. */}
-      <audio ref={audioRef} preload="auto" playsInline />
+      {/* The offline download reads the version from the HTML, and only an attribute is whole there. */}
+      <audio ref={audioRef} data-tour-version={version} preload="auto" playsInline />
       {session !== null && state !== null ? (
         <LiveView
           title={title}
@@ -85,6 +97,8 @@ export function LiveTour({ slug, title, debug, points }: LiveTourData) {
           geoError={geoError}
           lastFix={lastFix}
           canScreenTurnOff={wakeLockResult === "unsupported" || wakeLockResult === "denied"}
+          downloadNotice={startedDownloading ? downloadFailureNotice(offline.status.type) : null}
+          onDismissDownloadNotice={() => setStartedDownloading(false)}
           onEvent={session.dispatch}
           onSimulateFix={simulateFix}
         />
@@ -95,6 +109,8 @@ export function LiveTour({ slug, title, debug, points }: LiveTourData) {
           heardCount={progress.heardIds.length}
           pointCount={playablePoints.length}
           isReady={progress.isRead}
+          offlineStatus={offline.status}
+          onDownload={offline.download}
           onStart={startOver}
           onContinue={() => start(progress.heardIds)}
         />

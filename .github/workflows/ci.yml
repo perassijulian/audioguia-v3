@@ -33,6 +33,8 @@ jobs:
       - run: pnpm build
       - name: Preview build includes the draft tour
         run: grep -q '"/recorridos/dev-test/en-vivo"' .next/prerender-manifest.json
+      - name: Offline file lists match the build
+        run: pnpm exec tsx scripts/check-offline-build.ts
       - run: VERCEL_ENV=production pnpm build
       - name: Production build leaves the draft tour out
         run: |

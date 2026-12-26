@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ClaimsFile } from "./claims";
-import { approvalHash, audioHash, reviewHash, shortHash, tourApprovalHash } from "./hashes";
+import { approvalHash, audioHash, audioPath, reviewHash, tourApprovalHash } from "./hashes";
 import { loadTour } from "./load";
 import { wordCount } from "./publish";
 import type { AudioEntry } from "./schema";
@@ -74,8 +74,8 @@ const generateAudio = async (id: string, changes: Partial<AudioEntry> = {}) => {
   const { script } = tour!.points.find((point) => point.id === id)!;
   const entry = { ...tour!.audio[id], ...changes };
   const hash = audioHash(script, entry.voice, entry.model, entry.settings);
-  const file = `audio/faro/${id}.${shortHash(hash)}.mp3`;
   const fileHash = createHash("sha256").update("audio").digest("hex");
+  const file = `${audioPath("faro", id, fileHash)}.mp3`;
   await writeFile(path.join(publicDir, file), "audio");
   await editAudio((points) => {
     points[id] = { ...entry, hash, file, fileHash };

@@ -1,20 +1,28 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, rm } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, rm } from "node:fs/promises";
 import path from "node:path";
 import { isYes } from "../content/approval-review";
-import { audioHash, fileHash, shortHash } from "../content/hashes";
+import { audioHash, audioPath, fileHash } from "../content/hashes";
 import { listTourSlugs, loadTour } from "../content/load";
 import { pointApprovalIssues } from "../content/publish";
 import { type AudioEntry, FAKE_VOICE, isPlaceholderVoice, type Tour } from "../content/schema";
 import { formatIssue } from "../content/validate";
 import { visible } from "../content/visible";
 import { type AudioConfig, CONFIG_FILE, readConfig } from "./config";
-import { createFakeProvider } from "./fake";
+import { createFakeProvider, isFakeAudio } from "./fake";
 import { writeAtomically, writeJsonFile } from "./json-file";
 import { withLock } from "./lock";
 import { spokenDurationS } from "./mp3";
 import { ProviderError, type VoiceConfig, type VoiceProvider } from "./provider";
-import { type Charge, confirmCharge, dropCharge, openCharge, readCharges, sumUsd } from "./spend";
+import {
+  type Charge,
+  confirmCharge,
+  dropCharge,
+  openCharge,
+  readCharges,
+  SPEND_FILE,
+  sumUsd,
+} from "./spend";
 
 const KEY_VARIABLE = "ELEVENLABS_API_KEY";
 /** Lo que se pagó y todavía no está en su lugar. Fuera de `public/` y de git. */
@@ -37,13 +45,13 @@ interface PlannedAudio {
   id: string;
   script: string;
   hash: string;
-  /** Relativo a `public/`. */
-  file: string;
   /**
    * `keep`: está vigente. `register`: ya se pagó y falta su entrada. `recover`: ya se pagó y no se
    * llegó a guardar.
    */
   action: "keep" | "register" | "recover" | "generate";
+  /** El MP3 que ya está en su lugar, relativo a `public/`. Uno nuevo se nombra cuando llega. */
+  file: string | null;
   /** Cargos anteriores por este mismo audio: pedirlo otra vez es pagarlo otra vez. */
   paid: Charge[];
 }
@@ -99,39 +107,117 @@ async function readHash(file: string): Promise<string | null> {
   }
 }
 
+const mp3File = (slug: string, id: string, contentHash: string) =>
+  `${audioPath(slug, id, contentHash)}.mp3`;
+
+/**
+ * El MP3 de este pedido que ya está en `public/`: el de la entrada o, si no está, el último que se
+ * pagó. El nombre depende del contenido: solo la entrada y los cargos dicen cuál buscar.
+ */
+async function findPlaced(
+  { slug, audio }: Tour,
+  id: string,
+  {
+    hash,
+    voice,
+    paid,
+    keptHash,
+  }: { hash: string; voice: string; paid: Charge[]; keptHash: string | null },
+  publicDir: string,
+): Promise<Pick<PlannedAudio, "action" | "file"> | null> {
+  const entry = Object.hasOwn(audio, id) ? audio[id] : null;
+  const lastPaidHash = paid.at(-1)?.fileHash;
+  const willRecover =
+    keptHash !== null && (lastPaidHash === undefined || lastPaidHash === keptHash);
+  const known = [
+    ...(entry?.hash === hash
+      ? [{ action: "keep" as const, file: entry.file, contentHash: entry.fileHash }]
+      : []),
+    ...paid.toReversed().flatMap(({ fileHash: contentHash }) =>
+      contentHash === undefined
+        ? []
+        : [{ action: "register" as const, file: mp3File(slug, id, contentHash), contentHash }],
+    ),
+  ];
+  for (const { action, file, contentHash } of known) {
+    const currentHash = await readHash(path.join(publicDir, file));
+    if (currentHash === contentHash) return { action, file };
+    if (currentHash !== null && voice !== FAKE_VOICE) {
+      throw new Refusal(
+        willRecover
+          ? `public/${file} no es el archivo que se generó. El que se pagó está en ${RECOVERY_DIR}/: borrá o mové el de public/ y la próxima corrida lo pone en su lugar sin pagar de nuevo.`
+          : `public/${file} no es el archivo que se generó. Restauralo desde git, o borralo para pagarlo de nuevo.`,
+      );
+    }
+  }
+  return null;
+}
+
+/**
+ * Los MP3 de un punto que pueden estar pagos sin que nada lo diga, por ejemplo si se restauró
+ * `content/` después de generarlos.
+ */
+async function findUnexplained(
+  { slug, audio }: Tour,
+  id: string,
+  charges: Charge[],
+  publicDir: string,
+): Promise<string[]> {
+  const dir = `audio/${slug}`;
+  const names = await readdir(path.join(publicDir, dir)).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
+  const explained = new Set([
+    ...Object.values(audio).flatMap((entry) =>
+      isPlaceholderVoice(entry.voice) ? [] : [entry.fileHash],
+    ),
+    ...charges.map((charge) => charge.fileHash),
+  ]);
+  const unexplained: string[] = [];
+  for (const name of names.sort()) {
+    // Con el punto: el id de un punto puede ser el comienzo de otro.
+    if (!name.startsWith(`${id}.`) || !name.endsWith(".mp3")) continue;
+    const mp3 = await readFile(path.join(publicDir, dir, name));
+    if (!explained.has(fileHash(mp3)) && !isFakeAudio(mp3)) {
+      unexplained.push(`public/${dir}/${name}`);
+    }
+  }
+  return unexplained;
+}
+
 async function planAudio(
   tour: Tour,
   { voice, model, settings }: VoiceConfig,
   charges: Charge[],
   root: string,
 ): Promise<PlannedAudio[]> {
+  const publicDir = path.join(root, "public");
   const plan: PlannedAudio[] = [];
+  const unexplained: string[] = [];
   for (const { id, script } of tour.points) {
     const hash = audioHash(script, voice, model, settings);
-    const file = `audio/${tour.slug}/${id}.${shortHash(hash)}.mp3`;
-    const entry = Object.hasOwn(tour.audio, id) ? tour.audio[id] : null;
-    const currentHash = await readHash(path.join(root, "public", file));
-
     const paid = charges.filter((charge) => charge.hash === hash);
-
-    let action: PlannedAudio["action"] = "generate";
-    if (currentHash !== null) {
-      if (entry?.hash === hash && entry.fileHash === currentHash) {
-        action = "keep";
-      } else if (paid.some((charge) => charge.fileHash === currentHash)) {
-        action = "register";
-      } else if (voice !== FAKE_VOICE) {
-        throw new Refusal(
-          `public/${file} no es el archivo que se generó. Restauralo desde git, o borralo para pagarlo de nuevo.`,
-        );
-      }
-    } else if (
-      voice !== FAKE_VOICE &&
-      (await readHash(path.join(root, recoveryFile(tour.slug, { id, hash })))) !== null
-    ) {
-      action = "recover";
+    const keptHash =
+      voice === FAKE_VOICE
+        ? null
+        : await readHash(path.join(root, recoveryFile(tour.slug, { id, hash })));
+    const placed = await findPlaced(tour, id, { hash, voice, paid, keptHash }, publicDir);
+    const pending = { action: keptHash === null ? "generate" : "recover", file: null } as const;
+    const item = { id, script, hash, paid, ...(placed ?? pending) };
+    plan.push(item);
+    if (item.action === "generate" && voice !== FAKE_VOICE) {
+      unexplained.push(...(await findUnexplained(tour, id, charges, publicDir)));
     }
-    plan.push({ id, script, hash, file, action, paid });
+  }
+  if (unexplained.length > 0) {
+    throw new Refusal(
+      [
+        "Hay MP3 que pueden estar pagos y no figuran en audio.json ni en el registro de gasto:",
+        ...unexplained.map((file) => `- ${visible(file)}`),
+        `Restaurá content/tours/${tour.slug}/audio.json y ${SPEND_FILE} como quedaron al generarlos, o borrá esos MP3 para pagarlos de nuevo.`,
+      ].join("\n"),
+    );
   }
   return plan;
 }
@@ -175,15 +261,17 @@ function describePlan(tour: Tour, plan: PlannedAudio[], { voice, model }: VoiceC
 
 async function saveEntry(
   tour: Tour,
-  { id, script, hash, file }: PlannedAudio,
+  { id, script, hash }: PlannedAudio,
   voice: VoiceConfig,
   mp3: Uint8Array,
   root: string,
-) {
+): Promise<string> {
+  const contentHash = fileHash(mp3);
+  const file = mp3File(tour.slug, id, contentHash);
   const entry: AudioEntry = {
     file,
     hash,
-    fileHash: fileHash(mp3),
+    fileHash: contentHash,
     durationS: Number(spokenDurationS(mp3, script).toFixed(2)),
     ...voice,
   };
@@ -194,6 +282,7 @@ async function saveEntry(
     ),
   );
   await writeJsonFile(path.join(root, "content/tours", tour.slug, "audio.json"), { points });
+  return file;
 }
 
 /** Un mensaje que se puede mostrar: sin rutas de la máquina ni el error entero. */
@@ -266,7 +355,7 @@ async function storePaidAudio(
   voice: VoiceConfig,
   price: number,
   context: GenerateContext,
-): Promise<void> {
+): Promise<string> {
   const { root } = context;
   const kept = recoveryFile(tour.slug, item);
   const mp3 = await readFile(path.join(root, kept));
@@ -289,7 +378,12 @@ async function storePaidAudio(
     }
     const chargeId = charge?.id ?? (await openPointCharge(tour, item, voice, price, context));
     await confirmCharge(root, chargeId, fileHash(mp3));
-    await placeAudio(tour, item, voice, mp3, root);
+    const file = mp3File(tour.slug, item.id, fileHash(mp3));
+    const occupant = await readHash(path.join(root, "public", file));
+    if (occupant !== null && occupant !== fileHash(mp3)) {
+      throw new Error(`public/${file} ya existe y es otro archivo: movelo o borralo`);
+    }
+    return await placeAudio(tour, item, voice, mp3, root);
   } catch (error) {
     if (error instanceof Refusal) throw error;
     throw new Refusal(
@@ -304,11 +398,11 @@ async function placeAudio(
   voice: VoiceConfig,
   mp3: Uint8Array,
   root: string,
-): Promise<void> {
-  const file = path.join(root, "public", item.file);
+): Promise<string> {
+  const file = path.join(root, "public", mp3File(tour.slug, item.id, fileHash(mp3)));
   await mkdir(path.dirname(file), { recursive: true });
   await writeAtomically(file, mp3);
-  await saveEntry(tour, item, voice, mp3, root);
+  return saveEntry(tour, item, voice, mp3, root);
 }
 
 /** Lo que hay que preguntarle a una persona antes de gastar. */
@@ -359,8 +453,8 @@ async function generate(
     const provider = createFakeProvider();
     for (const item of plan.filter(({ action }) => action !== "keep")) {
       const mp3 = await provider.synthesize(item.script, FAKE_CONFIG);
-      await placeAudio(tour, item, FAKE_CONFIG, mp3, root);
-      print(`${item.id}: listo, public/${item.file}`);
+      const file = await placeAudio(tour, item, FAKE_CONFIG, mp3, root);
+      print(`${item.id}: listo, public/${file}`);
     }
     return print(DONE_NOTICE);
   }
@@ -404,18 +498,21 @@ async function generate(
   const confirmedUsd = total > budgetUsd ? total : 0;
   for (const item of plan) {
     if (item.action === "keep") continue;
-    if (item.action === "register") {
-      const mp3 = await readFile(path.join(root, "public", item.file));
+    let file = item.file;
+    if (file !== null) {
+      const mp3 = await readFile(path.join(root, "public", file));
       await saveEntry(tour, item, voice, mp3, root);
     } else {
       if (item.action === "generate" && provider) {
         await checkBudgetAgain(root, costOf(item.script, price), confirmedUsd);
         await buyAudio(tour, item, voice, provider, price, context);
       }
-      await storePaidAudio(tour, item, voice, price, context);
+      file = await storePaidAudio(tour, item, voice, price, context);
     }
-    await rm(path.join(root, recoveryFile(slug, item)), { force: true });
-    print(`${item.id}: listo, public/${item.file}`);
+    // Si lo que quedó aparte es otra toma, también está paga: no se borra.
+    const recovery = path.join(root, recoveryFile(slug, item));
+    if ((await readHash(recovery)) === tour.audio[item.id].fileHash) await rm(recovery);
+    print(`${item.id}: listo, public/${file}`);
   }
   print(DONE_NOTICE);
 }
