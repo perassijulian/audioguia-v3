@@ -110,3 +110,18 @@ Sin revisión vigente: tour
 ```
 
 **Sin verificar:** la plantilla nueva, con una línea por fuente, no se probó con un verificador real; tampoco retomar una corrida cortada.
+
+### Segunda ronda de la revisión
+
+- **Un sujeto registrado que un informe posterior observa** se reabre con `open` apenas llega el informe, aunque no queden vueltas. Las objeciones abiertas van en el informe a Julián y en el commit que cierra la corrida.
+- **`open` con un punto suma `tour`** e imprime los sujetos que abrió.
+- **Retomar:** los commits llevan número de corrida, un mensaje fijo para lo que quedó cortado y `final` en el que cierra. Con `final` se va directo al paso 7, sin reabrir nada.
+
+Test en rojo antes del cambio: `expected '...guion-...' to match /^Sujetos: tour, 01-faro\n.../`, con `2 failed | 22 passed (24)`. Corrida final de los mismos cuatro archivos:
+
+```text
+Test Files  4 passed (4)
+Tests  141 passed (141)
+```
+
+**Sin verificar:** reabrir un sujeto observado y retomar una corrida se probaron como comandos sueltos, no con un agente siguiendo la skill.
