@@ -26,6 +26,7 @@ export function LiveTour({ slug, title, debug, points }: LiveTourData) {
   const progress = useSavedProgress(
     slug,
     playablePoints.map(({ id }) => id),
+    session === null,
   );
   const [wakeLockResult, setWakeLockResult] = useState<WakeLockResult | null>(null);
   const [geoError, setGeoError] = useState<GeoError | null>(null);

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createProgressStorage } from "./progress-storage";
 
 function createFakeStorage() {
@@ -58,5 +58,35 @@ describe("createProgressStorage", () => {
     storage.setItem = fail;
     expect(() => progress.write("y")).not.toThrow();
     expect(progress.read()).toBe("x");
+  });
+});
+
+describe("progress saved by another tab", () => {
+  function setup() {
+    const target = new EventTarget();
+    const { storage } = createFakeStorage();
+    const progress = createProgressStorage("centro", () => storage, () => target);
+    const listener = vi.fn();
+    const unsubscribe = progress.subscribe(listener);
+    const change = (key: string | null) =>
+      target.dispatchEvent(Object.assign(new Event("storage"), { key }));
+    return { listener, unsubscribe, change };
+  }
+
+  it.each([
+    { name: "this tour", key: "audioguia:progress:v1:centro", calls: 1 },
+    { name: "the whole storage being cleared", key: null, calls: 1 },
+    { name: "another tour", key: "audioguia:progress:v1:costa", calls: 0 },
+  ])("a change in $name notifies $calls times", ({ key, calls }) => {
+    const { listener, change } = setup();
+    change(key);
+    expect(listener).toHaveBeenCalledTimes(calls);
+  });
+
+  it("stops listening after unsubscribe", () => {
+    const { listener, unsubscribe, change } = setup();
+    unsubscribe();
+    change(null);
+    expect(listener).not.toHaveBeenCalled();
   });
 });

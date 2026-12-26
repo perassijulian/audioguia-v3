@@ -6,11 +6,16 @@ import type { PointId } from "@/lib/tour-engine";
 const subscribeToNothing = () => () => {};
 const getNotReadYet = () => undefined;
 
-export function useSavedProgress(slug: string, pointIds: readonly PointId[]) {
+export function useSavedProgress(
+  slug: string,
+  pointIds: readonly PointId[],
+  // While the offer is on screen: another tab may save progress that starting would erase.
+  isOffering: boolean,
+) {
   const [storage] = useState(() => createProgressStorage(slug));
   // The page is static: the server and the hydration do not know the progress, only the browser.
   const raw = useSyncExternalStore<string | null | undefined>(
-    subscribeToNothing,
+    isOffering ? storage.subscribe : subscribeToNothing,
     storage.read,
     getNotReadYet,
   );
