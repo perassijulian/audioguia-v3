@@ -38,7 +38,7 @@ jobs:
       # Con el build de preview, que incluye dev-test: el de producción lo pisa más abajo.
       - run: pnpm exec playwright install --with-deps --only-shell --no-progress chromium webkit
       - name: Simulated walk
-        run: pnpm exec playwright test
+        run: pnpm exec playwright test --repeat-each=5
       - uses: actions/upload-artifact@v7
         if: ${{ failure() }}
         with:
