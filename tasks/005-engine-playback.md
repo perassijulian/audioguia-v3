@@ -26,7 +26,7 @@ Interpretaciones del diseño que aplica (ver "Interpretaciones del diseño que t
 ## Cómo verificar
 
 - `pnpm exec vitest run lib/tour-engine`: pasan los 27 casos de `engine.test.ts` y los de `geofence.test.ts`.
-- `grep -rnE "from '(react|next|leaflet|node:)" lib/tour-engine lib/geo` no devuelve nada.
+- `grep -rnE "from ['\"](react|next|leaflet|node:)" lib/tour-engine lib/geo` no devuelve nada.
 
 ## Evidencia
 
