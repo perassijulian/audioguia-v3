@@ -150,6 +150,9 @@ Running 10 tests using 2 workers
 
 El mismo commit, con cada prueba repetida 5 veces: `50 passed (3.1m)`. En esas corridas, la página nueva de WebKit nunca reusó respuestas anteriores.
 
-**Segunda revisión:** que responda el worker no prueba que salga de lo guardado, porque si no encuentra la copia pide el archivo y puede contestarle la caché del navegador. Ahora también se exige que la respuesta no traiga `ETag`: el servidor lo manda siempre y la copia nunca lo tiene. Falta correrlo en CI, en verde y con un worker que no encuentra los archivos guardados.
+**Segunda revisión:** que responda el worker no prueba que salga de lo guardado, porque si no encuentra la copia pide el archivo y puede contestarle la caché del navegador. Ahora también se exige que la respuesta no traiga `ETag`: el servidor lo manda siempre y la copia nunca lo tiene.
+
+- En verde, commit `4a1f71d`: `10 passed (38.9s)`.
+- Con un worker que no encuentra los archivos guardados de `/_next/static/`, en una rama descartable: `4 failed`, `6 passed (59.6s)`. En Chromium falla la prueba de la página nueva, con todos esos archivos como `the worker, not from the saved copy`. En WebKit la página no llega a funcionar sin conexión, y fallan esa prueba, la caminata y el cambio de versión.
 
 **Sin verificar:** nada de esto corrió en un teléfono. Safari de iOS queda para la 022.
