@@ -6,6 +6,7 @@ import { watchPosition } from "@/lib/browser/geolocation";
 import type { GeoError } from "@/lib/browser/geolocation";
 import { createScreenWakeLock } from "@/lib/browser/wake-lock";
 import type { WakeLockResult } from "@/lib/browser/wake-lock";
+import { pauseNotice } from "@/lib/session/pause-notice";
 import { currentPointId, isPlaying } from "@/lib/tour-engine";
 import type { EngineEvent, EngineState, PointId, PositionFix } from "@/lib/tour-engine";
 import { DebugPanel } from "./DebugPanel";
@@ -75,6 +76,7 @@ export function LiveTour({ title, debug, points }: LiveTourData) {
   };
 
   const { audio } = state;
+  const pausedText = pauseNotice(state);
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4">
@@ -93,6 +95,7 @@ export function LiveTour({ title, debug, points }: LiveTourData) {
       {hasStarted && (
         <>
           <div role="status" className="flex flex-col gap-2 empty:hidden">
+            {pausedText && <p className={NOTICE}>{pausedText}</p>}
             {(wakeLockResult === "unsupported" || wakeLockResult === "denied") && (
               <p className={NOTICE}>
                 Tu navegador no puede mantener la pantalla prendida. Tocala cada tanto para que no
