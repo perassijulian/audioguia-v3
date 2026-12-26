@@ -42,11 +42,11 @@ Tests  36 failed | 24 passed (60)
 
 Hashes, datos, revisión y comando fallaron antes porque sus módulos no existían (`Cannot find module './hashes'`).
 
-**Corrida final**, después de la revisión (`pnpm exec vitest run lib/content scripts/approve-content.test.ts scripts/prompt.test.ts scripts/validate-content.test.ts scripts/make-test-tones.test.ts`):
+**Corrida final**, después de la segunda ronda (`pnpm exec vitest run lib/content scripts/approve-content.test.ts scripts/prompt.test.ts scripts/validate-content.test.ts scripts/make-test-tones.test.ts`):
 
 ```
  Test Files  13 passed (13)
-      Tests  298 passed (298)
+      Tests  343 passed (343)
 ```
 
 `pnpm content:validate`: `1 tours, no problems`.
@@ -67,7 +67,6 @@ Hashes, datos, revisión y comando fallaron antes porque sus módulos no existí
 
 - Que la regla de permisos bloquee desde Claude Code: lo comprueba quien orquesta.
 - Typecheck, lint y build: corren en CI.
-- La página en un navegador.
 
 **Revisión: hallazgos y arreglos.** Los tests se escribieron antes del arreglo, uno por variante: `106 failed | 182 passed (288)`. Muchas de las de `publish.test.ts` son tests anteriores, cuya preparación ahora también calcula la verificación.
 
@@ -86,3 +85,21 @@ Hashes, datos, revisión y comando fallaron antes porque sus módulos no existí
 - `approvalHash` no cubre `reviews`: las dos cosas se exigen vigentes por separado, y repetir una verificación con el mismo resultado no vence la aprobación.
 - En una pseudoterminal, sobre una copia temporal del fixture: `si` tecleado cuatro veces antes del texto no aprobó nada; se guardó solo el punto respondido con "si" después de la pregunta.
 - Queda para la 019: detectar que se reemplazaron los bytes de un MP3 sin cambiar su nombre.
+
+**Segunda ronda.** Tests antes del arreglo: `41 failed | 287 passed (328)` en `lib/content`. CI había frenado en typecheck por un test de `hashes.test.ts` (TS2353), sin llegar a lint, tests ni build.
+
+| Hallazgo | Arreglo |
+|---|---|
+| Error de tipos con `radiusM` en un test | El punto con otro radio es una variable tipada `TourPoint` |
+| Acortadores, redirecciones y traductor de Google, arquivo.pt y wikiwand sumaban independencia | No suman. Otras páginas de Google sí, y todos sus países cuentan como un solo sitio |
+| Cambiar un veredicto a mano no vencía la verificación | `reviewHash` cubre los veredictos; solo deja afuera `reviews`. Reemplaza lo dicho arriba: se calcula después de escribirlos |
+| Caracteres invisibles en títulos, resúmenes, descripción y afirmaciones | Error, con la misma función que el guion |
+| Markdown y entidades HTML en el guion; `<<Faro>>` y `a <b` ocultaban palabras al conteo | Se rechazan, y esas palabras se cuentan |
+| Sitios de wixsite.com contados como uno | Agregado a las plataformas |
+
+**Navegador** (lo probó quien orquesta, a 375 px, con datos de ejemplo sin commitear): las fuentes se despliegan, los links abren en otra pestaña, la leyenda está marcada, no hay desborde y cada elemento para tocar mide 48 px de alto.
+
+**Límites conocidos**
+
+- Una URL de Wayback codificada en latin-1 se rechaza aunque sea válida: falla cerrado.
+- Ninguna lista de espejos y acortadores es completa: el verificador de la 018 juzga la independencia.
