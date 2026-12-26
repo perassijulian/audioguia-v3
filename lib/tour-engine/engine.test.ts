@@ -457,6 +457,22 @@ describe("control from outside the app", () => {
     expect(state.userPaused).toBe(false);
   });
 
+  it("pausing twice after a resume waits for a single confirmation", () => {
+    const { state } = run([
+      userPlay("a"),
+      playing("a"),
+      userPause,
+      paused("a"),
+      userResume,
+      playing("a"),
+      userPause,
+      paused("a"),
+      userPause,
+      playing("a"),
+    ]);
+    expect(state.userPaused).toBe(false);
+  });
+
   it("pausing twice around a playing event in flight waits for a single confirmation", () => {
     const { state } = run([
       ...PLAYING_A,
