@@ -1,0 +1,51 @@
+import type { AudioStatus, EnginePoint, EngineState, PointId } from "../tour-engine";
+import { isStarting } from "./playback";
+import type { PointOutcomes } from "./session";
+
+export interface Headline {
+  label: string;
+  pointId: PointId | null;
+}
+
+const LABEL_BY_STATUS: Readonly<Record<Exclude<AudioStatus["status"], "idle">, string>> = {
+  requested: "Cargando...",
+  playing: "Sonando",
+  paused: "En pausa",
+  blocked: "El navegador frenó el audio",
+  failed: "No se pudo cargar el audio",
+};
+
+// The engine only holds points with audio, so one without it never waits here to be heard.
+function nextPoint({ points }: EngineState, outcomes: PointOutcomes): Headline | null {
+  if (points.length === 0) return null;
+
+  const isHeard = ({ id }: EnginePoint) => outcomes[id] === "heard";
+  const next = points[points.findLastIndex(isHeard) + 1] ?? points.find((p) => !isHeard(p));
+  return next
+    ? { label: "Próximo punto", pointId: next.id }
+    : { label: "Ya pasaste por todos los puntos", pointId: null };
+}
+
+export function headline(state: EngineState, outcomes: PointOutcomes): Headline | null {
+  const { audio, pendingId } = state;
+  if (audio.status !== "idle") {
+    const label = isStarting(state) ? LABEL_BY_STATUS.requested : LABEL_BY_STATUS[audio.status];
+    return { label, pointId: audio.pointId };
+  }
+  if (pendingId !== null) return { label: "Llegaste a", pointId: pendingId };
+  return nextPoint(state, outcomes);
+}
+
+// Leaves out what depends on the position: at the edge of a radius it would repeat itself.
+export function announcement(
+  state: EngineState,
+  outcomes: PointOutcomes,
+  titleOf: (id: PointId) => string,
+): string {
+  const isPausedByHand = state.audio.status === "paused" && state.userPaused;
+  if (isStarting(state) || isPausedByHand) return "";
+
+  const current = headline({ ...state, pendingId: null }, outcomes);
+  if (current === null) return "";
+  return current.pointId === null ? current.label : `${current.label}: ${titleOf(current.pointId)}`;
+}
