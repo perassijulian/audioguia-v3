@@ -125,3 +125,7 @@ Tests  141 passed (141)
 ```
 
 **Sin verificar:** reabrir un sujeto observado y retomar una corrida se probaron como comandos sueltos, no con un agente siguiendo la skill.
+
+**Tercera ronda:** sin bloqueantes. Dos menores de texto, corregidos por quien orquesta después de esa revisión: una repetición por fallo de red no borra una objeción anterior, y una corrida nueva cortada antes de su primer commit no se confunde con la anterior.
+
+Sigue sin probarse la skill completa seguida por otro agente: se mira en el primer uso real.
