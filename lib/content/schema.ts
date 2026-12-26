@@ -8,6 +8,11 @@ export const MIN_RADIUS_M = 15;
 export const MAX_RADIUS_M = 100;
 
 export const TEST_TONE_VOICE = "test-tone";
+export const FAKE_VOICE = "fake";
+
+/** Audios que sirven para probar y no se pueden publicar. */
+export const isPlaceholderVoice = (voice: string) =>
+  voice === TEST_TONE_VOICE || voice === FAKE_VOICE;
 
 export type TourStatus = "draft" | "published";
 
@@ -26,8 +31,13 @@ export type AudioSettings = Record<string, string | number | boolean>;
 
 export interface AudioEntry {
   file: string;
-  /** SHA-256 completo. El nombre del archivo lleva los primeros 8 caracteres. */
+  /**
+   * SHA-256 completo de lo que se pidió: texto, voz, modelo y ajustes. El nombre del archivo lleva
+   * los primeros 8 caracteres.
+   */
   hash: string;
+  /** SHA-256 del contenido del archivo: detecta que lo reemplacen sin cambiarle el nombre. */
+  fileHash: string;
   durationS: number;
   voice: string;
   model: string;
@@ -84,6 +94,7 @@ export const audioFileSchema = z.strictObject({
     z.strictObject({
       file: text,
       hash: sha256,
+      fileHash: sha256,
       durationS: z.number().positive(),
       voice: text,
       model: text,

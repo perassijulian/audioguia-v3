@@ -60,5 +60,7 @@ export function audioHash(
   return hashOf({ text, voice, model, settings });
 }
 
+export const fileHash = (content: Uint8Array) => createHash("sha256").update(content).digest("hex");
+
 /** Parte del hash que lleva el nombre del archivo de audio. */
 export const shortHash = (hash: string) => hash.slice(0, 8);
