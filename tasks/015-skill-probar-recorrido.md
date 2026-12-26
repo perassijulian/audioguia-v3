@@ -29,3 +29,27 @@ Se detalla al empezar la fase. Vive en `.claude/skills/probar-recorrido/`. Se ap
 
 ## Evidencia
 
+
+**En curso.** Faltan las corridas en GitHub Actions: nada de esto corrió todavía en un navegador.
+
+**Cómo quedó:**
+
+- La skill: `SKILL.md`, los casos con acción, PASS y FAIL en `casos.md`, y la base de la guía de `--calle` en `calle.md`.
+- La caminata: `e2e/tourist.ts`, con `playwright.tourist.config.ts`. Reusa `e2e/walk.ts`, que ahora acepta cualquier recorrido. Los puntos, radios y audios salen de `content/`. La CI de cada PR no la corre.
+- `.github/workflows/probar-recorrido.yml`: se lanza a mano con el slug y una rama, compila como preview y sube las capturas y un registro por 3 días. Cada caso corre dos veces en Chromium y dos en WebKit.
+- La captura de un hallazgo se copia a `docs/findings/`, porque el artefacto se borra. Dentro de `tasks/`, una carpeta rompería la búsqueda del id libre de `/tomar-tarea`.
+
+**Desvío:** la tarea decía levantar un servidor con OK o usar un preview de Vercel. Corre en GitHub Actions: en la máquina no se bajan navegadores, y los previews piden login.
+
+**Comprobado en la máquina:**
+
+- `playwright test --config playwright.tourist.config.ts --list`, con `TOUR_SLUG=dev-test`: `Total: 36 tests in 1 file`. Con la configuración de CI siguen siendo 10, todos de `simulated-walk.spec.ts`.
+- La validación del slug del workflow acepta `dev-test` y rechaza `a;b`, `$(id)`, `../x`, uno inexistente y uno con salto de línea.
+
+**Límites conocidos:**
+
+- No prueba el desbloqueo del audio: sacar una captura cuenta como un toque de la persona. Lo cubren la 013, en parte, y la guía de `--calle`.
+- De cada audio suenan los primeros 6 segundos y los últimos 4: la prueba salta el medio.
+- El play bloqueado es simulado: la prueba rechaza `play()` fuera de un toque.
+
+**Falta:** la corrida sobre `dev-test` sin defecto, la del defecto plantado hasta su tarea `proposed`, y typecheck y lint en CI.
