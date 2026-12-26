@@ -22,6 +22,7 @@ describe("confirmedInside", () => {
   it.each<{ name: string; fixes: PositionFix[]; expected: string[] }>([
     { name: "one fix is not enough", fixes: [fix(A)], expected: [] },
     { name: "two consecutive fixes confirm", fixes: [fix(A), fix(A)], expected: ["a"] },
+    { name: "more fixes inside stay confirmed", fixes: [fix(A), fix(A), fix(A)], expected: ["a"] },
     { name: "a jump away resets the streak", fixes: [fix(A), fix(FAR), fix(A)], expected: [] },
     { name: "leaving unconfirms", fixes: [fix(A), fix(A), fix(FAR)], expected: [] },
     { name: "accuracy of exactly 50 is accepted", fixes: [fix(A, 50), fix(A, 50)], expected: ["a"] },
@@ -38,6 +39,11 @@ describe("confirmedInside", () => {
       expected: ["a"],
     },
     {
+      name: "a NaN longitude with a valid latitude is ignored",
+      fixes: [fix(A), fix({ lat: A.lat, lng: NaN }), fix(A)],
+      expected: ["a"],
+    },
+    {
       name: "a fix on the edge is inside",
       fixes: [fix(NORTH_34_M), fix(NORTH_34_M)],
       expected: ["a"],
@@ -50,6 +56,21 @@ describe("confirmedInside", () => {
     { name: "moving from A to B", fixes: [fix(A), fix(A), fix(B), fix(B)], expected: ["b"] },
   ])("$name", ({ fixes, expected }) => {
     expect(confirmedInside(feed(fixes))).toEqual(expected);
+  });
+
+  it.each([
+    { name: "a 20 m radius excludes a fix at 34 m", radiusM: 20, at: NORTH_34_M, expected: [] },
+    { name: "a 60 m radius includes a fix at 37 m", radiusM: 60, at: NORTH_37_M, expected: ["a"] },
+  ])("$name", ({ radiusM, at, expected }) => {
+    const points = [{ ...A, radiusM }];
+    const once = updateGeofence(createGeofence(), points, fix(at));
+    expect(confirmedInside(updateGeofence(once, points, fix(at)))).toEqual(expected);
+  });
+});
+
+describe("lastFix", () => {
+  it("is the latest valid fix", () => {
+    expect(feed([fix(A), fix(FAR)]).lastFix).toEqual(fix(FAR));
   });
 });
 
