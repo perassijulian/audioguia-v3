@@ -89,3 +89,7 @@ AssertionError: expected 'No se pudo reproducir' to be 'Cargando...' // Object.i
 El 2 es de diseño de pantalla y no tiene test automático.
 
 **Sin verificar:** el aviso de precisión en su lugar nuevo, en el navegador. Typecheck, lint y build corren en CI. Audio, GPS y pantalla en un teléfono real.
+
+**Segunda ronda de revisión:** sin hallazgos abiertos. Uno fuera de alcance: tarea 032.
+
+**Segunda mirada en el navegador** (375 px): con una lectura de 120 m aparece el aviso sobre el mapa, los botones de la lista no se mueven (763 px antes y después) y no tapa la atribución, el zoom ni `Centrar en mí`.
