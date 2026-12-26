@@ -4,13 +4,8 @@ import { runReview } from "../lib/content/approval-review";
 import { listTourSlugs, loadTour } from "../lib/content/load";
 import { formatIssue } from "../lib/content/validate";
 import { visible } from "../lib/content/visible";
+import { localDate } from "./local-date";
 import { askFresh } from "./prompt";
-
-const localDate = () => {
-  const now = new Date();
-  const pad = (value: number) => String(value).padStart(2, "0");
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-};
 
 async function main(args: string[]): Promise<number> {
   if (!process.stdin.isTTY || !process.stdout.isTTY) {
