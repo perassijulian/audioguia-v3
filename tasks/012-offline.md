@@ -87,6 +87,8 @@ $ pnpm exec vitest run lib/offline lib/browser lib/session scripts/check-offline
 9. Solo datos: publicar un commit que cambie únicamente una coordenada o un título. Al entrar con conexión tiene que decir "Hay una versión más nueva". Sin descargarla, recargar en `Offline`: abre la copia anterior y dice que funciona sin conexión.
 10. Privado: en una ventana privada de Firefox y otra de Safari, o se descarga o avisa, y `Empezar` funciona igual.
 
+Quien ya descargó en una preview anterior de esta rama tiene que borrar los datos del sitio antes de probar (paso 1): puede quedarle un worker con el alcance viejo `/recorridos/`, que le gana al nuevo.
+
 Si la preview pide iniciar sesión, hay que entrar antes del paso 1. Una sesión vencida hace fallar la descarga, no la rompe.
 
 **Límites conocidos:**
@@ -126,12 +128,40 @@ AssertionError: expected 'ready' to be 'stale' // Object.is equality
       Tests  18 failed | 283 passed (301)
 ```
 
-**Corrida final**, posterior a la última edición de código:
+**Corrida después de la primera ronda** (la final está abajo):
 
 ```
 $ pnpm exec vitest run lib/offline lib/browser lib/session lib/content/live-tour.test.ts scripts/check-offline-build.test.ts
  Test Files  24 passed (24)
       Tests  306 passed (306)
+```
+
+**Segunda ronda de revisión:** los dos bloqueantes anteriores quedaron resueltos en el código. Hallazgos nuevos:
+
+1. Bloqueante, typecheck: a `lib/content/live-tour.test.ts` le faltaban campos que `AudioEntry` y `Tour` exigen ahora (`settings`, `fileHash`, `claims`, `approvals`). Por eso no hubo build ni preview. Además, `scripts/check-offline-build.test.ts` fallaba desde que se comprueba el contenido de los audios: usaba audios inventados y ahora usa los del repo.
+2. Versión y rutas partidas: React junta los datos de la página en bloques de hasta 4096 bytes (`react-server-dom-turbopack-server.node.production.js`, `writeChunk`) y Next.js escribe cada uno en su `<script>` (`use-flight-response.js`). Un corte en medio de una ruta o de la versión hacía fallar siempre la descarga de un recorrido largo. Ahora se leen solo las etiquetas: la versión sale de `data-tour-version`, en el `<audio>`, y los archivos, de `<script src>` y `<link href>`. Los audios ya están cubiertos por la versión. El control de CI usa la misma función y dice qué versión o qué archivo no coincide.
+3. Apagado: el worker se desregistra aunque falle leer o borrar las cachés.
+
+En rojo, antes de los arreglos:
+
+```
+× cutting the data at any character of the path of an audio is no problem
+× says that the page does not have a version
+× unregisters itself even if one cache cannot be deleted
+× unregisters itself even if the caches cannot be read
+× passes when the list has everything the build has
+AssertionError: expected [ Array(11) ] to deeply equal []
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ Test Files  3 failed | 5 passed (8)
+      Tests  11 failed | 100 passed (111)
+```
+
+**Corrida final**, posterior a la última edición de código:
+
+```
+$ pnpm exec vitest run lib/offline lib/browser lib/session lib/content/live-tour.test.ts scripts/check-offline-build.test.ts
+ Test Files  24 passed (24)
+      Tests  315 passed (315)
 ```
 
 El CI de la primera entrega pasó, con el control contra el build real. El de estos arreglos falta.
