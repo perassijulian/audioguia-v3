@@ -44,15 +44,17 @@ function recordOutcome(
 
 export function createTourSession({
   points,
+  heardIds = [],
   srcFor,
   createPlayer,
 }: {
   points: readonly EnginePoint[];
+  heardIds?: readonly PointId[];
   srcFor: (pointId: PointId) => string;
   createPlayer: (onEvent: (event: AudioPlayerEvent) => void) => AudioPlayer;
 }): TourSession {
-  let state = createEngine(points);
-  let outcomes = NO_OUTCOMES;
+  let state = createEngine(points, heardIds);
+  let outcomes: PointOutcomes = Object.fromEntries(heardIds.map((id) => [id, "heard"] as const));
   const listeners = new Set<() => void>();
 
   const perform = (action: EngineAction) => {
