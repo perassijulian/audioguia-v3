@@ -1,7 +1,7 @@
 ---
 id: "011"
 title: Progreso guardado y continuar
-status: proposed
+status: todo
 depends_on: ["010"]
 ---
 

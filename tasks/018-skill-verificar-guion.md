@@ -1,7 +1,7 @@
 ---
 id: "018"
 title: Skill /verificar-guion
-status: proposed
+status: todo
 depends_on: ["017"]
 ---
 

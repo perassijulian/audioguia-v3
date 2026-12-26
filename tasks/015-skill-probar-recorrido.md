@@ -1,7 +1,7 @@
 ---
 id: "015"
 title: Skill /probar-recorrido
-status: proposed
+status: todo
 depends_on: ["013", "014"]
 ---
 

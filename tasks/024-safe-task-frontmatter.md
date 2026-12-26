@@ -1,7 +1,7 @@
 ---
 id: "024"
 title: El tablero no ejecuta código del frontmatter
-status: proposed
+status: todo
 depends_on: ["003"]
 ---
 
