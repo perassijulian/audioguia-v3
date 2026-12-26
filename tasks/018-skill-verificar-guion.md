@@ -30,7 +30,7 @@ Se detalla al empezar la fase. Vive en `.claude/skills/verificar-guion/`.
 
 ## Evidencia
 
-La tarea agrega la skill y un comando chico, `pnpm content:review <slug>`, que escribe `reviews` en `claims.json` para los sujetos con todo respaldado. No renueva una revisión vencida y lista las aprobaciones vencidas.
+La tarea agrega la skill y el comando `pnpm content:review`: `open` arma la copia para el verificador, `record` escribe `reviews` para los sujetos limpios que se le nombran y `status` lista lo que falta y las aprobaciones vencidas. Lo que sigue hasta "Correcciones de la revisión" es de la primera versión, que tenía una sola forma, `pnpm content:review <slug>`.
 
 **Test en rojo**, antes de escribir el comando: `scripts/record-review.test.ts (12 tests | 12 failed)`, con `ERR_MODULE_NOT_FOUND ... scripts/record-review.ts`.
 
@@ -64,6 +64,49 @@ El dato falso y los otros dos plantados ya no están en los guiones ni en `claim
 
 **Desvíos:** el dato falso se sacó en la primera vuelta, no después de la segunda, porque ninguna fuente lo sostenía. El paso de eliminar tras dos vueltas se probó con otro dato. En esa misma etapa se corrió un punto a propósito, solo para probar la regla.
 
-**Límites:** cada pasada puede encontrar algo que la anterior no vio, y dos verificadores pueden juzgar distinto el mismo dato. `content:review` ve los veredictos, no el informe.
+**Límites:** cada pasada puede encontrar algo que la anterior no vio, y dos verificadores pueden juzgar distinto el mismo dato. `content:review` ve los veredictos, no el informe: nombrar solo los sujetos limpios queda en manos de quien orquesta.
 
 **Sin verificar:** que otro agente siga la skill completa como orquestador (la corrió quien la escribió); el freno cuando no se pueden lanzar agentes; un fallo pasajero de red y una fuente muerta; el aviso de aprobaciones vencidas sobre un recorrido real, probado solo con tests; el commit y el PR del paso 7. Typecheck, lint y build corren en CI.
+
+### Correcciones de la revisión
+
+- **Sujeto mal escrito u olvidado:** `record` compara cada sujeto con la copia que leyó el verificador y exige que esa pasada lo haya incluido. Cada pasada registra sus sujetos limpios con su propia copia. `open` falla antes de escribir si no hay sujetos o alguno no existe.
+- **`tour` sin entradas:** solo se registra lo que se nombra. Se sacó el truco de volver una entrada a `pendiente`.
+- **Fuentes que fallan:** el informe lleva una línea por cada fuente citada. Si una no abre, no dice el dato o tiene la clase mal, la entrada queda en `sin-respaldo` hasta corregirla.
+- Menores: `claims.json` sin `claims` o sin `coordinates`, cómo retomar una corrida cortada, tolerancia de 2 m en el corrimiento, coordenadas en los dos archivos a la vez y qué cuenta como vuelta.
+
+**Tests:** en rojo antes de escribir el código, `22 failed (22)`, porque el módulo todavía no existía. Como ese rojo no distingue los casos, después se rompió el código a propósito, sin commitearlo:
+
+```text
+sin comparar con la copia           Tests  4 failed | 18 passed (22)
+sin mirar los sujetos abiertos      Tests  1 failed | 21 passed (22)
+sin exigir sujetos conocidos        Tests  3 failed | 19 passed (22)
+registra todos, nombrados o no      Tests  2 failed | 20 passed (22)
+aprobaciones vencidas sin tour      Tests  1 failed | 21 passed (22)
+fecha fija                          Tests  1 failed | 21 passed (22)
+```
+
+Corrida final de `review-content`, `approve-content`, `publish` y `approval-review`:
+
+```text
+Test Files  4 passed (4)
+Tests  139 passed (139)
+```
+
+**Comando probado sobre el borrador temporal**, con veredictos puestos a mano y sin lanzar verificadores:
+
+```text
+$ pnpm content:review open prueba-casco tour 02-iglesia-paroquial
+No existe: 02-iglesia-paroquial
+$ pnpm content:review record prueba-casco <copia 2> tour 01-casa-de-gobierno   # la casa cambió y no se abrió
+Revisiones registradas: tour
+01-casa-de-gobierno: was not part of this verification
+$ pnpm content:review record prueba-casco <copia 1> 01-casa-de-gobierno
+01-casa-de-gobierno: is not what the verifier read, verify it again
+$ pnpm content:review record prueba-casco <copia 3> 01-casa-de-gobierno        # tour sin entradas, sin nombrar
+Revisiones registradas: 01-casa-de-gobierno
+$ pnpm content:review status prueba-casco
+Sin revisión vigente: tour
+```
+
+**Sin verificar:** la plantilla nueva, con una línea por fuente, no se probó con un verificador real; tampoco retomar una corrida cortada.
