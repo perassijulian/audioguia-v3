@@ -1,7 +1,7 @@
 ---
 id: "019"
 title: Generación de audio
-status: todo
+status: doing
 depends_on: ["016"]
 ---
 
