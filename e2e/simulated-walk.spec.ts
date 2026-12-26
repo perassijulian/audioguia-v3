@@ -170,9 +170,9 @@ test("Empezar unlocks the audio that later sounds by itself", async ({
   await walk.expectSounding(ONE);
 
   const [unlock, arrival] = walk.plays();
-  console.log(`Audio never tapped, in ${browserName}: ${lockedAudioAfterTap()}`);
   expect(unlock).toMatchObject({ file: "silence", isInsideClick: true });
   expect(arrival).toMatchObject({ isInsideClick: false, hasActivation: false });
+  // Not in WebKit: it also refuses this one, but plays the one of the app even without the unlock.
   if (browserName === "chromium") expect(lockedAudioAfterTap()).toBe("NotAllowedError");
 });
 
