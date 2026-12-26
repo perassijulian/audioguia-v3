@@ -78,9 +78,9 @@ describe("pnpm content:audio", () => {
     const file = path.join(dir, "content/voice.json");
     const config = JSON.parse(readFileSync(file, "utf8"));
     writeFileSync(file, JSON.stringify({ ...config, subscriptionPaidUsd: 15 }));
-    const { status, stdout, stderr } = run(["faro"], { ELEVENLABS_API_KEY: "sk_inventada" });
+    const { status, stdout, stderr } = run(["faro"], { ELEVENLABS_API_KEY: "clave-inventada" });
     expect(status).toBe(1);
     expect(stderr).toContain("terminal interactiva");
-    expect(stdout + stderr).not.toContain("sk_inventada");
+    expect(stdout + stderr).not.toContain("clave-inventada");
   });
 });

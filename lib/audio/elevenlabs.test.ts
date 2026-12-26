@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createElevenLabsProvider } from "./elevenlabs";
 import { ProviderError } from "./provider";
 
-const KEY = "sk_inventada_0123456789abcdef";
+const KEY = "clave-inventada-0123456789abcdef";
 const VOICE = { voice: "voz/1", model: "eleven_x", settings: { stability: 0.4 } };
 
 const providerWith = (respond: () => Promise<Response>) => {

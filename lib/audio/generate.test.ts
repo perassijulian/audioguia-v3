@@ -11,7 +11,7 @@ import { runGenerateAudio } from "./generate";
 import { ProviderError, type VoiceProvider } from "./provider";
 
 const FIXTURE = path.join(import.meta.dirname, "../content/__fixtures_published__");
-const KEY = "sk_inventada_0123456789abcdef";
+const KEY = "clave-inventada-0123456789abcdef";
 const CONFIG = {
   voice: "voz-nueva",
   model: "modelo-nuevo",
