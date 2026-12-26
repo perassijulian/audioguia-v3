@@ -73,14 +73,14 @@
     },
     {
       "subject": "tour",
-      "statement": "El primer puerto de Ushuaia empezó con un espigón que figura en el plano de 1894.",
+      "statement": "Un relleno cubrió el muelle de 1894 y sobre él quedó la plaza de la ciudad.",
       "type": "hecho",
       "sources": [
         {
           "url": "https://www.dpp.gob.ar/web/institucional/historia/",
           "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
           "consultedOn": "2026-12-26",
-          "supports": "Párrafos sobre el espigón y el plano de mensura de 1894",
+          "supports": "Párrafo «El primitivo muelle de 1894 fue cubierto por un relleno»",
           "class": "institucional"
         }
       ],
@@ -485,7 +485,7 @@
     },
     {
       "subject": "01-towora",
-      "statement": "El proyecto era construir ahí un parque temático aeronaval.",
+      "statement": "El proyecto era armar ahí un parque aeronaval al aire libre, con medios de la aviación naval, de la infantería de marina y otras naves de valor histórico.",
       "type": "hecho",
       "sources": [
         {
@@ -639,7 +639,7 @@
     },
     {
       "subject": "02-saint-christopher",
-      "statement": "No hay acuerdo sobre si estuvo en el desembarco de Normandía: se afirma seguido, pero Turismo Ushuaia aclara que no está confirmado.",
+      "statement": "No hay acuerdo sobre si estuvo en el desembarco de Normandía: hay quien lo afirma, y Turismo Ushuaia aclara que no está confirmado.",
       "type": "disputado",
       "sources": [
         {
@@ -718,13 +718,6 @@
           "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
           "consultedOn": "2026-12-26",
           "supports": "Primera página: pérdida del transatlántico el 22 de enero de 1930",
-          "class": "institucional"
-        },
-        {
-          "url": "https://museomaritimo.com/folleto-esp",
-          "title": "Folleto ESP — Museo Marítimo de Ushuaia",
-          "consultedOn": "2026-12-26",
-          "supports": "Entrada «Monte Cervantes»",
           "class": "institucional"
         }
       ],
@@ -959,14 +952,14 @@
     },
     {
       "subject": "03-plaza-25-de-mayo",
-      "statement": "Se ganaron los primeros metros al mar con piedra, primero con mano de obra indígena y después con presos del penal.",
+      "statement": "La Dirección Provincial de Puertos deduce que los primeros trabajadores del puerto fueron indígenas yámanas y que después los reemplazaron presos.",
       "type": "hecho",
       "sources": [
         {
           "url": "https://www.dpp.gob.ar/web/institucional/historia/",
           "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
           "consultedOn": "2026-12-26",
-          "supports": "Párrafo «piedra sobre piedra»: mano de obra nativa y después presidiarios",
+          "supports": "Párrafo sobre la mano de obra: lo presenta como conclusión, no como dato documentado",
           "class": "institucional"
         }
       ],
@@ -974,6 +967,40 @@
         "status": "sin-respaldo",
         "note": "La fuente lo presenta como deducción, no como hecho.",
         "date": "2026-12-26"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "En 1888 había tres muelles, pero todavía no había puerto.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafos sobre 1888: muelle de Fique, de la Gobernación y uno para aguada",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "03-plaza-25-de-mayo",
+      "statement": "Se ganaron los primeros metros al mar con piedra, y así empezó el espigón.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.dpp.gob.ar/web/institucional/historia/",
+          "title": "Historia – Puerto Ushuaia (Dirección Provincial de Puertos)",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre el comienzo de la construcción",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
       }
     },
     {
@@ -1100,13 +1127,6 @@
           "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
           "consultedOn": "2026-12-26",
           "supports": "Primera página: 1.447 personas a bordo, rescatadas; capítulo sobre los rescatados en Ushuaia: 1.117 pasajeros y 330 tripulantes",
-          "class": "institucional"
-        },
-        {
-          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
-          "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
-          "consultedOn": "2026-12-26",
-          "supports": "Párrafo de la Antigua Casa de Gobierno: más de 1.400 pasajeros a bordo",
           "class": "institucional"
         }
       ],
@@ -1241,7 +1261,7 @@
     },
     {
       "subject": "04-casa-de-gobierno",
-      "statement": "Los náufragos se alojaron en casas de familia, en cuarteles y en la cárcel.",
+      "statement": "Los náufragos se alojaron en casas de familia y en cuarteles.",
       "type": "hecho",
       "sources": [
         {
@@ -1274,6 +1294,30 @@
     },
     {
       "subject": "04-casa-de-gobierno",
+      "statement": "También se alojaron náufragos en la cárcel.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.infobae.com/sociedad/2022/01/22/el-naufragio-del-monte-cervantes-y-la-leyenda-del-capitan-que-visito-de-gala-para-hundirse-con-su-barco/",
+          "title": "El naufragio del Monte Cervantes y la leyenda del capitán que se vistió de gala para hundirse con su barco - Infobae",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre el alojamiento: casas, cuarteles y presidio",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/lifestyle/se-hundio-dos-veces-y-no-se-supo-nada-mas-del-capitan-la-tragica-historia-del-monte-cervantes-el-nid20062022/",
+          "title": "Se hundió dos veces y no se supo nada más del capitán: la trágica historia del Monte Cervantes - LA NACION",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafos sobre los alojamientos y la cárcel",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "04-casa-de-gobierno",
       "statement": "Los presos donaron la mitad de su ración.",
       "type": "hecho",
       "sources": [
@@ -1300,7 +1344,7 @@
     },
     {
       "subject": "04-casa-de-gobierno",
-      "statement": "No hay acuerdo sobre cuántos habitantes tenía Ushuaia en 1930: hay fuentes que dicen 800 y otras, 1.400.",
+      "statement": "No hay acuerdo sobre cuántos habitantes tenía Ushuaia en 1930: las cifras van de 800 a 1.400.",
       "type": "disputado",
       "sources": [
         {
@@ -1439,13 +1483,6 @@
           "consultedOn": "2026-12-26",
           "supports": "Párrafo sobre los usos del edificio",
           "class": "institucional"
-        },
-        {
-          "url": "http://www.eldiariodelfindelmundo.com/noticias/2026/05/20/116089-el-museo-del-fin-del-mundo-celebro-47-anos-con-actividades-abiertas",
-          "title": "El Museo del Fin del Mundo celebró 47 años con actividades abiertas | Diario del Fin del Mundo",
-          "consultedOn": "2026-12-26",
-          "supports": "Mayo de 2026: la institución funciona en dos sedes",
-          "class": "otra"
         }
       ],
       "verdict": {
@@ -1493,13 +1530,6 @@
           "class": "institucional"
         },
         {
-          "url": "http://www.eldiariodelfindelmundo.com/noticias/2026/05/20/116089-el-museo-del-fin-del-mundo-celebro-47-anos-con-actividades-abiertas",
-          "title": "El Museo del Fin del Mundo celebró 47 años con actividades abiertas | Diario del Fin del Mundo",
-          "consultedOn": "2026-12-26",
-          "supports": "Mayo de 2026: entre los sectores más visitados, el mascarón",
-          "class": "otra"
-        },
-        {
           "url": "https://www.infobae.com/historias/2024/01/16/el-museo-encallado-historias-de-naufragios-mitos-y-tesoros-que-componen-el-patrimonio-arqueologico-subacuatico/",
           "title": "El museo encallado: historias de naufragios, mitos y tesoros que componen el patrimonio arqueológico subacuático - Infobae",
           "consultedOn": "2026-12-26",
@@ -1523,13 +1553,6 @@
           "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
           "consultedOn": "2026-12-26",
           "supports": "Sección «Duchess of Albany»: tres palos, de una compañía de Liverpool",
-          "class": "institucional"
-        },
-        {
-          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
-          "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
-          "consultedOn": "2026-12-26",
-          "supports": "Nave de bandera inglesa",
           "class": "institucional"
         }
       ],
@@ -1583,10 +1606,10 @@
       "type": "hecho",
       "sources": [
         {
-          "url": "https://museomaritimo.com/folleto-eng",
-          "title": "Folleto ENG — Museo Marítimo de Ushuaia",
+          "url": "https://museomaritimo.com/folleto-esp",
+          "title": "Folleto ESP — Museo Marítimo de Ushuaia",
           "consultedOn": "2026-12-26",
-          "supports": "Entrada 21, «Clipper Duchess of Albany»: Mitre Peninsula, on the Atlantic coast",
+          "supports": "Nº 21, Duchess of Albany: Península Mitre, costa atlántica",
           "class": "institucional"
         }
       ],
@@ -1598,21 +1621,52 @@
     },
     {
       "subject": "05-museo-del-fin-del-mundo",
-      "statement": "No se sabe con certeza por qué se acercó a la costa, pero había muy poca visibilidad.",
-      "type": "hecho",
+      "statement": "No hay acuerdo sobre la causa: hay quienes la atribuyen a la niebla densa y a errores de navegación; el Museo Marítimo dice que es casi imposible contestarlo con certeza.",
+      "type": "disputado",
       "sources": [
         {
           "url": "https://museomaritimo.com/naufragios",
           "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
           "consultedOn": "2026-12-26",
-          "supports": "Sección «Duchess of Albany»: motivos del accidente y poca visibilidad",
+          "supports": "Sección «Duchess of Albany»: motivos del accidente, varias hipótesis",
           "class": "institucional"
+        },
+        {
+          "url": "https://www.noticiasmontehermoso.com.ar/mar-de-historias-una-iniciativa-que-rescata-una-ruta-de-naufragios-por-las-costas-desde-buenos-aires-a-tierra-del-fuego/",
+          "title": "“Mar de Historias”, una iniciativa que rescata una «ruta de naufragios» - Noticias Monte Hermoso",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo de la Duchess of Albany: niebla y errores de cálculo",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.infobae.com/historias/2024/01/16/el-museo-encallado-historias-de-naufragios-mitos-y-tesoros-que-componen-el-patrimonio-arqueologico-subacuatico/",
+          "title": "El museo encallado: historias de naufragios, mitos y tesoros que componen el patrimonio arqueológico subacuático - Infobae",
+          "consultedOn": "2026-12-26",
+          "supports": "Apartado «Duchess of Albany»: niebla y errores de cálculo",
+          "class": "otra"
         }
       ],
       "verdict": {
         "status": "sin-respaldo",
         "note": "Otras dos fuentes sí dan una causa: niebla y errores de navegación.",
         "date": "2026-12-26"
+      }
+    },
+    {
+      "subject": "05-museo-del-fin-del-mundo",
+      "statement": "El Museo Marítimo da por sabido que llegó a la costa con muy poca visibilidad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/naufragios",
+          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-26",
+          "supports": "Sección «Duchess of Albany»: párrafo sobre la visibilidad y el viento",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
       }
     },
     {
@@ -1748,7 +1802,7 @@
           "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
           "consultedOn": "2026-12-26",
           "supports": "Corolario: monumento en Ushuaia que recuerda al buque",
-          "class": "institucional"
+          "class": "otra"
         },
         {
           "url": "https://www.eldiariodelfindelmundo.com/noticias/2008/09/23/18362-recordaron-a-la-tripulacion-que-naufrago-con-el-rastreador-ara-fournier",
@@ -1766,15 +1820,22 @@
     },
     {
       "subject": "06-ara-fournier",
-      "statement": "Los rastreadores eran buques para minado y antiminado.",
+      "statement": "El Fournier era un rastreador, un buque para barrer minas.",
       "type": "hecho",
       "sources": [
         {
           "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
           "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
           "consultedOn": "2026-12-26",
-          "supports": "Apartado «El barco»: servicios de minado y antiminado",
-          "class": "institucional"
+          "supports": "Apartado «El barco»: buques para minado y antiminado",
+          "class": "otra"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Bouchard-class_minesweeper",
+          "title": "Bouchard-class minesweeper - Wikipedia",
+          "consultedOn": "2026-12-26",
+          "supports": "Primer párrafo: la clase, a la que pertenecía el Fournier, era de barreminas",
+          "class": "otra"
         }
       ],
       "verdict": {
@@ -1793,7 +1854,7 @@
           "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
           "consultedOn": "2026-12-26",
           "supports": "Apartado «El barco»: designado buque de estación en Ushuaia",
-          "class": "institucional"
+          "class": "otra"
         },
         {
           "url": "https://www.eldiariodelfindelmundo.com/noticias/2008/09/23/18362-recordaron-a-la-tripulacion-que-naufrago-con-el-rastreador-ara-fournier",
@@ -1826,7 +1887,7 @@
           "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
           "consultedOn": "2026-12-26",
           "supports": "Página 58: zarpada a las 4 del 21 de septiembre",
-          "class": "institucional"
+          "class": "otra"
         }
       ],
       "verdict": {
@@ -1837,15 +1898,22 @@
     },
     {
       "subject": "06-ara-fournier",
-      "statement": "Volvía a Ushuaia y podía navegar por el Atlántico o por el estrecho de Magallanes; eligió el estrecho por razones que no se conocen.",
+      "statement": "Para ir a Ushuaia podía navegar por el Atlántico o por el estrecho de Magallanes.",
       "type": "hecho",
       "sources": [
         {
           "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
           "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
           "consultedOn": "2026-12-26",
-          "supports": "Introducción y apartado «La última navegación»: el regreso, las dos rutas y las razones desconocidas",
-          "class": "institucional"
+          "supports": "Apartado sobre la ruta: las dos posibles",
+          "class": "otra"
+        },
+        {
+          "url": "https://es.wikisource.org/wiki/Informe_del_Comandante_Hugo_Alsina_Calder%C3%B3n_sobre_el_naufragio_del_ARA_Fournier",
+          "title": "Informe del Comandante Hugo Alsina Calderón sobre el naufragio del ARA Fournier - Wikisource",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre las dos rutas posibles desde Punta Dungeness: la del estrecho y la oceánica",
+          "class": "otra"
         }
       ],
       "verdict": {
@@ -1856,7 +1924,7 @@
     },
     {
       "subject": "06-ara-fournier",
-      "statement": "Lo encontró un temporal y naufragó el 22 de septiembre de 1949.",
+      "statement": "Fue por el estrecho de Magallanes, lo encontró un temporal y naufragó el 22 de septiembre de 1949.",
       "type": "hecho",
       "sources": [
         {
@@ -1871,7 +1939,7 @@
           "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
           "consultedOn": "2026-12-26",
           "supports": "Introducción: ocurrido el 22 de septiembre de 1949, en un temporal",
-          "class": "institucional"
+          "class": "otra"
         }
       ],
       "verdict": {
@@ -1890,14 +1958,14 @@
           "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
           "consultedOn": "2026-12-26",
           "supports": "Introducción: en cercanías de Punta Cono",
-          "class": "institucional"
+          "class": "otra"
         },
         {
-          "url": "https://www.argentina.gob.ar/noticias/76deg-aniversario-del-hundimiento-del-rastreador-ara-fournier",
-          "title": "76° aniversario del hundimiento del rastreador ARA “Fournier” | Argentina.gob.ar",
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2008/09/23/18362-recordaron-a-la-tripulacion-que-naufrago-con-el-rastreador-ara-fournier",
+          "title": "Recordaron a la tripulación que naufragó con el rastreador ARA \"Fournier\" | Diario del Fin del Mundo",
           "consultedOn": "2026-12-26",
-          "supports": "Restos encontrados en Punta Cono",
-          "class": "institucional"
+          "supports": "Tercer párrafo: naufragó en Punta Cono",
+          "class": "otra"
         }
       ],
       "verdict": {
@@ -1908,40 +1976,38 @@
     },
     {
       "subject": "06-ara-fournier",
-      "statement": "En la base de Ushuaia no sabían la fecha de zarpada ni la ruta, y la búsqueda empezó por el Atlántico.",
+      "statement": "A bordo iban también dos civiles.",
       "type": "hecho",
       "sources": [
         {
           "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
           "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
           "consultedOn": "2026-12-26",
-          "supports": "Apartado «El operativo de búsqueda»: primeros párrafos",
-          "class": "institucional"
+          "supports": "Lista de la tripulación: dos pasajeros civiles invitados",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.lavozdesanjusto.com.ar/el-sueno-de-la-razon-produce-martires-de-la-patria-120379",
+          "title": "El sueño de la razón produce mártires de la Patria - La Voz de San Justo",
+          "consultedOn": "2026-12-26",
+          "supports": "Párrafo sobre la zarpada: 77 personas a bordo, dos de ellas civiles",
+          "class": "otra"
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Lo dice un solo artículo firmado.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
       "subject": "06-ara-fournier",
-      "statement": "Al saberse que venía por el estrecho, las armadas de la Argentina y de Chile coordinaron la búsqueda.",
+      "statement": "Las armadas de la Argentina y de Chile lo buscaron juntas, con barcos y aviones.",
       "type": "hecho",
       "sources": [
-        {
-          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
-          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
-          "consultedOn": "2026-12-26",
-          "supports": "Apartado «El operativo de búsqueda»: coordinación con la Armada de Chile",
-          "class": "institucional"
-        },
         {
           "url": "https://www.argentina.gob.ar/noticias/76deg-aniversario-del-hundimiento-del-rastreador-ara-fournier",
           "title": "76° aniversario del hundimiento del rastreador ARA “Fournier” | Argentina.gob.ar",
           "consultedOn": "2026-12-26",
-          "supports": "Párrafo sobre la misión de rescate",
+          "supports": "«Un poco de historia»: búsqueda conjunta con fragatas, remolcadores y aviones",
           "class": "institucional"
         }
       ],
@@ -1968,7 +2034,7 @@
           "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
           "consultedOn": "2026-12-26",
           "supports": "Apartado «El operativo de búsqueda», 3 de octubre, y lista de los cuerpos recuperados",
-          "class": "institucional"
+          "class": "otra"
         }
       ],
       "verdict": {
@@ -1979,21 +2045,19 @@
     },
     {
       "subject": "06-ara-fournier",
-      "statement": "El comandante era Julio Negri.",
+      "statement": "El gobierno argentino declaró duelo nacional.",
       "type": "hecho",
       "sources": [
         {
-          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
-          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "url": "https://www.argentina.gob.ar/noticias/76deg-aniversario-del-hundimiento-del-rastreador-ara-fournier",
+          "title": "76° aniversario del hundimiento del rastreador ARA “Fournier” | Argentina.gob.ar",
           "consultedOn": "2026-12-26",
-          "supports": "Apartado «El barco»: último comandante, el Capitán de Corbeta Julio Negri",
+          "supports": "«Un poco de historia»: el presidente Perón declaró duelo nacional",
           "class": "institucional"
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Otra fuente da otro nombre de pila.",
-        "date": "2026-12-26"
+        "status": "pendiente"
       }
     },
     {
@@ -2006,7 +2070,7 @@
           "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
           "consultedOn": "2026-12-26",
           "supports": "Introducción: pérdida de la totalidad de sus tripulantes",
-          "class": "institucional"
+          "class": "otra"
         },
         {
           "url": "https://www.eldiariodelfindelmundo.com/noticias/2008/09/23/18362-recordaron-a-la-tripulacion-que-naufrago-con-el-rastreador-ara-fournier",
@@ -2024,7 +2088,7 @@
     },
     {
       "subject": "06-ara-fournier",
-      "statement": "No hay acuerdo sobre cuántos murieron: 77 según la Armada, 74 según un artículo del Boletín del Centro Naval.",
+      "statement": "No hay acuerdo sobre cuántos murieron: la Armada habla de 77 tripulantes; un artículo del Boletín del Centro Naval, de 74 tripulantes, y lista aparte a dos civiles.",
       "type": "disputado",
       "sources": [
         {
@@ -2039,7 +2103,7 @@
           "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
           "consultedOn": "2026-12-26",
           "supports": "Título del artículo: 74 tripulantes",
-          "class": "institucional"
+          "class": "otra"
         }
       ],
       "verdict": {
@@ -2050,41 +2114,15 @@
     },
     {
       "subject": "06-ara-fournier",
-      "statement": "El monumento tiene forma de ola.",
+      "statement": "La Armada recuerda a los tripulantes cada 22 de septiembre.",
       "type": "hecho",
       "sources": [
         {
-          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
-          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
+          "url": "https://www.argentina.gob.ar/noticias/76deg-aniversario-del-hundimiento-del-rastreador-ara-fournier",
+          "title": "76° aniversario del hundimiento del rastreador ARA “Fournier” | Argentina.gob.ar",
           "consultedOn": "2026-12-26",
-          "supports": "Corolario: monumento en forma de ola",
+          "supports": "«Un poco de historia», última frase: homenaje de cada 22 de septiembre",
           "class": "institucional"
-        }
-      ],
-      "verdict": {
-        "status": "sin-respaldo",
-        "note": "Lo dice un solo artículo firmado.",
-        "date": "2026-12-26"
-      }
-    },
-    {
-      "subject": "06-ara-fournier",
-      "statement": "Todos los años se hace una ceremonia en la fecha del hundimiento.",
-      "type": "hecho",
-      "sources": [
-        {
-          "url": "https://www.centronaval.org.ar/web-cn/boletin/BCN868/MOLINA-CARRANZA/868-MOLINA-CARRANZA.pdf",
-          "title": "Gloria a los 74 tripulantes del rastreador ARA Fournier, Boletín del Centro Naval 868 (mayo-agosto de 2026)",
-          "consultedOn": "2026-12-26",
-          "supports": "Corolario: ceremonia anual en la fecha del hundimiento",
-          "class": "institucional"
-        },
-        {
-          "url": "https://www.eldiariodelfindelmundo.com/noticias/2008/09/23/18362-recordaron-a-la-tripulacion-que-naufrago-con-el-rastreador-ara-fournier",
-          "title": "Recordaron a la tripulación que naufragó con el rastreador ARA \"Fournier\" | Diario del Fin del Mundo",
-          "consultedOn": "2026-12-26",
-          "supports": "Acto por el 59.º aniversario ante el monumento",
-          "class": "otra"
         }
       ],
       "verdict": {
@@ -2146,14 +2184,21 @@
       }
     },
     "03-plaza-25-de-mayo": {
-      "lat": -54.807624,
-      "lng": -68.3048122,
+      "lat": -54.8076616,
+      "lng": -68.3050048,
       "sources": [
         {
           "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=N7738856585&format=json",
           "title": "Plaza 25 de Mayo, Ushuaia — OpenStreetMap",
           "consultedOn": "2026-12-26",
-          "supports": "Nodo de la plaza, un espacio abierto donde la persona se puede parar; no hizo falta correrlo",
+          "supports": "Ubicación del nodo de la plaza: -54.807624, -68.3048122. El punto se corrió 13 m al sudoeste, a la zona peatonal de la plaza, porque el nodo cae entre canteros",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/6980564906",
+          "title": "Nodo 6980564906 — OpenStreetMap",
+          "consultedOn": "2026-12-26",
+          "supports": "Borde de la zona peatonal, vía 745840655, donde quedó el punto",
           "class": "otra"
         }
       ],

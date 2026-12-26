@@ -6,12 +6,12 @@ lng: -68.2964956
 radiusM: 35
 ---
 
-Este monumento recuerda a la tripulación del Fournier, un buque de la Armada Argentina. Era un rastreador, un tipo de barco preparado para colocar minas y para barrerlas. Conocía este puerto: había sido buque de estación en Ushuaia.
+Este monumento recuerda a la tripulación del Fournier, un buque de la Armada Argentina. Era un rastreador, un barco hecho para barrer minas. Conocía este puerto: había sido buque de estación en Ushuaia.
 
-El veintiuno de septiembre de mil novecientos cuarenta y nueve salió de Río Gallegos para volver a Ushuaia. Podía venir por el Atlántico o por el estrecho de Magallanes. Tomó el estrecho, y no se sabe por qué. Lo encontró un temporal. Naufragó el día veintidós, cerca de Punta Cono.
+El veintiuno de septiembre de mil novecientos cuarenta y nueve zarpó de Río Gallegos con rumbo a Ushuaia. A bordo iban también dos civiles. Había dos caminos posibles: por el Atlántico o por el estrecho de Magallanes. Fue por el estrecho. Lo encontró un temporal, y naufragó el día veintidós, cerca de Punta Cono.
 
-En la base de Ushuaia no sabían qué día había zarpado ni qué ruta había elegido. Por eso la búsqueda empezó por el Atlántico. Cuando se supo que venía por el estrecho, las armadas de la Argentina y de Chile lo buscaron juntas. El tres de octubre encontraron restos del buque y los cuerpos de algunos marinos, entre ellos el comandante, Julio Negri.
+Las armadas de la Argentina y de Chile lo buscaron juntas, con barcos y aviones. El tres de octubre aparecieron restos del buque y los cuerpos de algunos tripulantes. Entre ellos estaba el comandante. El gobierno argentino declaró duelo nacional.
 
-No hubo sobrevivientes. Tampoco hay acuerdo sobre cuántos murieron: la Armada habla de setenta y siete tripulantes, y un artículo del Boletín del Centro Naval, de setenta y cuatro.
+No hubo sobrevivientes, y no hay acuerdo sobre cuántos murieron. La Armada habla de setenta y siete tripulantes. Un artículo del Boletín del Centro Naval cuenta setenta y cuatro, y aparte a los dos civiles.
 
-El monumento tiene forma de ola. Todos los años, en la fecha del hundimiento, se hace una ceremonia para recordarlos.
+Cada veintidós de septiembre, la Armada recuerda a los hombres del Fournier.

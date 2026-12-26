@@ -1,17 +1,17 @@
 ---
 title: "Plaza 25 de Mayo"
 summary: "Cómo se desembarcaba en Ushuaia antes de que hubiera puerto."
-lat: -54.807624
-lng: -68.3048122
+lat: -54.8076616
+lng: -68.3050048
 radiusM: 35
 ---
 
-Hubo un tiempo en que el viaje a Ushuaia terminaba en un bote.
+Hubo un tiempo en que el viaje a Ushuaia terminaba arriba de un carro.
 
-Los barcos fondeaban en la bahía porque no había puerto. La gente, el correo y la carga pasaban a embarcaciones más chicas, que los arrimaban a la orilla. De ahí los llevaban a tierra firme en carros tirados por animales. Y esos barcos no venían seguido. En mil ochocientos ochenta y ocho llegaban cada cuatro o seis meses, y a veces pasaba un año entero.
+En mil ochocientos ochenta y ocho había tres muelles, pero todavía no había puerto. Los barcos fondeaban en la bahía, y para bajar a tierra hacían falta dos transbordos. Primero, una embarcación chica hasta la orilla. Después, un carro con animales. Así llegaban también las cartas y la mercadería. Y no llegaban seguido: entre un barco y otro pasaban cuatro meses, seis, a veces un año.
 
-La Dirección Provincial de Puertos cuenta que el puerto empezó de verdad cuando la ciudad se corrió del lado sur de la bahía a la costa norte, donde hoy está el centro. Le fueron ganando metros al mar, piedra sobre piedra. Primero trabajaron indígenas, y más tarde, presos del penal.
+La Dirección Provincial de Puertos cuenta que el puerto empezó de verdad cuando la ciudad se corrió del lado sur de la bahía a la costa norte, donde hoy está el centro. Con piedras le ganaron los primeros metros al agua. Quiénes hicieron ese trabajo es una deducción de la propia Dirección: supone que empezaron los yámanas y que después los reemplazaron presos.
 
-Así nació un espigón que aparece en el primer plano de mensura de la ciudad, de mil ochocientos noventa y cuatro. Seguía la línea de la actual calle Veinticinco de Mayo. En ese momento Ushuaia tenía trescientos veintitrés habitantes.
+De ahí salió un espigón que aparece en el primer plano de mensura de la ciudad, de mil ochocientos noventa y cuatro. Seguía la línea de la actual calle Veinticinco de Mayo. En ese momento Ushuaia tenía trescientos veintitrés habitantes.
 
-Ese primer muelle quedó enterrado. Lo tapó un relleno, y sobre ese terreno se hizo la plaza de la ciudad. La historia de Puertos no dice el nombre de la plaza. El muelle nuevo se construyó unos ochenta metros más allá, a la altura de la calle Lasserre.
+Ese muelle quedó enterrado. Lo tapó un relleno, y sobre ese terreno se hizo la plaza de la ciudad. La historia de Puertos no dice cómo se llama esa plaza, así que no podemos asegurarte que sea esta. El muelle nuevo se construyó unos ochenta metros más allá, a la altura de la calle Lasserre.

@@ -10,7 +10,7 @@ Ese casco varado frente a la costa vino a Ushuaia para ayudar a sacar otro barco
 
 Se llama Saint Christopher. Es un remolcador de rescate, botado en los Estados Unidos en mil novecientos cuarenta y tres. Tiene el casco de madera. En plena guerra, eso permitía aprovechar astilleros con lugar libre y ahorrar materiales estratégicos.
 
-Primero lo tuvo la marina británica, con el nombre de Justice. Muchas veces se cuenta que estuvo en el desembarco de Normandía, pero no hay acuerdo: la oficina de turismo de Ushuaia aclara que no está confirmado.
+Primero lo tuvo la marina británica, con el nombre de Justice. No hay acuerdo sobre si estuvo en el desembarco de Normandía. Hay quien lo asegura, y la oficina de turismo de Ushuaia aclara que no está confirmado.
 
 Terminada la guerra lo compró Leopoldo Simoncini, de Buenos Aires. Su empresa, Salvamar, quería reflotar el Monte Cervantes, un barco alemán de pasajeros que había naufragado en el canal Beagle en mil novecientos treinta. En mil novecientos cincuenta y cuatro, varios remolcadores empezaron a llevárselo. En el camino, el Monte Cervantes se hundió otra vez, a más profundidad.
 
