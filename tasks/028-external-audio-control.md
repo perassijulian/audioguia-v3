@@ -1,7 +1,7 @@
 ---
 id: "028"
 title: "Motor: pausar y retomar desde fuera de la app"
-status: doing
+status: review
 depends_on: ["005"]
 ---
 
@@ -32,3 +32,44 @@ Decidido: retomar con los auriculares o la pantalla de bloqueo cuenta como "Segu
 - `pnpm exec vitest run lib/tour-engine/engine.test.ts`: un test por cada secuencia de arriba, uno por el `audio-playing` en camino y uno por la pausa manual sobre un audio ya pausado.
 
 ## Evidencia
+
+**Test en rojo**, antes de tocar el motor (`pnpm exec vitest run lib/tour-engine/engine.test.ts`):
+
+```
+ FAIL  ... > resuming from outside lifts a manual pause and plays pending
+AssertionError: expected true to be false // Object.is equality
+ FAIL  ... > resuming from outside lifts a manual pause over an already paused audio
+AssertionError: expected true to be false // Object.is equality
+ FAIL  ... > resume works after a system pause while loading
+AssertionError: expected [ { type: 'play', pointId: 'a' } ] to deeply equal [ Array(2) ]
+      Tests  6 failed | 67 passed (73)
+```
+
+Los tests del `audio-playing` en camino nacieron verdes, porque antes nada levantaba la pausa. Se rompió la regla a propósito (`userPaused: false` en todo `audio-playing`) y fallaron:
+
+```
+ FAIL  ... > a playing event in flight does not lift a pause made while playing
+ FAIL  ... > a playing event in flight does not lift a pause made right after resuming
+      Tests  9 failed | 67 passed (76)
+```
+
+También se rompieron, de a una, las demás condiciones nuevas: con los tests finales, en todas falla al menos uno.
+
+**Corrida final**, posterior a la última edición (`pnpm exec vitest run lib/tour-engine lib/session`):
+
+```
+ Test Files  3 passed (3)
+      Tests  104 passed (104)
+   Start at  17:16:50
+```
+
+Los casos 26 y 27 del plan siguen pasando sin cambios.
+
+**Cómo quedó.** `EngineState` suma `unconfirmedPauses` y `resumedSincePause`. Con eso el motor sabe si un `audio-playing` puede ser anterior a la pausa. Los dos los crea `createEngine`, así que quienes leen el estado no cambian.
+
+**Límites conocidos:**
+
+- Pausa del sistema durante la carga y después pausa manual: el motor no puede saber si aquel `audio-paused` era real, así que espera una confirmación que puede no llegar. La primera vez que se retoma desde afuera, la pausa manual no se levanta. Se sale con "Seguir", reproduciendo un punto a mano o pausando y retomando otra vez.
+- Si el sistema pausó, la persona retoma desde afuera y toca pausa en la app antes de que llegue el `audio-playing`, el motor lo toma como posterior y levanta la pausa manual. El audio queda en pausa igual. Con los eventos actuales no se distingue del segundo criterio.
+
+**Sin verificar:** typecheck, lint y build, que corren en CI, y el comportamiento con auriculares, pantalla de bloqueo o una llamada en un teléfono real.
