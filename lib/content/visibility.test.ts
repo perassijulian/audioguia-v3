@@ -1,4 +1,4 @@
-import { cp, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -32,6 +32,13 @@ describe("listVisibleTours", () => {
 
   const breakPoint = () => writeFile(path.join(contentDir, "ok/points/01-uno.md"), "sin datos");
 
+  const replaceIn = async (file: string, from: string, to: string) => {
+    const target = path.join(contentDir, "ok", file);
+    const text = await readFile(target, "utf8");
+    expect(text).toContain(from);
+    await writeFile(target, text.replace(from, to));
+  };
+
   it("lists drafts outside production", async () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     expect((await listVisibleTours(contentDir)).map((tour) => tour.slug)).toEqual(["ok"]);
@@ -46,6 +53,20 @@ describe("listVisibleTours", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     await breakPoint();
     await expect(listVisibleTours(contentDir)).rejects.toThrow("points/01-uno.md");
+  });
+
+  it("throws when a visible draft has overlapping radii", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    await replaceIn("points/02-dos.md", "-68.3060", "-68.3045");
+    await expect(listVisibleTours(contentDir)).rejects.toThrow("overlap");
+  });
+
+  it("throws in production when a tour is published", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    await replaceIn("tour.json", '"draft"', '"published"');
+    await expect(listVisibleTours(contentDir)).rejects.toThrow(
+      "published tours are not supported until task 016",
+    );
   });
 
   it("ignores the issues of a hidden draft", async () => {

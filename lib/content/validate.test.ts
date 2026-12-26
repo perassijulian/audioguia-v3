@@ -116,6 +116,27 @@ describe("radii", () => {
     await editPoint("02-dos", "radiusM: 35", "radiusM: 60");
     expect((await check()).issues).toEqual([]);
   });
+
+  it("reports an overlap between points that are not consecutive", async () => {
+    await cp(tourPath("points/01-uno.md"), tourPath("points/03-tres.md"));
+    await editPoint("03-tres", "-68.3040", "-68.3045");
+    await editTour({ order: ["01-uno", "02-dos", "03-tres"] });
+    expect((await check()).issues).toEqual([
+      {
+        tour: "ok",
+        path: "points/03-tres.md",
+        message: expect.stringMatching(/overlap.*01-uno.*03-tres/),
+      },
+    ]);
+  });
+
+  it("accepts the smallest and the largest radius", async () => {
+    await editPoint("01-uno", "radiusM: 35", "radiusM: 15");
+    await editPoint("02-dos", "radiusM: 35", "radiusM: 100");
+    const { tour, issues } = await check();
+    expect(issues).toEqual([]);
+    expect(tour?.points.map((p) => p.radiusM)).toEqual([15, 100]);
+  });
 });
 
 describe("order", () => {
@@ -144,8 +165,11 @@ describe("order", () => {
 describe("malformed content", () => {
   it.each([
     ["lat", "lat: -54.8075", "lat: -95"],
+    ["lat", "lat: -54.8075", "lat: 91"],
     ["lng", "lng: -68.3040", "lng: 181"],
+    ["lng", "lng: -68.3040", "lng: -181"],
     ["radiusM", "radiusM: 35", "radiusM: 5"],
+    ["radiusM", "radiusM: 35", "radiusM: 14"],
     ["radiusM", "radiusM: 35", "radiusM: 101"],
     ["title", "title: Uno\n", ""],
   ])("reports a wrong %s (%s -> %s)", async (field, from, to) => {
