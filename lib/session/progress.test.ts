@@ -105,11 +105,26 @@ describe("onHeardChange", () => {
     expect(save.mock.calls).toEqual([[["a"]]]);
   });
 
-  it("a point that sounded and then failed stops counting as heard", () => {
-    const { save, play, emit } = setup();
-    play("a");
-    emit({ type: "audio-playing", pointId: "a" });
-    emit({ type: "audio-failed", pointId: "a" });
-    expect(save.mock.calls).toEqual([[["a"]], [[]]]);
-  });
+  it.each(["audio-failed", "audio-blocked"] as const)(
+    "a point that sounded stays heard after %s",
+    (type) => {
+      const { save, play, emit } = setup();
+      play("a");
+      emit({ type: "audio-playing", pointId: "a" });
+      emit({ type, pointId: "a" });
+      expect(save).toHaveBeenLastCalledWith(["a"]);
+    },
+  );
+
+  it.each(["audio-failed", "audio-blocked"] as const)(
+    "a saved point stays heard when repeating it ends in %s",
+    (type) => {
+      const { save, play, emit } = setup(["a"]);
+      play("a");
+      emit({ type, pointId: "a" });
+      play("b");
+      emit({ type: "audio-playing", pointId: "b" });
+      expect(save).toHaveBeenLastCalledWith(["a", "b"]);
+    },
+  );
 });

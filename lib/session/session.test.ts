@@ -144,7 +144,7 @@ describe("point outcomes", () => {
 
       expect(player.play.mock.calls.map(([pointId]) => pointId)).toEqual(["a", "b"]);
       expect(session.getState().audio).toEqual({ status: "playing", pointId: "b" });
-      expect(session.getOutcomes()).toEqual({ a: "failed", b: "heard" });
+      expect(session.getOutcomes()).toEqual({ a: "heard-and-failed", b: "heard" });
     },
   );
 
@@ -153,6 +153,17 @@ describe("point outcomes", () => {
     emit({ type: "audio-failed", pointId: "a" });
     session.dispatch({ type: "user-play", pointId: "a" });
     expect(session.getOutcomes()).toEqual({ a: "failed" });
+    emit({ type: "audio-playing", pointId: "a" });
+    expect(session.getOutcomes()).toEqual({ a: "heard" });
+  });
+
+  it("goes back to heard when it sounds again after failing", () => {
+    arrive(A);
+    emit({ type: "audio-playing", pointId: "a" });
+    emit({ type: "audio-failed", pointId: "a" });
+    emit({ type: "audio-failed", pointId: "a" });
+    expect(session.getOutcomes()).toEqual({ a: "heard-and-failed" });
+    session.dispatch({ type: "user-play", pointId: "a" });
     emit({ type: "audio-playing", pointId: "a" });
     expect(session.getOutcomes()).toEqual({ a: "heard" });
   });

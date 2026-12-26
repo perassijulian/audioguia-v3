@@ -1,4 +1,5 @@
 import type { PointId } from "../tour-engine";
+import { isHeard } from "./session";
 import type { PointOutcomes, TourSession } from "./session";
 
 function readHeardIds(raw: string): unknown {
@@ -23,7 +24,7 @@ export function serializeProgress(heardIds: readonly PointId[]): string {
 }
 
 export function heardIdsIn(outcomes: PointOutcomes): PointId[] {
-  return Object.keys(outcomes).filter((id) => outcomes[id] === "heard");
+  return Object.keys(outcomes).filter((id) => isHeard(outcomes[id]));
 }
 
 export function onHeardChange(

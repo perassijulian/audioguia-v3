@@ -2,7 +2,7 @@ import type { AudioPlayer, AudioPlayerEvent } from "../browser/audio-player";
 import { createEngine, currentPointId, step } from "../tour-engine";
 import type { EngineAction, EngineEvent, EnginePoint, EngineState, PointId } from "../tour-engine";
 
-export type PointOutcome = "heard" | "failed";
+export type PointOutcome = "heard" | "failed" | "heard-and-failed";
 export type PointOutcomes = Readonly<Partial<Record<PointId, PointOutcome>>>;
 
 export const NO_OUTCOMES: PointOutcomes = {};
@@ -15,13 +15,17 @@ export interface TourSession {
   dispose(): void;
 }
 
-function outcomeOf(event: EngineEvent): PointOutcome | null {
+export function isHeard(outcome: PointOutcome | undefined): boolean {
+  return outcome === "heard" || outcome === "heard-and-failed";
+}
+
+function outcomeOf(event: EngineEvent, previous: PointOutcome | undefined): PointOutcome | null {
   switch (event.type) {
     case "audio-playing":
       return "heard";
     case "audio-blocked":
     case "audio-failed":
-      return "failed";
+      return isHeard(previous) ? "heard-and-failed" : "failed";
     default:
       return null;
   }
@@ -34,11 +38,10 @@ function recordOutcome(
   state: EngineState,
   event: EngineEvent,
 ): PointOutcomes {
-  const outcome = outcomeOf(event);
   const currentId = currentPointId(state);
-  if (outcome === null || currentId === null) return outcomes;
-  if (!("pointId" in event) || event.pointId !== currentId) return outcomes;
-  if (outcomes[currentId] === outcome) return outcomes;
+  if (currentId === null || !("pointId" in event) || event.pointId !== currentId) return outcomes;
+  const outcome = outcomeOf(event, outcomes[currentId]);
+  if (outcome === null || outcomes[currentId] === outcome) return outcomes;
   return { ...outcomes, [currentId]: outcome };
 }
 
