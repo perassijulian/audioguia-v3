@@ -1,0 +1,25 @@
+{
+  "points": {
+    "01-uno": {
+      "file": "audio/dev-test/01-uno.997c4c7b.wav",
+      "hash": "997c4c7b",
+      "durationS": 20,
+      "voice": "test-tone",
+      "model": "none"
+    },
+    "02-dos": {
+      "file": "audio/dev-test/02-dos.7dba7f84.wav",
+      "hash": "7dba7f84",
+      "durationS": 20,
+      "voice": "test-tone",
+      "model": "none"
+    },
+    "03-tres": {
+      "file": "audio/dev-test/03-tres.d8ebfd82.wav",
+      "hash": "d8ebfd82",
+      "durationS": 20,
+      "voice": "test-tone",
+      "model": "none"
+    }
+  }
+}

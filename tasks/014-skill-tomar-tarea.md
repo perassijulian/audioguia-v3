@@ -1,7 +1,7 @@
 ---
 id: "014"
 title: Skill /tomar-tarea
-status: review
+status: done
 depends_on: ["002"]
 ---
 

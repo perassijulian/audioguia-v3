@@ -1,7 +1,7 @@
 ---
 id: "001"
 title: Base del repo
-status: review
+status: done
 depends_on: []
 ---
 

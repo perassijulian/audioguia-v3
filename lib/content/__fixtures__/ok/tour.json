@@ -1,0 +1,7 @@
+{
+  "status": "draft",
+  "title": "Recorrido de ejemplo",
+  "description": "Dos puntos separados 128 metros.",
+  "language": "es",
+  "order": ["01-uno", "02-dos"]
+}

@@ -7,18 +7,21 @@
   },
   "scripts": {
     "dev": "next dev -p 4310",
-    "build": "next build",
+    "build": "pnpm content:validate && next build",
     "start": "next start -p 4310",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "tasks": "tsx scripts/tasks.ts"
+    "tasks": "tsx scripts/tasks.ts",
+    "content:validate": "tsx scripts/validate-content.ts",
+    "content:test-tones": "tsx scripts/make-test-tones.ts"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
