@@ -6,9 +6,11 @@ import { watchPosition } from "@/lib/browser/geolocation";
 import type { GeoError } from "@/lib/browser/geolocation";
 import { createScreenWakeLock } from "@/lib/browser/wake-lock";
 import type { WakeLockResult } from "@/lib/browser/wake-lock";
-import type { EngineEvent, PositionFix } from "@/lib/tour-engine";
+import { onHeardChange } from "@/lib/session/progress";
+import type { PointId, PositionFix } from "@/lib/tour-engine";
 import { LiveView } from "./LiveView";
 import { Preparation } from "./Preparation";
+import { useSavedProgress } from "./useSavedProgress";
 import { useTourSession } from "./useTourSession";
 import type { PlayablePoint } from "./useTourSession";
 
@@ -19,8 +21,12 @@ function toPlayablePoints(points: LiveTourData["points"]): PlayablePoint[] {
 }
 
 export function LiveTour({ slug, title, debug, points }: LiveTourData) {
-  const { audioRef, live, state, outcomes } = useTourSession(toPlayablePoints(points));
-  const [hasStarted, setHasStarted] = useState(false);
+  const playablePoints = toPlayablePoints(points);
+  const { audioRef, session, startSession, state, outcomes } = useTourSession(playablePoints);
+  const progress = useSavedProgress(
+    slug,
+    playablePoints.map(({ id }) => id),
+  );
   const [wakeLockResult, setWakeLockResult] = useState<WakeLockResult | null>(null);
   const [geoError, setGeoError] = useState<GeoError | null>(null);
   const [lastFix, setLastFix] = useState<PositionFix | null>(null);
@@ -34,37 +40,41 @@ export function LiveTour({ slug, title, debug, points }: LiveTourData) {
     [],
   );
 
-  const dispatch = (event: EngineEvent) => live?.session.dispatch(event);
+  const start = (heardIds: readonly PointId[]) => {
+    // Unlocks the audio, which has to happen inside the tap: nothing can be awaited before it.
+    const started = startSession(heardIds);
+    if (started === null) return;
 
-  const receiveFix = (fix: PositionFix) => {
-    setLastFix(fix);
-    dispatch({ type: "position", fix });
-  };
-
-  const start = () => {
-    if (!live) return;
-
-    // Unlocking has to happen inside the tap, so nothing can be awaited before it.
-    void live.player.unlock();
+    onHeardChange(started, progress.save);
     const wakeLock = createScreenWakeLock(setWakeLockResult);
     void wakeLock.acquire().then(setWakeLockResult);
     const stopWatching = watchPosition((fix) => {
       setGeoError(null);
-      receiveFix(fix);
+      setLastFix(fix);
+      started.dispatch({ type: "position", fix });
     }, setGeoError);
 
     stopRef.current = () => {
       stopWatching();
       void wakeLock.release();
     };
-    setHasStarted(true);
+  };
+
+  const startOver = () => {
+    progress.clear();
+    start([]);
+  };
+
+  const simulateFix = (fix: PositionFix) => {
+    setLastFix(fix);
+    session?.dispatch({ type: "position", fix });
   };
 
   return (
     <>
       {/* Outside both screens: the element unlocked by the tap has to survive the change. */}
       <audio ref={audioRef} preload="auto" playsInline />
-      {hasStarted ? (
+      {session !== null && state !== null ? (
         <LiveView
           title={title}
           points={points}
@@ -74,11 +84,19 @@ export function LiveTour({ slug, title, debug, points }: LiveTourData) {
           geoError={geoError}
           lastFix={lastFix}
           canScreenTurnOff={wakeLockResult === "unsupported" || wakeLockResult === "denied"}
-          onEvent={dispatch}
-          onSimulateFix={receiveFix}
+          onEvent={session.dispatch}
+          onSimulateFix={simulateFix}
         />
       ) : (
-        <Preparation slug={slug} title={title} isReady={live !== null} onStart={start} />
+        <Preparation
+          slug={slug}
+          title={title}
+          heardCount={progress.heardIds.length}
+          pointCount={playablePoints.length}
+          isReady={progress.isRead}
+          onStart={startOver}
+          onContinue={() => start(progress.heardIds)}
+        />
       )}
     </>
   );
