@@ -59,3 +59,5 @@ exit 0
 **Desvíos:** ninguno. Un efecto de compartir el módulo: el tablero deja de usar la caché de gray-matter, que ocultaba el error al leer dos veces el mismo frontmatter inválido.
 
 **Sin verificar:** typecheck, lint y build, que corren en CI.
+
+**Revisión adversarial:** 1 ronda, sin hallazgos. Se intentó saltear el filtro con BOM, espacios, mayúsculas, `---json` y `!!js/function`: todo da error y nada ejecuta código.
