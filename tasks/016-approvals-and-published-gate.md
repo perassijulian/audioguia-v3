@@ -42,14 +42,11 @@ Tests  36 failed | 24 passed (60)
 
 Hashes, datos, revisión y comando fallaron antes porque sus módulos no existían (`Cannot find module './hashes'`).
 
-**Corrida final** (`pnpm exec vitest run lib/content scripts/approve-content.test.ts scripts/validate-content.test.ts scripts/make-test-tones.test.ts`):
+**Corrida final**, después de la revisión (`pnpm exec vitest run lib/content scripts/approve-content.test.ts scripts/prompt.test.ts scripts/validate-content.test.ts scripts/make-test-tones.test.ts`):
 
 ```
-RUN  v5.1.2 .
- Test Files  11 passed (11)
-      Tests  207 passed (207)
-   Start at  17:27:51
-   Duration  1.01s (tests 80%, import 15%, transform 4%, worker 1%)
+ Test Files  13 passed (13)
+      Tests  298 passed (298)
 ```
 
 `pnpm content:validate`: `1 tours, no problems`.
@@ -71,3 +68,21 @@ RUN  v5.1.2 .
 - Que la regla de permisos bloquee desde Claude Code: lo comprueba quien orquesta.
 - Typecheck, lint y build: corren en CI.
 - La página en un navegador.
+
+**Revisión: hallazgos y arreglos.** Los tests se escribieron antes del arreglo, uno por variante: `106 failed | 182 passed (288)`. Muchas de las de `publish.test.ts` son tests anteriores, cuya preparación ahora también calcula la verificación.
+
+| Hallazgo | Arreglo |
+|---|---|
+| Una copia archivada o un espejo contaba como fuente independiente | `source-site.ts` abre las variantes de Wayback; los espejos sin original conocido no suman. La clase de la fuente sigue valiendo |
+| Una URL archivada con interior inválido lanzaba una excepción | Se informa como problema de `claims.json` |
+| Sitios distintos contados como uno (`gub.uy`, blogs en plataformas) | Sufijo `gub` y plataformas con un sitio por subdominio |
+| Un veredicto viejo seguía valiendo para un dato cambiado | `reviews` en `claims.json` y `reviewHash`; aprobar y publicar exigen una verificación vigente |
+| Guion con HTML o caracteres invisibles, que además sumaban palabras | Error, y no cuentan como palabras |
+| Lo tecleado antes del texto aprobaba el primer ítem | `scripts/prompt.ts` descarta la entrada pendiente antes de cada pregunta |
+| Los problemas se imprimían sin escapar | `visible.ts`, usado por `formatIssue` y por la pantalla de aprobación |
+| Fechas futuras; imágenes que `next/image` no optimiza | Error en `consultedOn`, veredictos y verificaciones; solo avif, gif, jpg, png y webp |
+| La regla de permisos no cubría otro worktree | `Edit(//**/content/tours/**/approvals.json)` |
+
+- `approvalHash` no cubre `reviews`: las dos cosas se exigen vigentes por separado, y repetir una verificación con el mismo resultado no vence la aprobación.
+- En una pseudoterminal, sobre una copia temporal del fixture: `si` tecleado cuatro veces antes del texto no aprobó nada; se guardó solo el punto respondido con "si" después de la pregunta.
+- Queda para la 019: detectar que se reemplazaron los bytes de un MP3 sin cambiar su nombre.
