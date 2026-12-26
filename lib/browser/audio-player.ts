@@ -1,11 +1,6 @@
-import type { PointId } from "../tour-engine/types";
+import type { EngineEvent, PointId } from "../tour-engine/types";
 
-export type AudioPlayerEvent =
-  | { type: "audio-playing"; pointId: PointId }
-  | { type: "audio-paused"; pointId: PointId }
-  | { type: "audio-ended"; pointId: PointId }
-  | { type: "audio-blocked"; pointId: PointId }
-  | { type: "audio-failed"; pointId: PointId };
+export type AudioPlayerEvent = Extract<EngineEvent, { type: `audio-${string}` }>;
 
 export interface AudioPlayer {
   unlock(): Promise<boolean>;
