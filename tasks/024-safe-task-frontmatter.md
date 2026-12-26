@@ -1,7 +1,7 @@
 ---
 id: "024"
 title: El tablero no ejecuta código del frontmatter
-status: doing
+status: review
 depends_on: ["003"]
 ---
 
@@ -24,3 +24,38 @@ El mismo problema apareció en la revisión de la 003 y se arregló ahí para `c
 - `pnpm tasks --check` y `pnpm content:validate`: código 0.
 
 ## Evidencia
+
+**Rojo**, contra el código anterior (el código del frontmatter se ejecutaba):
+
+```
+$ pnpm exec vitest run lib/tasks/board.test.ts
+lib/tasks/board.test.ts (25 tests | 7 failed)
+FAIL  parseTask > rejects frontmatter opened with "---js" and does not run it
+AssertionError: expected { … } to have property "frontmatterRan" with value false
+- false
++ true
+```
+
+De los 7 casos, 5 fallaron porque el código corrió. `---json` falló porque el error no hablaba de YAML, y el que empieza con BOM, porque `parseTask` no lanzó: gray-matter devolvió el resultado en caché del caso `---js`.
+
+**Corrida final**, posterior a la última edición de código:
+
+```
+$ pnpm exec vitest run lib/tasks/board.test.ts lib/content scripts/tasks.test.ts scripts/validate-content.test.ts
+Test Files  5 passed (5)
+     Tests  94 passed (94)
+
+$ pnpm tasks --check
+30 tasks, no problems
+exit 0
+
+$ pnpm content:validate
+1 tours, no problems
+exit 0
+```
+
+**Cambio:** la regla se movió sin modificarla de `lib/content/load.ts` a `lib/frontmatter.ts` (`parseYamlFrontmatter`), el único archivo que importa gray-matter.
+
+**Desvíos:** ninguno. Un efecto de compartir el módulo: el tablero deja de usar la caché de gray-matter, que ocultaba el error al leer dos veces el mismo frontmatter inválido.
+
+**Sin verificar:** typecheck, lint y build, que corren en CI.
