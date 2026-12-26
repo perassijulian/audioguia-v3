@@ -48,9 +48,7 @@ AssertionError: expected [] to deeply equal [ { type: 'play', pointId: 'a' } ]
 AssertionError: expected [ 'x' ] to deeply equal []
 ```
 
-El de "un punto que sonó y después falló deja de contar" se agregó junto con el código y no se vio en rojo.
-
-**Corrida final**, posterior a la última edición de código:
+**Corrida de la primera entrega** (la final está abajo, después de la revisión):
 
 ```
 $ pnpm exec vitest run lib/session lib/browser lib/tour-engine
@@ -71,9 +69,42 @@ $ pnpm exec vitest run lib/session lib/browser lib/tour-engine
 
 **Límites conocidos:**
 
-- Un punto que ya sonó y falla al repetirlo deja de contar como escuchado, igual que en la pantalla. Al continuar se dispara de nuevo.
-- Dos pestañas del mismo recorrido no se sincronizan: queda lo que guardó la última.
+- Dos sesiones en vivo a la vez, en dos pestañas, no se sincronizan: queda lo que guardó la última.
+- Solo en desarrollo: Fast Refresh puede dejar la sesión muerta hasta recargar la página.
 
 **Render de las pantallas** con un test temporal, que no quedó en el repo: servidor, sin progreso, con 1 de 3 y con 3 de 3 muestran los textos y botones esperados.
 
-**Sin verificar:** nada de esto se probó en un navegador: ni la recarga, ni la hidratación, ni el desbloqueo del audio con `Continuar`. Typecheck, lint y build corren en CI.
+**En el navegador**, probado por quien orquesta antes de los arreglos de la revisión (375 px, GPS simulado): pasaron continuar con 2 de 3, el mismo elemento de audio, el punto ya escuchado que no se dispara, el 3 que suena solo, todo escuchado, empezar de nuevo, id desconocido y JSON roto. Sin avisos de hidratación.
+
+**Revisión adversarial:** un bloqueante y menores.
+
+1. Bloqueante: un punto ya escuchado que fallaba al repetirlo se borraba de lo guardado y al continuar sonaba solo. Ahora lo guardado solo crece, y únicamente `Empezar de nuevo` lo borra. La lista sigue diciendo "No se pudo reproducir", y ese punto tampoco vuelve a ser "Próximo punto".
+2. Si otra pestaña guardaba progreso, `Empezar` lo borraba sin haber ofrecido continuar. Ahora Preparación escucha esos cambios y actualiza la oferta.
+3. El texto de la oferta usa singular cuando corresponde.
+4. Fast Refresh: queda como límite de desarrollo.
+5. El cableado de los botones no tiene test automático: se sumó como criterio de la 013.
+
+Tests en rojo, antes de los arreglos:
+
+```
+× a saved point stays heard when repeating it ends in audio-failed
+× does not go back to a point that sounded and failed when repeated
+× speaks of a single point in singular
+AssertionError: expected last "vi.fn()" call to have been called with [ [ 'a', 'b' ] ]
+AssertionError: expected 'b' to be 'c' // Object.is equality
+TypeError: progress.subscribe is not a function
+ Test Files  5 failed | 7 passed (12)
+      Tests  13 failed | 140 passed (153)
+```
+
+La marca de la lista, aparte: `Tests  1 failed | 9 passed (10)`.
+
+**Corrida final**, posterior a la última edición de código:
+
+```
+$ pnpm exec vitest run lib/session lib/browser lib/tour-engine
+ Test Files  14 passed (14)
+      Tests  253 passed (253)
+```
+
+**Sin verificar:** en el navegador, los arreglos de la revisión, el almacenamiento bloqueado y dos pestañas. Typecheck, lint y build corren en CI.
