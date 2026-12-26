@@ -53,14 +53,22 @@ Los tests del `audio-playing` en camino nacieron verdes, porque antes nada levan
       Tests  9 failed | 67 passed (76)
 ```
 
-También se rompieron, de a una, las demás condiciones nuevas: con los tests finales, en todas falla al menos uno.
-
-**Corrida final**, posterior a la última edición (`pnpm exec vitest run lib/tour-engine lib/session`):
+La revisión encontró una condición sin cubrir: borrar `resumedSincePause: false` en `user-pause` dejaba todo en verde. Se agregó un test, que sin esa línea falla:
 
 ```
- Test Files  3 passed (3)
-      Tests  104 passed (104)
-   Start at  17:16:50
+ FAIL  ... > pausing twice after a resume waits for a single confirmation
+AssertionError: expected true to be false // Object.is equality
+      Tests  1 failed | 76 passed (77)
+```
+
+Después se repitieron 14 roturas de las condiciones nuevas, de a una y con los tests finales, incluida esa: en cada una falló al menos un test.
+
+**Corrida final**, posterior a la última edición de código y al merge de `main` (`pnpm exec vitest run lib/tour-engine lib/session`):
+
+```
+ Test Files  5 passed (5)
+      Tests  127 passed (127)
+   Start at  17:21:51
 ```
 
 Los casos 26 y 27 del plan siguen pasando sin cambios.
@@ -70,6 +78,6 @@ Los casos 26 y 27 del plan siguen pasando sin cambios.
 **Límites conocidos:**
 
 - Pausa del sistema durante la carga y después pausa manual: el motor no puede saber si aquel `audio-paused` era real, así que espera una confirmación que puede no llegar. La primera vez que se retoma desde afuera, la pausa manual no se levanta. Se sale con "Seguir", reproduciendo un punto a mano o pausando y retomando otra vez.
-- Si el sistema pausó, la persona retoma desde afuera y toca pausa en la app antes de que llegue el `audio-playing`, el motor lo toma como posterior y levanta la pausa manual. El audio queda en pausa igual. Con los eventos actuales no se distingue del segundo criterio.
+- Con el audio ya en pausa, sin importar si la primera pausa fue manual o del sistema, la persona retoma desde afuera y toca pausa en la app antes de que llegue el `audio-playing`. El motor toma ese evento como posterior y levanta la pausa manual. El audio queda en pausa, pero los disparos quedan habilitados: si después ese audio falla con la persona dentro de otro punto, ese punto suena pese a la pausa. Con los eventos actuales no se distingue del segundo criterio.
 
 **Sin verificar:** typecheck, lint y build, que corren en CI, y el comportamiento con auriculares, pantalla de bloqueo o una llamada en un teléfono real.

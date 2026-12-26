@@ -519,6 +519,11 @@ Reglas de `step`. "Ocupado" significa `audio.status` en `requested`, `playing` o
 - `user-resume`: `userPaused = false`. Si `audio` está en `paused` o `requested`, acción `resume` y `resumedSincePause = true`. En `requested` hace falta porque una pausa del sistema durante la carga se ignora. Si no, evalúa el disparo.
 - Nunca muta `state` ni lanza.
 
+Límites aceptados (028):
+
+- **Pausa del sistema durante la carga y después pausa manual.** El caso 26 obliga a ignorar ese `audio-paused`, así que el motor espera una confirmación que puede no llegar. La primera vez que se retoma desde afuera, la pausa manual no se levanta. Se sale con "Seguir", reproduciendo un punto a mano o pausando y retomando otra vez.
+- **Retomar desde afuera y pausar en la app antes de que llegue el `audio-playing`.** Pasa con el audio ya en pausa, manual o del sistema: el evento parece posterior y levanta la pausa manual. El audio queda en pausa, pero si después falla con la persona dentro de otro punto, ese punto suena pese a la pausa.
+
 - [ ] **Step 1: tests que fallan.** Mismos `A`, `B`, `FAR` y `fix` que en Task 004, más `C` en `-54.8075, -68.308` y:
 
 ```ts
