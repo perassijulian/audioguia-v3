@@ -100,6 +100,24 @@ Después de esa corrida solo se sacó una línea de log y se agregó un comentar
 
 1. `Continuar` sin desbloqueo. Ahora, después de tocarlo, lo primero y único que se reproduce es el silencio, dentro del toque.
 2. `Empezar de nuevo` que borra lo guardado pero arranca con los puntos escuchados. Ahora el punto uno no puede decir "Ya sonó". Que ese texto aparece cuando corresponde se comprueba en la caminata.
-3. Sin conexión solo se miraba quién respondía la página. Ahora también los archivos de `/_next/static/` y el audio del punto tres tienen que venir del worker, no de la caché del navegador. En WebKit cada audio trae antes una respuesta vacía con estado 0, que se descarta.
+3. Sin conexión solo se miraba quién respondía la página. Ahora el audio del punto tres, en la caminata, y todos los archivos de `/_next/static/`, en una prueba aparte, tienen que venir del worker. En WebKit cada audio trae antes una respuesta vacía con estado 0, que se descarta.
 
-**Sin verificar:** estos tres arreglos no corrieron todavía en CI, ni en verde ni con la app rota.
+**En rojo**, con la app rota en una rama descartable: `unlock()` solo sin puntos escuchados, `Empezar de nuevo` con los puntos ya escuchados y un worker que no responde los `.css`. Fallan 6 y pasan 2, igual en los dos navegadores:
+
+```
+Error: Continuar unlocks the audio inside the tap
+Error: the walk starts with nothing heard
+Error: the worker answers /_next/static/
+  6 failed
+  2 passed (54.3s)
+```
+
+**Falla de la prueba, no de la app** (commit `d41a1dd`, 7 de 8): en WebKit, tras una segunda recarga, 4 fuentes y un `.js` no figuraban como respondidos por el worker. La traza muestra que WebKit reusó respuestas que el worker le había dado 0,27 s antes:
+
+- Los 5 están en `archivos.json` y se pidieron ya sin conexión.
+- Traen solo los tres encabezados que pone el worker (`Accept-Ranges`, `Content-Length`, `Content-Type`), sin el `ETag` del servidor.
+- Tardaron cerca de 1 ms; en la recarga anterior, 10 ms.
+
+La comprobación no se aflojó: se hace en una página nueva, abierta ya sin conexión, que no recibió antes nada del worker. Incluye el código del mapa, que se carga después. La caminata y el cambio de versión siguen recargando, y ahí no se mira de dónde sale cada archivo de `/_next/static/`.
+
+**Sin verificar:** la prueba nueva no corrió todavía en CI, ni en verde ni con el worker roto.

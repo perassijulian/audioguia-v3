@@ -7,12 +7,14 @@ import {
   download,
   expectFromWorker,
   FAR_AWAY,
+  followFiles,
   followWalk,
   goOffline,
   listenButton,
   northOf,
   ONE,
   openPreparation,
+  openSavedCopy,
   pointItem,
   readyNotice,
   reloadFromSavedCopy,
@@ -40,14 +42,14 @@ const test = base.extend<{ walk: Walk; externalUrls: string[] }>({
   },
   // The proxy of the configuration refuses every other site, like the one of the map tiles.
   externalUrls: [
-    async ({ page }, provide) => {
+    async ({ context }, provide) => {
       const asked: string[] = [];
       const answered: string[] = [];
       const isExternal = (url: string) => url.startsWith("http") && !isLocal(url);
-      page.on("request", (request) => {
+      context.on("request", (request) => {
         if (isExternal(request.url())) asked.push(request.url());
       });
-      page.on("response", (response) => {
+      context.on("response", (response) => {
         if (isExternal(response.url())) answered.push(response.url());
       });
       await provide(asked);
@@ -105,7 +107,8 @@ test("walks the three points, with a reload without connection in the middle", a
   });
 
   const files = await test.step("without connection, the page reloads and continues", async () => {
-    const answers = await goOffline(page);
+    await goOffline(page);
+    const answers = followFiles(page);
     await reloadFromSavedCopy(page);
     await expect(page.getByText("Escuchaste 2 de 3 puntos.")).toBeVisible();
     await button(page, "Continuar").click();
@@ -128,7 +131,6 @@ test("walks the three points, with a reload without connection in the middle", a
     await walk.expectSounding(THREE);
     expect(walk.asked()).toStrictEqual([THREE.id]);
     await expect(pointItem(page, THREE)).toContainText("Sonando");
-    expectFromWorker(files, "/_next/static/");
     expectFromWorker(files, `/audio/dev-test/${THREE.id}.`);
   });
 
@@ -207,6 +209,18 @@ test("Empezar de nuevo forgets the points already heard", async ({ page, walk })
   await expect(button(page, "Empezar de nuevo")).toHaveCount(0);
 });
 
+test("without connection, the worker answers every file of the page", async ({ page }) => {
+  await openPreparation(page);
+  await download(page);
+  await goOffline(page);
+  const { newPage, files } = await openSavedCopy(page);
+  await expect(readyNotice(newPage)).toBeVisible();
+  // The code of the map loads apart, and nothing in the page names it.
+  await button(newPage, "Empezar").click();
+  await expect(newPage.locator(".leaflet-container")).toBeVisible();
+  expectFromWorker(files, "/_next/static/");
+});
+
 const SAVED = {
   cache: cacheNameFor("dev-test"),
   page: livePathFor("dev-test"),
@@ -259,9 +273,8 @@ test("a saved copy of another version is replaced by the new one", async ({ page
   await expect(readyNotice(page)).toBeVisible({ timeout: 30_000 });
   expect(await readSaved()).toStrictEqual(current);
 
-  const files = await goOffline(page);
+  await goOffline(page);
   await reloadFromSavedCopy(page);
   await expect(readyNotice(page)).toBeVisible();
-  expectFromWorker(files, "/_next/static/");
   await expect(page.locator("audio")).toHaveAttribute("data-tour-version", version!);
 });

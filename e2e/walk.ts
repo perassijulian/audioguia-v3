@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import type { BrowserContext, Page } from "@playwright/test";
+import type { BrowserContext, Page, Response } from "@playwright/test";
 import { isFilePath } from "../lib/offline/files";
 
 export interface Fix {
@@ -201,23 +201,27 @@ export async function download(page: Page) {
 
 const SERVER_HEADER = "x-powered-by";
 
+type AnsweredBy = "the worker" | "a cache of the server" | "a cache of the worker" | "nobody";
+
 interface FileAnswer {
   path: string;
-  from: "worker" | "somewhere else" | "nobody";
+  by: AnsweredBy;
 }
 
 // The code, styles, fonts and audios that the page asks for from now on, and who answers them. The
-// cache of the browser could also answer, and that one does not last.
-function followFiles(page: Page): FileAnswer[] {
+// browser can also reuse an answer it already had, and that one does not last.
+export function followFiles(page: Page): FileAnswer[] {
   const answers: FileAnswer[] = [];
-  const add = (url: string, from: FileAnswer["from"]) => {
+  const add = (url: string, by: AnsweredBy) => {
     const { pathname: path } = new URL(url);
-    if (isFilePath(path)) answers.push({ path, from });
+    if (isFilePath(path)) answers.push({ path, by });
   };
   page.on("response", (response) => {
     // WebKit reports an empty answer with status 0 before the real one of an audio.
     if (response.status() === 0) return;
-    add(response.url(), response.fromServiceWorker() ? "worker" : "somewhere else");
+    // The worker does not keep the ETag of the server.
+    const reused = "etag" in response.headers() ? "a cache of the server" : "a cache of the worker";
+    add(response.url(), response.fromServiceWorker() ? "the worker" : reused);
   });
   page.on("requestfailed", (request) => {
     // Browsers cancel and repeat the requests of an audio, and its sound is checked apart.
@@ -226,16 +230,13 @@ function followFiles(page: Page): FileAnswer[] {
   return answers;
 }
 
-// Soft, so that it does not hide what comes next.
 export function expectFromWorker(answers: readonly FileAnswer[], pathStart: string) {
   const asked = answers.filter(({ path }) => path.startsWith(pathStart));
-  expect.soft(asked.length, `the page asks for ${pathStart}`).toBeGreaterThan(0);
-  expect
-    .soft(
-      asked.filter(({ from }) => from !== "worker"),
-      `the worker answers ${pathStart}`,
-    )
-    .toStrictEqual([]);
+  expect(asked.length, `the page asks for ${pathStart}`).toBeGreaterThan(0);
+  expect(
+    asked.filter(({ by }) => by !== "the worker"),
+    `the worker answers ${pathStart}`,
+  ).toStrictEqual([]);
 }
 
 export async function goOffline(page: Page) {
@@ -251,14 +252,24 @@ export async function goOffline(page: Page) {
     ),
   );
   expect(home, "without connection, what is not saved fails").toBe("failed");
-  return followFiles(page);
 }
 
-export async function reloadFromSavedCopy(page: Page) {
-  const response = await page.reload();
+function expectSavedCopy(response: Response | null) {
   expect(response?.status()).toBe(200);
   expect(response?.fromServiceWorker(), "the worker answers the page").toBe(true);
   expect(Object.keys(response!.headers()), "the page is the saved copy").not.toContain(
     SERVER_HEADER,
   );
+}
+
+export const reloadFromSavedCopy = async (page: Page) => expectSavedCopy(await page.reload());
+
+// In a new page: after a reload, WebKit reuses from its memory some answers of the worker, and then
+// it cannot be known who would answer them. The first page stays open so that its process, with that
+// memory, is not given to the new one.
+export async function openSavedCopy(page: Page) {
+  const newPage = await page.context().newPage();
+  const files = followFiles(newPage);
+  expectSavedCopy(await newPage.goto(page.url()));
+  return { newPage, files };
 }
