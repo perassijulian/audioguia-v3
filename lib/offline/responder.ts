@@ -39,7 +39,7 @@ export function createResponder({ origin, caches, fetch }: ResponderDeps) {
   return (request: Request): Promise<Response> | null => {
     const url = new URL(request.url);
     if (request.method !== "GET" || url.origin !== origin) return null;
-    if (isFilePath(url.pathname)) return answerFile(request);
+    if (isFilePath(url.pathname) && !url.pathname.endsWith(".css")) return answerFile(request);
     if (request.mode === "navigate" && isLivePath(url.pathname)) return answerPage(request);
     return null;
   };
