@@ -6,8 +6,8 @@ import {
   EMPTY_CLAIMS,
   hasEnoughSources,
   type Source,
-  sourceSite,
 } from "./claims";
+import { sourceSite } from "./source-site";
 
 const source = (changes: Partial<Source> = {}): Source => ({
   url: "https://example.com/nota",
@@ -47,8 +47,25 @@ describe("claimsFileSchema", () => {
     "//museo.gob.ar/a",
     "museo.gob.ar/a",
     "https://localhost/a",
+    "https://web.archive.org/web/2020/https://%%%",
+    "https://web.archive.org/web/2020/https://localhost/a",
+    "https://web.archive.org/web/2020/",
+    "https://web.archive.org/about",
   ])("rejects the URL %s", (url) => {
     expect(parses({ claims: [claim({ sources: [source({ url })] })] })).toBe(false);
+  });
+
+  it("rejects dates in the future and accepts today", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const future = "2999-01-01";
+    const datesAt = (date: string) => [
+      { claims: [claim({ sources: [source({ consultedOn: date })] })] },
+      { claims: [claim({ verdict: { status: "respaldado", note: "n", date } })] },
+      { claims: [claim({ verdict: { status: "sin-respaldo", note: "n", date } })] },
+      { reviews: { "01-uno": { hash: "a".repeat(64), date } } },
+    ];
+    expect(datesAt(today).map(parses)).toEqual([true, true, true, true]);
+    expect(datesAt(future).map(parses)).toEqual([false, false, false, false]);
   });
 
   it.each([
@@ -69,10 +86,50 @@ describe("sourceSite", () => {
     ["https://WWW.Example.com:8080/a", "example.com"],
     ["https://turismo.ushuaia.gob.ar/a", "ushuaia.gob.ar"],
     ["https://www.bbc.co.uk/a", "bbc.co.uk"],
-    ["https://web.archive.org/web/2020/https://www.example.com/a", "example.com"],
-    ["https://web.archive.org/about", "archive.org"],
+    ["https://www.imm.gub.uy/a", "imm.gub.uy"],
+    ["https://uno.blogspot.com/a", "uno.blogspot"],
+    ["https://uno.blogspot.com.ar/a", "uno.blogspot"],
+    ["https://dos.blogspot.com/a", "dos.blogspot"],
+    ["https://uno.wordpress.com/a", "uno.wordpress.com"],
+    ["https://www.wordpress.com/a", "wordpress.com"],
+    ["https://uno.github.io/a", "uno.github.io"],
+    ["https://archive.org/details/un-libro", "archive.org"],
   ])("%s belongs to %s", (url, site) => {
     expect(sourceSite(url)).toBe(site);
+  });
+
+  it.each([
+    "https://web.archive.org/web/2020/https://www.example.com/a",
+    "https://web.archive.org/web/20200101000000/http://example.com:80/a",
+    "https://web.archive.org/web/2020/www.example.com/a",
+    "https://web.archive.org/web/2020/https:/example.com/a",
+    "https://web.archive.org/web/2020id_/https://example.com/a",
+    "https://web.archive.org/web/2020*/https://example.com/a",
+    "https://web.archive.org/web/https://example.com/a",
+    "https://web.archive.org/web/2020/https%3A%2F%2Fexample.com%2Fa",
+    "https://web.archive.org/web/2020/HTTPS://EXAMPLE.com./a",
+    "https://web.archive.org/web/2020/https://web.archive.org/web/2019/https://example.com/a",
+    "http://archive.org/web/2020/https://example.com/a",
+    "https://wayback.archive.org/web/2020/https://example.com/a",
+  ])("the archived copy %s belongs to the original", (url) => {
+    expect(sourceSite(url)).toBe("example.com");
+  });
+
+  it.each([
+    "https://archive.ph/abcde",
+    "https://archive.today/abcde",
+    "https://archive.is/abcde",
+    "https://archive.li/abcde",
+    "https://archive.vn/abcde",
+    "https://archive.fo/abcde",
+    "https://archive.md/abcde",
+    "https://example-com.translate.goog/a",
+    "https://example-com.cdn.ampproject.org/c/s/example.com/a",
+    "https://webcache.googleusercontent.com/search?q=cache:example.com",
+    "https://web.archive.org/web/2020/https://archive.ph/abcde",
+    "https://web.archive.org/web/2020/https://%%%",
+  ])("%s has no known original", (url) => {
+    expect(sourceSite(url)).toBeNull();
   });
 });
 
@@ -83,6 +140,11 @@ describe("hasEnoughSources", () => {
     expect(hasEnoughSources(claim({ sources: [source({ class: kind })] }))).toBe(true);
   });
 
+  it("the class of an archived source still counts", () => {
+    const sources = [source({ url: "https://archive.ph/abcde", class: "institucional" })];
+    expect(hasEnoughSources(claim({ sources }))).toBe(true);
+  });
+
   it("two independent sources are enough for a fact", () => {
     const sources = [other("https://uno.com/a"), other("https://dos.com/a")];
     expect(hasEnoughSources(claim({ sources }))).toBe(true);
@@ -91,6 +153,9 @@ describe("hasEnoughSources", () => {
   it.each([
     ["none", []],
     ["one", [other("https://uno.com/a")]],
+    ["one and an archived copy without scheme", [other("https://uno.com/a"), other("https://web.archive.org/web/2020/uno.com/a")]],
+    ["one and a mirror", [other("https://uno.com/a"), other("https://archive.ph/abcde")]],
+    ["two mirrors", [other("https://archive.ph/a"), other("https://uno-com.translate.goog/a")]],
     ["two of the same site", [other("https://uno.com/a"), other("https://blog.uno.com/b")]],
   ])("%s is not enough for a fact", (_name, sources) => {
     expect(hasEnoughSources(claim({ sources }))).toBe(false);
@@ -107,6 +172,7 @@ describe("claimEntries", () => {
 
   it("lists the claims of one subject with readable labels, and its location", () => {
     const claims = {
+      ...EMPTY_CLAIMS,
       claims: [
         claim({ statement: "A" }),
         claim({ statement: "B", type: "leyenda" }),
@@ -126,6 +192,6 @@ describe("claimEntries", () => {
 
   it("is empty when nothing has sources", () => {
     expect(claimEntries(EMPTY_CLAIMS, "01-uno")).toEqual([]);
-    expect(claimEntries({ claims: [claim({ sources: [] })], coordinates: {} }, "01-uno")).toEqual([]);
+    expect(claimEntries({ ...EMPTY_CLAIMS, claims: [claim({ sources: [] })] }, "01-uno")).toEqual([]);
   });
 });

@@ -3,6 +3,7 @@ import path from "node:path";
 import { distanceM } from "../geo/distance";
 import { publishIssues } from "./publish";
 import type { ContentIssue, Tour } from "./schema";
+import { visible } from "./visible";
 
 function findOverlaps({ slug, points }: Tour): ContentIssue[] {
   return points.flatMap((a, i) =>
@@ -60,4 +61,4 @@ export async function validateTour(
 }
 
 export const formatIssue = ({ tour, path: file, message }: ContentIssue) =>
-  `${tour}: ${file}: ${message}`;
+  [tour, file, message].map(visible).join(": ");

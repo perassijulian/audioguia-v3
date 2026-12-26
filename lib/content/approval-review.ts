@@ -8,6 +8,7 @@ import { type Claim, claimsOf, type Source, TOUR_SUBJECT, type Verdict } from ".
 import { approvalHash, tourApprovalHash } from "./hashes";
 import { pointContentIssues, tourContentIssues, wordCount } from "./publish";
 import type { Tour, TourPoint } from "./schema";
+import { visible } from "./visible";
 
 export interface ReviewItem {
   /** Id del punto, o `tour` para el título y la descripción. */
@@ -27,10 +28,6 @@ export interface ReviewTerminal {
   ask: (question: string) => Promise<string | null>;
   save: (approvals: ApprovalsFile) => Promise<void>;
 }
-
-// El contenido no puede mover el cursor, fingir otra línea ni esconder texto en la terminal.
-const visible = (text: string) =>
-  text.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, (char) => `\\u{${char.codePointAt(0)!.toString(16)}}`);
 
 const mapUrl = (lat: number, lng: number) =>
   `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=19/${lat}/${lng}`;

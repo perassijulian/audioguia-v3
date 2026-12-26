@@ -1,13 +1,47 @@
-import { type ApprovalStatus, pointApprovalStatus, tourApprovalStatus } from "./approvals";
+import {
+  type ApprovalStatus,
+  pointApprovalStatus,
+  reviewStatus,
+  tourApprovalStatus,
+} from "./approvals";
 import { type Claim, claimsOf, hasEnoughSources, TOUR_SUBJECT } from "./claims";
 import { audioHash } from "./hashes";
 import { type ContentIssue, TEST_TONE_VOICE, type Tour, type TourPoint } from "./schema";
+import { INVISIBLE, visible } from "./visible";
 
 export const MIN_SCRIPT_WORDS = 150;
 export const MAX_SCRIPT_WORDS = 300;
 
+const MARKUP = /<!--[^]*?(?:-->|$)|<[!?/a-z][^>]*(?:>|$)/gi;
+
 export const wordCount = (script: string) =>
-  script.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+  script
+    .replace(MARKUP, " ")
+    .split(/\s+/)
+    .filter((word) => /[\p{L}\p{N}]/u.test(word.replace(INVISIBLE, ""))).length;
+
+function scriptProblems(script: string): string[] {
+  const problems: string[] = [];
+  const words = wordCount(script);
+  if (words < MIN_SCRIPT_WORDS || words > MAX_SCRIPT_WORDS) {
+    problems.push(
+      `the script has ${words} words, it needs ${MIN_SCRIPT_WORDS} to ${MAX_SCRIPT_WORDS}`,
+    );
+  }
+  if (script.search(MARKUP) !== -1) problems.push("the script has HTML, it must be plain text");
+  const hidden = new Set(script.replace(/\r?\n/g, "").match(INVISIBLE));
+  if (hidden.size > 0) {
+    const list = [...hidden].map(visible).join(", ");
+    problems.push(`the script has invisible or control characters: ${list}`);
+  }
+  return problems;
+}
+
+const REVIEW_PROBLEMS: Record<ApprovalStatus, string[]> = {
+  missing: ["was not verified"],
+  stale: ["changed after it was verified, verify it again"],
+  current: [],
+};
 
 function claimProblems(claim: Claim): string[] {
   const { statement, type, verdict } = claim;
@@ -42,28 +76,26 @@ const issuesIn = (tour: Tour, path: string, subject: string, messages: string[])
 
 /** Lo que falta para poder aprobar el título y la descripción. */
 export const tourContentIssues = (tour: Tour): ContentIssue[] =>
-  issuesIn(
-    tour,
-    "claims.json",
-    TOUR_SUBJECT,
-    claimsOf(tour.claims, TOUR_SUBJECT).flatMap(claimProblems),
-  );
+  issuesIn(tour, "claims.json", TOUR_SUBJECT, [
+    ...claimsOf(tour.claims, TOUR_SUBJECT).flatMap(claimProblems),
+    ...REVIEW_PROBLEMS[reviewStatus(tour, TOUR_SUBJECT)],
+  ]);
 
-/** Lo que falta para poder aprobar un punto: largo del guion, datos y coordenadas. */
+/** Lo que falta para poder aprobar un punto: guion, datos, coordenadas y verificación. */
 export function pointContentIssues(tour: Tour, point: TourPoint): ContentIssue[] {
-  const issues: ContentIssue[] = [];
-  const words = wordCount(point.script);
-  if (words < MIN_SCRIPT_WORDS || words > MAX_SCRIPT_WORDS) {
-    issues.push({
+  const claims = claimsOf(tour.claims, point.id);
+  return [
+    ...scriptProblems(point.script).map((message) => ({
       tour: tour.slug,
       path: `points/${point.id}.md`,
-      message: `the script has ${words} words, it needs ${MIN_SCRIPT_WORDS} to ${MAX_SCRIPT_WORDS}`,
-    });
-  }
-  const claims = claimsOf(tour.claims, point.id);
-  const problems = claims.length === 0 ? ["has no claims"] : claims.flatMap(claimProblems);
-  problems.push(...coordinateProblems(tour, point));
-  return [...issues, ...issuesIn(tour, "claims.json", point.id, problems)];
+      message,
+    })),
+    ...issuesIn(tour, "claims.json", point.id, [
+      ...(claims.length === 0 ? ["has no claims"] : claims.flatMap(claimProblems)),
+      ...coordinateProblems(tour, point),
+      ...REVIEW_PROBLEMS[reviewStatus(tour, point.id)],
+    ]),
+  ];
 }
 
 const APPROVAL_PROBLEMS: Record<ApprovalStatus, string[]> = {

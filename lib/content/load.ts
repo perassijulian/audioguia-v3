@@ -153,7 +153,10 @@ async function loadAudio(slug: string, tourDir: string, pointIds: Set<string>, r
 async function loadClaims(tourDir: string, pointIds: Set<string>, report: Report) {
   const file = "claims.json";
   const claims = (await loadOptionalJson(claimsFileSchema, tourDir, file, report)) ?? EMPTY_CLAIMS;
-  const subjects = new Set(claims.claims.map(({ subject }) => subject));
+  const subjects = new Set([
+    ...claims.claims.map(({ subject }) => subject),
+    ...Object.keys(claims.reviews),
+  ]);
   subjects.delete(TOUR_SUBJECT);
   for (const id of new Set([...subjects, ...Object.keys(claims.coordinates)])) {
     if (!pointIds.has(id)) report(file, `"${id}" is not a point of this tour`);

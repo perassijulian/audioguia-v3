@@ -2,6 +2,7 @@ import path from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import { reviewItems, runReview } from "./approval-review";
 import { type ApprovalsFile, NO_APPROVALS, pointApprovalStatus, tourApprovalStatus } from "./approvals";
+import { reviewHash } from "./hashes";
 import { loadTour } from "./load";
 import type { Tour } from "./schema";
 
@@ -12,6 +13,13 @@ let tour: Tour;
 let output: string;
 let questions: string[];
 let saved: ApprovalsFile[];
+
+/** Como si el verificador hubiera pasado después del cambio. */
+const verifyAgain = () => {
+  for (const [subject, stamp] of Object.entries(tour.claims.reviews)) {
+    stamp.hash = reviewHash(tour, subject);
+  }
+};
 
 const review = (answers: (string | null)[]) =>
   runReview(tour, {
@@ -86,6 +94,13 @@ describe("reviewItems", () => {
 });
 
 describe("runReview", () => {
+  it("does not ask about content that changed after it was verified", async () => {
+    tour.claims.claims[1].statement = "El faro se prendió en 1999.";
+    expect(await review(["si"])).toBe(false);
+    expect(questions).toEqual([]);
+    expect(output).toContain("changed after it was verified, verify it again");
+  });
+
   it("has nothing to do when everything is approved", async () => {
     expect(await review([])).toBe(true);
     expect(questions).toEqual([]);
@@ -125,6 +140,7 @@ describe("runReview", () => {
     const { "02-muelle": muelle } = tour.approvals.points;
     tour.approvals.points["09-viejo"] = muelle;
     tour.points[0].title = "Otro";
+    verifyAgain();
     await review(["si"]);
     expect(Object.keys(saved[0].points)).toEqual(["01-faro", "02-muelle"]);
     expect(saved[0].points["02-muelle"]).toEqual(muelle);

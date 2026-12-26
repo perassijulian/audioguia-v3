@@ -1,9 +1,10 @@
 import { z } from "zod";
-import { approvalHash, tourApprovalHash } from "./hashes";
+import { sha256 } from "./fields";
+import { approvalHash, reviewHash, tourApprovalHash } from "./hashes";
 import type { Tour, TourPoint } from "./schema";
 
 const approvalSchema = z.strictObject({
-  hash: z.string().regex(/^[0-9a-f]{64}$/, "must be a SHA-256 in hex"),
+  hash: sha256,
   date: z.iso.date(),
 });
 
@@ -31,3 +32,7 @@ export const pointApprovalStatus = (
 export const tourApprovalStatus = (
   tour: Pick<Tour, "title" | "description" | "approvals" | "claims">,
 ): ApprovalStatus => statusOf(tour.approvals.tour, tourApprovalHash(tour, tour.claims));
+
+/** `subject` es el id de un punto, o `tour`. */
+export const reviewStatus = (tour: Tour, subject: string): ApprovalStatus =>
+  statusOf(tour.claims.reviews[subject], reviewHash(tour, subject));

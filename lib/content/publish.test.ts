@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ClaimsFile } from "./claims";
-import { approvalHash, audioHash, shortHash, tourApprovalHash } from "./hashes";
+import { approvalHash, audioHash, reviewHash, shortHash, tourApprovalHash } from "./hashes";
 import { loadTour } from "./load";
 import { wordCount } from "./publish";
 import type { AudioEntry } from "./schema";
@@ -42,8 +42,22 @@ const editPoint = async (id: string, from: string | RegExp, to: string) => {
 const setScript = (id: string, words: number) =>
   editPoint(id, /\n---\n[^]*$/, `\n---\n\n${"palabra ".repeat(words)}\n`);
 
-/** Deja vigentes las aprobaciones, para ver sola la regla que se rompió. */
+/** Deja vigentes las revisiones, para ver sola la regla que se rompió. */
+const reviewEverything = async () => {
+  const { tour } = await loadTour("faro", contentDir);
+  await editClaims((claims) => {
+    claims.reviews = Object.fromEntries(
+      ["tour", ...tour!.points.map(({ id }) => id)].map((subject) => [
+        subject,
+        { hash: reviewHash(tour!, subject), date: "2026-12-26" },
+      ]),
+    );
+  });
+};
+
+/** Lo mismo, y además las aprobaciones. */
 const approveEverything = async () => {
+  await reviewEverything();
   const { tour } = await loadTour("faro", contentDir);
   const { claims, points } = tour!;
   const approve = (hash: string) => ({ hash, date: "2026-12-26" });
@@ -135,6 +149,43 @@ describe("script length", () => {
     expect(wordCount("  Hola — mundo,\n\n¡en 1920!  ")).toBe(4);
     expect(wordCount("")).toBe(0);
   });
+
+  it("does not count HTML nor invisible characters as words", () => {
+    expect(wordCount("Hola <!-- una nota oculta --> <b class='x y'>mundo</b>")).toBe(2);
+    expect(wordCount("Hola <!-- sin cerrar uno dos")).toBe(1);
+    expect(wordCount("Hola \u3164 \u200b \u3164\u3164 mun\u200bdo")).toBe(2);
+  });
+});
+
+describe("script text", () => {
+  it.each(["<!-- nota -->", "<!-- sin cerrar", "<b>", "</b>", "<br/>", "<img src=x", "<!DOCTYPE html>", "<?php"])(
+    "rejects %s",
+    async (html) => {
+      await editPoint("01-faro", "en 1920.", `en 1920. ${html}`);
+      await approveEverything();
+      await generateAudio("01-faro");
+      expect(await problems()).toContain("points/01-faro.md: the script has HTML, it must be plain text");
+    },
+  );
+
+  it.each(["200b", "202e", "feff", "ad", "3164", "115f", "2800", "a0", "2028", "9", "7", "1b", "e0041"])(
+    "rejects the character U+%s",
+    async (code) => {
+      await editPoint("01-faro", "en 1920", `en ${String.fromCodePoint(parseInt(code, 16))}1920`);
+      await approveEverything();
+      await generateAudio("01-faro");
+      expect(await problems()).toEqual([
+        `points/01-faro.md: the script has invisible or control characters: \\u{${code}}`,
+      ]);
+    },
+  );
+
+  it("accepts line breaks of any kind and a loose less-than sign", async () => {
+    await editPoint("01-faro", "en 1920.", "en 1920.\r\n\r\nHace 5 < 10 grados.\n");
+    await approveEverything();
+    await generateAudio("01-faro");
+    expect(await problems()).toEqual([]);
+  });
 });
 
 describe("claims", () => {
@@ -194,6 +245,40 @@ describe("claims", () => {
   });
 });
 
+describe("reviews", () => {
+  it("needs a review of the tour and of every point", async () => {
+    await editClaims((all) => (all.reviews = {}));
+    expect(await problems()).toEqual([
+      "claims.json: tour: was not verified",
+      "claims.json: 01-faro: was not verified",
+      "claims.json: 02-muelle: was not verified",
+    ]);
+  });
+
+  it("asks to verify again when a claim changes under an old verdict", async () => {
+    await editPoint("01-faro", "en 1920", "en 1999");
+    await editClaims((all) => {
+      all.claims[1].statement = "El faro se prendió por primera vez en 1999.";
+    });
+    await generateAudio("01-faro");
+    expect(await problems()).toContain(
+      "claims.json: 01-faro: changed after it was verified, verify it again",
+    );
+  });
+
+  it("asks to verify the tour again when its description changes", async () => {
+    await editTour({ description: "Otra" });
+    expect(await problems()).toContain(
+      "claims.json: tour: changed after it was verified, verify it again",
+    );
+  });
+
+  it("reports a review of an unknown point", async () => {
+    await editClaims((all) => (all.reviews["09-nada"] = all.reviews["01-faro"]));
+    expect(await problems()).toEqual(['claims.json: "09-nada" is not a point of this tour']);
+  });
+});
+
 describe("coordinates", () => {
   it.each<[string, (all: ClaimsFile) => unknown, string]>([
     ["missing", (all) => delete all.coordinates["01-faro"], "the coordinates are not in claims.json"],
@@ -222,6 +307,7 @@ describe("coordinates", () => {
 describe("approvals", () => {
   it("reports an expired approval when one word of the script changes", async () => {
     await editPoint("01-faro", "en 1920", "en 1921");
+    await reviewEverything();
     await generateAudio("01-faro");
     expect(await problems()).toEqual([
       "approvals.json: 01-faro: the approval expired, the content changed",
@@ -233,6 +319,7 @@ describe("approvals", () => {
     ["summary", "summary: Una torre", "summary: Otra torre"],
   ])("expires with the %s of a point", async (_field, from, to) => {
     await editPoint("01-faro", from, to);
+    await reviewEverything();
     expect(await problems()).toEqual([
       "approvals.json: 01-faro: the approval expired, the content changed",
     ]);
@@ -241,6 +328,7 @@ describe("approvals", () => {
   it("expires with the coordinates, and the audio stays valid", async () => {
     await editPoint("01-faro", "-68.304", "-68.3039");
     await editClaims((all) => (all.coordinates["01-faro"].lng = -68.3039));
+    await reviewEverything();
     expect(await problems()).toEqual([
       "approvals.json: 01-faro: the approval expired, the content changed",
     ]);
@@ -248,6 +336,7 @@ describe("approvals", () => {
 
   it("expires with a claim", async () => {
     await editClaims((all) => (all.claims[1].sources[0].title = "Otro diario"));
+    await reviewEverything();
     expect(await problems()).toEqual([
       "approvals.json: 01-faro: the approval expired, the content changed",
     ]);
@@ -255,6 +344,7 @@ describe("approvals", () => {
 
   it.each(["title", "description"])("expires with the %s of the tour", async (field) => {
     await editTour({ [field]: "Otro texto" });
+    await reviewEverything();
     expect(await problems()).toEqual([
       "approvals.json: tour: the approval expired, the content changed",
     ]);
@@ -325,6 +415,9 @@ describe("image", () => {
     "//example.com/portada.png",
     "images\\faro\\portada.png",
     "images/faro/portada.png?v=1",
+    "images/faro/portada.svg",
+    "images/faro/portada.pdf",
+    "images/faro/portada",
   ])("rejects the path %s", async (src) => {
     await editTour({ image: { ...image, src } });
     expect(await problems()).toEqual([expect.stringMatching(/^tour\.json: image\.src: .*public\//)]);

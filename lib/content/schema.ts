@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { ApprovalsFile } from "./approvals";
 import type { ClaimsFile } from "./claims";
-import { text } from "./text";
+import { sha256, text } from "./fields";
 
 export const DEFAULT_RADIUS_M = 35;
 export const MIN_RADIUS_M = 15;
@@ -53,10 +53,13 @@ export interface ContentIssue {
   message: string;
 }
 
-const PUBLIC_PATH = /^[\w-][\w.-]*(\/[\w-][\w.-]*)*$/;
-const publicPath = z
+const PUBLIC_IMAGE = /^(?:[\w-][\w.-]*\/)*[\w-][\w.-]*\.(?:avif|gif|jpe?g|png|webp)$/;
+const publicImage = z
   .string()
-  .regex(PUBLIC_PATH, "must be a relative path inside public/, like images/tour/cover.jpg");
+  .regex(
+    PUBLIC_IMAGE,
+    "must be a relative path inside public/ to an avif, gif, jpg, png or webp, like images/tour/cover.jpg",
+  );
 
 export const tourFileSchema = z.strictObject({
   status: z.enum(["draft", "published"]),
@@ -64,7 +67,7 @@ export const tourFileSchema = z.strictObject({
   description: text,
   language: z.literal("es"),
   order: z.array(text),
-  image: z.strictObject({ src: publicPath, alt: text, license: text, credit: text }).optional(),
+  image: z.strictObject({ src: publicImage, alt: text, license: text, credit: text }).optional(),
 });
 
 export const pointFrontmatterSchema = z.strictObject({
@@ -80,7 +83,7 @@ export const audioFileSchema = z.strictObject({
     z.string(),
     z.strictObject({
       file: text,
-      hash: z.string().regex(/^[0-9a-f]{64}$/, "must be a SHA-256 in hex"),
+      hash: sha256,
       durationS: z.number().positive(),
       voice: text,
       model: text,

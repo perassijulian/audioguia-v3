@@ -811,9 +811,11 @@ Cada fase se detalla, con pasos y tests, cuando empieza. Acá va lo que no deber
 - 019: interfaz de proveedor de voz, script de generación con caché por hash, `--dry-run`, tope de gasto, y skill `/generar-audio`. Se prueba con un proveedor falso.
 - 020: cuenta y clave de ElevenLabs, comparación de 2 o 3 voces, elección de Julián.
 
-**Interfaces en las que se apoya:** `Tour`, `TourPoint`, `AudioEntry`, `loadTour`, `validateTour` (016 reemplazó el rechazo de `published` por las reglas reales), el formato de `audio.json`. De 016: `claimsFileSchema` y `hasEnoughSources` (`claims.ts`), `pointApprovalStatus` y `tourApprovalStatus` (`approvals.ts`), `approvalHash`, `tourApprovalHash`, `audioHash` y `shortHash` (`hashes.ts`), `pointContentIssues` y `publishIssues` (`publish.ts`).
+**Interfaces en las que se apoya:** `Tour`, `TourPoint`, `AudioEntry`, `loadTour`, `validateTour` (016 reemplazó el rechazo de `published` por las reglas reales), el formato de `audio.json`. De 016: `claimsFileSchema` y `hasEnoughSources` (`claims.ts`), `pointApprovalStatus` y `tourApprovalStatus` (`approvals.ts`), `approvalHash`, `tourApprovalHash`, `audioHash`, `reviewHash` y `shortHash` (`hashes.ts`), `pointContentIssues` y `publishIssues` (`publish.ts`).
 
 **Formas que se fijan al empezar la fase:** `approvalHash(point, claims)` cubre título, resumen, guion, datos con fuentes y veredictos, y coordenadas. `tourApprovalHash(tour, claims)` cubre título y descripción del recorrido con sus datos. `audioHash(text, voice, model, settings)` cubre solo eso, así una coordenada nueva vence la aprobación sin regenerar audio. Proveedor: `synthesize(text: string, voice: VoiceConfig): Promise<Uint8Array>`.
+
+**`claims.json` (016):** `claims` (`subject`, `statement`, `type`, `sources`, `verdict`), `coordinates` por punto (`lat`, `lng`, `sources`, `verdict`) y `reviews` por punto o `tour` (`hash`, `date`). La 018 escribe los veredictos y después `reviews[subject] = { hash: reviewHash(tour, subject), date }`. `reviewHash` no cubre veredictos ni `reviews`, y `approvalHash` no cubre `reviews`: no hay dependencia circular.
 
 **Aceptación:**
 - Un `published` sin fuentes suficientes, sin aprobación vigente o sin audio vigente hace fallar `pnpm content:validate` y el build.

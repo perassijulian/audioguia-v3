@@ -5,7 +5,8 @@
       "Bash(*tsx*approve-content*)",
       "Bash(*node *approve-content*)",
       "Edit(/content/tours/**/approvals.json)",
-      "Edit(**/content/tours/**/approvals.json)"
+      "Edit(**/content/tours/**/approvals.json)",
+      "Edit(//**/content/tours/**/approvals.json)"
     ]
   }
 }
