@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import type { AudioEntry } from "../lib/content/schema";
+import { type AudioEntry, TEST_TONE_VOICE } from "../lib/content/schema";
 
 const TOUR_SLUG = "dev-test";
 const POINT_IDS = ["01-uno", "02-dos", "03-tres"];
@@ -64,7 +64,7 @@ POINT_IDS.forEach((id, i) => {
     file,
     hash,
     durationS: samples.length / SAMPLE_RATE,
-    voice: "test-tone",
+    voice: TEST_TONE_VOICE,
     model: "none",
   };
 });

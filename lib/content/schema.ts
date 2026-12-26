@@ -4,6 +4,8 @@ export const DEFAULT_RADIUS_M = 35;
 export const MIN_RADIUS_M = 15;
 export const MAX_RADIUS_M = 100;
 
+export const TEST_TONE_VOICE = "test-tone";
+
 export type TourStatus = "draft" | "published";
 
 export interface TourPoint {

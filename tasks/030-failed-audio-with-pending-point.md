@@ -1,7 +1,7 @@
 ---
 id: "030"
 title: Avisar que un audio falló aunque haya otro pendiente
-status: review
+status: done
 depends_on: ["007"]
 ---
 
