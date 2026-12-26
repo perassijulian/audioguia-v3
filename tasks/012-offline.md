@@ -167,3 +167,33 @@ $ pnpm exec vitest run lib/offline lib/browser lib/session lib/content/live-tour
 El CI de la primera entrega pasó, con el control contra el build real. El de estos arreglos falta.
 
 **Sin verificar:** nada de esto corrió en un navegador de punta a punta: ni la descarga, ni la recarga sin conexión, ni las pantallas nuevas. Typecheck, lint y build corren en CI.
+
+**Tercera ronda de revisión:** un bloqueante, que aparece al combinar esta tarea con la 019. El nombre del MP3 salía de lo que se pidió (texto, voz, modelo y ajustes). Al borrar un audio y pagarlo de nuevo con el mismo guion, la ruta era la misma con otro sonido: no cambiaba la versión, la descarga lo salteaba y quien ya lo tenía escuchaba la toma vieja con "Ya funciona sin conexión".
+
+Arreglo, en el generador y en la regla de nombres de `lib/content/load.ts`: el nombre sale del contenido del archivo (`fileHash`). Cambian juntas la ruta, la versión y la descarga.
+
+- El generador encuentra lo ya pago por la entrada de `audio.json` y los cargos, no por el nombre. Con tests: cortes entre el cargo, el MP3 y su entrada; un MP3 cambiado a mano; borrar y volver a pagar, que pide confirmación; `--fake`.
+- No escribe sobre un archivo distinto que ya tenga ese nombre, ni borra otra toma paga que haya quedado en `.voice-recovery/`.
+- Los tonos de `dev-test` no cambian. Los audios del fixture publicado cambian de nombre.
+- Un MP3 de `public/` que `audio.json` no nombra no se borra solo. No entra en `archivos.json` (`listOfflineFiles`) ni lo marca `content:validate`, pero se sube con el sitio. La skill `/generar-audio` pide nombrarlo.
+
+En rojo, antes del arreglo. `lib/offline/regenerated-audio.test.ts` usa el generador, la descarga y el worker juntos:
+
+```
+× an audio paid again for the same script replaces the one that was downloaded
+AssertionError: expected 'ready' to be 'stale' // Object.is equality
+× asks before paying, and the new audio has another path
+      Tests  38 failed | 180 passed (218)
+```
+
+**Corrida final**, posterior a la última edición de código, que reemplaza a las anteriores:
+
+```
+$ pnpm exec vitest run lib/audio lib/content lib/offline lib/browser lib/session scripts
+ Test Files  43 passed (43)
+      Tests  776 passed (776)
+$ pnpm content:validate
+1 tours, no problems
+```
+
+Lo que estaba sin verificar sigue igual: falta un navegador de punta a punta, y el typecheck, el lint y el build de este arreglo.
