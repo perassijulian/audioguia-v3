@@ -19,6 +19,6 @@ export function geoNotice(error: GeoError | null, lastFix: PositionFix | null): 
 
 export function accuracyNotice(lastFix: PositionFix | null): string | null {
   return lastFix !== null && lastFix.accuracyM > MAX_ACCURACY_M
-    ? `La señal de GPS es poco precisa y las historias pueden no arrancar solas. Mientras tanto, ${BY_HAND}`
+    ? "GPS poco preciso: las historias pueden no arrancar solas. Podés escucharlas a mano."
     : null;
 }

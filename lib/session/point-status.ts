@@ -8,10 +8,11 @@ export function pointStatus(
   outcomes: PointOutcomes,
   id: PointId,
 ): string | null {
+  const isCurrent = currentPointId(state) === id;
+  if (isCurrent && isStarting(state)) return "Cargando...";
   // Playing clears the mark, so a failed point has not sounded since it failed.
   if (outcomes[id] === "failed") return "No se pudo reproducir";
-  if (currentPointId(state) === id) {
-    if (isStarting(state)) return "Cargando...";
+  if (isCurrent) {
     if (isPlaying(state)) return "Sonando";
     if (state.audio.status === "paused") return "En pausa";
   }

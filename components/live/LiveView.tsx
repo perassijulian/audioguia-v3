@@ -51,7 +51,7 @@ export function LiveView({
   }, []);
 
   const titleOf = (id: PointId) => points.find((point) => point.id === id)?.title ?? "";
-  const current = headline(state);
+  const current = headline(state, outcomes);
   const pausedText = pauseNotice(state);
   const geoText = geoNotice(geoError, lastFix);
   const accuracyText = geoText === null ? accuracyNotice(lastFix) : null;
@@ -77,7 +77,7 @@ export function LiveView({
 
       <main className="mx-auto flex w-full max-w-xl grow flex-col gap-6 px-4 pt-2">
         <p role="status" className="sr-only">
-          {announcement(state, titleOf)}
+          {announcement(state, outcomes, titleOf)}
         </p>
 
         <div>
@@ -92,17 +92,24 @@ export function LiveView({
             )}
             {geoText && <p className={NOTICE}>{geoText}</p>}
           </div>
-          {/* Accuracy comes and goes: announcing it would repeat it all along the walk. */}
-          {accuracyText && <p className={NOTICE}>{accuracyText}</p>}
 
-          <TourMap
-            label="Mapa con los puntos y tu posición"
-            markers={markers}
-            showPath
-            activeId={current?.pointId}
-            heardIds={heardIds}
-            position={lastFix}
-          />
+          <div className="relative">
+            <TourMap
+              label="Mapa con los puntos y tu posición"
+              markers={markers}
+              showPath
+              activeId={current?.pointId}
+              heardIds={heardIds}
+              position={lastFix}
+            />
+            {/* Accuracy comes and goes: over the map it moves no button, and it is not announced
+                because it would repeat all along the walk. */}
+            {accuracyText && (
+              <p className="pointer-events-none absolute inset-x-3 bottom-9 rounded-lg border-2 border-beacon bg-surface px-2 py-1 leading-snug">
+                {accuracyText}
+              </p>
+            )}
+          </div>
         </div>
 
         <PointList
