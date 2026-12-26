@@ -6,8 +6,9 @@ import { watchPosition } from "@/lib/browser/geolocation";
 import type { GeoError } from "@/lib/browser/geolocation";
 import { createScreenWakeLock } from "@/lib/browser/wake-lock";
 import type { WakeLockResult } from "@/lib/browser/wake-lock";
-import { currentPointId, isPlaying } from "@/lib/tour-engine";
-import type { EngineEvent, EngineState, PointId, PositionFix } from "@/lib/tour-engine";
+import { pauseNotice } from "@/lib/session/pause-notice";
+import { pointStatus } from "@/lib/session/point-status";
+import type { EngineEvent, PositionFix } from "@/lib/tour-engine";
 import { DebugPanel } from "./DebugPanel";
 import { useTourSession } from "./useTourSession";
 import type { PlayablePoint } from "./useTourSession";
@@ -23,17 +24,8 @@ function toPlayablePoints(points: LiveTourData["points"]): PlayablePoint[] {
   );
 }
 
-function pointStatus(state: EngineState, heardIds: readonly PointId[], id: PointId) {
-  if (currentPointId(state) === id) {
-    if (isPlaying(state)) return "Sonando";
-    if (state.audio.status === "paused") return "En pausa";
-  }
-  if (state.pendingId === id) return "Pendiente";
-  return heardIds.includes(id) ? "Ya sonó" : null;
-}
-
 export function LiveTour({ title, debug, points }: LiveTourData) {
-  const { audioRef, live, state, heardIds } = useTourSession(toPlayablePoints(points));
+  const { audioRef, live, state, outcomes } = useTourSession(toPlayablePoints(points));
   const [hasStarted, setHasStarted] = useState(false);
   const [wakeLockResult, setWakeLockResult] = useState<WakeLockResult | null>(null);
   const [geoError, setGeoError] = useState<GeoError | null>(null);
@@ -60,7 +52,7 @@ export function LiveTour({ title, debug, points }: LiveTourData) {
 
     // Unlocking has to happen inside the tap, so nothing can be awaited before it.
     void live.player.unlock();
-    const wakeLock = createScreenWakeLock();
+    const wakeLock = createScreenWakeLock(setWakeLockResult);
     void wakeLock.acquire().then(setWakeLockResult);
     const stopWatching = watchPosition((fix) => {
       setGeoError(null);
@@ -75,6 +67,7 @@ export function LiveTour({ title, debug, points }: LiveTourData) {
   };
 
   const { audio } = state;
+  const pausedText = pauseNotice(state);
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4">
@@ -93,6 +86,7 @@ export function LiveTour({ title, debug, points }: LiveTourData) {
       {hasStarted && (
         <>
           <div role="status" className="flex flex-col gap-2 empty:hidden">
+            {pausedText && <p className={NOTICE}>{pausedText}</p>}
             {(wakeLockResult === "unsupported" || wakeLockResult === "denied") && (
               <p className={NOTICE}>
                 Tu navegador no puede mantener la pantalla prendida. Tocala cada tanto para que no
@@ -147,7 +141,7 @@ export function LiveTour({ title, debug, points }: LiveTourData) {
           <ol className="flex flex-col gap-2">
             {points.map((point) => {
               const hasAudio = point.audioSrc !== null;
-              const status = hasAudio ? pointStatus(state, heardIds, point.id) : "Sin audio";
+              const status = hasAudio ? pointStatus(state, outcomes, point.id) : "Sin audio";
               return (
                 <li
                   key={point.id}

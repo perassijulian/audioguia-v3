@@ -1,12 +1,45 @@
 import type { AudioPlayer, AudioPlayerEvent } from "../browser/audio-player";
-import { createEngine, step } from "../tour-engine";
+import { createEngine, currentPointId, step } from "../tour-engine";
 import type { EngineAction, EngineEvent, EnginePoint, EngineState, PointId } from "../tour-engine";
+
+export type PointOutcome = "heard" | "failed";
+export type PointOutcomes = Readonly<Partial<Record<PointId, PointOutcome>>>;
+
+export const NO_OUTCOMES: PointOutcomes = {};
 
 export interface TourSession {
   getState(): EngineState;
+  getOutcomes(): PointOutcomes;
   dispatch(event: EngineEvent): void;
   subscribe(listener: () => void): () => void;
   dispose(): void;
+}
+
+function outcomeOf(event: EngineEvent): PointOutcome | null {
+  switch (event.type) {
+    case "audio-playing":
+      return "heard";
+    case "audio-blocked":
+    case "audio-failed":
+      return "failed";
+    default:
+      return null;
+  }
+}
+
+// Reads the event and not the next state: when an audio fails, the engine may already be on the
+// pending point by the end of that same step.
+function recordOutcome(
+  outcomes: PointOutcomes,
+  state: EngineState,
+  event: EngineEvent,
+): PointOutcomes {
+  const outcome = outcomeOf(event);
+  const currentId = currentPointId(state);
+  if (outcome === null || currentId === null) return outcomes;
+  if (!("pointId" in event) || event.pointId !== currentId) return outcomes;
+  if (outcomes[currentId] === outcome) return outcomes;
+  return { ...outcomes, [currentId]: outcome };
 }
 
 export function createTourSession({
@@ -19,6 +52,7 @@ export function createTourSession({
   createPlayer: (onEvent: (event: AudioPlayerEvent) => void) => AudioPlayer;
 }): TourSession {
   let state = createEngine(points);
+  let outcomes = NO_OUTCOMES;
   const listeners = new Set<() => void>();
 
   const perform = (action: EngineAction) => {
@@ -33,6 +67,7 @@ export function createTourSession({
   };
 
   const dispatch = (event: EngineEvent) => {
+    outcomes = recordOutcome(outcomes, state, event);
     const result = step(state, event);
     state = result.state;
     result.actions.forEach(perform);
@@ -43,6 +78,7 @@ export function createTourSession({
 
   return {
     getState: () => state,
+    getOutcomes: () => outcomes,
     dispatch,
     subscribe(listener) {
       listeners.add(listener);

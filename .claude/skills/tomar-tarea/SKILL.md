@@ -10,12 +10,22 @@ Llevás una sola tarea desde `todo` hasta `review`: rama, implementación, revis
 
 Pasar tareas a `todo` y mergear son decisiones de Julián. Un pedido que nombra una tarea elige cuál tomar, no la aprueba ni saltea sus dependencias.
 
+Para las tareas que nombra la excepción de "Flujo de tareas" en `CLAUDE.md`, rige esa excepción, con sus condiciones, donde contradiga a esta skill; para el resto, la skill vale completa. El paso a `todo` de esas tareas va en una rama y un PR propios del tablero, mergeado a `main` antes de tomarlas, nunca con push directo a `main`.
+
 ## 1. Preparar
 
 1. `git status --short` tiene que salir vacío. Si hay cambios sin commitear, frená y mostralos.
-2. `git switch main`, `git pull --ff-only` y `pnpm install --frozen-lockfile`.
-3. `pnpm tasks`. Si sale con error, frená y mostrá los problemas.
-4. Cerrá lo que ya se mergeó. Por cada tarea en `review`, con el nombre de su archivo:
+2. `git fetch origin`, `git switch --detach origin/main` y `pnpm install --frozen-lockfile`. No pases a `main`: git la permite en un solo worktree y se la sacarías a otra sesión.
+3. Ubicá las dos rutas que van en las plantillas:
+
+   ```bash
+   git rev-parse --show-toplevel
+   git worktree list --porcelain | sed -n '1s/^worktree //p'
+   ```
+
+   La primera es la raíz del worktree actual: trabajá solo ahí. La segunda es la carpeta principal. `CLAUDE.local.md` está ignorado por git y vive solo en ella: si existe, leelo desde ahí y no lo copies ni lo cites en el repo.
+4. `pnpm tasks`. Si sale con error, frená y mostrá los problemas.
+5. Cerrá lo que ya se mergeó. Por cada tarea en `review`, con el nombre de su archivo:
 
    ```bash
    gh pr list --head task/NNN-slug --state all --json number,state,mergedAt,baseRefName
@@ -23,7 +33,7 @@ Pasar tareas a `todo` y mergear son decisiones de Julián. Un pedido que nombra 
 
    Si hay un PR con `state` `MERGED` y `baseRefName` `main`, cambiá esa tarea a `done`. En cualquier otro caso queda en `review`: PR abierto, sin PR, `gh` con error o mergeado a otra rama. Si `gh` falló o no encontró ningún PR, avisalo en tu respuesta. Que el código esté en `main` o el CI esté verde no alcanza.
 
-**Frenar antes de empezar:** hasta el commit `chore: start task NNN` del paso 3, todo freno, por el motivo que sea, empieza por deshacer con `git restore` los `done` que editaste acá. Comprobá que `git status --short` salga vacío: si no, la próxima corrida no arranca.
+**Frenar antes de empezar:** hasta el commit `chore: start task NNN` del paso 3, todo freno, por el motivo que sea, empieza por deshacer con `git restore` los `done` que editaste acá. Comprobá que `git status --short` salga vacío: si no, la próxima corrida no arranca. Si la carpeta quedó en HEAD suelto (`git switch --detach` del paso 1), avisalo también: para commitear en `main` hay que pasar antes a ella (`git switch main`, `git pull --ff-only`), en el worktree que ya la tenga o, si está libre, en cualquiera.
 
 ## 2. Elegir
 
@@ -68,17 +78,20 @@ Está libre si los tres salen bien y no encuentran nada. Si alguno falla, frená
 
 ## 4. Implementar
 
-Lanzá un subagente nuevo de uso general. No implementes vos, aunque la tarea sea chica: así llegás a la revisión sin haber escrito lo que se revisa. Completá esta plantilla:
+Lanzá un subagente nuevo de uso general. No implementes vos, aunque la tarea sea chica: así llegás a la revisión sin haber escrito lo que se revisa. Completá esta plantilla con las rutas del paso 1. Si no hay `CLAUDE.local.md`, sacá esa mención, acá y en la del paso 5:
 
 ```text
-Implementá la tarea tasks/NNN-slug.md en <ruta del repo>, rama task/NNN-slug.
-Leé primero: CLAUDE.md, CLAUDE.local.md si existe, el archivo de la tarea y, si los
+Implementá la tarea tasks/NNN-slug.md en <raíz del worktree>, rama task/NNN-slug.
+Trabajá y corré todo solo en esa carpeta: no toques ninguna otra, ni otro worktree.
+Leé primero: CLAUDE.md, <carpeta principal>/CLAUDE.local.md (reglas de la máquina:
+cumplilas, no las copies ni las cites en el repo), el archivo de la tarea y, si los
 nombra, sus secciones del plan y del diseño.
 
 - Test primero: mirá cómo falla por el motivo esperado antes de escribir el código.
 - Corré solo archivos de test puntuales: pnpm exec vitest run <archivo>.
   Sin watchers, servidores, typecheck, lint ni build.
-- Solo lo que piden los criterios de aceptación. Lo demás, anotalo como propuesta.
+- Solo lo que piden los criterios de aceptación. Lo demás va como propuesta en
+  el informe: no crees archivos en tasks/.
 - Commits chicos en la rama. Sin push, PR ni merge. No toques el estado de la tarea.
 - Si la tarea o el plan no coinciden con la realidad, o falta una decisión de
   producto, frená e informá. No improvises.
@@ -98,11 +111,13 @@ Si al informe le falta algún punto, pedíselo al mismo agente. Si frenó por un
 Lanzá otro subagente nuevo, de solo lectura (`Explore`, si está disponible). Pasale esta plantilla y nada más: ni el informe de quien implementó, ni sus motivos, ni tu opinión.
 
 ```text
-Revisá con ojo adversarial la rama task/NNN-slug de <ruta del repo>. Solo lectura:
-no edites, no commitees y no cambies de rama. Podés correr un archivo de test
-puntual con pnpm exec vitest run <archivo>.
-Leé CLAUDE.md, tasks/NNN-slug.md, lo que esa tarea cite del plan y del diseño, y
-git diff origin/main...HEAD.
+Revisá con ojo adversarial la rama task/NNN-slug en <raíz del worktree>. Solo lectura:
+no edites, no commitees y no cambies de rama. Trabajá y corré todo solo
+en esa carpeta: no toques ninguna otra, ni otro worktree. Podés correr un archivo de
+test puntual con pnpm exec vitest run <archivo>.
+Leé CLAUDE.md, <carpeta principal>/CLAUDE.local.md (reglas de la máquina: no las copies
+ni las cites en el repo), tasks/NNN-slug.md, lo que esa tarea cite del plan y del
+diseño, y git diff origin/main...HEAD.
 
 Buscá: criterios de aceptación sin cumplir, errores de comportamiento, casos borde sin
 test, tests que pasarían con el código roto, reglas de CLAUDE.md violadas y cambios
@@ -117,6 +132,8 @@ Después, una ronda es:
 
 1. **Comprobá cada hallazgo** contra la línea citada y su escenario. Marcalo confirmado o descartado, con el motivo. Los ciertos que excedan la tarea van a "Fuera de alcance", no al implementador.
 2. **Mandá los confirmados al mismo implementador.** Usá uno nuevo, con la plantilla del paso 4 más los hallazgos, si entendió mal la tarea, si un hallazgo sobrevivió a una ronda, si su contexto ya está muy cargado o si ya no está disponible.
+
+   Si el hallazgo es un test que falta y el código ya es correcto, el test nuevo nace en verde y todavía no prueba nada. Pedile que rompa el código a propósito, vea fallar el test, revierta y pegue la línea del fallo en su informe. Nada de esa rotura se commitea.
 3. **Pedile al mismo revisor**, o a uno nuevo si ya no está disponible, que vuelva a mirar el diff completo.
 
 Máximo 2 rondas. Sin hallazgos confirmados, la revisión está limpia y seguís. Lo que quede abierto después de la segunda se lo informás a Julián y el PR queda en draft.
@@ -150,12 +167,18 @@ Si falta una decisión, algo contradice el plan o no se puede terminar: pasá la
 
 Lo que aparezca y no pertenezca a la tarea va en un archivo nuevo, `tasks/NNN-slug.md`, con el próximo id libre y `status: proposed`, commiteado en esta misma rama. No lo implementes.
 
-El id libre es el siguiente al más alto entre `main`, todas las ramas `task/*`, locales y de origin, y los archivos que todavía no commiteaste. Otra rama abierta puede haber propuesto una tarea que `main` no tiene:
+Creá y commiteá ese archivo solo con el implementador detenido, porque comparten carpeta y un commit puede llevarse lo del otro, y antes de que el revisor mire el diff, para que no quede sin revisar. Si surge cuando ya no queda otra mirada del revisor, no crees el archivo: contá la propuesta en el informe a Julián.
+
+El id libre es el siguiente al más alto entre `main`, todas las ramas `task/*`, locales y de origin, y los archivos de `tasks/` de todos los worktrees, commiteados o no. Otra rama abierta u otra sesión puede haber propuesto una tarea que `main` no tiene:
 
 ```bash
 git fetch origin
-git for-each-ref --format='%(refname)' refs/heads/main refs/heads/task refs/remotes/origin/main refs/remotes/origin/task |
-  xargs -I{} git ls-tree --name-only {} tasks/ | sort -u | tail -1
+{
+  git for-each-ref --format='%(refname)' refs/heads/main refs/heads/task refs/remotes/origin/main refs/remotes/origin/task |
+    xargs -I{} git ls-tree --name-only {} tasks/
+  git worktree list --porcelain | sed -n 's/^worktree //p' |
+    while IFS= read -r dir; do git -C "$dir" ls-files --cached --others tasks/; done
+} | sort -u | tail -1
 ```
 
 ## Límites

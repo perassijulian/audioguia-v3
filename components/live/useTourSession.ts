@@ -1,10 +1,10 @@
 import { useCallback, useState, useSyncExternalStore } from "react";
 import { createAudioPlayer } from "@/lib/browser/audio-player";
 import type { AudioPlayer } from "@/lib/browser/audio-player";
-import { createTourSession } from "@/lib/session/session";
+import { createTourSession, NO_OUTCOMES } from "@/lib/session/session";
 import type { TourSession } from "@/lib/session/session";
-import { createEngine, currentPointId, isPlaying } from "@/lib/tour-engine";
-import type { EnginePoint, PointId } from "@/lib/tour-engine";
+import { createEngine } from "@/lib/tour-engine";
+import type { EnginePoint } from "@/lib/tour-engine";
 
 export interface PlayablePoint extends EnginePoint {
   audioSrc: string;
@@ -16,12 +16,12 @@ interface LiveSession {
 }
 
 const subscribeToNothing = () => () => {};
+const getNoOutcomes = () => NO_OUTCOMES;
 
 export function useTourSession(points: readonly PlayablePoint[]) {
   const [initialPoints] = useState(points);
   const [initialState] = useState(() => createEngine(initialPoints));
   const [live, setLive] = useState<LiveSession | null>(null);
-  const [heardIds, setHeardIds] = useState<readonly PointId[]>([]);
 
   const audioRef = useCallback(
     (el: HTMLAudioElement) => {
@@ -36,13 +36,6 @@ export function useTourSession(points: readonly PlayablePoint[]) {
         },
       });
 
-      session.subscribe(() => {
-        const state = session.getState();
-        const playingId = isPlaying(state) ? currentPointId(state) : null;
-        if (playingId === null) return;
-        setHeardIds((ids) => (ids.includes(playingId) ? ids : [...ids, playingId]));
-      });
-
       setLive({ session, player });
       return () => session.dispose();
     },
@@ -50,11 +43,18 @@ export function useTourSession(points: readonly PlayablePoint[]) {
   );
 
   const getInitialState = () => initialState;
+  const subscribe = live?.session.subscribe ?? subscribeToNothing;
   const state = useSyncExternalStore(
-    live?.session.subscribe ?? subscribeToNothing,
+    subscribe,
     live?.session.getState ?? getInitialState,
     getInitialState,
   );
 
-  return { audioRef, live, state, heardIds };
+  const outcomes = useSyncExternalStore(
+    subscribe,
+    live?.session.getOutcomes ?? getNoOutcomes,
+    getNoOutcomes,
+  );
+
+  return { audioRef, live, state, outcomes };
 }
