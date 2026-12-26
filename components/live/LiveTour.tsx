@@ -10,6 +10,7 @@ import { onHeardChange } from "@/lib/session/progress";
 import type { PointId, PositionFix } from "@/lib/tour-engine";
 import { LiveView } from "./LiveView";
 import { Preparation } from "./Preparation";
+import { useOfflineTour } from "./useOfflineTour";
 import { useSavedProgress } from "./useSavedProgress";
 import { useTourSession } from "./useTourSession";
 import type { PlayablePoint } from "./useTourSession";
@@ -28,6 +29,7 @@ export function LiveTour({ slug, title, debug, points }: LiveTourData) {
     playablePoints.map(({ id }) => id),
     session === null,
   );
+  const offline = useOfflineTour(slug, points);
   const [wakeLockResult, setWakeLockResult] = useState<WakeLockResult | null>(null);
   const [geoError, setGeoError] = useState<GeoError | null>(null);
   const [lastFix, setLastFix] = useState<PositionFix | null>(null);
@@ -95,6 +97,8 @@ export function LiveTour({ slug, title, debug, points }: LiveTourData) {
           heardCount={progress.heardIds.length}
           pointCount={playablePoints.length}
           isReady={progress.isRead}
+          offlineStatus={offline.status}
+          onDownload={offline.download}
           onStart={startOver}
           onContinue={() => start(progress.heardIds)}
         />

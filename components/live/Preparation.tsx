@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { MountainHeader } from "@/components/tour/MountainHeader";
+import type { OfflineStatus } from "@/lib/browser/tour-download";
 import { startOffer } from "@/lib/session/start-offer";
+import { OfflineSection } from "./OfflineSection";
 import { StartActions } from "./StartActions";
 
 interface PreparationProps {
@@ -9,6 +11,8 @@ interface PreparationProps {
   heardCount: number;
   pointCount: number;
   isReady: boolean;
+  offlineStatus: OfflineStatus;
+  onDownload: () => void;
   onStart: () => void;
   onContinue: () => void;
 }
@@ -19,6 +23,8 @@ export function Preparation({
   heardCount,
   pointCount,
   isReady,
+  offlineStatus,
+  onDownload,
   onStart,
   onContinue,
 }: PreparationProps) {
@@ -66,6 +72,8 @@ export function Preparation({
             detectar los puntos.
           </p>
         </section>
+
+        <OfflineSection status={offlineStatus} onDownload={onDownload} />
 
         <StartActions
           actions={actions}
