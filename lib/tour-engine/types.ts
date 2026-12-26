@@ -43,4 +43,6 @@ export interface EngineState {
   pendingId: PointId | null;
   audio: AudioStatus;
   userPaused: boolean;
+  unconfirmedPauses: number;
+  resumedSincePause: boolean;
 }
