@@ -1,7 +1,7 @@
 ---
 id: "016"
 title: Fuentes, aprobaciones y reglas de publicación
-status: todo
+status: doing
 depends_on: ["003", "009"]
 ---
 
