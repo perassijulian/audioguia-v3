@@ -53,3 +53,7 @@ $ pnpm exec vitest run lib/session/
 **Desvíos:** `pointStatus` pasó de la página a `lib/session/point-status.ts` para poder probarla. "Ya sonó" ahora sale de la sesión y no de un estado aparte en el hook.
 
 **Sin verificar:** la prueba en el navegador de "Cómo verificar". Typecheck, lint y build corren en CI.
+
+**Revisión adversarial:** 1 ronda, sin hallazgos dentro del alcance.
+
+**En el navegador** (escritorio, falla simulada con un evento `error` del elemento de audio): el punto 1 dice "No se pudo reproducir" y suena el 2. `Escuchar` del 1 lo hace sonar y saca la marca. Sin probar: un corte de red real.

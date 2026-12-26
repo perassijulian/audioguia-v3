@@ -45,3 +45,7 @@ El texto sale de `lib/session/pause-notice.ts` y depende solo de `userPaused`. U
 **Desvíos:** ninguno.
 
 **Sin verificar:** la prueba en el navegador de "Cómo verificar". Typecheck, lint y build corren en CI.
+
+**Revisión adversarial:** 1 ronda, sin hallazgos dentro del alcance.
+
+**En el navegador** (escritorio, GPS negado simulado): con el recorrido en pausa, `Simular llegada` del punto 1 muestra el aviso y no suena; `Seguir` lo hace sonar y saca el aviso. `Escuchar` también lo saca.

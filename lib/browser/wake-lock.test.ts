@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createScreenWakeLock } from "./wake-lock";
+import type { WakeLockResult } from "./wake-lock";
 
 class FakeDocument extends EventTarget {
   visibilityState: DocumentVisibilityState = "visible";
@@ -15,18 +16,19 @@ function setup() {
     return fakeSentinel();
   });
   const nav = { wakeLock: { request } } as unknown as Navigator;
-  const lock = createScreenWakeLock(nav, doc as unknown as Document);
+  const onLaterResult = vi.fn<(result: WakeLockResult) => void>();
+  const lock = createScreenWakeLock(onLaterResult, nav, doc as unknown as Document);
   const changeVisibility = (state: DocumentVisibilityState) => {
     doc.visibilityState = state;
     doc.dispatchEvent(new Event("visibilitychange"));
   };
-  return { lock, request, changeVisibility };
+  return { lock, request, changeVisibility, onLaterResult };
 }
 
 describe("createScreenWakeLock", () => {
   it("unsupported", async () => {
     const doc = new FakeDocument() as unknown as Document;
-    const lock = createScreenWakeLock({} as Navigator, doc);
+    const lock = createScreenWakeLock(() => {}, {} as Navigator, doc);
     expect(await lock.acquire()).toBe("unsupported");
   });
 
@@ -98,4 +100,43 @@ describe("createScreenWakeLock", () => {
     changeVisibility("visible");
     expect(request).toHaveBeenCalledTimes(1);
   });
+
+  it("the first result is only returned by acquire", async () => {
+    const { lock, onLaterResult } = setup();
+    await lock.acquire();
+    expect(onLaterResult).not.toHaveBeenCalled();
+  });
+
+  it("reports a denied re-acquire and then an active one", async () => {
+    const { lock, request, changeVisibility, onLaterResult } = setup();
+    expect(await lock.acquire()).toBe("active");
+
+    request.mockRejectedValueOnce(new DOMException("", "NotAllowedError"));
+    changeVisibility("hidden");
+    changeVisibility("visible");
+    await flush();
+    expect(onLaterResult.mock.calls).toEqual([["denied"]]);
+
+    changeVisibility("hidden");
+    changeVisibility("visible");
+    await flush();
+    expect(onLaterResult.mock.calls).toEqual([["denied"], ["active"]]);
+  });
+
+  it.each(["granted", "denied"])(
+    "reports nothing when a re-acquire is %s after release",
+    async (outcome) => {
+      const { lock, request, changeVisibility, onLaterResult } = setup();
+      await lock.acquire();
+      const pending = Promise.withResolvers<ReturnType<typeof fakeSentinel>>();
+      request.mockReturnValueOnce(pending.promise);
+      changeVisibility("visible");
+      await lock.release();
+      if (outcome === "granted") pending.resolve(fakeSentinel());
+      else pending.reject(new DOMException("", "NotAllowedError"));
+      await flush();
+      expect(request).toHaveBeenCalledTimes(2);
+      expect(onLaterResult).not.toHaveBeenCalled();
+    },
+  );
 });
