@@ -1,7 +1,7 @@
 ---
 id: "026"
 title: Rondas de revisión más claras en /tomar-tarea
-status: doing
+status: review
 depends_on: ["014"]
 ---
 
@@ -26,3 +26,16 @@ La 025 también cambia esta skill, por otro motivo (worktrees). Conviene hacerla
 - `git log --stat` de esa rama: ningún commit del implementador incluye un archivo de `tasks/`.
 
 ## Evidencia
+
+Cambio de texto, sin código con tests. Se releyó la skill completa contra los criterios:
+
+- "Fuera de alcance" pide crear y commitear el archivo con el implementador detenido y antes de que el revisor mire el diff.
+- El paso 5 pide romper el código, ver fallar el test, revertir y pegar la línea del fallo, sin commitear la rotura.
+- Los frenos, las aprobaciones y el máximo de 2 rondas quedaron como estaban.
+
+Desvíos:
+
+- La skill no decía qué hacer con una propuesta que surge en la última mirada del revisor. Ahora no se crea el archivo: se cuenta en el informe a Julián, para no sumar una ronda ni dejar algo sin revisar.
+- La plantilla del implementador aclara que no cree archivos en `tasks/`, que es lo que comprueba "Cómo verificar".
+
+Sin verificar: las dos comprobaciones de "Cómo verificar" necesitan la próxima tarea que tenga un hallazgo de test faltante.
