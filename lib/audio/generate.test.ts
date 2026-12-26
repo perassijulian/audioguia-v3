@@ -450,6 +450,31 @@ describe("failures", () => {
     },
   );
 
+  it("does not use a kept audio that is not the one of its charge", async () => {
+    synthesize.mockImplementationOnce(async (text, voice) => {
+      await rm(at("public/audio/faro"), { recursive: true });
+      await writeFile(at("public/audio/faro"), "");
+      return createFakeProvider().synthesize(text, voice);
+    });
+    await run();
+    await rm(at("public/audio/faro"));
+    const [kept] = await readdir(at(".voice-recovery"));
+    const { voice, model, settings } = CONFIG;
+    const other = await createFakeProvider().synthesize("a".repeat(3000), { voice, model, settings });
+    await writeFile(at(`.voice-recovery/${kept}`), other);
+    const before = [await audioPoints(), await charges()];
+    output = [];
+
+    expect(await run()).toBe(1);
+    expect(shown()).toContain("no es el que se pagó");
+    expect(synthesize).toHaveBeenCalledTimes(1);
+    expect([await audioPoints(), await charges()]).toEqual(before);
+    const files = await readdir(at(".voice-recovery"));
+    expect(files).toEqual([expect.stringMatching(/\.descartado\.mp3$/)]);
+    expect(shown()).toContain(files[0]);
+    expect(new Uint8Array(await readFile(at(`.voice-recovery/${files[0]}`)))).toEqual(other);
+  });
+
   it("does not ask for audio that it could not keep", async () => {
     await writeFile(at(".voice-recovery"), "");
     expect(await run()).toBe(1);

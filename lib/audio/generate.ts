@@ -270,21 +270,28 @@ async function storePaidAudio(
   const { root } = context;
   const kept = recoveryFile(tour.slug, item);
   const mp3 = await readFile(path.join(root, kept));
+  const setAside = async (reason: string) => {
+    const rejected = kept.replace(/\.mp3$/, `.${randomUUID()}.descartado.mp3`);
+    await rename(path.join(root, kept), path.join(root, rejected));
+    return new Refusal(
+      `${item.id}: ${reason}. Pudo cobrarse: queda contado. El archivo está en ${rejected}.`,
+    );
+  };
   try {
     spokenDurationS(mp3, item.script);
   } catch (error) {
-    const rejected = kept.replace(/\.mp3$/, `.${randomUUID()}.descartado.mp3`);
-    await rename(path.join(root, kept), path.join(root, rejected));
-    throw new Refusal(
-      `${item.id}: ${explain(error, root)}. Pudo cobrarse: queda contado. Lo que llegó está en ${rejected}.`,
-    );
+    throw await setAside(explain(error, root));
   }
   try {
     const charge = (await readCharges(root)).findLast(({ hash }) => hash === item.hash);
+    if (charge?.fileHash !== undefined && charge.fileHash !== fileHash(mp3)) {
+      throw await setAside(`el audio guardado en ${RECOVERY_DIR}/ no es el que se pagó`);
+    }
     const chargeId = charge?.id ?? (await openPointCharge(tour, item, voice, price, context));
     await confirmCharge(root, chargeId, fileHash(mp3));
     await placeAudio(tour, item, voice, mp3, root);
   } catch (error) {
+    if (error instanceof Refusal) throw error;
     throw new Refusal(
       `${item.id}: ${explain(error, root)}. Pudo cobrarse: queda contado. El audio está en ${kept}: la próxima corrida lo usa sin pagar de nuevo.`,
     );
