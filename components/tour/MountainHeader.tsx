@@ -6,7 +6,7 @@ export function MountainHeader({ children }: { children: React.ReactNode }) {
         aria-hidden="true"
         viewBox="0 0 400 64"
         preserveAspectRatio="none"
-        className="mt-3 block h-16 w-full"
+        className="mt-3 -mb-px block h-16 w-full"
       >
         <path
           className="fill-white/30"
