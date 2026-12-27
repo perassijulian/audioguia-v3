@@ -40,7 +40,7 @@ Si existe `CLAUDE.local.md`, leelo también: tiene reglas de la máquina y no se
 - Guion de 150 a 300 palabras (se exige al publicar).
 - Un recorrido `draft` no aparece en producción. Un `published` incompleto hace fallar el build.
 - `pnpm content:approve <slug>` aprueba lo pendiente y escribe `approvals.json`. Lo corre solo Julián, en su terminal.
-- Mapa: teselas de OpenStreetMap con atribución visible, sin descarga masiva.
+- Mapa: teselas de OpenStreetMap, aclaradas con un filtro de CSS solo sobre ellas, con atribución visible y sin descarga masiva.
 
 ## Secretos y aislamiento
 
