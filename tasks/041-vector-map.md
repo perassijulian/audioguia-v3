@@ -1,7 +1,7 @@
 ---
 id: "041"
 title: Mapa vectorial con los colores de la app
-status: doing
+status: review
 depends_on: ["039"]
 ---
 
@@ -28,3 +28,16 @@ OpenFreeMap no pide clave ni cuenta y permite cualquier uso, pero no garantiza e
 - En el preview: mover y acercar el mapa a tamaño celular.
 
 ## Evidencia
+
+**Pruebas.** Rojo antes del código: `expected 2.55990537133204 to be greater than or equal to 3` (borde sobre el agua del prototipo) y `expected 3.680726147448109 to be greater than or equal to 4.5` (nombres). Corrida final de `pnpm exec vitest run lib/map lib/offline scripts/check-offline-build.test.ts`: 10 archivos, 133 pruebas, todas verdes.
+
+**Con OpenFreeMap real**, en Chromium y fuera de la app: el fondo vuelve después de abrir sin señal, de cortarla con el mapa dibujado y de perder el contexto WebGL. Sin señal, lo ya dibujado no cambia.
+
+**Revisión adversarial.** Dos rondas de arreglos. Resueltos: el fondo no volvía al recuperar la señal, ni al abrir ni con el mapa ya dibujado; un aviso de conexión se perdía durante un intento; pruebas que pasaban con el código roto; nombres de plazas y museos ocultos al abrir; una prueba dependiente del tiempo. Abiertos: tres casos menores, en la tarea 043.
+
+**Desvíos**
+- Senderos y bordes finos no llegan a 3:1 con `--line`: más claros no se verían.
+- Quedaron afuera autopistas, trenes y límites, además de los comercios.
+- Si un recorrido largo abre más lejos que zoom 16, los nombres de plazas aparecen al acercar.
+
+**Sin verificar:** un teléfono real (fluidez, batería, vuelta de segundo plano en Safari y lectura al sol).
