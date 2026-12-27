@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { watchPosition } from "./geolocation";
+import { readPosition, watchPosition } from "./geolocation";
 
 function fakeGeolocation() {
   const watch = vi.fn<Geolocation["watchPosition"]>(() => 7);
@@ -57,5 +57,37 @@ describe("watchPosition", () => {
     const stop = watchPosition(vi.fn(), onError, undefined);
     expect(onError.mock.calls).toEqual([["unsupported"]]);
     expect(stop).not.toThrow();
+  });
+});
+
+describe("readPosition", () => {
+  function fakeSingleReading() {
+    const getCurrentPosition = vi.fn<Geolocation["getCurrentPosition"]>();
+    return { geo: { getCurrentPosition } as unknown as Geolocation, getCurrentPosition };
+  }
+
+  it("asks once, without high accuracy", () => {
+    const { geo, getCurrentPosition } = fakeSingleReading();
+    const onPosition = vi.fn();
+    readPosition(onPosition, vi.fn(), geo);
+    expect(getCurrentPosition).toHaveBeenCalledTimes(1);
+    const [onRead, , options] = getCurrentPosition.mock.calls[0];
+    expect(options?.enableHighAccuracy).toBe(false);
+    onRead({ coords: { latitude: -54.8, longitude: -68.3 } } as GeolocationPosition);
+    expect(onPosition.mock.calls).toEqual([[{ lat: -54.8, lng: -68.3 }]]);
+  });
+
+  it("maps the errors", () => {
+    const { geo, getCurrentPosition } = fakeSingleReading();
+    const onError = vi.fn();
+    readPosition(vi.fn(), onError, geo);
+    getCurrentPosition.mock.calls[0][1]?.({ code: 1 } as GeolocationPositionError);
+    expect(onError.mock.calls).toEqual([["denied"]]);
+  });
+
+  it("unsupported", () => {
+    const onError = vi.fn();
+    readPosition(vi.fn(), onError, undefined);
+    expect(onError.mock.calls).toEqual([["unsupported"]]);
   });
 });
