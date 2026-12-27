@@ -29,6 +29,12 @@
   bottom: var(--map-bottom);
 }
 
+/* Así tampoco reciben el foco. */
+.tour-map [data-buttons-hidden] .leaflet-control-container,
+.tour-map [data-buttons-hidden] > button {
+  visibility: hidden;
+}
+
 .tour-map .leaflet-left {
   left: env(safe-area-inset-left);
 }

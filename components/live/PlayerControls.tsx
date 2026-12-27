@@ -29,7 +29,7 @@ export function PlayerControls({
   const { audio } = state;
   const controls = panelControls(state, shownId);
   const [main, ...others] = controls;
-  const isIconOnly = isCompact && areClearAsIcons(controls);
+  const isIconOnly = isCompact && areClearAsIcons(state, controls);
   const hasTimeline =
     audio.status === "requested" || audio.status === "playing" || audio.status === "paused";
 
@@ -42,10 +42,7 @@ export function PlayerControls({
 
   return (
     <div
-      className={
-        // Positioned: the button that opens the compact panel goes behind these ones.
-        isCompact ? `relative flex shrink-0 gap-2 ${compactPlace}` : "flex flex-col gap-2"
-      }
+      className={isCompact ? `flex shrink-0 gap-2 ${compactPlace}` : "flex flex-col gap-2"}
     >
       {hasTimeline && !isCompact && <SeekBar key={audio.pointId} timeline={timeline} />}
       <div className={`flex items-center ${isCompact ? "grow gap-2" : "gap-4"}`}>

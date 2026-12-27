@@ -50,6 +50,8 @@ export interface MapPosition {
 export interface MapInsets {
   topPx: number;
   bottomPx: number;
+  /** No entran en lo que queda libre: asomarían a medias. */
+  areButtonsHidden?: boolean;
 }
 
 export interface MapCanvasProps {
@@ -251,7 +253,7 @@ export default function MapCanvas({
   const isFullScreen = insets !== NO_INSETS;
 
   return (
-    <div className="relative h-full">
+    <div className="relative h-full" data-buttons-hidden={insets.areButtonsHidden || undefined}>
       <div className="absolute inset-x-0 bottom-0" style={{ top: -raisedPx }}>
         <MapContainer
           ref={mapRef}

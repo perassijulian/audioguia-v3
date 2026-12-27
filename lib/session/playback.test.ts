@@ -90,22 +90,29 @@ describe("panelControls", () => {
 });
 
 describe("areClearAsIcons", () => {
-  const areClear = (...events: EngineEvent[]) => areClearAsIcons(panelControls(after(...events), "a"));
+  const areClear = (events: EngineEvent[], shownId: string | null = "a") => {
+    const state = after(...events);
+    return areClearAsIcons(state, panelControls(state, shownId));
+  };
 
   it("the ones of a walk where everything goes well", () => {
-    expect(areClear()).toBe(true);
-    expect(areClear(PLAY, PLAYING)).toBe(true);
-    expect(areClear(PLAY, PLAYING, PAUSE, PAUSED)).toBe(true);
-    expect(areClearAsIcons([])).toBe(true);
+    expect(areClear([])).toBe(true);
+    expect(areClear([PLAY, PLAYING])).toBe(true);
+    expect(areClear([PLAY, PLAYING, PAUSE, PAUSED])).toBe(true);
+    expect(areClear([], null)).toBe(true);
   });
 
   it("not the ones that solve a problem", () => {
-    expect(areClear(PLAY, { type: "audio-blocked", pointId: "a" })).toBe(false);
-    expect(areClear(PLAY, FAILED)).toBe(false);
+    expect(areClear([PLAY, { type: "audio-blocked", pointId: "a" }])).toBe(false);
+    expect(areClear([PLAY, FAILED])).toBe(false);
   });
 
   it("not two that would have the same icon", () => {
-    expect(areClear(PAUSE)).toBe(false);
+    expect(areClear([PAUSE])).toBe(false);
+  });
+
+  it("not the one that goes on with the tour when there is no audio to play", () => {
+    expect(areClear([PAUSE], null)).toBe(false);
   });
 });
 

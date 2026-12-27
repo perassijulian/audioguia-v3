@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent, ReactNode, RefObject } from "react";
+import { MIN_LIST_REM } from "@/lib/session/live-layout";
 import { isOpenAfterDrag } from "@/lib/session/panel-drag";
 
 // Less than this is a tap with an unsteady finger.
 const DRAG_START_PX = 8;
+const HANDLE = "h-1 w-10 rounded-full bg-line";
 
 interface LivePanelProps {
   panelRef: RefObject<HTMLElement | null>;
@@ -14,7 +16,7 @@ interface LivePanelProps {
   controls: ReactNode;
   /** They position themselves: over the map, or here when they do not fit there. */
   notices: ReactNode;
-  /** Closed too, so what comes and goes inside does not move the buttons. */
+  /** Compact too, so what comes and goes inside does not move the buttons. */
   isFullHeight: boolean;
   /** `null` for the one of the screen. */
   maxHeightPx: number | null;
@@ -117,7 +119,7 @@ export function LivePanel({
         }`}
       >
         <div
-          className={`touch-none select-none ${isOpen ? "pb-2" : "flex min-h-14 min-w-0 flex-1 flex-col justify-center"}`}
+          className={`touch-none select-none ${isOpen ? "pb-2" : "relative flex min-h-14 min-w-0 flex-1 flex-col justify-center"}`}
           onPointerDown={startDrag}
           onPointerMove={drag}
           onPointerUp={(event) => endDrag(event, false)}
@@ -126,11 +128,12 @@ export function LivePanel({
           <button
             ref={toggleRef}
             type="button"
-            // Compact, it lies over the handle, the title and the line under it: all of that opens it.
+            // Compact, it lies over the title and the line under it, and reaches the handle: all of that
+            // opens it.
             className={`flex flex-col items-center gap-1.5 font-semibold ${
               isOpen
                 ? "min-h-12 w-full justify-center"
-                : "absolute inset-x-1.5 top-1.5 h-[4.375rem] rounded-base"
+                : "absolute -top-3.5 -right-1.5 -bottom-1.5 -left-2.5 rounded-base"
             }`}
             onClick={({ detail }) => {
               // The end of a drag is also a click, with at least 1 in `detail`. The keyboard gives 0.
@@ -138,25 +141,33 @@ export function LivePanel({
               changeTo(!isOpen);
             }}
           >
-            <span aria-hidden="true" className="h-1 w-10 rounded-full bg-line" />
+            {isOpen && <span aria-hidden="true" className={HANDLE} />}
             <span className={isOpen ? "" : "sr-only"}>
               {isOpen ? "Ocultar los puntos" : "Ver los puntos"}
             </span>
           </button>
           {summary}
         </div>
+        {/* In the middle of the panel, and not of the button, which leaves room for the controls. */}
+        {!isOpen && (
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-0 top-2 mx-auto ${HANDLE}`}
+          />
+        )}
         {controls}
       </div>
 
-      {/* With little height it does not shrink below its minimum, and the whole panel scrolls. */}
+      {/* With little height it does not shrink below its minimum, and the whole panel scrolls. At its end
+          the finger goes on with the panel, or the last point would stay under the edge. */}
       <div
         id="puntos-del-panel"
         ref={listRef}
         inert={!isOpen}
-        className={`relative z-1 shrink overflow-y-auto bg-background overscroll-contain ${isDragging ? "" : "motion-safe:transition-[height,min-height] motion-safe:duration-300"}`}
+        className={`relative z-1 shrink overflow-y-auto bg-background ${isDragging ? "" : "motion-safe:transition-[height,min-height] motion-safe:duration-300"}`}
         style={{
           height: draggedHeightPx ?? (isOpen ? "70svh" : 0),
-          minHeight: isOpen && !isDragging ? "12rem" : 0,
+          minHeight: isOpen && !isDragging ? `${MIN_LIST_REM}rem` : 0,
         }}
       >
         <div className="flex flex-col gap-6 border-t border-line px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">

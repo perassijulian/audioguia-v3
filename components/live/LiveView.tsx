@@ -86,7 +86,8 @@ export function LiveView({
     nextPoint && playsOnArrival(state, nextPoint.id, position) ? "Suena al llegar" : null;
   // The open panel fills from the top, and a line less would move the buttons and the list.
   const keepsGpsLines = state.audio.status === "idle" && shownId !== null;
-  // The open panel only leaves room for the buttons of the map. Out of sight, they are still announced.
+  // The open panel leaves room for the buttons of the map at most. Out of sight, the notices are still
+  // announced.
   const areNoticesHidden = isPanelOpen && !areNoticesInPanel;
 
   return (
@@ -171,7 +172,7 @@ export function LiveView({
               <p className="text-xl leading-tight font-bold">{current.label}</p>
             ) : (
               <>
-                <h2 className="truncate text-xl leading-tight font-bold">{titleOf(shownId)}</h2>
+                <h2 className="line-clamp-2 text-xl leading-tight font-bold">{titleOf(shownId)}</h2>
                 <p className="truncate text-lg leading-snug">
                   {compactDetail(state, current.label, [distance, arrival])}
                 </p>

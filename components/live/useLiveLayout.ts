@@ -18,19 +18,23 @@ export function useLiveLayout(isOpen: boolean) {
     if (!screen || !header || !panel || !closedPart) return;
 
     const observer = new ResizeObserver(() => {
+      const remPx = parseFloat(getComputedStyle(document.documentElement).fontSize);
       const next = liveLayout({
         screenPx: screen.offsetHeight,
         headerPx: header.offsetHeight,
+        // Its padding is the notch and these 0.75rem.
+        safeTopPx: parseFloat(getComputedStyle(header).paddingTop) - 0.75 * remPx,
         closedPx: closedPart.offsetHeight,
         panelPx: panel.offsetHeight,
-        remPx: parseFloat(getComputedStyle(document.documentElement).fontSize),
+        remPx,
         isOpen,
       });
       setLayout((previous) =>
         previous?.topPx === next.topPx &&
         previous.bottomPx === next.bottomPx &&
         previous.noticesRoomPx === next.noticesRoomPx &&
-        previous.maxPanelPx === next.maxPanelPx
+        previous.maxPanelPx === next.maxPanelPx &&
+        previous.areButtonsHidden === next.areButtonsHidden
           ? previous
           : next,
       );
