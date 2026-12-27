@@ -39,4 +39,6 @@ Requisitos previos, todos de Julián: crear la cuenta, leer los términos, contr
 - No se encontró si exigen nombrar a ElevenLabs ni si pagar después cubre los audios ya generados: el centro de ayuda no se pudo leer.
 - La página de precios no nombra la API entre lo que incluye el plan gratis. Puede que el script no genere con esta cuenta.
 
-Falta: que Julián confirme que el proyecto es no comercial y acepte esas condiciones, y comprobar que la cuenta permite generar por la API con la voz elegida.
+**Julián, 2026-12-27:** confirmó que el proyecto es no comercial y dio el OK para generar los 7.003 caracteres del recorrido.
+
+Falta: comprobar que la cuenta permite generar por la API con la voz elegida.
