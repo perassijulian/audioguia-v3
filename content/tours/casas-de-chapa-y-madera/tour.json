@@ -1,0 +1,16 @@
+{
+  "status": "draft",
+  "title": "Casas de chapa y madera",
+  "description": "Historias de la Ushuaia vieja: una casa con tallas hechas en la cárcel, una biblioteca que se mudó, un almacén que estuvo décadas cerrado, una iglesia que fue carnicería, La Escuelita, y las casas que cambiaron de lugar.",
+  "city": "Ushuaia",
+  "country": "Argentina",
+  "language": "es",
+  "order": [
+    "01-casa-ramos",
+    "02-biblioteca-sarmiento",
+    "03-ramos-generales",
+    "04-iglesia-parroquial",
+    "05-la-escuelita",
+    "06-pueblo-viejo"
+  ]
+}
