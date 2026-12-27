@@ -5,7 +5,6 @@ import { isPlaceholderVoice, type Tour } from "./schema";
 
 export { formatDistance };
 
-
 export function formatDuration(seconds: number): string {
   const totalMinutes = Math.ceil(seconds / 60);
   const hours = Math.floor(totalMinutes / 60);
