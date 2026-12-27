@@ -148,6 +148,22 @@ it("explains a network failure without its details", async () => {
   expect(await saved()).toBeNull();
 });
 
+it("says that there was no answer when it is cut halfway", async () => {
+  const cut = new ReadableStream({
+    start: (controller) => controller.error(new DOMException("tardó", "TimeoutError")),
+  });
+  fetchFn.mockImplementation(async () => new Response(cut));
+  expect(await run()).toBe(1);
+  expect(output).toContain("no hubo respuesta del servicio de rutas (TimeoutError)");
+  expect(await saved()).toBeNull();
+});
+
+it("says that there was no path when the answer is not JSON", async () => {
+  fetchFn.mockImplementation(async () => new Response("<html>"));
+  expect(await run()).toBe(1);
+  expect(output).toContain("el servicio de rutas no dio un camino (200)");
+});
+
 it("does not call the service from CI", async () => {
   expect(await run(["ok"], { CI: "true" })).toBe(1);
   expect(fetchFn).not.toHaveBeenCalled();

@@ -41,6 +41,14 @@ function networkErrorCode(error: unknown): string {
   return typeof code === "string" ? code : error.name;
 }
 
+function parseJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
 /** Los tramos a pie entre los puntos, en orden y como los contesta el servicio: falta revisarlos. */
 export async function fetchLegs(
   points: readonly LatLng[],
@@ -50,7 +58,7 @@ export async function fetchLegs(
   // El trazado se pide por paso: el de la ruta entera no dice dónde termina cada tramo.
   const url = `${ENDPOINT}/${stops}?overview=false&steps=true&geometries=geojson`;
   let status: number;
-  let body: unknown;
+  let text: string;
   try {
     const response = await fetchFn(url, {
       headers: { "user-agent": USER_AGENT },
@@ -58,11 +66,12 @@ export async function fetchLegs(
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     status = response.status;
-    body = await response.json().catch(() => null);
+    text = await response.text();
   } catch (error) {
     throw new Error(`no hubo respuesta del servicio de rutas (${networkErrorCode(error)})`);
   }
 
+  const body = parseJson(text);
   const answer = answerSchema.safeParse(body);
   if (status !== 200 || !answer.success) {
     const rejection = rejectionSchema.safeParse(body);
