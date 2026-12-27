@@ -48,6 +48,16 @@ export function panelControls(state: EngineState, shownId: PointId | null): Pane
   }
 }
 
+const NEEDS_TEXT: readonly PanelControl["label"][] = ["Tocá para escuchar", "Reintentar"];
+
+// Without their text, two of them would be the same icon, one that solves a problem would not say how,
+// and Seguir would play nothing if there is no audio.
+export function areClearAsIcons({ audio }: EngineState, controls: readonly PanelControl[]): boolean {
+  const isClear = ({ label }: PanelControl) =>
+    !NEEDS_TEXT.includes(label) && !(label === "Seguir" && audio.status === "idle");
+  return controls.length <= 1 && controls.every(isClear);
+}
+
 export function formatTime(seconds: number | null): string {
   if (seconds === null) return "--:--";
   const whole = Math.floor(seconds);

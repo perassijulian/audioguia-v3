@@ -29,6 +29,9 @@ describe("geoNotice", () => {
       const notice = geoNotice(error, lastFix);
       expect(notice).toContain(reason);
       expect(notice).toContain("a mano");
+      expect(notice, "the compact panel does not name the list").toContain(
+        "deslizá el panel hacia arriba para ver la lista",
+      );
     }
   });
 });

@@ -44,6 +44,11 @@ html {
   scroll-padding-bottom: 7rem;
 }
 
+/* En vivo: deslizar el panel hacia abajo no puede recargar la página, que cortaría el audio. */
+html:has([data-live-screen]) {
+  overscroll-behavior: none;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

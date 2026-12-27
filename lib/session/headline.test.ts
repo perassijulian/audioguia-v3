@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { EngineEvent, EnginePoint, PointId } from "../tour-engine";
-import { announcement, headline } from "./headline";
+import { announcement, compactDetail, headline } from "./headline";
 import { createTourSession } from "./session";
 
 const A: EnginePoint = { id: "a", lat: -54.8075, lng: -68.304, radiusM: 35 };
@@ -109,6 +109,30 @@ describe("headline", () => {
 
   it("has nothing to say without points", () => {
     expect(headline(tourWith([], []).state, {})).toBeNull();
+  });
+});
+
+describe("compactDetail", () => {
+  const detailAfter = (events: EngineEvent[], ...walkingTexts: (string | null)[]) => {
+    const { state, outcomes } = tourWith([A, B, C], events);
+    return compactDetail(state, headline(state, outcomes)!.label, walkingTexts);
+  };
+
+  it("puts what is known of the walk in one line", () => {
+    expect(detailAfter([], "1,3 km", "Suena al llegar")).toBe("1,3 km · Suena al llegar");
+    expect(detailAfter([], "1,3 km aprox.", null)).toBe("1,3 km aprox.");
+  });
+
+  it("is never empty, so the panel keeps its height", () => {
+    expect(detailAfter([], null, null)).toBe("Próximo punto");
+  });
+
+  it("says what happens with the audio", () => {
+    expect(detailAfter([play("a"), playing("a")], null, null)).toBe("Sonando");
+  });
+
+  it("goes after the title, so the arrival is a whole sentence", () => {
+    expect(detailAfter([PAUSE, ...arriveAt(B)], null, null)).toBe("Ya llegaste");
   });
 });
 
