@@ -8,9 +8,9 @@ radiusM: 35
 
 Las casas viejas de este paseo tienen algo en común: ninguna nació acá. Llegaron mudadas.
 
-Desde los años setenta, Ushuaia creció de golpe, y en el centro empezó a perderse la arquitectura antigua. Para salvar algunas casas, se las sacó de su terreno. Este paseo, junto a la costa, se llama Pueblo Viejo.
+Desde los años setenta, Ushuaia creció de golpe y fue perdiendo parte de su cara de antes. Para salvar algunas casas, se las sacó de su terreno. Este paseo, junto a la costa, se llama Pueblo Viejo.
 
-La más grande es la Casa Beban. Fue la primera en llegar, en mil novecientos noventa y tres. Pero su viaje más largo lo había hecho mucho antes. La eligieron en un catálogo, en Suecia, y llegó a Ushuaia en partes. Quedó armada sobre la avenida Maipú, entre mil novecientos once y mil novecientos trece. Fue casa de familia, después clínica, y más tarde hotel. Los años la deterioraron, y de esta segunda mudanza se ocupó la Municipalidad.
+La más grande es la Casa Beban. Fue la primera en llegar, en mil novecientos noventa y tres. Pero su viaje más largo lo había hecho mucho antes. La compraron por catálogo, vino desde Suecia y llegó a Ushuaia en partes. Quedó armada sobre la avenida Maipú, entre mil novecientos once y mil novecientos trece. Fue casa de familia, y después tuvo una clínica y un hotel. Los años la deterioraron, y de esta segunda mudanza se ocupó la Municipalidad.
 
 Después está la Casa Pena. Es de mil novecientos veintiocho. Funcionó como juzgado de paz y como aduana. En mil novecientos noventa y ocho la declararon patrimonio de la ciudad. Con eso no alcanzó: hubo varios intentos de demolerla.
 

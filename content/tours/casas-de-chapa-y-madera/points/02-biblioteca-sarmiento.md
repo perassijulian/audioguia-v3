@@ -6,9 +6,9 @@ lng: -68.307594
 radiusM: 35
 ---
 
-La casita de chapa de esta esquina, la de San Martín y Juana Fadul, fue una biblioteca. Y no nació acá.
+La casa vieja de esta esquina, la de San Martín y Juana Fadul, fue una biblioteca. Y no nació acá.
 
-En mil novecientos veintiséis, un grupo de vecinos fundó la Biblioteca Popular Sarmiento. El primer presidente fue Jorge Reynoso. Había biblioteca, pero faltaba el edificio. Para levantarlo se recurrió a un lugar inesperado: la cárcel.
+En mil novecientos veintiséis, un grupo de vecinos fundó la Biblioteca Popular Sarmiento. El primer presidente fue Jorge Reynoso. Para levantar el edificio se recurrió a un lugar inesperado: la cárcel.
 
 De ahí tenían que salir la mano de obra y también los muebles. Los presos trabajaron en la construcción, en mil novecientos veintisiete. Los libros tuvieron un techo, en parte, gracias a gente que estaba presa.
 

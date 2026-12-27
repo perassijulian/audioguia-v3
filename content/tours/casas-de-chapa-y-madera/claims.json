@@ -183,13 +183,11 @@
           "title": "Decreto 64/1999 | Argentina.gob.ar",
           "consultedOn": "2026-12-27",
           "supports": "Considerando sobre la residencia de la familia Ramos",
-          "class": "primaria"
+          "class": "institucional"
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "El decreto cuenta la construcción en un considerando: para este dato no es fuente primaria.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -251,7 +249,7 @@
     },
     {
       "subject": "01-casa-ramos",
-      "statement": "El penal llegó a tener 30 sectores de trabajo y sus talleres prestaban servicios a toda la ciudad.",
+      "statement": "El penal llegó a tener 30 sectores de trabajo, algunos fuera del edificio, y sus talleres prestaban servicios a toda la ciudad.",
       "type": "hecho",
       "sources": [
         {
@@ -263,9 +261,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo «El penal tuvo 30 sectores de trabajo».",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -384,7 +380,7 @@
     },
     {
       "subject": "01-casa-ramos",
-      "statement": "La casa tuvo varios dueños y quedó en manos de la gobernación del territorio, que la destinó a dependencias de la policía.",
+      "statement": "La casa quedó en manos de la gobernación del territorio, que la destinó a dependencias de la policía.",
       "type": "hecho",
       "sources": [
         {
@@ -399,13 +395,11 @@
           "title": "Decreto 64/1999 | Argentina.gob.ar",
           "consultedOn": "2026-12-27",
           "supports": "Considerando sobre la transferencia a la Gobernación",
-          "class": "primaria"
+          "class": "institucional"
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "El decreto cuenta el traspaso en un considerando: para este dato no es fuente primaria.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -474,7 +468,7 @@
     },
     {
       "subject": "02-biblioteca-sarmiento",
-      "statement": "La antigua sede de la biblioteca es la casita de chapa de la esquina de San Martín y Juana Fadul.",
+      "statement": "La antigua sede de la biblioteca está en la esquina de San Martín y Juana Fadul.",
       "type": "hecho",
       "sources": [
         {
@@ -493,9 +487,7 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las dos fuentes da la esquina, pero no dice que la casita sea de chapa.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -1302,16 +1294,9 @@
     },
     {
       "subject": "03-ramos-generales",
-      "statement": "La familia, y en especial el hijo de Salomón, conservó el lugar con sus objetos.",
+      "statement": "La familia conservó el lugar con sus objetos.",
       "type": "hecho",
       "sources": [
-        {
-          "url": "https://www.lanacion.com.ar/sociedad/ramos-generales-el-almacen-del-fin-del-mundo-que-abrio-en-1906-y-donde-leo-di-caprio-comio-con-sus-nid31052025/",
-          "title": "Ramos Generales, el almacén del fin del mundo que abrió en 1906 - LA NACION",
-          "consultedOn": "2026-12-27",
-          "supports": "Párrafo final sobre el único hijo",
-          "class": "otra"
-        },
         {
           "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
           "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
@@ -1328,9 +1313,7 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las fuentes habla de la familia y no del hijo.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -1361,26 +1344,7 @@
     },
     {
       "subject": "03-ramos-generales",
-      "statement": "Ushuaia creció y perdió parte de su perfil arquitectónico desde la década de 1970.",
-      "type": "hecho",
-      "sources": [
-        {
-          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
-          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
-          "consultedOn": "2026-12-27",
-          "supports": "P. 7, párrafo sobre la explosión demográfica",
-          "class": "institucional"
-        }
-      ],
-      "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. P. 7, párrafo sobre la explosión demográfica.",
-        "date": "2026-12-27"
-      }
-    },
-    {
-      "subject": "03-ramos-generales",
-      "statement": "Reabrió en octubre de 2006 como restaurante.",
+      "statement": "Reabrió en octubre de 2006 como local gastronómico.",
       "type": "hecho",
       "sources": [
         {
@@ -1399,9 +1363,7 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las fuentes dice bar y panadería, no restaurante.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -1503,25 +1465,6 @@
       "verdict": {
         "status": "respaldado",
         "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo.",
-        "date": "2026-12-27"
-      }
-    },
-    {
-      "subject": "04-iglesia-parroquial",
-      "statement": "Hacia 1887, cuando llegó el padre Fagnano, en Tierra del Fuego había unas 600 personas indígenas, unos 60 empleados de la gobernación y unos pocos comerciantes.",
-      "type": "hecho",
-      "sources": [
-        {
-          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/iglesia-parroquial-de-ushuaia",
-          "title": "Iglesia Parroquial de Ushuaia | Argentina.gob.ar",
-          "consultedOn": "2026-12-27",
-          "supports": "Primer párrafo",
-          "class": "institucional"
-        }
-      ],
-      "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una edición crítica de las cartas de Fagnano da su llegada en noviembre de 1886, y la cifra de población también se discute.",
         "date": "2026-12-27"
       }
     },
@@ -2001,6 +1944,23 @@
     },
     {
       "subject": "05-la-escuelita",
+      "statement": "Giberti publicó su relato en el diario Página/12, en 2011.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "La columna misma, firmada por ella y publicada el 4 de agosto de 2011",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
       "statement": "Giberti contó que le dijeron que la casa era el prostíbulo y que pertenecía a la Base Naval.",
       "type": "hecho",
       "sources": [
@@ -2205,7 +2165,7 @@
     },
     {
       "subject": "05-la-escuelita",
-      "statement": "Giberti contó que en 2007 creó la Oficina de Rescate y Acompañamiento para víctimas de trata, y que se basó en lo que había vivido décadas antes.",
+      "statement": "Giberti contó que creó la Oficina de Rescate y Acompañamiento para víctimas de trata, y que se basó en lo que había vivido décadas antes.",
       "type": "hecho",
       "sources": [
         {
@@ -2217,9 +2177,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el año 2007.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -2281,7 +2239,7 @@
     },
     {
       "subject": "06-pueblo-viejo",
-      "statement": "La explosión demográfica desde la década de 1970 implicó una pérdida del perfil arquitectónico del centro.",
+      "statement": "El crecimiento de la ciudad desde la década de 1970 implicó cierta pérdida de su perfil arquitectónico.",
       "type": "hecho",
       "sources": [
         {
@@ -2293,9 +2251,7 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "La fuente habla de cierta pérdida del perfil de la ciudad y da los hoteles del centro como ejemplo.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -2364,7 +2320,7 @@
     },
     {
       "subject": "06-pueblo-viejo",
-      "statement": "La Casa Beban se compró por catálogo en Suecia.",
+      "statement": "La Casa Beban se compró por catálogo y vino desde Suecia.",
       "type": "hecho",
       "sources": [
         {
@@ -2376,9 +2332,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. P. 7: adquirida por catálogo desde Suecia.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -2704,14 +2658,14 @@
   ],
   "coordinates": {
     "01-casa-ramos": {
-      "lat": -54.8070603,
-      "lng": -68.303155,
+      "lat": -54.8070211,
+      "lng": -68.3030851,
       "sources": [
         {
           "url": "https://nominatim.openstreetmap.org/search?q=Avenida+Maip%C3%BA+363,+Ushuaia&format=json",
           "title": "Avenida Maipú 363, Ushuaia — Nominatim, OpenStreetMap",
           "consultedOn": "2026-12-27",
-          "supports": "Posición calculada por la numeración de la cuadra, no por el edificio: -54.8067051, -68.3026405. El punto se corrió 51 m al sudoeste, al cruce peatonal con semáforo de General Roca, del otro lado de Maipú, para ver la fachada fuera de los carriles de la avenida",
+          "supports": "Posición calculada por la numeración de la cuadra, no por el edificio: -54.8067051, -68.3026405. El punto se corrió 45 m al sudoeste, a la punta del sendero peatonal que está del otro lado de Maipú, para ver la fachada fuera de la calzada",
           "class": "otra"
         },
         {
@@ -2722,17 +2676,15 @@
           "class": "primaria"
         },
         {
-          "url": "https://www.openstreetmap.org/node/7863207254",
-          "title": "Nodo 7863207254 — OpenStreetMap",
+          "url": "https://www.openstreetmap.org/node/6980284936",
+          "title": "Nodo 6980284936 — OpenStreetMap",
           "consultedOn": "2026-12-27",
-          "supports": "Cruce peatonal con semáforo, vía 183724273, donde quedó el punto",
+          "supports": "Punta del sendero peatonal, vía 745788850, donde quedó el punto",
           "class": "otra"
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "El nodo es un semáforo sobre la calzada, no un lugar donde pararse. Está a 51 m de la posición calculada para la casa.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     "02-biblioteca-sarmiento": {
@@ -2850,7 +2802,7 @@
           "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=W745518739&format=json",
           "title": "Antigua Casa Beban, Ushuaia — OpenStreetMap",
           "consultedOn": "2026-12-27",
-          "supports": "Ubicación de la Casa Beban: -54.812792, -68.320876. El punto se corrió 21 m al oeste, al sendero del paseo, a 29 m de la Casa Pena",
+          "supports": "Ubicación de la Casa Beban: -54.812819, -68.320909. El punto se corrió 18 m al oeste, al sendero del paseo",
           "class": "otra"
         },
         {
@@ -2862,9 +2814,7 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "El mapa da ahora la Casa Beban a 18 m del punto y la fuente declara 21.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     }
   },
