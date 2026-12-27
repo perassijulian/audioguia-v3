@@ -1660,7 +1660,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "El final del primer párrafo dice que la obra le dio un campanario nuevo.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -2888,6 +2890,14 @@
     },
     "06-pueblo-viejo": {
       "hash": "9c9019de0014370f9cfb13934183657bb4b5911d4b954cd9b71628ff28e1ed0e",
+      "date": "2026-12-27"
+    },
+    "tour": {
+      "hash": "30a89a52fbd0a371339e551142e0e77567ec0800b5f7bd3e29fdf7430b0950f3",
+      "date": "2026-12-27"
+    },
+    "04-iglesia-parroquial": {
+      "hash": "819dcb02cde0be09b5ad1471fbdb5a53138afd63bd2461ddea32de0e3b3cecac",
       "date": "2026-12-27"
     }
   }
