@@ -25,7 +25,7 @@ Decisiones del mockup, a 390 x 664, lo que deja libre Safari o Chrome en un iPho
 - El encabezado mide 44 px más el área segura, también con un título largo. El título entero se puede leer con un lector de pantalla.
 - Un botón que solo tiene ícono tiene nombre accesible. Los principales miden al menos 48 px y los demás, al menos 44.
 - `Centrar en mí` dice con `aria-pressed`, y no solo con el color, si el mapa está centrado en la persona. Mover el mapa a mano lo apaga.
-- El punto que nombra el panel se ve en el mapa al ampliar: no queda detrás del panel ni del encabezado. Si la persona movió el mapa a mano, no se le mueve.
+- El punto que nombra el panel se ve en el mapa al ampliar: no queda detrás del panel ni del encabezado. Si la persona movió el mapa a mano (lo arrastró, lo pellizcó o usó las flechas del teclado), no se le mueve. Si tocó `Centrar en mí`, el mapa la sigue a ella y el punto puede quedar fuera de vista.
 - Un botón que resuelve un problema (`Tocá para escuchar`, `Reintentar`) o que no se entiende sin texto lo sigue llevando.
 - Se conserva lo que logró la 045: la atribución siempre visible, los botones quietos cuando cambia el GPS o llega un aviso, el panel que no cambia solo de estado y la lista entera al alcance en pantallas chicas.
 - El contraste del texto es de 4,5:1 como mínimo y el de los íconos y bordes que delimitan un control, 3:1.

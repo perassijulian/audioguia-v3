@@ -2,7 +2,7 @@
 
 Los camina `e2e/tourist.ts`, con los puntos, radios y audios del recorrido. No se cambian durante una corrida. Si uno está mal escrito, queda sin veredicto, se informa y se corrige en otra tarea.
 
-Un botón que solo tiene un ícono se nombra por su nombre accesible, que no se ve en la captura: `Escuchar`, `Pausar`, `Seguir`, `Centrar en mí`. `Tocá para escuchar` y `Reintentar` sí llevan su texto.
+Un botón que solo tiene un ícono se nombra por su nombre accesible, que no se ve en la captura: `Escuchar`, `Pausar`, `Seguir`, `Centrar en mí`. `Tocá para escuchar` y `Reintentar` sí llevan su texto. El título del recorrido, en la barra de arriba de la pantalla en vivo, se corta con puntos suspensivos si no entra: está pensado así y no es un hallazgo.
 
 "Suena" es `playing` en el registro, con el archivo de ese punto. "Llega" son dos lecturas seguidas dentro del radio.
 
