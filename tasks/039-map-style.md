@@ -1,7 +1,7 @@
 ---
 id: "039"
 title: Mapa base sobrio
-status: review
+status: done
 depends_on: ["035"]
 ---
 
