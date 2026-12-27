@@ -1,7 +1,7 @@
 ---
 id: "053"
 title: Controles más chicos y con íconos en En vivo
-status: doing
+status: review
 depends_on: ["045"]
 ---
 
@@ -37,3 +37,21 @@ Decisiones del mockup, a 390 x 664, lo que deja libre Safari o Chrome en un iPho
 - Julián lo mira en su iPhone.
 
 ## Evidencia
+
+[CI sobre `73d122f`](https://github.com/perassijulian/audioguia-v3/actions/runs/52176117682), en verde en el segundo intento:
+
+```
+Test Files  59 passed (59)
+Playwright  96 passed
+```
+
+- **Primer intento:** falló en WebKit "neither an arrival nor the end of an audio opens or closes the panel". El audio avisó que sonaba y su tiempo quedó en 0,0008 s durante 10 s. La misma prueba había pasado en las dos corridas anteriores y pasó al repetirla, sin cambios. Parece intermitente; la causa no se investigó.
+- **Revisión adversarial, dos rondas:** se corrigieron el choque entre el seguimiento y el zoom, el zoom que contaba como mover el mapa a mano, el lugar de los botones con texto grande y el botón rojo que cambiaba de lugar. La segunda ronda encontró un marcador que el foco traía a la vista cortado: se corrigió en `73d122f`.
+- **Preview** mirado a 390 x 664 en Chrome de escritorio, con ubicación simulada: compacto, ampliado y sonando coinciden con el mockup. "Adelantar" va a la izquierda del botón rojo, al revés que en el mockup, para que el rojo no cambie de lugar.
+
+Queda pendiente:
+
+- Julián lo mira en su iPhone. El pellizco mientras el mapa sigue a la persona no tiene prueba automática.
+- Tocar `+` en el cuarto de segundo en que el mapa se mueve solo corta ese movimiento, y el punto puede quedar en parte tapado hasta que cambie el panel.
+- Con el panel ampliado, la lista baja casi una fila cuando aparece la barra de tiempo. Es parte del diseño.
+- El contraste se calculó por los colores, sin medirlo en pantalla.
