@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { liveLayout } from "@/lib/session/live-layout";
 import type { LiveLayout } from "@/lib/session/live-layout";
 
-// How much of the map the header and the closed panel cover. Open, the panel does not count: the map
-// would jump each time.
-export function useLiveLayout() {
+// How much of the map the header and the panel cover.
+export function useLiveLayout(isOpen: boolean) {
   const screenRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLElement>(null);
@@ -25,11 +24,13 @@ export function useLiveLayout() {
         closedPx: closedPart.offsetHeight,
         panelPx: panel.offsetHeight,
         remPx: parseFloat(getComputedStyle(document.documentElement).fontSize),
+        isOpen,
       });
       setLayout((previous) =>
         previous?.topPx === next.topPx &&
         previous.bottomPx === next.bottomPx &&
-        previous.noticesRoomPx === next.noticesRoomPx
+        previous.noticesRoomPx === next.noticesRoomPx &&
+        previous.maxPanelPx === next.maxPanelPx
           ? previous
           : next,
       );
@@ -38,7 +39,7 @@ export function useLiveLayout() {
       observer.observe(element, { box: "border-box" });
     }
     return () => observer.disconnect();
-  }, []);
+  }, [isOpen]);
 
   return { screenRef, headerRef, panelRef, closedPartRef, layout };
 }

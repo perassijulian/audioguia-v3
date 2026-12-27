@@ -8,12 +8,16 @@ const DRAG_START_PX = 8;
 interface LivePanelProps {
   panelRef: RefObject<HTMLElement | null>;
   closedPartRef: RefObject<HTMLDivElement | null>;
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
   summary: ReactNode;
   controls: ReactNode;
   /** They position themselves: over the map, or here when they do not fit there. */
   notices: ReactNode;
   /** Closed too, so what comes and goes inside does not move the buttons. */
   isFullHeight: boolean;
+  /** `null` for the one of the screen. */
+  maxHeightPx: number | null;
   /** What only shows when it is open. */
   children: ReactNode;
 }
@@ -21,13 +25,15 @@ interface LivePanelProps {
 export function LivePanel({
   panelRef,
   closedPartRef,
+  isOpen,
+  onOpenChange,
   summary,
   controls,
   notices,
   isFullHeight,
+  maxHeightPx,
   children,
 }: LivePanelProps) {
-  const [isOpen, setIsOpen] = useState(false);
   const [draggedHeightPx, setDraggedHeightPx] = useState<number | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -48,7 +54,7 @@ export function LivePanel({
     if (!nextIsOpen && listRef.current?.contains(document.activeElement)) {
       toggleRef.current?.focus({ preventScroll: true });
     }
-    setIsOpen(nextIsOpen);
+    onOpenChange(nextIsOpen);
   };
 
   const startDrag = (event: PointerEvent) => {
@@ -93,6 +99,7 @@ export function LivePanel({
       aria-label="Reproductor y puntos"
       // Not positioned: the notices are placed over the map from here, and its scroll would cut them.
       className={`z-10 mx-auto flex max-h-[calc(100%-4.5rem-env(safe-area-inset-top))] w-full max-w-xl flex-col overflow-y-auto overscroll-contain rounded-t-base bg-background shadow-float ${isFullHeight ? "h-full" : ""}`}
+      style={{ maxHeight: maxHeightPx ?? undefined }}
       onFocus={() => {
         hasFocusRef.current = true;
       }}
@@ -103,10 +110,14 @@ export function LivePanel({
       <div
         ref={closedPartRef}
         // Over the notices of the map, like the list: they are painted from inside this panel.
-        className="relative z-1 shrink-0 rounded-t-base border-t border-line bg-background px-4 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+1rem)]"
+        className={`relative z-1 shrink-0 rounded-t-base border-t border-line bg-background px-4 ${
+          isOpen
+            ? "pt-1.5 pb-[calc(env(safe-area-inset-bottom)+1rem)]"
+            : "flex flex-wrap items-center gap-x-3 gap-y-2 pt-5 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]"
+        }`}
       >
         <div
-          className="touch-none pb-2 select-none"
+          className={`touch-none select-none ${isOpen ? "pb-2" : "flex min-h-14 min-w-0 flex-1 flex-col justify-center"}`}
           onPointerDown={startDrag}
           onPointerMove={drag}
           onPointerUp={(event) => endDrag(event, false)}
@@ -115,7 +126,12 @@ export function LivePanel({
           <button
             ref={toggleRef}
             type="button"
-            className="flex min-h-12 w-full flex-col items-center justify-center gap-1.5 font-semibold"
+            // Compact, it lies over the handle, the title and the line under it: all of that opens it.
+            className={`flex flex-col items-center gap-1.5 font-semibold ${
+              isOpen
+                ? "min-h-12 w-full justify-center"
+                : "absolute inset-x-1.5 top-1.5 h-[4.375rem] rounded-base"
+            }`}
             onClick={({ detail }) => {
               // The end of a drag is also a click, with at least 1 in `detail`. The keyboard gives 0.
               if (wasDraggedRef.current && detail !== 0) return;
@@ -123,7 +139,9 @@ export function LivePanel({
             }}
           >
             <span aria-hidden="true" className="h-1 w-10 rounded-full bg-line" />
-            {isOpen ? "Ocultar los puntos" : "Ver los puntos"}
+            <span className={isOpen ? "" : "sr-only"}>
+              {isOpen ? "Ocultar los puntos" : "Ver los puntos"}
+            </span>
           </button>
           {summary}
         </div>

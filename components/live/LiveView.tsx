@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { LiveTourData } from "@/lib/content/live-tour";
 import { TourMap } from "@/components/map/TourMap";
 import { ButtonLink } from "@/components/ui/Button";
 import type { AudioTimeline } from "@/lib/browser/audio-player";
 import type { GeoError } from "@/lib/browser/geolocation";
 import { accuracyNotice, geoNotice } from "@/lib/session/geo-notice";
-import { announcement, headline } from "@/lib/session/headline";
+import { announcement, compactDetail, headline } from "@/lib/session/headline";
 import { pauseNotice } from "@/lib/session/pause-notice";
 import { heardIdsIn } from "@/lib/session/progress";
 import type { PointOutcomes } from "@/lib/session/session";
@@ -57,7 +57,9 @@ export function LiveView({
   onSimulateFix,
 }: LiveViewProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const { screenRef, headerRef, panelRef, closedPartRef, layout } = useLiveLayout();
+  // Only the person changes it: arriving at a point or the end of an audio do not.
+  const [isPanelOpen, setIsPanelOpen] = useState(false);
+  const { screenRef, headerRef, panelRef, closedPartRef, layout } = useLiveLayout(isPanelOpen);
   const markers = useMemo(
     () => points.map(({ id, title, lat, lng }, i) => ({ id, number: i + 1, title, lat, lng })),
     [points],
@@ -79,8 +81,13 @@ export function LiveView({
   const accuracyText = geoText === null ? accuracyNotice(lastFix) : null;
   const heardIds = heardIdsIn(outcomes);
   const areNoticesInPanel = layout?.noticesRoomPx === null;
-  // With its full height the panel fills from the top, and a line less would move the buttons.
-  const keepsGpsLines = areNoticesInPanel && state.audio.status === "idle" && shownId !== null;
+  const distance = nextPoint && position ? distanceText(position, nextPoint) : null;
+  const arrival =
+    nextPoint && playsOnArrival(state, nextPoint.id, position) ? "Suena al llegar" : null;
+  // The open panel fills from the top, and a line less would move the buttons and the list.
+  const keepsGpsLines = state.audio.status === "idle" && shownId !== null;
+  // The open panel only leaves room for the buttons of the map. Out of sight, they are still announced.
+  const areNoticesHidden = isPanelOpen && !areNoticesInPanel;
 
   return (
     <div ref={screenRef} className="fixed inset-0 overflow-hidden">
@@ -143,8 +150,11 @@ export function LiveView({
         <LivePanel
           panelRef={panelRef}
           closedPartRef={closedPartRef}
+          isOpen={isPanelOpen}
+          onOpenChange={setIsPanelOpen}
           summary={
-            current && (
+            current &&
+            (isPanelOpen ? (
               <>
                 <p className="text-lg text-muted">{current.label}</p>
                 {shownId !== null && (
@@ -152,30 +162,33 @@ export function LiveView({
                 )}
                 <GpsLine
                   className="text-4xl leading-tight font-bold"
-                  text={nextPoint && position ? distanceText(position, nextPoint) : null}
+                  text={distance}
                   keepsPlace={keepsGpsLines}
                 />
-                <GpsLine
-                  className="text-lg"
-                  text={
-                    nextPoint && playsOnArrival(state, nextPoint.id, position)
-                      ? "Suena al llegar"
-                      : null
-                  }
-                  keepsPlace={keepsGpsLines}
-                />
+                <GpsLine className="text-lg" text={arrival} keepsPlace={keepsGpsLines} />
               </>
-            )
+            ) : shownId === null ? (
+              <p className="text-xl leading-tight font-bold">{current.label}</p>
+            ) : (
+              <>
+                <h2 className="truncate text-xl leading-tight font-bold">{titleOf(shownId)}</h2>
+                <p className="truncate text-lg leading-snug">
+                  {compactDetail(state, current.label, [distance, arrival])}
+                </p>
+              </>
+            ))
           }
           controls={
             <PlayerControls
               state={state}
               shownId={shownId}
+              isCompact={!isPanelOpen}
               timeline={timeline}
               onEvent={onEvent}
             />
           }
           isFullHeight={areNoticesInPanel}
+          maxHeightPx={layout?.maxPanelPx ?? null}
           notices={
             // Over the map, so they do not move the buttons when they come and go. Without room there,
             // after the buttons, inside what scrolls. Only the place changes: a live region that is
@@ -184,10 +197,12 @@ export function LiveView({
               className={
                 areNoticesInPanel
                   ? "shrink-0 px-4 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]"
-                  : "pointer-events-none absolute inset-x-0 mx-auto max-w-xl overflow-y-auto px-3 pt-2"
+                  : areNoticesHidden
+                    ? "sr-only"
+                    : "pointer-events-none absolute inset-x-0 mx-auto max-w-xl overflow-y-auto px-3 pt-2"
               }
               style={
-                areNoticesInPanel
+                areNoticesInPanel || areNoticesHidden
                   ? undefined
                   : { top: layout?.topPx ?? 0, maxHeight: layout?.noticesRoomPx ?? undefined }
               }
@@ -198,7 +213,8 @@ export function LiveView({
                     <p className="grow py-3">{downloadNotice}</p>
                     <button
                       type="button"
-                      className="min-h-12 shrink-0 px-3 font-semibold underline"
+                      // Nor can it take the focus out of sight.
+                      className={`min-h-12 shrink-0 px-3 font-semibold underline ${areNoticesHidden ? "invisible" : ""}`}
                       aria-label="Cerrar el aviso de la descarga"
                       onClick={() => {
                         // This button goes away with the tap, and the focus would go with it.

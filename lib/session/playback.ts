@@ -48,6 +48,14 @@ export function panelControls(state: EngineState, shownId: PointId | null): Pane
   }
 }
 
+const NEEDS_TEXT: readonly PanelControl["label"][] = ["Tocá para escuchar", "Reintentar"];
+
+// Without their text, two of them would be the same icon, and one that solves a problem would not say
+// how.
+export function areClearAsIcons(controls: readonly PanelControl[]): boolean {
+  return controls.length <= 1 && controls.every(({ label }) => !NEEDS_TEXT.includes(label));
+}
+
 export function formatTime(seconds: number | null): string {
   if (seconds === null) return "--:--";
   const whole = Math.floor(seconds);

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import type { AudioTimeline } from "@/lib/browser/audio-player";
-import { panelControls } from "@/lib/session/playback";
+import { areClearAsIcons, panelControls } from "@/lib/session/playback";
 import type { EngineEvent, EngineState, PointId } from "@/lib/tour-engine";
 import { SeekBar } from "./SeekBar";
 
@@ -13,30 +13,52 @@ interface PlayerControlsProps {
   state: EngineState;
   /** The point that the panel names. */
   shownId: PointId | null;
+  /** Only what makes it sound or stop, next to the title if it is clear without a text. */
+  isCompact: boolean;
   timeline: AudioTimeline;
   onEvent: (event: EngineEvent) => void;
 }
 
-export function PlayerControls({ state, shownId, timeline, onEvent }: PlayerControlsProps) {
+export function PlayerControls({
+  state,
+  shownId,
+  isCompact,
+  timeline,
+  onEvent,
+}: PlayerControlsProps) {
   const { audio } = state;
-  const [main, ...others] = panelControls(state, shownId);
+  const controls = panelControls(state, shownId);
+  const [main, ...others] = controls;
+  const isIconOnly = isCompact && areClearAsIcons(controls);
   const hasTimeline =
     audio.status === "requested" || audio.status === "playing" || audio.status === "paused";
 
+  const mainLook =
+    main && isIconOnly
+      ? ({ variant: "roundPrimary", "aria-label": main.label } as const)
+      : ({ variant: "primary", className: "grow" } as const);
+  // With texts they go under the title, in their own line.
+  const compactPlace = isIconOnly ? "" : "basis-full flex-wrap";
+
   return (
-    <div className="flex flex-col gap-2">
-      {hasTimeline && <SeekBar key={audio.pointId} timeline={timeline} />}
-      <div className="flex items-center gap-4">
-        {hasTimeline && (
+    <div
+      className={
+        // Positioned: the button that opens the compact panel goes behind these ones.
+        isCompact ? `relative flex shrink-0 gap-2 ${compactPlace}` : "flex flex-col gap-2"
+      }
+    >
+      {hasTimeline && !isCompact && <SeekBar key={audio.pointId} timeline={timeline} />}
+      <div className={`flex items-center ${isCompact ? "grow gap-2" : "gap-4"}`}>
+        {hasTimeline && !isCompact && (
           <SkipButton label={`Retroceder ${SKIP_S} segundos`} onSkip={() => timeline.skip(-SKIP_S)} />
         )}
         {/* Always the same button, whatever it says: it keeps the focus after the tap. */}
         {main && (
-          <Button variant="primary" className="grow" onClick={() => onEvent(main.event)}>
+          <Button {...mainLook} onClick={() => onEvent(main.event)}>
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 shrink-0 fill-current">
               <path d={main.label === "Pausar" ? PAUSE_ICON : PLAY_ICON} />
             </svg>
-            {main.label}
+            {!isIconOnly && main.label}
           </Button>
         )}
         {hasTimeline && (
@@ -48,7 +70,12 @@ export function PlayerControls({ state, shownId, timeline, onEvent }: PlayerCont
         )}
       </div>
       {others.map(({ label, event }) => (
-        <Button key={label} variant="secondary" onClick={() => onEvent(event)}>
+        <Button
+          key={label}
+          variant="secondary"
+          className={isCompact ? "grow" : ""}
+          onClick={() => onEvent(event)}
+        >
           {label}
         </Button>
       ))}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createEngine, step } from "../tour-engine";
 import type { EngineEvent, EnginePoint, EngineState } from "../tour-engine";
-import { formatTime, isStarting, mainControl, panelControls } from "./playback";
+import { areClearAsIcons, formatTime, isStarting, mainControl, panelControls } from "./playback";
 
 const A: EnginePoint = { id: "a", lat: -54.8075, lng: -68.304, radiusM: 35 };
 
@@ -86,6 +86,26 @@ describe("panelControls", () => {
 
   it("keeps Seguir in sight when the audio failed with the tour paused", () => {
     expect(labels([PLAY, PAUSE, FAILED])).toEqual(["Reintentar", "Seguir"]);
+  });
+});
+
+describe("areClearAsIcons", () => {
+  const areClear = (...events: EngineEvent[]) => areClearAsIcons(panelControls(after(...events), "a"));
+
+  it("the ones of a walk where everything goes well", () => {
+    expect(areClear()).toBe(true);
+    expect(areClear(PLAY, PLAYING)).toBe(true);
+    expect(areClear(PLAY, PLAYING, PAUSE, PAUSED)).toBe(true);
+    expect(areClearAsIcons([])).toBe(true);
+  });
+
+  it("not the ones that solve a problem", () => {
+    expect(areClear(PLAY, { type: "audio-blocked", pointId: "a" })).toBe(false);
+    expect(areClear(PLAY, FAILED)).toBe(false);
+  });
+
+  it("not two that would have the same icon", () => {
+    expect(areClear(PAUSE)).toBe(false);
   });
 });
 

@@ -1,11 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { liveLayout } from "./live-layout";
 
-const PHONE = { screenPx: 667, headerPx: 68, closedPx: 269, panelPx: 269, remPx: 16 };
+const PHONE = {
+  screenPx: 667,
+  headerPx: 68,
+  closedPx: 269,
+  panelPx: 269,
+  remPx: 16,
+  isOpen: false,
+};
 
 describe("liveLayout", () => {
   it("the notices go over the map, down to its buttons", () => {
-    expect(liveLayout(PHONE)).toEqual({ topPx: 68, bottomPx: 269, noticesRoomPx: 210 });
+    expect(liveLayout(PHONE)).toEqual({
+      topPx: 68,
+      bottomPx: 269,
+      noticesRoomPx: 210,
+      maxPanelPx: 479,
+    });
   });
 
   it("also with the bars of the browser, which leave less height", () => {
@@ -25,11 +37,22 @@ describe("liveLayout", () => {
       topPx: sizes.headerPx,
       bottomPx: sizes.panelPx,
       noticesRoomPx: null,
+      maxPanelPx: null,
     });
   });
 
-  it("the open list does not count", () => {
+  it("while it closes, the list that is still in sight does not count", () => {
     expect(liveLayout({ ...PHONE, panelPx: 595 }).bottomPx).toBe(269);
+  });
+
+  it("open, it leaves the buttons of the map in sight", () => {
+    const { topPx, bottomPx } = liveLayout({ ...PHONE, isOpen: true, panelPx: 479 });
+    expect(PHONE.screenPx - topPx - bottomPx).toBe(120);
+  });
+
+  it("while it opens, the map goes at once to its last place", () => {
+    const bottomAt = (panelPx: number) => liveLayout({ ...PHONE, isOpen: true, panelPx }).bottomPx;
+    expect(bottomAt(300)).toBe(bottomAt(479));
   });
 
   // The distance and other lines come and go with the GPS. If the place depended on them, the buttons
