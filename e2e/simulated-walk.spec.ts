@@ -149,6 +149,22 @@ const expectPersonInMiddle = (page: Page) =>
     })
     .toBeLessThanOrEqual(2);
 
+const markersOf = (page: Page) => page.locator(".leaflet-marker-icon");
+
+// Until its animation ends: the map only changes then, and before that it ignores a drag.
+async function zoomIn(page: Page) {
+  const gap = async () => {
+    const [one, two] = [markersOf(page).nth(0), markersOf(page).nth(1)];
+    return Math.abs((await boxOf(two)).x - (await boxOf(one)).x);
+  };
+  const before = await gap();
+  await button(page, "Acercar").click();
+  await expect
+    .poll(async () => Math.abs((await gap()) - 2 * before), { message: "the zoom ends" })
+    .toBeLessThanOrEqual(2);
+  await expect(page.locator(".leaflet-map-pane")).not.toHaveClass(/leaflet-zoom-anim/);
+}
+
 async function dragMap(page: Page, byX: number) {
   const { y, width, height } = await freeMapOf(page);
   const [startX, middleY] = [width / 2, y + height / 2];
@@ -447,7 +463,7 @@ for (const viewport of [
         }
         expect((await boxOf(header)).height).toBeCloseTo(44);
         await expectMapInSight();
-        for (const marker of await page.locator(".leaflet-marker-icon").all()) {
+        for (const marker of await markersOf(page).all()) {
           await expectApart(header, panel, marker);
         }
         await centerOnMe.click();
@@ -519,7 +535,7 @@ test("Centrar en mí follows the person until the map is moved by hand", async (
 
   await walk.move(northOf(ONE, 200));
   await expectPersonInMiddle(page);
-  await button(page, "Acercar").click();
+  await zoomIn(page);
   await expectPersonInMiddle(page);
   await expectPressed(true);
 
@@ -530,6 +546,88 @@ test("Centrar en mí follows the person until the map is moved by hand", async (
   await expectPressed(false);
   await centerOnMe.click();
   await expectPressed(true);
+});
+
+test("a reading of the GPS in the middle of a zoom loses neither the zoom nor the person", async ({
+  page,
+  walk,
+}) => {
+  await page.addInitScript(() => {
+    const watchPosition = Geolocation.prototype.watchPosition;
+    Geolocation.prototype.watchPosition = function (onFix, ...others) {
+      window.addEventListener("fix-of-the-test", (event) => {
+        const coords = (event as CustomEvent<object>).detail;
+        onFix({ coords, timestamp: Date.now() } as GeolocationPosition);
+      });
+      return watchPosition.call(this, onFix, ...others);
+    };
+  });
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+  await button(page, "Centrar en mí").click();
+  await expectPersonInMiddle(page);
+
+  // From inside the page, because the animation lasts a quarter of a second.
+  await page.evaluate(
+    ({ latitude, longitude }) => {
+      const pane = document.querySelector(".leaflet-map-pane")!;
+      const observer = new MutationObserver(() => {
+        if (!pane.classList.contains("leaflet-zoom-anim")) return;
+        observer.disconnect();
+        const detail = { latitude, longitude, accuracy: 5 };
+        window.dispatchEvent(new CustomEvent("fix-of-the-test", { detail }));
+        document.body.dataset.sentFix = "";
+      });
+      observer.observe(pane, { attributeFilter: ["class"] });
+    },
+    { latitude: northOf(ONE, 200).lat, longitude: ONE.lng },
+  );
+  await zoomIn(page);
+  await expect(page.locator("body[data-sent-fix]"), "it arrived during the zoom").toHaveCount(1);
+  await expect(page.getByText("200 m · Suena al llegar", { exact: true })).toBeVisible();
+  await expectPersonInMiddle(page);
+  await expect(button(page, "Centrar en mí")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("only a drag, a pinch or the arrow keys take the map from the tour", async ({ page, walk }) => {
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+
+  await test.step("after the zoom, the open panel leaves its point in sight", async () => {
+    await zoomIn(page);
+    await zoomIn(page);
+    await expect(namedMarkerOf(page)).not.toBeInViewport();
+    await openPoints(page);
+    await expectNamedPointInSight(page);
+    await closePoints(page);
+  });
+
+  await test.step("after the focus and the popup of another point, too", async () => {
+    const other = markersOf(page).nth(2);
+    await other.focus();
+    await expect(other).toBeInViewport({ ratio: 0.99 });
+    await expect(namedMarkerOf(page)).not.toBeInViewport();
+    await other.press("Enter");
+    await expect(page.locator(".leaflet-popup")).toBeVisible();
+    await openPoints(page);
+    await expectNamedPointInSight(page);
+    await closePoints(page);
+  });
+
+  await test.step("after the arrow keys, the map stays where it was left", async () => {
+    const map = page.locator(".leaflet-container");
+    await map.focus();
+    await expect(async () => {
+      await map.press("ArrowRight");
+      await expect(namedMarkerOf(page)).not.toBeInViewport({ timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await openPoints(page);
+    // Longer than what a move of the map lasts.
+    await page.waitForTimeout(500);
+    await expect(namedMarkerOf(page)).not.toBeInViewport();
+  });
 });
 
 for (const viewport of [
@@ -647,21 +745,33 @@ test("neither an arrival nor the end of an audio opens or closes the panel", asy
   page,
   walk,
 }) => {
+  // The panel opens at once, so its buttons are still when they are measured.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await openPreparation(page);
   await button(page, "Empezar").click();
   await walk.waitForFix(FAR_AWAY);
 
+  const placeOf = async (name: string) => {
+    const { x, y, width, height } = await boxOf(button(page, name));
+    return [x, y, width, height].map(Math.round);
+  };
   const listenToTheEnd = async (point: typeof ONE | typeof TWO, toggle: string) => {
+    const mainPlace = await placeOf("Escuchar ahora");
     await walk.move(northOf(point, 20));
     await walk.move(northOf(point, 10));
     await walk.expectSounding(point);
     await expect(page.getByRole("heading", { name: point.title, level: 2 })).toBeVisible();
     await expect(button(page, "Pausar")).toBeVisible();
     await expect(button(page, toggle), "after the arrival").toBeVisible();
-    await button(page, "Adelantar 15 segundos").click();
+    expect(await placeOf("Pausar"), "the main button does not move").toStrictEqual(mainPlace);
+    // With the keyboard: WebKit may not focus a button with the mouse.
+    await button(page, "Adelantar 15 segundos").press("Enter");
     await expect.poll(() => walk.audioEvents("ended", point).length).toBeGreaterThan(0);
     await expect(button(page, "Escuchar ahora")).toBeVisible();
     await expect(button(page, toggle), "after the end").toBeVisible();
+    expect(await placeOf("Escuchar ahora"), "nor at the end").toStrictEqual(mainPlace);
+    // The pressed button is gone, and the focus goes to the one that opens the panel.
+    await expect(button(page, toggle)).toBeFocused();
   };
   await listenToTheEnd(ONE, "Ver los puntos");
   await openPoints(page);
