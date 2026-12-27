@@ -1,7 +1,7 @@
 ---
 id: "049"
 title: Historias orales con reglas propias
-status: review
+status: done
 depends_on: ["046"]
 ---
 

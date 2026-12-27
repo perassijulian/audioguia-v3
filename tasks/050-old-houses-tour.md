@@ -1,7 +1,7 @@
 ---
 id: "050"
 title: Recorrido por las casas antiguas del centro de Ushuaia
-status: proposed
+status: doing
 depends_on: ["046", "049"]
 ---
 
