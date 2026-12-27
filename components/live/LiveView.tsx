@@ -55,7 +55,7 @@ export function LiveView({
   onSimulateFix,
 }: LiveViewProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const { screenRef, headerRef, panelRef, closedPartRef, noticesRef, layout } = useLiveLayout();
+  const { screenRef, headerRef, panelRef, closedPartRef, layout } = useLiveLayout();
   const markers = useMemo(
     () => points.map(({ id, title, lat, lng }, i) => ({ id, number: i + 1, title, lat, lng })),
     [points],
@@ -77,6 +77,8 @@ export function LiveView({
   const accuracyText = geoText === null ? accuracyNotice(lastFix) : null;
   const heardIds = heardIdsIn(outcomes);
   const areNoticesInPanel = layout?.noticesRoomPx === null;
+  // With its full height the panel fills from the top, and a line less would move the buttons.
+  const keepsGpsLines = areNoticesInPanel && state.audio.status === "idle" && shownId !== null;
 
   return (
     <div ref={screenRef} className="fixed inset-0 overflow-hidden">
@@ -146,14 +148,20 @@ export function LiveView({
                 {shownId !== null && (
                   <h2 className="text-2xl leading-tight font-bold">{titleOf(shownId)}</h2>
                 )}
-                {nextPoint && position && (
-                  <p className="text-4xl leading-tight font-bold">
-                    {distanceText(position, nextPoint)}
-                  </p>
-                )}
-                {nextPoint && playsOnArrival(state, nextPoint.id, position) && (
-                  <p className="text-lg">Suena al llegar</p>
-                )}
+                <GpsLine
+                  className="text-4xl leading-tight font-bold"
+                  text={nextPoint && position ? distanceText(position, nextPoint) : null}
+                  keepsPlace={keepsGpsLines}
+                />
+                <GpsLine
+                  className="text-lg"
+                  text={
+                    nextPoint && playsOnArrival(state, nextPoint.id, position)
+                      ? "Suena al llegar"
+                      : null
+                  }
+                  keepsPlace={keepsGpsLines}
+                />
               </>
             )
           }
@@ -165,15 +173,15 @@ export function LiveView({
               onEvent={onEvent}
             />
           }
+          isFullHeight={areNoticesInPanel}
           notices={
             // Over the map, so they do not move the buttons when they come and go. Without room there,
             // after the buttons, inside what scrolls. Only the place changes: a live region that is
             // mounted again may not be read.
             <div
-              ref={noticesRef}
               className={
                 areNoticesInPanel
-                  ? "shrink-0 px-4 pb-2"
+                  ? "shrink-0 px-4 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]"
                   : "pointer-events-none absolute inset-x-0 mx-auto max-w-xl overflow-y-auto px-3 pt-2"
               }
               style={
@@ -236,4 +244,15 @@ export function LiveView({
       </main>
     </div>
   );
+}
+
+interface GpsLineProps {
+  className: string;
+  text: string | null;
+  keepsPlace: boolean;
+}
+
+function GpsLine({ className, text, keepsPlace }: GpsLineProps) {
+  if (text !== null) return <p className={className}>{text}</p>;
+  return keepsPlace ? <p className={`invisible ${className}`}>&nbsp;</p> : null;
 }

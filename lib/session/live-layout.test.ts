@@ -1,17 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { liveLayout } from "./live-layout";
 
+const PHONE = { screenPx: 667, headerPx: 68, closedPx: 269, panelPx: 269, remPx: 16 };
+
 describe("liveLayout", () => {
-  it("the notices go over the map when there is room", () => {
-    expect(
-      liveLayout({ screenPx: 667, headerPx: 68, closedPx: 268, noticesPx: 90, panelPx: 268 }),
-    ).toEqual({ topPx: 68, bottomPx: 268, noticesRoomPx: 211 });
+  it("the notices go over the map, down to its buttons", () => {
+    expect(liveLayout(PHONE)).toEqual({ topPx: 68, bottomPx: 269, noticesRoomPx: 210 });
+  });
+
+  it("also with the bars of the browser, which leave less height", () => {
+    expect(liveLayout({ ...PHONE, screenPx: 553 }).noticesRoomPx).toBe(96);
+  });
+
+  it("over the map there is always height to read one, even over the buttons of the map", () => {
+    expect(liveLayout({ ...PHONE, screenPx: 553, closedPx: 317 }).noticesRoomPx).toBe(80);
   });
 
   it.each([
-    ["on its side", { screenPx: 375, headerPx: 68, closedPx: 266, noticesPx: 90, panelPx: 303 }],
-    ["with a large text", { screenPx: 667, headerPx: 90, closedPx: 400, noticesPx: 200, panelPx: 580 }],
-  ])("they go inside the panel, which covers more, %s", (_, sizes) => {
+    ["on its side", { ...PHONE, screenPx: 375, panelPx: 303 }],
+    ["with a large text", { ...PHONE, headerPx: 90, closedPx: 400, panelPx: 559, remPx: 24 }],
+    ["when only the text grows", { ...PHONE, headerPx: 120, closedPx: 530, panelPx: 595 }],
+  ])("they go inside the panel, which covers its whole height, %s", (_, sizes) => {
     expect(liveLayout(sizes)).toEqual({
       topPx: sizes.headerPx,
       bottomPx: sizes.panelPx,
@@ -20,13 +29,17 @@ describe("liveLayout", () => {
   });
 
   it("the open list does not count", () => {
-    const sizes = { screenPx: 667, headerPx: 68, closedPx: 268, noticesPx: 0, panelPx: 595 };
-    expect(liveLayout(sizes).bottomPx).toBe(268);
+    expect(liveLayout({ ...PHONE, panelPx: 595 }).bottomPx).toBe(269);
   });
 
-  it("where the notices are does not change where they go", () => {
-    const sizes = { screenPx: 500, headerPx: 68, closedPx: 268, panelPx: 420 };
-    expect(liveLayout({ ...sizes, noticesPx: 0 }).noticesRoomPx).toBeNull();
-    expect(liveLayout({ ...sizes, noticesPx: 152 }).noticesRoomPx).toBeNull();
-  });
+  // The distance and other lines come and go with the GPS. If the place depended on them, the buttons
+  // would jump.
+  it.each([375, 500, 536, 553, 667])(
+    "at %s px, what the panel says does not change the place of the notices",
+    (screenPx) => {
+      const isInPanel = (closedPx: number) =>
+        liveLayout({ ...PHONE, screenPx, closedPx }).noticesRoomPx === null;
+      expect(isInPanel(193)).toBe(isInPanel(317));
+    },
+  );
 });

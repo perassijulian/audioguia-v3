@@ -12,6 +12,8 @@ interface LivePanelProps {
   controls: ReactNode;
   /** They position themselves: over the map, or here when they do not fit there. */
   notices: ReactNode;
+  /** Closed too, so what comes and goes inside does not move the buttons. */
+  isFullHeight: boolean;
   /** What only shows when it is open. */
   children: ReactNode;
 }
@@ -22,6 +24,7 @@ export function LivePanel({
   summary,
   controls,
   notices,
+  isFullHeight,
   children,
 }: LivePanelProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -89,7 +92,7 @@ export function LivePanel({
       ref={panelRef}
       aria-label="Reproductor y puntos"
       // Not positioned: the notices are placed over the map from here, and its scroll would cut them.
-      className="z-10 mx-auto flex max-h-[calc(100%-4.5rem-env(safe-area-inset-top))] w-full max-w-xl flex-col overflow-y-auto overscroll-contain rounded-t-base border-t border-line bg-background shadow-float"
+      className={`z-10 mx-auto flex max-h-[calc(100%-4.5rem-env(safe-area-inset-top))] w-full max-w-xl flex-col overflow-y-auto overscroll-contain rounded-t-base bg-background shadow-float ${isFullHeight ? "h-full" : ""}`}
       onFocus={() => {
         hasFocusRef.current = true;
       }}
@@ -99,7 +102,8 @@ export function LivePanel({
     >
       <div
         ref={closedPartRef}
-        className="shrink-0 px-4 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+1rem)]"
+        // Over the notices of the map, like the list: they are painted from inside this panel.
+        className="relative z-1 shrink-0 rounded-t-base border-t border-line bg-background px-4 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+1rem)]"
       >
         <div
           className="touch-none pb-2 select-none"
@@ -126,14 +130,12 @@ export function LivePanel({
         {controls}
       </div>
 
-      {notices}
-
       {/* With little height it does not shrink below its minimum, and the whole panel scrolls. */}
       <div
         id="puntos-del-panel"
         ref={listRef}
         inert={!isOpen}
-        className={`shrink overflow-y-auto overscroll-contain ${isDragging ? "" : "motion-safe:transition-[height,min-height] motion-safe:duration-300"}`}
+        className={`relative z-1 shrink overflow-y-auto bg-background overscroll-contain ${isDragging ? "" : "motion-safe:transition-[height,min-height] motion-safe:duration-300"}`}
         style={{
           height: draggedHeightPx ?? (isOpen ? "70svh" : 0),
           minHeight: isOpen && !isDragging ? "12rem" : 0,
@@ -143,6 +145,9 @@ export function LivePanel({
           {children}
         </div>
       </div>
+
+      {/* After the list: closed, it has no height and they are right below the buttons. */}
+      {notices}
     </section>
   );
 }

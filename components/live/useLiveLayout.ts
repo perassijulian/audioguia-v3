@@ -9,7 +9,6 @@ export function useLiveLayout() {
   const headerRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const closedPartRef = useRef<HTMLDivElement>(null);
-  const noticesRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<LiveLayout | null>(null);
 
   useEffect(() => {
@@ -17,16 +16,15 @@ export function useLiveLayout() {
     const header = headerRef.current;
     const panel = panelRef.current;
     const closedPart = closedPartRef.current;
-    const notices = noticesRef.current;
-    if (!screen || !header || !panel || !closedPart || !notices) return;
+    if (!screen || !header || !panel || !closedPart) return;
 
     const observer = new ResizeObserver(() => {
       const next = liveLayout({
         screenPx: screen.offsetHeight,
         headerPx: header.offsetHeight,
         closedPx: closedPart.offsetHeight,
-        noticesPx: notices.offsetHeight,
         panelPx: panel.offsetHeight,
+        remPx: parseFloat(getComputedStyle(document.documentElement).fontSize),
       });
       setLayout((previous) =>
         previous?.topPx === next.topPx &&
@@ -36,11 +34,11 @@ export function useLiveLayout() {
           : next,
       );
     });
-    for (const element of [screen, header, panel, closedPart, notices]) {
+    for (const element of [screen, header, panel, closedPart]) {
       observer.observe(element, { box: "border-box" });
     }
     return () => observer.disconnect();
   }, []);
 
-  return { screenRef, headerRef, panelRef, closedPartRef, noticesRef, layout };
+  return { screenRef, headerRef, panelRef, closedPartRef, layout };
 }
