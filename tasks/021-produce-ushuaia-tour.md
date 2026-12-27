@@ -30,12 +30,12 @@ Decisiones de Julián: el tema, los puntos, y la aprobación de cada guion con e
 
 **2026-12-26:** Julián pidió empezarla y eligió los 6 puntos: Towora, Saint Christopher desde la costa, Plaza 25 de Mayo, Antigua Casa de Gobierno (Monte Cervantes), Museo del Fin del Mundo y ARA Fournier. La 020 sigue abierta: alcanza para escribir y verificar, y el audio la espera.
 
-**Guiones, 2026-12-26:** 6 guiones escritos y verificados contra sus fuentes por agentes que no los escribieron. Todos los datos y las 6 ubicaciones quedaron respaldados. Registrados: 01, 02, 03 y 06.
+**Guiones, 2026-12-27:** 6 guiones escritos, verificados contra sus fuentes por agentes que no los escribieron, y registrados. Todos los datos y las 6 ubicaciones quedaron respaldados. Decisiones de Julián sobre las observaciones que quedaban:
 
-Sin registrar, porque la última pasada dejó observaciones menores que decide Julián:
+- Título del recorrido: queda. La descripción aclara "contadas en Ushuaia".
+- 04: se sacó la frase sobre cuántos habitantes tenía Ushuaia, porque la cifra de 1.400 venía de un derrotero sin fecha.
+- 05: se reescribió el párrafo de los náufragos. La verificación no sostuvo la frase sobre el rescate del vapor Amadeo y se sacó.
 
-- Título del recorrido: dos de los tres naufragios no fueron en Ushuaia. La descripción aclara "contadas en Ushuaia".
-- 04: la cifra de 1.400 habitantes viene de un derrotero sin fecha.
-- 05: "Unos salieron en bote hacia bahía Thetis. A otros los rescató el vapor Amadeo" se parece a la frase de una de las fuentes.
+El test `check-offline-build` fallaba con cualquier recorrido nuevo: ahora usa solo `dev-test`. Las skills de recorridos piden Sonnet.
 
-Falta: esa decisión, la aprobación de los guiones, mirar cada ubicación en el mapa y los audios.
+Falta: la aprobación de los guiones, mirar cada ubicación en el mapa y los audios.
