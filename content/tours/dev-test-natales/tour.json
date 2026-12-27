@@ -1,0 +1,9 @@
+{
+  "status": "draft",
+  "title": "Recorrido de prueba lejano",
+  "description": "Un punto sin audio para probar el inicio con recorridos de otra ciudad.",
+  "city": "Puerto Natales",
+  "country": "Chile",
+  "language": "es",
+  "order": ["01-costanera"]
+}

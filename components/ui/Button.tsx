@@ -10,7 +10,7 @@ const ROUND = "inline-flex shrink-0 items-center justify-center rounded-full bor
 
 const CLASS_BY_VARIANT = {
   primary: `${LABELED} border-beacon bg-beacon text-surface ${DISABLED}`,
-  secondary: `${LABELED} border-channel bg-surface text-foreground ${DISABLED}`,
+  secondary: `${LABELED} border-channel bg-surface text-foreground aria-pressed:bg-channel aria-pressed:text-surface ${DISABLED}`,
   round: `${ROUND} size-12 border-channel bg-surface text-channel ${DISABLED}`,
   roundPrimary: `${ROUND} size-14 border-beacon bg-beacon text-surface ${DISABLED}`,
 } as const;
