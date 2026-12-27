@@ -1,7 +1,7 @@
 ---
 id: "042"
 title: Camino a pie entre los puntos
-status: review
+status: done
 depends_on: ["041"]
 ---
 
