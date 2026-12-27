@@ -133,6 +133,14 @@ describe("point outcomes", () => {
     expect(session.getOutcomes()).toEqual({ a: "heard" });
   });
 
+  it("a point taken to its end before it sounded is heard", () => {
+    arrive(A);
+    session.dispatch({ type: "user-pause" });
+    emit({ type: "audio-ended", pointId: "a" });
+    expect(session.getOutcomes()).toEqual({ a: "heard" });
+    expect(session.getState().audio).toEqual({ status: "idle" });
+  });
+
   it.each(["audio-failed", "audio-blocked"] as const)(
     "%s halfway marks the point while the pending one plays",
     (type) => {

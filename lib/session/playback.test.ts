@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createEngine, step } from "../tour-engine";
 import type { EngineEvent, EnginePoint, EngineState } from "../tour-engine";
-import { isStarting, mainControl } from "./playback";
+import { formatTime, isStarting, mainControl, panelControls } from "./playback";
 
 const A: EnginePoint = { id: "a", lat: -54.8075, lng: -68.304, radiusM: 35 };
 
@@ -49,5 +49,58 @@ describe("isStarting", () => {
     ["nothing requested", [], false],
   ])("%s", (_, events, expected) => {
     expect(isStarting(after(...events))).toBe(expected);
+  });
+});
+
+describe("panelControls", () => {
+  const labels = (events: EngineEvent[], shownId: string | null = "a") =>
+    panelControls(after(...events), shownId).map(({ label }) => label);
+
+  it("walking, offers to play the next point", () => {
+    expect(panelControls(after(), "a")).toEqual([{ label: "Escuchar ahora", event: PLAY }]);
+  });
+
+  it("walking with the tour paused, going on comes first", () => {
+    expect(labels([PAUSE])).toEqual(["Seguir", "Escuchar ahora"]);
+  });
+
+  it("has nothing to offer when every point was heard", () => {
+    expect(labels([], null)).toEqual([]);
+    expect(labels([PAUSE], null)).toEqual(["Seguir"]);
+  });
+
+  it.each([
+    ["Pausar", [PLAY]],
+    ["Pausar", [PLAY, PLAYING]],
+    ["Seguir", [PLAY, PLAYING, PAUSE, PAUSED]],
+  ])("with an audio, only %s", (label, events) => {
+    expect(labels(events)).toEqual([label]);
+  });
+
+  it.each([
+    ["Tocá para escuchar", { type: "audio-blocked", pointId: "a" }],
+    ["Reintentar", FAILED],
+  ] satisfies [string, EngineEvent][])("without sound, only %s", (label, event) => {
+    expect(panelControls(after(PLAY, event), "a")).toEqual([{ label, event: PLAY }]);
+  });
+
+  it("keeps Seguir in sight when the audio failed with the tour paused", () => {
+    expect(labels([PLAY, PAUSE, FAILED])).toEqual(["Reintentar", "Seguir"]);
+  });
+});
+
+describe("formatTime", () => {
+  it.each([
+    [0, "0:00"],
+    [9.99, "0:09"],
+    [65, "1:05"],
+    [600, "10:00"],
+    [3675, "61:15"],
+  ])("%s seconds", (seconds, text) => {
+    expect(formatTime(seconds)).toBe(text);
+  });
+
+  it("an unknown time", () => {
+    expect(formatTime(null)).toBe("--:--");
   });
 });

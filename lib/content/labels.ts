@@ -1,10 +1,6 @@
 import { isPlaceholderVoice, type Tour } from "./schema";
 
-export function formatDistance(meters: number): string {
-  const rounded = Math.round(meters / 10) * 10;
-  if (rounded < 1000) return `${rounded} m`;
-  return `${(rounded / 1000).toLocaleString("es-AR", { maximumFractionDigits: 1 })} km`;
-}
+export { formatDistance } from "../geo/format-distance";
 
 export function formatDuration(seconds: number): string {
   const totalMinutes = Math.ceil(seconds / 60);

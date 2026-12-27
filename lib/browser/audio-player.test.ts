@@ -1,10 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createAudioPlayer } from "./audio-player";
-import type { AudioPlayer, AudioPlayerEvent } from "./audio-player";
+import type { AudioPlayer, AudioPlayerEvent, AudioTimeline } from "./audio-player";
 
 class FakeAudio extends EventTarget {
   assignedSrcs: string[] = [];
+  currentTime = 0;
+  duration = NaN;
   ended = false;
+  paused = true;
   pause = vi.fn();
   play = vi.fn(async (): Promise<void> => {});
 
@@ -14,6 +17,8 @@ class FakeAudio extends EventTarget {
 
   set src(value: string) {
     this.assignedSrcs.push(value);
+    this.currentTime = 0;
+    this.duration = NaN;
   }
 }
 
@@ -22,7 +27,7 @@ const rejection = (name: string) => new DOMException("", name);
 
 let el: FakeAudio;
 let onEvent: ReturnType<typeof vi.fn<(event: AudioPlayerEvent) => void>>;
-let player: AudioPlayer;
+let player: AudioPlayer & AudioTimeline;
 
 beforeEach(() => {
   el = new FakeAudio();
@@ -168,12 +173,125 @@ describe("createAudioPlayer", () => {
     const added = vi.spyOn(fresh, "addEventListener");
     const removed = vi.spyOn(fresh, "removeEventListener");
     createAudioPlayer(fresh as unknown as HTMLAudioElement, onEvent).dispose();
-    expect(added.mock.calls.map(([type]) => type).sort()).toEqual([
-      "ended",
-      "error",
-      "pause",
-      "playing",
-    ]);
+    expect(added.mock.calls.map(([type]) => type)).toEqual(
+      expect.arrayContaining(["ended", "error", "pause", "playing", "timeupdate", "seeked"]),
+    );
     expect(removed.mock.calls).toEqual(added.mock.calls);
+  });
+});
+
+describe("progress of the audio", () => {
+  const load = (durationS: number) => {
+    el.duration = durationS;
+    el.dispatchEvent(new Event("durationchange"));
+  };
+  const advanceTo = (positionS: number) => {
+    el.currentTime = positionS;
+    el.dispatchEvent(new Event("timeupdate"));
+  };
+
+  beforeEach(() => {
+    player.play("a", "/a.wav");
+  });
+
+  it("is what the element reports", () => {
+    expect(player.getProgress()).toEqual({ positionS: 0, durationS: null });
+    load(100);
+    advanceTo(12.5);
+    expect(player.getProgress()).toEqual({ positionS: 12.5, durationS: 100 });
+  });
+
+  it.each([NaN, Infinity, 0])("a duration of %s is unknown", (durationS) => {
+    load(durationS);
+    expect(player.getProgress().durationS).toBeNull();
+  });
+
+  it("starts again with another point", () => {
+    load(100);
+    advanceTo(50);
+    player.play("b", "/b.wav");
+    expect(player.getProgress()).toEqual({ positionS: 0, durationS: null });
+  });
+
+  it("does not show the silence that unlocks the audio", () => {
+    void player.unlock();
+    load(0.1);
+    expect(player.getProgress()).toEqual({ positionS: 0, durationS: null });
+  });
+
+  it("notifies only what changed, with the same object while nothing does", () => {
+    const listener = vi.fn();
+    const unsubscribe = player.subscribeToProgress(listener);
+    load(100);
+    const progress = player.getProgress();
+    el.dispatchEvent(new Event("timeupdate"));
+    expect(player.getProgress()).toBe(progress);
+    expect(listener).toHaveBeenCalledTimes(1);
+    unsubscribe();
+    advanceTo(1);
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it("skips from where the element is", () => {
+    load(100);
+    advanceTo(40);
+    player.skip(15);
+    expect(el.currentTime).toBe(55);
+    player.skip(-15);
+    player.skip(-15);
+    expect(el.currentTime).toBe(25);
+    expect(player.getProgress().positionS).toBe(25);
+  });
+
+  it("skips stop at the beginning and at the end", () => {
+    el.paused = false;
+    load(100);
+    advanceTo(10);
+    player.skip(-15);
+    expect(el.currentTime).toBe(0);
+    advanceTo(95);
+    player.skip(15);
+    expect(el.currentTime).toBe(100);
+  });
+
+  it("does not move while the duration is unknown", () => {
+    player.skip(15);
+    player.seekTo(30);
+    load(Infinity);
+    player.seekTo(30);
+    expect(el.currentTime).toBe(0);
+    expect(onEvent).not.toHaveBeenCalled();
+  });
+
+  it("moving while paused does not play", () => {
+    load(100);
+    el.play.mockClear();
+    player.seekTo(30);
+    el.dispatchEvent(new Event("seeked"));
+    expect(el.currentTime).toBe(30);
+    expect(el.play).not.toHaveBeenCalled();
+    expect(onEvent).not.toHaveBeenCalled();
+  });
+
+  it("moving to the end while paused ends the point, because browsers may not say it", () => {
+    load(100);
+    player.seekTo(120);
+    expect(el.currentTime).toBe(100);
+    expect(onEvent.mock.calls).toEqual([[{ type: "audio-ended", pointId: "a" }]]);
+  });
+
+  it("moving to the end while it sounds leaves the end to the element", () => {
+    el.paused = false;
+    load(100);
+    player.seekTo(100);
+    expect(onEvent).not.toHaveBeenCalled();
+  });
+
+  it("something outside the page can also take a paused audio to its end", () => {
+    load(100);
+    el.currentTime = 100;
+    el.ended = true;
+    el.dispatchEvent(new Event("seeked"));
+    expect(onEvent.mock.calls).toEqual([[{ type: "audio-ended", pointId: "a" }]]);
   });
 });

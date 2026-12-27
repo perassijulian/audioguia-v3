@@ -22,6 +22,8 @@ export function isHeard(outcome: PointOutcome | undefined): boolean {
 function outcomeOf(event: EngineEvent, previous: PointOutcome | undefined): PointOutcome | null {
   switch (event.type) {
     case "audio-playing":
+    // Also without having sounded: it can be taken to its end while paused.
+    case "audio-ended":
       return "heard";
     case "audio-blocked":
     case "audio-failed":
