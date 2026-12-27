@@ -21,7 +21,7 @@ describe("liveLayout", () => {
   it("open, the map keeps its buttons and leaves its sides to them", () => {
     expect(liveLayout(OPEN)).toMatchObject({
       bottomPx: 418,
-      sidePx: 48,
+      sidePx: 56,
       maxPanelPx: 418,
       areButtonsHidden: false,
     });
@@ -38,6 +38,17 @@ describe("liveLayout", () => {
 
   it("at 375 x 553, the buttons of the map still fit with a second line of buttons", () => {
     expect(liveLayout({ ...OPEN, screenPx: 553, closedPx: 159 }).areButtonsHidden).toBe(false);
+  });
+
+  it("with a large text, the buttons of the map ask for more room", () => {
+    const large = { ...COMPACT, remPx: 24 };
+    expect(liveLayout(large).noticesRoomPx).toBe(664 - 54 - 80 - 132);
+    expect(liveLayout({ ...large, isOpen: true }).sidePx).toBe(84);
+    // It leaves 130 px: enough for the zoom, and not for "Centrar en mí".
+    expect(liveLayout({ ...large, screenPx: 540, isOpen: true })).toMatchObject({
+      bottomPx: 356,
+      areButtonsHidden: true,
+    });
   });
 
   it("on its side, the list comes before the buttons of the map", () => {

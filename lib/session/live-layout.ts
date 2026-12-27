@@ -1,7 +1,9 @@
-// The zoom, which is the highest of the buttons of the map, with its margins.
-const MAP_BUTTONS_PX = 108;
+// The height of the buttons of the map, with their margins. The zoom does not change with the size of the
+// text, and is the highest one with the usual size. "Centrar en mí", over the attribution, grows with it.
+const ZOOM_PX = 108;
+const CENTER_BUTTON_REM = 5.5;
 // What those buttons take from each side of the map, over the usual edge.
-const MAP_BUTTONS_SIDE_PX = 48;
+const MAP_BUTTONS_SIDE_REM = 3.5;
 // To read a notice, scrolling if it is longer.
 const MIN_NOTICES_PX = 80;
 /** What the part that opens never shrinks below. On its side, a phone still shows the point in the map. */
@@ -42,6 +44,7 @@ export interface LiveLayout {
 
 export function liveLayout(sizes: LiveSizes): LiveLayout {
   const { screenPx, headerPx, closedPx, remPx, isOpen } = sizes;
+  const mapButtonsPx = Math.max(ZOOM_PX, CENTER_BUTTON_REM * remPx);
   const freePx = screenPx - headerPx - closedPx;
   // The text can also grow without changing the `rem`.
   const hasRoom = screenPx >= USUAL_REM * remPx && freePx >= MIN_NOTICES_PX;
@@ -56,12 +59,12 @@ export function liveLayout(sizes: LiveSizes): LiveLayout {
   // Open, where the panel will end: it takes a while to get there, and the map would follow it step by
   // step. The height of the open part always takes it to the maximum.
   const bottomPx = isOpen || !hasRoom ? maxPanelPx : closedPx;
-  const areButtonsHidden = screenPx - headerPx - bottomPx < MAP_BUTTONS_PX;
+  const areButtonsHidden = screenPx - headerPx - bottomPx < mapButtonsPx;
   return {
     topPx: headerPx,
     bottomPx,
-    sidePx: isOpen && !areButtonsHidden ? MAP_BUTTONS_SIDE_PX : 0,
-    noticesRoomPx: hasRoom ? Math.max(freePx - MAP_BUTTONS_PX, MIN_NOTICES_PX) : null,
+    sidePx: isOpen && !areButtonsHidden ? MAP_BUTTONS_SIDE_REM * remPx : 0,
+    noticesRoomPx: hasRoom ? Math.max(freePx - mapButtonsPx, MIN_NOTICES_PX) : null,
     maxPanelPx,
     areButtonsHidden,
   };
