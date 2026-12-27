@@ -38,7 +38,7 @@ Es un side project para experimentar con skills, agentes y herramientas nuevas. 
 - **Pantalla prendida:** el navegador puede cortar el GPS con la pantalla bloqueada. Se avisa antes de empezar.
 - **Autoplay:** el audio se habilita con un toque del usuario.
 - **Datos móviles:** un turista puede no tener. Una vez preparado el recorrido, la app, sus datos y los audios funcionan sin conexión, incluso si se recarga la página. Solo el mapa de fondo puede faltar. Requiere un service worker. **[Propuesta]**
-- **Mapa:** fondo vectorial de OpenFreeMap, con datos de OpenStreetMap y un estilo propio, dibujado por MapLibre dentro de Leaflet. Con atribución visible y sin descarga masiva. OpenFreeMap no garantiza el servicio: el recorrido tiene que funcionar sin el fondo.
+- **Mapa:** fondo vectorial de OpenFreeMap, con datos de OpenStreetMap y un estilo propio, dibujado por MapLibre dentro de Leaflet. Los créditos se ven al aparecer el mapa y después quedan detrás de una "i", como permiten las licencias. Sin descarga masiva. OpenFreeMap no garantiza el servicio: el recorrido tiene que funcionar sin el fondo.
 - **Secretos:** `ELEVENLABS_API_KEY` llega por variable de entorno desde un archivo de secretos fuera del repo. Nunca al repo ni a la salida de un script.
 - **Máquina:** sin watchers. Typecheck y lint corren en CI, no en la Mac.
 

@@ -118,7 +118,7 @@ const mapPartsOf = (page: Page) => ({
   panel: panelOf(page),
   centerOnMe: button(page, "Centrar en mí"),
   zoom: page.locator(".leaflet-control-zoom"),
-  attribution: page.locator(".leaflet-control-attribution"),
+  attribution: page.locator("[data-map-credits]"),
 });
 
 // Where the header ends and the panel begins.
@@ -650,7 +650,7 @@ for (const viewport of [
         button(page, "Centrar en mí"),
         page.locator(".leaflet-control-zoom"),
       ];
-      const attribution = page.locator(".leaflet-control-attribution");
+      const attribution = page.locator("[data-map-credits]");
       for (const element of mapButtons) await expect(element).toBeVisible();
 
       await openPoints(page);
@@ -685,6 +685,23 @@ for (const viewport of [
     });
   });
 }
+
+test("the credits of the map fold into a button that opens them again", async ({ page }) => {
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  const credits = page.locator("[data-map-credits]");
+  const license = credits.getByRole("link", { name: "© OpenStreetMap" });
+  const toggle = button(page, "Créditos del mapa");
+  await expect(license).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(license).toBeHidden({ timeout: 10_000 });
+
+  await toggle.click();
+  await expect(license).toHaveAttribute("href", "https://www.openstreetmap.org/copyright");
+  await expect(license).toBeInViewport({ ratio: 0.99 });
+  await toggle.click();
+  await expect(license).toBeHidden();
+});
 
 test("a notice out of sight does not take the focus", async ({ browserName, page, walk }) => {
   // The audios of the download wait until the walk has started, and then they fail.
