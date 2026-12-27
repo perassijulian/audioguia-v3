@@ -403,15 +403,32 @@ test.describe(() => {
       page.on("console", (message) => {
         if (message.text().startsWith("The map has no background")) warnings.push(message.text());
       });
+      const asksToMapServer = () =>
+        externalUrls.filter((url) => url.startsWith(MAP_SERVER)).length;
+      const expectFailures = (count: number) =>
+        expect
+          .poll(() => warnings.length + asksToMapServer(), { message: "one for each map" })
+          .toBe(count);
       await prepare(page);
-      await openPreparation(page);
+
+      // Three screens have a map, and each one tries once.
+      await page.goto("/");
+      const hasWebGl = await page.evaluate(
+        () => document.createElement("canvas").getContext("webgl2") !== null,
+      );
+      await expectFailures(1);
+      await page.locator('a[href="/recorridos/dev-test"]').click();
+      await expectFailures(2);
+      await page.getByRole("link", { name: "Hacer el recorrido", exact: true }).click();
       await button(page, "Empezar").click();
       await walk.waitForFix(FAR_AWAY);
-
-      const failures = () =>
-        warnings.length + externalUrls.filter((url) => url.startsWith(MAP_SERVER)).length;
-      await expect.poll(failures, { message: "the background failed" }).toBeGreaterThan(0);
-      if (name !== "the server of the map") expect(warnings).toHaveLength(1);
+      await expectFailures(3);
+      // A map that is mounted again, by the location or the panel, would warn again.
+      const isServerDown = name === "the server of the map" && hasWebGl;
+      const layer = page.locator(".leaflet-gl-layer");
+      await expect(layer).toHaveCount(isServerDown ? 1 : 0);
+      // It would cover the map with the color of the land.
+      if (isServerDown) await expect(layer).toBeHidden();
 
       const markers = page.locator(".leaflet-marker-icon");
       await expect(markers).toHaveCount(3);
@@ -422,6 +439,18 @@ test.describe(() => {
       await openPoints(page);
       await listenButton(page, ONE).click();
       await walk.expectSounding(ONE);
+
+      if (name === "WebGL") {
+        expect(warnings).toHaveLength(3);
+        expect(asksToMapServer(), "without WebGL it asks for nothing").toBe(0);
+      } else if (hasWebGl) {
+        const asksBefore = asksToMapServer();
+        await page.unrouteAll();
+        await page.evaluate(() => window.dispatchEvent(new Event("online")));
+        await expect
+          .poll(asksToMapServer, { message: "it tries again by itself", timeout: 15_000 })
+          .toBeGreaterThan(asksBefore);
+      }
       expect(pageErrors).toStrictEqual([]);
     });
   }
