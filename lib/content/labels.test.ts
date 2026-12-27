@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   aiNotice,
   audioDurationLabel,
+  distanceNotice,
   formatDistance,
   formatDuration,
   formatPointCount,
@@ -53,14 +54,25 @@ const audioWith = (voice: string, durationS = 20) => ({
   settings: {},
 });
 
+const points = [
+  { lat: -54.8075, lng: -68.304 },
+  { lat: -54.8075, lng: -68.306 },
+];
+const route = { points, legs: [{ distanceM: 1500, path: [] }] };
+
 describe("tourFacts", () => {
   it("joins the points, the distance and the duration in one line", () => {
-    const points = [
-      { lat: -54.8075, lng: -68.304 },
-      { lat: -54.8075, lng: -68.306 },
-    ];
     const audio = { "01-uno": audioWith("una-voz", 60) };
-    expect(tourFacts({ points, audio })).toBe("2 puntos · 130 m · 3 min");
+    expect(tourFacts({ points, audio, route: null })).toBe("2 puntos · 130 m · 3 min");
+    expect(tourFacts({ points, audio, route })).toBe("2 puntos · 1,5 km · 21 min");
+  });
+});
+
+describe("distanceNotice", () => {
+  it("says how the distance was measured", () => {
+    expect(distanceNotice({ points, route })).toContain("sobre el camino a pie");
+    expect(distanceNotice({ points, route: null })).toContain("en línea recta");
+    expect(distanceNotice({ points: [...points].reverse(), route })).toContain("en línea recta");
   });
 });
 

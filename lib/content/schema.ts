@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ApprovalsFile } from "./approvals";
 import type { ClaimsFile } from "./claims";
 import { sha256, text } from "./fields";
+import type { WalkingRoute } from "./walking-route";
 
 export const DEFAULT_RADIUS_M = 35;
 export const MIN_RADIUS_M = 15;
@@ -53,6 +54,8 @@ export interface Tour {
   image?: { src: string; alt: string; license: string; credit: string };
   points: TourPoint[];
   audio: Record<string, AudioEntry>;
+  /** El camino guardado, que puede estar vencido: ver `currentRoute`. */
+  route: WalkingRoute | null;
   claims: ClaimsFile;
   approvals: ApprovalsFile;
 }

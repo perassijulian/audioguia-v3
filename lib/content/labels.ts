@@ -1,7 +1,7 @@
 import { formatDistance } from "../geo/format-distance";
-import type { LatLng } from "../geo/distance";
-import { routeDistanceM, tourDurationS } from "./route-stats";
+import { tourDurationS, walkDistanceM } from "./route-stats";
 import { isPlaceholderVoice, type Tour } from "./schema";
+import { currentRoute, type RoutedPoints } from "./walking-route";
 
 export { formatDistance };
 
@@ -20,15 +20,21 @@ export function formatPointCount(count: number): string {
 export function tourFacts({
   points,
   audio,
-}: {
-  points: readonly LatLng[];
-  audio: Tour["audio"];
-}): string {
+  route,
+}: RoutedPoints & Pick<Tour, "audio">): string {
   return [
     formatPointCount(points.length),
-    formatDistance(routeDistanceM(points)),
-    formatDuration(tourDurationS({ points, audio })),
+    formatDistance(walkDistanceM({ points, route })),
+    formatDuration(tourDurationS({ points, audio, route })),
   ].join(" · ");
+}
+
+export function distanceNotice(walk: RoutedPoints): string {
+  const measured =
+    currentRoute(walk) === null
+      ? "en línea recta entre puntos"
+      : "sobre el camino a pie entre los puntos";
+  return `La distancia también es aproximada: se mide ${measured}.`;
 }
 
 export function audioDurationLabel(audio: Tour["audio"], pointId: string): string | null {

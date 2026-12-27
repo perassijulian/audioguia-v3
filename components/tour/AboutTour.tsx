@@ -1,10 +1,16 @@
 import { sourceGroups } from "@/lib/content/claims";
-import { aiNotice } from "@/lib/content/labels";
+import { aiNotice, distanceNotice } from "@/lib/content/labels";
 import { WALKING_SPEED_KMH } from "@/lib/content/route-stats";
 import type { Tour } from "@/lib/content/schema";
+import { currentRoute } from "@/lib/content/walking-route";
 import { Sources } from "./Sources";
 
-export function AboutTour({ audio, claims, points }: Pick<Tour, "audio" | "claims" | "points">) {
+export function AboutTour({
+  audio,
+  claims,
+  points,
+  route,
+}: Pick<Tour, "audio" | "claims" | "points" | "route">) {
   const groups = sourceGroups(claims, points);
 
   return (
@@ -31,12 +37,41 @@ export function AboutTour({ audio, claims, points }: Pick<Tour, "audio" | "claim
         <Detail title="Cómo se calcula la duración">
           <p>
             Es aproximada: suma los audios y la caminata a{" "}
-            {WALKING_SPEED_KMH.toLocaleString("es-AR")} km/h. La distancia también es aproximada: se
-            mide en línea recta entre puntos.
+            {WALKING_SPEED_KMH.toLocaleString("es-AR")} km/h.{" "}
+            {distanceNotice({ points, route })}
           </p>
+          {currentRoute({ points, route }) && (
+            <p className="mt-3">
+              El camino sale de{" "}
+              <ExternalLink href="https://www.openstreetmap.org/copyright">OpenStreetMap</ExternalLink>
+              , calculado por el{" "}
+              <ExternalLink href="https://routing.openstreetmap.de/about.html">
+                servidor de rutas de FOSSGIS
+              </ExternalLink>
+              . Si tiene un error, podés{" "}
+              <ExternalLink href="https://www.openstreetmap.org/fixthemap">
+                corregir el mapa
+              </ExternalLink>
+              .
+            </p>
+          )}
         </Detail>
       </div>
     </section>
+  );
+}
+
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline underline-offset-4"
+    >
+      {children}
+      <span className="sr-only"> (se abre en otra pestaña)</span>
+    </a>
   );
 }
 

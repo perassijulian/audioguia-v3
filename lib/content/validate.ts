@@ -5,6 +5,7 @@ import { fileHash } from "./hashes";
 import { publishIssues } from "./publish";
 import type { ContentIssue, Tour } from "./schema";
 import { visible } from "./visible";
+import { currentRoute, ROUTE_FILE } from "./walking-route";
 
 function findOverlaps({ slug, points }: Tour): ContentIssue[] {
   return points.flatMap((a, i) =>
@@ -19,6 +20,12 @@ function findOverlaps({ slug, points }: Tour): ContentIssue[] {
       };
     }),
   );
+}
+
+function findStaleRoute(tour: Tour): ContentIssue[] {
+  if (tour.route === null || currentRoute(tour) !== null) return [];
+  const message = `the walking route is stale, the points moved or changed order: run pnpm content:route ${tour.slug}`;
+  return [{ tour: tour.slug, path: ROUTE_FILE, message }];
 }
 
 async function isNonEmptyFile(file: string): Promise<boolean> {
@@ -58,6 +65,7 @@ export async function validateTour(
 ): Promise<ContentIssue[]> {
   return [
     ...findOverlaps(tour),
+    ...findStaleRoute(tour),
     ...(await findBrokenAudio(tour, publicDir)),
     ...(await findMissingImage(tour, publicDir)),
     ...(tour.status === "published" ? publishIssues(tour) : []),

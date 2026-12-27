@@ -14,6 +14,7 @@ import {
   tourFileSchema,
   type TourPoint,
 } from "./schema";
+import { ROUTE_FILE, walkingRouteSchema } from "./walking-route";
 
 const POINT_FILE = /^\d{2}-[a-z0-9-]+\.md$/;
 const AUDIO_EXTENSIONS = ["mp3", "wav"];
@@ -188,9 +189,10 @@ export async function loadTour(
   const { order, ...details } = tourFile;
   const { points, fileIds } = await loadPoints(tourDir, order, report);
   const audio = await loadAudio(slug, tourDir, fileIds, report);
+  const route = await loadOptionalJson(walkingRouteSchema, tourDir, ROUTE_FILE, report);
   const claims = await loadClaims(tourDir, fileIds, report);
   // Una aprobación de un punto borrado no es un problema: solo el comando de aprobación la quita.
   const approvals =
     (await loadOptionalJson(approvalsFileSchema, tourDir, "approvals.json", report)) ?? NO_APPROVALS;
-  return { tour: { slug, ...details, points, audio, claims, approvals }, issues };
+  return { tour: { slug, ...details, points, audio, route, claims, approvals }, issues };
 }

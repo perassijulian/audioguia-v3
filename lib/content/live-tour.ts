@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import type { Tour } from "./schema";
+import { pathLines, type Vertex } from "./walking-route";
 
 // What the live page receives.
 export interface LiveTourData {
@@ -14,9 +15,14 @@ export interface LiveTourData {
     radiusM: number;
     audioSrc: string | null;
   }[];
+  /** Las líneas que se dibujan entre los puntos. */
+  path: Vertex[][];
 }
 
-export function toLiveTourData({ slug, title, points, audio }: Tour, debug: boolean): LiveTourData {
+export function toLiveTourData(
+  { slug, title, points, audio, route }: Tour,
+  debug: boolean,
+): LiveTourData {
   return {
     slug,
     title,
@@ -29,10 +35,11 @@ export function toLiveTourData({ slug, title, points, audio }: Tour, debug: bool
       radiusM,
       audioSrc: id in audio ? `/${audio[id].file}` : null,
     })),
+    path: pathLines({ points, route }),
   };
 }
 
-// Coordinates, radii, titles and order change no file name, so the files alone cannot tell versions
+// Coordinates, radii, titles, order and the walking path change no file name, so the files alone cannot tell versions
 // apart.
 export function liveTourVersion(data: LiveTourData): string {
   return createHash("sha256").update(JSON.stringify(data)).digest("hex").slice(0, 16);

@@ -8,6 +8,7 @@ import { type Claim, claimsOf, hasEnoughSources, TOUR_SUBJECT } from "./claims";
 import { audioHash } from "./hashes";
 import { type ContentIssue, FAKE_VOICE, TEST_TONE_VOICE, type Tour, type TourPoint } from "./schema";
 import { INVISIBLE, visible } from "./visible";
+import { ROUTE_FILE } from "./walking-route";
 
 export const MIN_SCRIPT_WORDS = 150;
 export const MAX_SCRIPT_WORDS = 300;
@@ -144,6 +145,13 @@ function audioProblems(tour: Tour, { id, script }: TourPoint): string[] {
   return [];
 }
 
+/** Uno vencido lo informa la validación de cualquier recorrido. Con un solo punto no hay camino. */
+function missingRoute({ slug, points, route }: Tour): ContentIssue[] {
+  if (route !== null || points.length < 2) return [];
+  const message = `a published tour needs its walking route: run pnpm content:route ${slug}`;
+  return [{ tour: slug, path: ROUTE_FILE, message }];
+}
+
 /** Lo que exige un recorrido publicado, además de las reglas de cualquier recorrido. */
 export function publishIssues(tour: Tour): ContentIssue[] {
   if (tour.points.length === 0) {
@@ -151,6 +159,7 @@ export function publishIssues(tour: Tour): ContentIssue[] {
     return [{ tour: tour.slug, path: "tour.json", message }];
   }
   return [
+    ...missingRoute(tour),
     ...tourContentIssues(tour),
     ...issuesIn(tour, "approvals.json", TOUR_SUBJECT, APPROVAL_PROBLEMS[tourApprovalStatus(tour)]),
     ...tour.points.flatMap((point) => [

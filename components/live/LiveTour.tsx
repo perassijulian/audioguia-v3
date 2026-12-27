@@ -27,6 +27,7 @@ export function LiveTour({
   title,
   debug,
   points,
+  path,
   version,
 }: LiveTourData & { version: string }) {
   const playablePoints = toPlayablePoints(points);
@@ -94,6 +95,7 @@ export function LiveTour({
           slug={slug}
           title={title}
           points={points}
+          path={path}
           debug={debug}
           state={state}
           outcomes={outcomes}
