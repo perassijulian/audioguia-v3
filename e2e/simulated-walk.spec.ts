@@ -84,6 +84,19 @@ async function cutCodeWith(page: Page, mark: string): Promise<string[]> {
   return cutUrls;
 }
 
+// By its outline: a straight line has no height, and Playwright could take it as hidden. Leaflet
+// writes only "M0 0" when there is nothing to draw.
+const expectPathOnMap = (page: Page) =>
+  expect(page.locator(".leaflet-container path.stroke-channel")).toHaveAttribute(
+    "d",
+    /^M-?[\d.]+ -?[\d.]+L/,
+  );
+
+test("the page of the tour draws the path between the points", async ({ page }) => {
+  await page.goto("/recorridos/dev-test");
+  await expectPathOnMap(page);
+});
+
 test("walks the three points, with a reload without connection in the middle", async ({
   browserName,
   page,
@@ -95,6 +108,7 @@ test("walks the three points, with a reload without connection in the middle", a
   await download(page);
   await button(page, "Empezar").click();
   await walk.waitForFix(FAR_AWAY);
+  await expectPathOnMap(page);
   await openPoints(page);
 
   await test.step("two readings with an accuracy of 80 m start nothing", async () => {
@@ -139,6 +153,7 @@ test("walks the three points, with a reload without connection in the middle", a
     await reloadFromSavedCopy(page);
     await expect(page.getByText("Escuchaste 2 de 3 puntos.")).toBeVisible();
     await button(page, "Continuar").click();
+    await expectPathOnMap(page);
     await openPoints(page);
     return answers;
   });

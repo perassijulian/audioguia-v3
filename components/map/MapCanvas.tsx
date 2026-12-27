@@ -54,8 +54,8 @@ export interface MapInsets {
 
 export interface MapCanvasProps {
   markers: MapMarker[];
-  /** Las líneas que unen los puntos. */
-  path?: PathLines;
+  /** Las líneas que unen los puntos. Vacío, sin líneas. */
+  path: PathLines;
   /** El que nombra el encabezado: suena ahora o es el próximo. */
   highlightedId?: string | null;
   /** El del audio activo. */
@@ -75,7 +75,6 @@ const ATTRIBUTION = [
 const MAX_ZOOM = 19;
 const EDGE_PX = 40;
 const MIN_FREE_HEIGHT_PX = 120;
-const NO_PATH: PathLines = [];
 const NO_INSETS: MapInsets = { topPx: 0, bottomPx: 0 };
 const MARKER_PX = 48;
 const HIGHLIGHTED_Z_OFFSET = 1000;
@@ -235,7 +234,7 @@ const PositionLayer = memo(function PositionLayer({ lat, lng, accuracyM }: MapPo
 
 export default function MapCanvas({
   markers,
-  path = NO_PATH,
+  path,
   highlightedId = null,
   currentId = null,
   heardIds = [],
