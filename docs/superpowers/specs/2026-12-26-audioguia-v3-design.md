@@ -91,7 +91,8 @@ content/voice-spend.json  registro de cada gasto en voz
 - Duración y distancia se calculan, no se escriben a mano. Salen del camino a pie; un `draft` sin camino usa la línea recta entre puntos.
 - `pnpm content:route <slug>` pide el camino una vez a routing.openstreetmap.de (OSRM de FOSSGIS, datos de OpenStreetMap) y lo guarda. La app y CI nunca llaman a ese servicio. Si cambian los puntos, su orden o los pasos de `walkways.json`, el camino vence y la validación falla. No es parte de lo que se aprueba, y el motor no lo usa: los puntos se disparan por cercanía. Un paso que se camina y el servicio esquiva se declara en `walkways.json`: solo lo declara una persona que lo confirmó en el lugar, nunca la IA por su cuenta.
 - Radio por defecto: 35 m. Dos puntos del mismo recorrido no pueden superponer sus radios.
-- Guion: 150 a 300 palabras, español rioplatense neutro con voseo, para escuchar y no para leer. Texto propio, sin copiar fuentes. Texto plano: sin HTML, Markdown ni caracteres invisibles.
+- Guion: 150 a 420 palabras, unas 360 si las fuentes alcanzan (dos minutos), español rioplatense neutro con voseo, para escuchar y no para leer. Texto propio, sin copiar fuentes. Texto plano: sin HTML, Markdown ni caracteres invisibles.
+- Cada guion cierra con una o dos frases que invitan al punto que sigue en `order`; el último se despide. El resto del guion se entiende solo, porque los puntos se pueden escuchar salteados. Si cambia el orden, hay que revisar los cierres. **[Julián]** "Barcos y naufragios" queda sin cierres.
 
 ### Datos y fuentes
 
