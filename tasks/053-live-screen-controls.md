@@ -1,7 +1,7 @@
 ---
 id: "053"
 title: Controles más chicos y con íconos en En vivo
-status: review
+status: done
 depends_on: ["045"]
 ---
 

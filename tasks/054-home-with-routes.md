@@ -1,7 +1,7 @@
 ---
 id: "054"
 title: Inicio con el camino de cada recorrido
-status: review
+status: done
 depends_on: ["048"]
 ---
 
