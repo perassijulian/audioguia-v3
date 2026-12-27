@@ -2,6 +2,7 @@
   "walkways": [
     {
       "from": "01-towora",
+      "to": "02-saint-christopher",
       "path": [
         [-54.81403, -68.31068],
         [-54.81394, -68.31083],

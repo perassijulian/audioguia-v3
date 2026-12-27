@@ -79,7 +79,7 @@ content/tours/<slug>/
   points/01-<slug>.md  frontmatter: título, resumen, lat, lng, radio; cuerpo: guion
   claims.json          datos y coordenadas con fuentes y veredicto, y hash de lo que se verificó
   approvals.json       hash de lo aprobado en el recorrido y en cada punto, fecha
-  walkways.json        opcional: pasos confirmados por una persona, con trazado, motivo, quién y cuándo
+  walkways.json        opcional: pasos confirmados por una persona: de qué punto a cuál, trazado, motivo, quién y cuándo
   route.json           generado: camino a pie y distancia de cada tramo, y los puntos y pasos con los que se calculó
   audio.json           generado: archivo, hash de lo pedido, hash del contenido, duración real, voz, modelo
 public/audio/<slug>/<punto>.<hash del contenido>.mp3

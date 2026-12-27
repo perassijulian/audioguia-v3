@@ -118,6 +118,7 @@ it("replaces a stale route", async () => {
 
 const WALKWAY = {
   from: "01-uno",
+  to: "02-dos",
   path: [
     [-54.8073, -68.3045],
     [-54.8072, -68.305],
@@ -172,6 +173,52 @@ it("goes through a confirmed walkway, still with a single request", async () => 
   // 32 m + 11 m hasta el paso + 68 m del paso + 11 m + 32 m.
   expect(leg.distanceM).toBe(154);
   expect(output).toMatch(/01-uno a 02-dos: 154 m a pie.*paso confirmado por Ana el 2026-12-27/);
+});
+
+it("puts each walkway in its leg, and the legs without one stay as they came", async () => {
+  // Cuatro puntos hacia el oeste, cada 0,002 grados. Los dos primeros tramos tienen un paso.
+  const names = ["01-uno", "02-dos", "03-tres", "04-cuatro"];
+  const lngs = [-68.304, -68.306, -68.308, -68.31];
+  const dos = await readFile(at("points/02-dos.md"), "utf8");
+  await writeFile(at("points/03-tres.md"), dos.replace("-68.3060", "-68.308"));
+  await writeFile(at("points/04-cuatro.md"), dos.replace("-68.3060", "-68.31"));
+  const file = JSON.parse(await readFile(at("tour.json"), "utf8"));
+  await writeFile(at("tour.json"), JSON.stringify({ ...file, order: names }));
+  const trace = (start: number, end: number) => [
+    [-54.8074, start],
+    [-54.8073, (start + end) / 2],
+    [-54.8074, end],
+  ];
+  const walkways = [
+    { ...WALKWAY, path: trace(-68.3045, -68.3055) },
+    { ...WALKWAY, from: "02-dos", to: "03-tres", path: trace(-68.3065, -68.3075) },
+  ];
+  await writeFile(at("walkways.json"), JSON.stringify({ walkways }));
+
+  const stops = [-68.304, -68.3045, -68.3055, -68.306, -68.3065, -68.3075, -68.308, -68.31];
+  // Cada tramo tiene su distancia, y los que se descartan, una que se nota.
+  const distances = [31, 9000, 32, 33, 9001, 34, 129];
+  const legs = distances.map((distance, i) =>
+    straightLeg([stops[i], -54.8074], [stops[i + 1], -54.8074], distance),
+  );
+  fetchFn.mockImplementation(async () => Response.json({ code: "Ok", routes: [{ legs }] }));
+
+  expect(await run()).toBe(0);
+  expect(fetchFn).toHaveBeenCalledTimes(1);
+  const { tour } = await loadTour("ok", path.join(root, "content/tours"));
+  const on = (lng: number) => [-54.8074, lng];
+  // El servicio llega justo a cada punta del paso, que queda repetida.
+  const walkwayBetween = (start: number, end: number) => [
+    on(start),
+    ...trace(start, end),
+    on(end),
+  ];
+  // Cada paso mide 68 m.
+  expect(tour?.route?.legs).toEqual([
+    { distanceM: 131, path: [on(lngs[0]), ...walkwayBetween(-68.3045, -68.3055), on(lngs[1])] },
+    { distanceM: 135, path: [on(lngs[1]), ...walkwayBetween(-68.3065, -68.3075), on(lngs[2])] },
+    { distanceM: 129, path: [on(lngs[2]), on(lngs[3])] },
+  ]);
 });
 
 it("asks again when a walkway is declared", async () => {

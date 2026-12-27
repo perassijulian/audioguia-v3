@@ -1,4 +1,4 @@
-import { cp, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -89,6 +89,7 @@ describe("currentRoute", () => {
 describe("currentRoute with confirmed walkways", () => {
   const walkway = {
     from: "01-uno",
+    to: "02-dos",
     path: [
       [-54.8073, -68.3045],
       [-54.8073, -68.3055],
@@ -212,6 +213,7 @@ describe("route.json", () => {
 
   const walkway = {
     from: "01-uno",
+    to: "02-dos",
     path: [
       [-54.8073, -68.3045],
       [-54.8073, -68.3055],
@@ -234,6 +236,9 @@ describe("route.json", () => {
   it.each([
     { name: "of an unknown point", walkways: [{ ...walkway, from: "09-otro" }], problem: "not a" },
     { name: "from the last point", walkways: [{ ...walkway, from: "02-dos" }], problem: "last" },
+    { name: "to an unknown point", walkways: [{ ...walkway, to: "09-otro" }], problem: "next" },
+    { name: "to its own point", walkways: [{ ...walkway, to: "01-uno" }], problem: "next" },
+    { name: "without its end", walkways: [{ ...walkway, to: undefined }], problem: "to: " },
     { name: "twice in a leg", walkways: [walkway, walkway], problem: "more than one" },
     {
       name: "of one vertex",
@@ -255,6 +260,26 @@ describe("route.json", () => {
     await writeWalkways(walkways);
     expect((await check()).problems).toEqual([
       expect.stringMatching(new RegExp(`^walkways\\.json: .*${problem}`)),
+    ]);
+  });
+
+  it("reports a walkway whose points are no longer in a row", async () => {
+    await cp(
+      path.join(contentDir, "ok/points/02-dos.md"),
+      path.join(contentDir, "ok/points/03-tres.md"),
+    );
+    const tour = JSON.parse(await readFile(path.join(contentDir, "ok/tour.json"), "utf8"));
+    const setOrder = (order: string[]) =>
+      writeFile(path.join(contentDir, "ok/tour.json"), JSON.stringify({ ...tour, order }));
+    const walkwayProblems = async () =>
+      (await check()).problems.filter((problem) => problem.startsWith("walkways.json"));
+    await writeWalkways([walkway]);
+
+    await setOrder(["01-uno", "02-dos", "03-tres"]);
+    expect(await walkwayProblems()).toEqual([]);
+    await setOrder(["01-uno", "03-tres", "02-dos"]);
+    expect(await walkwayProblems()).toEqual([
+      'walkways.json: the walkway from "01-uno" goes to "02-dos", but the next point is "03-tres"',
     ]);
   });
 

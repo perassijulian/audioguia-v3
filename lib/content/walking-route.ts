@@ -45,11 +45,11 @@ const usedWalkwaySchema = z.strictObject({ from: text, path: pathSchema });
 
 /**
  * Pasos que el servicio de rutas esquiva y que una persona confirmó en el lugar. Cada uno va entre el
- * punto `from` y el siguiente, trazado en el sentido de la caminata.
+ * punto `from` y el siguiente, `to`, trazado en el sentido de la caminata.
  */
 export const walkwaysFileSchema = z.strictObject({
   walkways: z.array(
-    usedWalkwaySchema.extend({ reason: text, confirmedBy: text, confirmedOn: pastDate }),
+    usedWalkwaySchema.extend({ to: text, reason: text, confirmedBy: text, confirmedOn: pastDate }),
   ),
 });
 

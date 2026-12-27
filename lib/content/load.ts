@@ -181,14 +181,19 @@ async function loadWalkways(
   const { walkways } = (await loadOptionalJson(walkwaysFileSchema, tourDir, file, report)) ?? {
     walkways: [],
   };
-  const ids = walkways.map(({ from }) => from);
-  for (const id of new Set(ids)) {
-    if (!pointIds.has(id)) {
-      report(file, `"${id}" is not a point of this tour`);
-    } else if (id === order.at(-1)) {
-      report(file, `"${id}" is the last point, no leg starts there`);
+  const seen = new Set<string>();
+  for (const { from, to } of walkways) {
+    const next = order[order.indexOf(from) + 1];
+    if (seen.has(from)) {
+      report(file, `"${from}" has more than one walkway`);
+    } else if (!pointIds.has(from)) {
+      report(file, `"${from}" is not a point of this tour`);
+    } else if (from === order.at(-1)) {
+      report(file, `"${from}" is the last point, no leg starts there`);
+    } else if (to !== next) {
+      report(file, `the walkway from "${from}" goes to "${to}", but the next point is "${next}"`);
     }
-    if (ids.indexOf(id) !== ids.lastIndexOf(id)) report(file, `"${id}" has more than one walkway`);
+    seen.add(from);
   }
   return walkways;
 }
