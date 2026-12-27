@@ -104,7 +104,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Último párrafo: volvió a su función originaria.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -185,8 +187,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo.",
+        "status": "sin-respaldo",
+        "note": "El decreto cuenta la construcción en un considerando: para este dato no es fuente primaria.",
         "date": "2026-12-27"
       }
     },
@@ -401,8 +403,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Final del primer párrafo.",
+        "status": "sin-respaldo",
+        "note": "El decreto cuenta el traspaso en un considerando: para este dato no es fuente primaria.",
         "date": "2026-12-27"
       }
     },
@@ -491,8 +493,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Palabras de Alejandra Palmaz, de la comisión directiva.",
+        "status": "sin-respaldo",
+        "note": "Una de las dos fuentes da la esquina, pero no dice que la casita sea de chapa.",
         "date": "2026-12-27"
       }
     },
@@ -517,8 +519,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las dos fuentes no dice que la fundaran vecinos.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la fundación: iniciativa de un grupo de vecinos, 8 de noviembre de 1926.",
         "date": "2026-12-27"
       }
     },
@@ -543,8 +545,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una fuente dice que era maestro y la otra que presidía la comisión: cada mitad tiene una sola.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Integrantes de la comisión de 1926: Reynoso, presidente.",
         "date": "2026-12-27"
       }
     },
@@ -569,8 +571,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "El pedido de la comisión lo dice una sola fuente; la otra habla de una autorización del Ministerio.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el pedido al director del Presidio: mano de obra.",
         "date": "2026-12-27"
       }
     },
@@ -614,8 +616,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "El pedido de muebles lo dice una sola fuente; la otra habla de una autorización.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el pedido al director del Presidio: mobiliario.",
         "date": "2026-12-27"
       }
     },
@@ -731,7 +733,7 @@
       ],
       "verdict": {
         "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Línea de tiempo, visitas habituales de Ricardo Rojas.",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre los hitos fundacionales: agradecimiento en el Libro de Visitas.",
         "date": "2026-12-27"
       }
     },
@@ -1066,8 +1068,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "La compra en 1917 se sostiene; el año en que empezó el almacén no, otra fuente dice 1913.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Ficha «Casa Salomón», p. 23.",
         "date": "2026-12-27"
       }
     },
@@ -1189,7 +1191,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre 1920: 386 celdas y más de 600 penados.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -1324,8 +1328,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo final sobre el único hijo.",
+        "status": "sin-respaldo",
+        "note": "Una de las fuentes habla de la familia y no del hijo.",
         "date": "2026-12-27"
       }
     },
@@ -1350,8 +1354,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las fuentes habla de juguetes y reliquias en las estanterías, no de mercadería.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la conservación: los antiguos mostradores permanecieron en su lugar.",
         "date": "2026-12-27"
       }
     },
@@ -1395,8 +1399,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la reapertura.",
+        "status": "sin-respaldo",
+        "note": "Una de las fuentes dice bar y panadería, no restaurante.",
         "date": "2026-12-27"
       }
     },
@@ -1440,7 +1444,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo: gestión de fondos en los años 40 y construcción de Nuestra Señora de la Merced.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -1514,7 +1520,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "sin-respaldo",
+        "note": "Una edición crítica de las cartas de Fagnano da su llegada en noviembre de 1886, y la cifra de población también se discute.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -1557,8 +1565,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "El decreto cuenta la historia en un considerando: para este dato no es fuente primaria.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo: la construcción se inició en 1896.",
         "date": "2026-12-27"
       }
     },
@@ -1659,8 +1667,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las fuentes no dice que la iglesia nueva esté en la misma manzana.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo: estado de conservación, gestión de fondos y construcción de Nuestra Señora de la Merced.",
         "date": "2026-12-27"
       }
     },
@@ -1678,8 +1686,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "La ficha oficial da la restauración de 1998, no la decisión.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Último párrafo: restauración de 1998.",
         "date": "2026-12-27"
       }
     },
@@ -1870,8 +1878,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "La ficha de la norma no menciona los cuarteles.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el gobierno de Farrell.",
         "date": "2026-12-27"
       }
     },
@@ -2190,8 +2198,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las fuentes no dice que el Estado fuera el que más recaudaba.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Título y primer párrafo.",
         "date": "2026-12-27"
       }
     },
@@ -2247,8 +2255,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las fuentes es el anuncio previo del abrazo.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Nota iii: abrazo simbólico en el marco de un trabajo de alumnos del Colegio del Sur.",
         "date": "2026-12-27"
       }
     },
@@ -2285,8 +2293,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. P. 7, párrafo sobre la explosión demográfica.",
+        "status": "sin-respaldo",
+        "note": "La fuente habla de cierta pérdida del perfil de la ciudad y da los hoteles del centro como ejemplo.",
         "date": "2026-12-27"
       }
     },
@@ -2368,8 +2376,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las fuentes no dice que fuera por catálogo.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 7: adquirida por catálogo desde Suecia.",
         "date": "2026-12-27"
       }
     },
@@ -2394,7 +2402,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 7: construida entre 1911 y 1913.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -2565,8 +2575,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "La jueza y la suspensión de las obras están en una sola fuente.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primeros párrafos: recurso de amparo y medida cautelar, agosto de 2006.",
         "date": "2026-12-27"
       }
     },
@@ -2603,8 +2613,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las fuentes no dice que se convocara a los vecinos.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Nota iii: trabajo informativo de alumnos y abrazo simbólico.",
         "date": "2026-12-27"
       }
     },
@@ -2667,8 +2677,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "La fuente dice que podría debilitar la historia, no que la debilita.",
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 13, sobre las posturas de los entrevistados.",
         "date": "2026-12-27"
       }
     },
@@ -2721,7 +2731,7 @@
       ],
       "verdict": {
         "status": "sin-respaldo",
-        "note": "La dirección citada no devuelve la casa sino una línea de numeración, y el punto está en la calzada de Maipú.",
+        "note": "El nodo es un semáforo sobre la calzada, no un lugar donde pararse. Está a 51 m de la posición calculada para la casa.",
         "date": "2026-12-27"
       }
     },
@@ -2752,8 +2762,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "La consulta del edificio devuelve una lista vacía. El punto está a 14 m, en una vía peatonal.",
+        "status": "respaldado",
+        "note": "El edificio está en la esquina sudeste que dan las notas. El punto está a 14 m, en una vía peatonal.",
         "date": "2026-12-27"
       }
     },
@@ -2827,8 +2837,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Ninguna fuente citada dice que el lugar estuviera en esa zona.",
+        "status": "respaldado",
+        "note": "Es una parada elegida para escuchar, en un sendero peatonal de la costa. El punto está a 0 m del nodo.",
         "date": "2026-12-27"
       }
     },
@@ -2852,11 +2862,16 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "El edificio es la Casa Beban. El punto está a 21 m, en el sendero del paseo.",
+        "status": "sin-respaldo",
+        "note": "El mapa da ahora la Casa Beban a 18 m del punto y la fuente declara 21.",
         "date": "2026-12-27"
       }
     }
   },
-  "reviews": {}
+  "reviews": {
+    "tour": {
+      "hash": "e60e3ae6a71f0057d33072cda41f3a82d7ec0c3831bd58dacbc04c7c2e2e6203",
+      "date": "2026-12-27"
+    }
+  }
 }
