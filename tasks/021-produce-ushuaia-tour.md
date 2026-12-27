@@ -38,4 +38,8 @@ Decisiones de Julián: el tema, los puntos, y la aprobación de cada guion con e
 
 El test `check-offline-build` fallaba con cualquier recorrido nuevo: ahora usa solo `dev-test`. Las skills de recorridos piden Sonnet.
 
-Falta: la aprobación de los guiones, mirar cada ubicación en el mapa y los audios.
+**Julián, 2026-12-27:** miró las 6 ubicaciones y están bien. Confirmó que el mascarón sigue en la sala principal del museo.
+
+Los 6 guiones suman 7.003 caracteres. Entran una vez en los 10.000 créditos del plan gratis, si cada carácter gasta un crédito, y no alcanza para rehacerlos todos en el mismo mes.
+
+Falta: la aprobación de los guiones y los audios.
