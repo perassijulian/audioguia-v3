@@ -1648,7 +1648,7 @@
     },
     {
       "subject": "04-iglesia-parroquial",
-      "statement": "Se refaccionó con madera y chapa, según los planos originales, con un campanario nuevo.",
+      "statement": "El campanario actual es nuevo.",
       "type": "hecho",
       "sources": [
         {
@@ -1660,9 +1660,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Final del primer párrafo.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
