@@ -1,7 +1,7 @@
 ---
 id: "038"
 title: Rediseño de la preparación
-status: doing
+status: review
 depends_on: ["035"]
 ---
 
@@ -34,3 +34,22 @@ El mockup solo muestra una descarga que sale bien y un recorrido sin empezar. Lo
 - Captura a 375 px de cada estado de la descarga y del recorrido ya empezado.
 
 ## Evidencia
+
+**Test en rojo.** Al acortar el aviso de falta de espacio, `pnpm exec vitest run lib/session/offline-notice.test.ts` falló en la línea 53 por el texto esperado. Lo demás es maquetado y no lleva tests.
+
+**Corrida final, 2026-12-27.** `offline-notice`, `start-offer` y `tour-download`: 39 tests en verde. Typecheck, lint, build y caminata simulada corren en CI, sin cambios en `e2e/`.
+
+**Capturas y medidas a 375 x 667 px, en Chrome.** Con una página temporal, sin commitear, que forzó cada estado. No están en el repo.
+
+- Sin progreso y con la descarga disponible, los tres ítems terminan en 466 px y la barra de `Empezar` arranca en 578.
+- Los ocho estados de la descarga se ven con su acción. Con la descarga incompleta el ítem termina en 574 px, y sin espacio, en 549.
+- Con 2 y con 3 de 3 puntos escuchados: cantidad, `Continuar` y `Empezar de nuevo`, en el orden de siempre.
+- Con progreso guardado, el foco del teclado queda al menos 15 px por encima de la barra en los tres estados probados.
+
+**Revisión adversarial.** 2 miradas. Arreglado: `Reintentar` quedaba en parte bajo la barra, y la barra con dos botones tapaba el foco. También se corrigió la barra de avance, que salía con los colores del navegador. Sin hallazgos abiertos.
+
+**Límites**
+
+- La barra de avance no se vio en Safari ni en Firefox.
+- No se probó con un lector de pantalla real.
+- Con un título de dos líneas, `Reintentar` volvería a quedar en parte tapado hasta hacer scroll.

@@ -52,7 +52,7 @@ export function OfflineSection({ status, onDownload }: OfflineSectionProps) {
           <progress
             aria-label="Avance de la descarga"
             className={PROGRESS}
-            // Without a value it shows that it is working, until the total is known.
+            // Without a value until the total is known: the text below says that it is starting.
             value={status.totalBytes === 0 ? undefined : status.savedBytes}
             max={status.totalBytes === 0 ? undefined : status.totalBytes}
           />
