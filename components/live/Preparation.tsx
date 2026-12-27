@@ -69,7 +69,7 @@ export function Preparation({
           <PreparationItem icon="privacy">
             {/* Pulled up to line up its text with the icon without a smaller target. */}
             <details className="-mt-2.5">
-              <summary className="min-h-12 cursor-pointer py-2.5 font-semibold">
+              <summary className="min-h-12 scroll-mb-14 cursor-pointer py-2.5 font-semibold">
                 Más sobre tu privacidad
               </summary>
               <p>
