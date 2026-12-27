@@ -1,7 +1,7 @@
 ---
 id: "021"
 title: Producir el recorrido de Ushuaia
-status: doing
+status: review
 depends_on: ["017", "018", "019", "020"]
 ---
 
@@ -46,4 +46,4 @@ El mismo día aprobó la presentación y los 6 guiones con `pnpm content:approve
 
 **Audios, 2026-12-27:** los 6 generados con la voz elegida y `eleven_v4`, 7.003 caracteres. Gasto contado: US$1 de la suscripción más US$0,56 estimado a precio de API, de un tope de US$15.
 
-Falta: que Julián escuche los audios en el preview.
+El mismo día Julián escuchó los 6 en el preview y dio el visto bueno.
