@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, rename, rm } from "node:fs/promises";
 import path from "node:path";
+import { isCi } from "../ci";
 import { isYes } from "../content/approval-review";
 import { audioHash, audioPath, fileHash } from "../content/hashes";
 import { listTourSlugs, loadTour } from "../content/load";
@@ -77,8 +78,6 @@ function parseArgs(args: string[], slugs: string[]) {
   }
   return { slug, isDryRun: flags.includes("--dry-run"), isFake: flags.includes("--fake") };
 }
-
-const isCi = ({ CI }: GenerateContext["env"]) => CI !== undefined && !["", "0", "false"].includes(CI);
 
 async function loadApprovedTour(slug: string, contentDir: string): Promise<Tour> {
   const { tour, issues } = await loadTour(slug, contentDir);
