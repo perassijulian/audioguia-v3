@@ -1,8 +1,8 @@
 ---
 title: "Casa Ramos"
 summary: "Una fachada con adornos que salieron de la cárcel."
-lat: -54.8070211
-lng: -68.3030851
+lat: -54.8068786
+lng: -68.3030018
 radiusM: 35
 ---
 

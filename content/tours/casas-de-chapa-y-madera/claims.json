@@ -1848,7 +1848,7 @@
     },
     {
       "subject": "05-la-escuelita",
-      "statement": "Eva Giberti fue enviada a Ushuaia por el ministro Noblia, que ejerció entre 1958 y 1962, por una tarea sobre maternidad e infancia.",
+      "statement": "Giberti contó que la envió a Ushuaia el ministro Noblia, que ejerció entre 1958 y 1962, por una tarea sobre maternidad e infancia.",
       "type": "hecho",
       "sources": [
         {
@@ -1865,7 +1865,7 @@
     },
     {
       "subject": "05-la-escuelita",
-      "statement": "A Giberti le dijeron que la casa era el prostíbulo y que pertenecía a la Base Naval.",
+      "statement": "Giberti contó que le dijeron que la casa era el prostíbulo y que pertenecía a la Base Naval.",
       "type": "hecho",
       "sources": [
         {
@@ -1882,7 +1882,7 @@
     },
     {
       "subject": "05-la-escuelita",
-      "statement": "Giberti pidió entrar y pasó cuatro días con las mujeres.",
+      "statement": "Giberti contó que pidió entrar y pasó cuatro días con las mujeres.",
       "type": "hecho",
       "sources": [
         {
@@ -1967,6 +1967,23 @@
     },
     {
       "subject": "05-la-escuelita",
+      "statement": "Giberti escribió que las mujeres no habían elegido estar ahí y las comparó con esclavas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Final del párrafo sobre los controles médicos",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
       "statement": "Años más tarde, Giberti reconoció que había estado en un núcleo de trata de personas.",
       "type": "hecho",
       "sources": [
@@ -2032,7 +2049,7 @@
     },
     {
       "subject": "05-la-escuelita",
-      "statement": "Giberti contó que en 2007 impulsó la Oficina de Rescate y Acompañamiento para víctimas de trata, y que se basó en lo que había vivido décadas antes.",
+      "statement": "Giberti contó que en 2007 creó la Oficina de Rescate y Acompañamiento para víctimas de trata, y que se basó en lo que había vivido décadas antes.",
       "type": "hecho",
       "sources": [
         {
@@ -2504,21 +2521,21 @@
   ],
   "coordinates": {
     "01-casa-ramos": {
-      "lat": -54.8070211,
-      "lng": -68.3030851,
+      "lat": -54.8068786,
+      "lng": -68.3030018,
       "sources": [
         {
           "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=W750210406&format=json",
           "title": "Casa Ramos, Avenida Maipú 363, Ushuaia — OpenStreetMap",
           "consultedOn": "2026-12-27",
-          "supports": "Ubicación del edificio: -54.8067051, -68.3026405. El punto se corrió 45 m al sudoeste, al sendero de enfrente, para ver la fachada completa sin pararse en la calzada",
+          "supports": "Ubicación del edificio: -54.8067051, -68.3026405. El punto se corrió 30 m al sudoeste, al cruce con semáforo de Maipú y General Roca, para ver la fachada de cerca. El sendero de enfrente queda a 45 m y en OpenStreetMap no conecta con la calle de ese lado",
           "class": "otra"
         },
         {
-          "url": "https://www.openstreetmap.org/node/6980284936",
-          "title": "Nodo 6980284936 — OpenStreetMap",
+          "url": "https://www.openstreetmap.org/node/7863207255",
+          "title": "Nodo 7863207255 — OpenStreetMap",
           "consultedOn": "2026-12-27",
-          "supports": "Sendero peatonal, vía 745788850, donde quedó el punto",
+          "supports": "Cruce con semáforo sobre Avenida Maipú, donde quedó el punto. OpenStreetMap no tiene mapeadas las veredas de esta esquina",
           "class": "otra"
         }
       ],
@@ -2603,7 +2620,7 @@
           "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=N529918282&format=json",
           "title": "Cruce de Gobernador Deloqui y Don Bosco, Ushuaia — OpenStreetMap",
           "consultedOn": "2026-12-27",
-          "supports": "Ubicación del cruce. El punto marca la esquina, no un edificio",
+          "supports": "Coordenadas del cruce. Es la zona que da una sola nota periodística, del Diario del Fin del Mundo, que cita un libro. No es una ubicación confirmada ni señala un edificio",
           "class": "otra"
         },
         {
