@@ -59,7 +59,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "El diario cuenta el traslado de la construcción original; la resolución de la Legislatura, el del edificio original a San Martín y Fadul.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -458,7 +460,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "El diario cuenta el traslado de la construcción a la esquina; la resolución ubica el primer lugar en 25 de Mayo.",
+        "date": "2026-12-27"
       }
     },
     {
