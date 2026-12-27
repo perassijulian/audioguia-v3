@@ -1,7 +1,7 @@
 ---
 id: "048"
 title: Recorridos cerca tuyo y para explorar
-status: todo
+status: doing
 depends_on: ["037"]
 ---
 
