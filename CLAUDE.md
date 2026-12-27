@@ -2,7 +2,7 @@
 
 # Audioguía v3
 
-Audioguía web para caminar por Ushuaia: al llegar a cada punto, suena su historia.
+Audioguía web para caminar, que empieza en Ushuaia y suma otras ciudades: al llegar a cada punto, suena su historia.
 
 - Diseño (fuente de verdad): `docs/superpowers/specs/2026-12-26-audioguia-v3-design.md`
 - Plan: `docs/superpowers/plans/2026-12-26-audioguia-v3.md`
