@@ -23,10 +23,12 @@ describe("pauseNotice", () => {
     expect(pauseNotice(after(PLAY_A, A_IS_PLAYING))).toBeNull();
   });
 
-  it("says the tour is paused and how to go on when nothing was playing", () => {
+  // The compact panel shows that button only with its icon.
+  it("says the tour is paused and how to go on, without the text of the button", () => {
     const notice = pauseNotice(after(PAUSE));
     expect(notice).toContain("en pausa");
-    expect(notice).toContain("Seguir");
+    expect(notice).toContain("tocá el botón de reproducir");
+    expect(notice).not.toContain("Seguir");
   });
 
   it("stays when the person reaches a point", () => {
