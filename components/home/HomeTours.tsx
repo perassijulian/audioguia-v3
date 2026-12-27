@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { readPosition } from "@/lib/browser/geolocation";
 import type { LatLng } from "@/lib/geo/distance";
@@ -30,16 +30,21 @@ const BY_CITY: View = { status: "idle", position: null, mapPlace: null };
 
 export function HomeTours({ tours }: { tours: HomeTour[] }) {
   const [{ status, position, mapPlace }, setView] = useState(BY_CITY);
+  // Not in the state: a second tap can come before React renders the first one.
+  const isLocatingRef = useRef(false);
 
   const groups = groupTours(tours, position);
   const nearbyCount = groups.find(({ kind }) => kind === "nearby")?.tours.length ?? 0;
 
   function locate() {
-    // Two taps ask twice: only the first answer counts.
-    const settle = (answer: Partial<View>) =>
-      setView((view) => (view.status === "locating" ? { ...view, ...answer } : view));
-
+    if (isLocatingRef.current) return;
+    isLocatingRef.current = true;
     setView((view) => ({ ...view, status: "locating" }));
+
+    const settle = (answer: Partial<View>) => {
+      isLocatingRef.current = false;
+      setView((view) => ({ ...view, ...answer }));
+    };
     readPosition(
       (found) => settle({ status: "located", position: found, mapPlace: null }),
       (error) => settle({ status: error }),

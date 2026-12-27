@@ -151,3 +151,57 @@ test.describe("without permission", () => {
     await expect(locateButton(page)).toBeFocused();
   });
 });
+
+test.describe("with an answer that takes time", () => {
+  interface Asked {
+    onFound: PositionCallback;
+    onError: PositionErrorCallback;
+  }
+  type WithAsked = typeof globalThis & { asked: Asked[] };
+
+  const askedCount = (page: Page) =>
+    page.evaluate(() => (globalThis as WithAsked).asked.length);
+
+  // Both in the same task, so React cannot render between them.
+  const tapTwice = (page: Page) =>
+    locateButton(page).evaluate((element: HTMLElement) => {
+      element.click();
+      element.click();
+    });
+
+  test("two taps ask once, and after an error it can ask again", async ({ page }) => {
+    await openHome(page);
+    await page.evaluate(() => {
+      const asked: Asked[] = [];
+      (globalThis as WithAsked).asked = asked;
+      Object.defineProperty(Geolocation.prototype, "getCurrentPosition", {
+        value(onFound: PositionCallback, onError: PositionErrorCallback) {
+          asked.push({ onFound, onError });
+        },
+      });
+    });
+
+    await tapTwice(page);
+    await expect(notice(page)).toHaveText("Buscando tu ubicación...");
+    await locateButton(page).click();
+    expect(await askedCount(page)).toBe(1);
+
+    await page.evaluate(() => {
+      const timeout = { code: 3 } as GeolocationPositionError;
+      (globalThis as WithAsked).asked[0].onError(timeout);
+    });
+    await expect(notice(page)).toContainText("No pudimos saber dónde estás");
+    await expectByCity(page);
+
+    await tapTwice(page);
+    await expect(notice(page)).toHaveText("Buscando tu ubicación...");
+    expect(await askedCount(page)).toBe(2);
+
+    await page.evaluate((coords) => {
+      (globalThis as WithAsked).asked[1].onFound({ coords } as GeolocationPosition);
+    }, USHUAIA);
+    await expect(cardIn(page, "Cerca tuyo", IN_USHUAIA)).toBeVisible();
+    await expect(cardIn(page, "Explorar", IN_NATALES)).toBeVisible();
+    await expect(notice(page)).toContainText("a menos de 150 km");
+  });
+});
