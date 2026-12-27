@@ -2,6 +2,7 @@
 name: probar-recorrido
 description: Usar cuando Julián pide probar un recorrido de la audioguía como un turista, buscar fallas en la app con GPS simulado o preparar la caminata en la calle ("probá el recorrido del presidio", "/probar-recorrido dev-test", "/probar-recorrido casco-historico --calle").
 argument-hint: "<slug> [--calle]"
+model: sonnet
 ---
 
 # Probar un recorrido
@@ -49,7 +50,7 @@ Queda `<caso>/<navegador>-<vuelta>/`, con `registro.txt` y las capturas numerada
 1. Leé los registros de las cuatro corridas de cada caso.
 2. Abrí con `Read` cada captura de la vuelta 1, en los dos navegadores, una por una, y comparala con el caso, con lo esperado y con su momento del registro. No deduzcas una captura de otra ni del registro.
 
-   Con 3 puntos son unas 130. Si son más, repartilas: un subagente por caso, con ese caso, lo de "En todas las capturas", lo esperado, "No son hallazgos" y sus carpetas. Que devuelva una línea por captura. Las de un FAIL abrilas vos: el veredicto es tuyo.
+   Con 3 puntos son unas 130. Si son más, repartilas: un subagente por caso, con `model: sonnet`, ese caso, lo de "En todas las capturas", lo esperado, "No son hallazgos" y sus carpetas. Que devuelva una línea por captura. Las de un FAIL abrilas vos: el veredicto es tuyo.
 3. Poné PASS, FAIL o "sin veredicto" a cada caso. Un caso que se cortó no es un PASS.
 4. Por cada FAIL, mirá la misma captura y el mismo momento en la vuelta 2 del mismo navegador. Si vuelve a pasar, está reproducido. Si no, se informa y no genera tarea.
 
