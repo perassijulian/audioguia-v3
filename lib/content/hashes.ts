@@ -8,7 +8,7 @@ const sortKeys = (_key: string, value: unknown) =>
     : value;
 
 /** No depende del orden de las claves ni del formato del archivo. */
-const hashOf = (value: unknown) =>
+export const hashOf = (value: unknown) =>
   createHash("sha256").update(JSON.stringify(value, sortKeys)).digest("hex");
 
 /**

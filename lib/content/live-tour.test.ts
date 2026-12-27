@@ -38,6 +38,7 @@ const tour: Tour = {
   approvals: NO_APPROVALS,
   walkways: [],
   route: null,
+  mapImage: null,
 };
 
 const route: Tour["route"] = {
