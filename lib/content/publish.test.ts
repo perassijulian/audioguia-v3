@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { distanceM } from "../geo/distance";
-import type { ClaimsFile } from "./claims";
+import type { Claim, ClaimsFile, Testimony } from "./claims";
 import { approvalHash, audioHash, audioPath, reviewHash, tourApprovalHash } from "./hashes";
 import { loadTour } from "./load";
 import { wordCount } from "./publish";
@@ -14,6 +14,13 @@ import { listVisibleTours } from "./visibility";
 
 const FIXTURE = path.join(import.meta.dirname, "__fixtures_published__");
 const REVIEWED = { note: "Nota.", date: "2026-12-26" };
+
+const TESTIMONY: Testimony = {
+  kind: "testimonio",
+  account: "De noche canta un marinero en el muelle.",
+  teller: "una vecina del centro",
+  heardOn: "2026-08",
+};
 
 let root: string;
 let contentDir: string;
@@ -282,7 +289,7 @@ describe("claims", () => {
     ["one source that is not primary nor institutional", (all: ClaimsFile) => all.claims[1].sources.pop()],
     [
       "two sources of the same site",
-      (all: ClaimsFile) => (all.claims[1].sources[1].url = "https://otro.example.com/b"),
+      (all: ClaimsFile) => Object.assign(all.claims[1].sources[1], { url: "https://otro.example.com/b" }),
     ],
   ])("rejects a fact with %s", async (_name, edit) => {
     await editClaims(edit);
@@ -299,6 +306,25 @@ describe("claims", () => {
       'claims.json: 02-muelle: "En el muelle canta un marinero." needs a source',
     ]);
   });
+
+  it("accepts a legend with only a testimony", async () => {
+    await editClaims((all) => (all.claims[2].sources = [TESTIMONY]));
+    await approveEverything();
+    expect(await problems()).toEqual([]);
+  });
+
+  it.each<Claim["type"]>(["hecho", "disputado"])(
+    "rejects a testimony in a %s that already has enough sources",
+    async (type) => {
+      await editClaims((all) => {
+        all.claims[1].type = type;
+        all.claims[1].sources.push(TESTIMONY);
+      });
+      expect(await problems()).toContain(
+        'claims.json: claims.1.sources: a testimony can only support a "leyenda"',
+      );
+    },
+  );
 
   it.each([{ status: "pendiente" }, { status: "sin-respaldo", ...REVIEWED }] as const)(
     "rejects the verdict $status in a point and in the tour",
@@ -417,7 +443,7 @@ describe("approvals", () => {
   });
 
   it("expires with a claim", async () => {
-    await editClaims((all) => (all.claims[1].sources[0].title = "Otro diario"));
+    await editClaims((all) => Object.assign(all.claims[1].sources[0], { title: "Otro diario" }));
     await reviewEverything();
     expect(await problems()).toEqual([
       "approvals.json: 01-faro: the approval expired, the content changed",

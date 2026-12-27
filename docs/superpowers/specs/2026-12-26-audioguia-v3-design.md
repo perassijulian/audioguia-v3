@@ -29,7 +29,7 @@ Es un side project para experimentar con skills, agentes y herramientas nuevas. 
 
 ## Qué sería un fracaso
 
-- Un audio que afirma algo falso o sin fuente.
+- Un audio que afirma algo falso o sin fuente. Puede contar que algo se dice, no que pasó.
 - Una app que solo anda en el simulador y no caminando.
 - Tanta infraestructura de agentes que nunca se publica un recorrido.
 
@@ -96,11 +96,19 @@ content/voice-spend.json  registro de cada gasto en voz
 
 ### Datos y fuentes
 
-Cada entrada de `claims.json` tiene: punto, afirmación, tipo (`hecho`, `leyenda`, `disputado`), fuentes (URL, título, fecha de consulta, en qué se apoya) y veredicto del verificador.
+Cada entrada de `claims.json` tiene: punto, afirmación, tipo (`hecho`, `leyenda`, `disputado`), fuentes (URL, título, fecha de consulta, clase, en qué se apoya) y veredicto del verificador.
 
 - Todo dato comprobable del guion, los títulos, los resúmenes o la descripción necesita una entrada.
 - Un `hecho` requiere una fuente primaria o institucional, o dos independientes.
 - `leyenda` y `disputado` se cuentan como tales en el guion.
+- Una `leyenda` se apoya en una página que la recoge o en un testimonio: algo que se cuenta y nadie publicó. En vez de URL tiene qué se cuenta, el mes o el año en que se escuchó y una descripción general de quién lo cuenta. **[Julián]**
+  - Solo lo aporta Julián, y ve la entrada antes de que se use. Una IA no lo inventa, no lo completa ni lo deduce.
+  - Nunca respalda un `hecho`, un `disputado` ni unas coordenadas, tampoco junto a otras fuentes: el esquema lo rechaza.
+  - No identifica a quien lo cuenta ni a nadie del relato, porque el repo es público.
+  - El verificador controla cómo se cuenta, no si es cierto: que suene a relato, que no diga más que lo contado y lo que sostienen las páginas citadas, y que cumpla estas reglas. Ahí, `respaldado` quiere decir bien contado.
+  - Una rama con testimonios no se pushea ni tiene PR hasta que `/verificar-guion` los da por buenos: un push ya publica.
+  - La app lo muestra entre las fuentes como relato oral, sin link.
+- Ninguna `leyenda` cuenta un delito ni la vida privada de alguien identificable. Una casa particular no se señala como prostíbulo solo por un testimonio.
 - Dos fuentes son independientes si las publican sitios distintos. Una copia archivada cuenta como el sitio original; un espejo o un acortador que no dice qué hay detrás no suma.
 - El verificador deja, por punto y para el recorrido, el hash y la fecha de lo que leyó, con sus veredictos. Si después cambia un texto, un dato, una fuente, un veredicto o una coordenada, hay que verificar de nuevo antes de aprobar o publicar.
 - Sin respaldo: se saca del guion.
@@ -110,7 +118,7 @@ Cada entrada de `claims.json` tiene: punto, afirmación, tipo (`hecho`, `leyenda
 
 1. `/nuevo-recorrido "<tema>"` investiga y propone los puntos. Julián elige.
 2. La skill escribe guiones y `claims.json`, y genera el camino a pie. Julián mira el trazado.
-3. `/verificar-guion <slug>` lanza un agente que recibe solo guion y fuentes. Abre cada fuente, marca lo que no se sostiene y busca datos sin declarar.
+3. `/verificar-guion <slug>` lanza un agente que recibe solo guion y fuentes. Abre cada fuente, marca lo que no se sostiene, controla cómo se cuentan los testimonios y busca datos sin declarar.
 4. Se corrige y se repite hasta no tener pendientes. Tras dos vueltas, lo que siga sin respaldo se elimina.
 5. Julián lee los guiones y los aprueba con un comando que corre él en su terminal y pide confirmación interactiva. El hash de cada punto cubre título, resumen, guion, datos con fuentes y veredictos, y coordenadas. El título y la descripción del recorrido se aprueban aparte. Si algo cambia, esa aprobación se vence. Una regla de permisos del proyecto bloquea que Claude corra ese comando o edite `approvals.json`. No es una barrera absoluta; el segundo control es la revisión del PR. **[Propuesta]**
 6. `/generar-audio <slug>` genera los MP3.

@@ -6,6 +6,7 @@ import {
 } from "./approvals";
 import { type Claim, claimsOf, type Source, TOUR_SUBJECT, type Verdict } from "./claims";
 import { approvalHash, tourApprovalHash } from "./hashes";
+import { testimonyNotice } from "./labels";
 import { pointContentIssues, tourContentIssues, wordCount } from "./publish";
 import type { Tour, TourPoint } from "./schema";
 import { visible } from "./visible";
@@ -37,11 +38,16 @@ const describeVerdict = (verdict: Verdict) =>
     ? "Veredicto: pendiente"
     : `Veredicto: ${verdict.status} (${verdict.date}). ${visible(verdict.note)}`;
 
-const describeSource = ({ url, title, consultedOn, supports, class: kind }: Source) => [
-  `- ${visible(title)} (${kind}, consultada el ${consultedOn})`,
-  `  ${visible(url)}`,
-  `  Se apoya en: ${visible(supports)}`,
-];
+function describeSource(source: Source): string[] {
+  if (source.kind === "testimonio") {
+    return [`- ${visible(testimonyNotice(source))}`, `  Se contó: ${visible(source.account)}`];
+  }
+  return [
+    `- ${visible(source.title)} (${source.class}, consultada el ${source.consultedOn})`,
+    `  ${visible(source.url)}`,
+    `  Se apoya en: ${visible(source.supports)}`,
+  ];
+}
 
 const describeEvidence = ({ sources, verdict }: Pick<Claim, "sources" | "verdict">) =>
   [...sources.flatMap(describeSource), describeVerdict(verdict)].map((line) => `  ${line}`);

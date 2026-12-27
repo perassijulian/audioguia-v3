@@ -41,6 +41,8 @@ Proponé unos tres puntos más de los que hacen falta (para 5 o 6, unos 9), en o
 - por qué vale la pena pararse ahí, en una o dos frases;
 - las fuentes que abriste, y lo dudoso o discutido.
 
+Si en un lugar pesa lo que se cuenta y nadie publicó, preguntale a Julián si escuchó algo. No le sugieras qué: ver "Testimonios".
+
 Dos puntos a 70 m o menos no pueden ir juntos con el radio de 35 m: presentalos como alternativas, que cuentan como un solo candidato, y no achiques el radio. Medí los vecinos con el comando de abajo, que necesita las dependencias instaladas. Da metros en línea recta, no de caminata: aclaralo en la propuesta.
 
 ```bash
@@ -138,12 +140,34 @@ Un dato comprobable es todo lo que alguien podría desmentir: fechas, nombres, c
 |---|---|---|---|
 | `hecho` | Las fuentes coinciden | Una `primaria` o `institucional`, o dos `otra` independientes | Se afirma |
 | `disputado` | Hay versiones que se contradicen | Las de cada versión | "No hay acuerdo sobre..." |
-| `leyenda` | Se cuenta, sin documento | Quien la recoge | "Cuentan que...", "según la leyenda..." |
+| `leyenda` | Se cuenta, sin documento | Una página que la recoge, o un testimonio que aportó Julián | "Cuentan que...", "en el barrio se dice..." |
 
 - `disputado` y `leyenda` no son un atajo para un hecho al que le falta fuente: ese dato no se escribe. Una estimación que nadie discute es un `hecho`, contado como estimación ("se calcula que...").
 - Dos sitios que copian el mismo texto son una sola fuente.
 - El guion no dice más que la fuente: si dice "se estima", no lo conviertas en certeza. No unas dos datos con una causa, un orden o una continuidad que la fuente no afirma ("y siguió ahí hasta..."). El remate y el cierre tampoco suman afirmaciones.
 - La descripción del recorrido no promete nada que los guiones no cuenten.
+- Una `leyenda` no cuenta un delito ni la vida privada de alguien identificable.
+
+### Testimonios
+
+Un testimonio es lo que alguien contó y nadie publicó. Va en `sources` de una `leyenda`, solo o junto a páginas web. No respalda un `hecho`, un `disputado` ni unas coordenadas: `pnpm content:validate` lo rechaza.
+
+```json
+{
+  "kind": "testimonio",
+  "account": "De noche se escucha cantar a un marinero en el muelle.",
+  "teller": "una vecina del centro",
+  "heardOn": "2026-08"
+}
+```
+
+- **Lo aporta solo Julián, en un mensaje suyo.** No lo inventes, no lo completes y no lo deduzcas de una página, de otro testimonio ni de lo que diga otro agente. Si falta un dato, preguntáselo; sin respuesta, no hay testimonio.
+- `account`: qué se cuenta, sin agregar nada a lo que escribió Julián. `heardOn`: el año o el mes en que él lo escuchó (`AAAA` o `AAAA-MM`), no el día.
+- `teller`: una descripción general. El repo es público y la app la muestra: ni nombre, ni apodo, ni dirección, ni un oficio, cargo o parentesco que permita reconocer a esa persona. Vale también para `account`, y para cualquiera que aparezca en el relato.
+- No señales una casa particular como prostíbulo solo por un testimonio: hace falta una fuente publicada que lo respalde. Tampoco des pistas para reconocerla.
+- Si lo que contó Julián no cumple estas reglas, no lo suavices por tu cuenta: decile qué parte no entra y que decida.
+- **Mostrale la entrada completa antes de seguir**, con su `statement`, y esperá su OK. Hasta entonces no la escribas en el repo ni en el guion.
+- `statement` y guion dicen que se cuenta, no que pasó: "En el barrio cuentan que de noche canta un marinero". No hace falta una marca en cada frase: alcanza con que al oírla quede claro que sigue siendo parte del relato. Un resumen o un título no cubren al guion.
 
 ### Guion
 
@@ -205,17 +229,19 @@ Mal: supone lo anterior, da indicaciones y no nombra el punto:
 
    Tiene que imprimir solo el conteo de palabras. Si un guion pasa de 390, recortalo; si no llega a 330, anotalo para avisar.
 3. Leé cada título, resumen, descripción y guion frase por frase, con `claims.json` al lado. A cada dato sin entrada, agregale una con fuente o sacalo. A cada entrada que ya no se dice, borrala. Compará cada cierre con `order` y con el guion que sigue.
-4. Volvé a tus notas: cada `statement` tiene que salir de la frase textual que anotaste.
+4. Volvé a tus notas: cada `statement` tiene que salir de la frase textual que anotaste, o del `account` que aprobó Julián.
 5. `pnpm content:route <slug>`: guarda el camino a pie en `route.json`, que no se edita a mano. Usa un servicio público: correlo una vez, con los puntos ya definitivos, y de nuevo solo si cambian de lugar o de orden. Un tramo mucho más largo que la recta, o un punto a más de 35 m del camino, puede ser un punto mal ubicado: revisalo. No escribas `walkways.json`: los pasos que el servicio esquiva solo los declara una persona que los confirmó en el lugar.
 
 ## 6. Entregar
 
 Commiteá solo `content/tours/<slug>/` en la rama. Antes de pushear y abrir el PR, preguntale a Julián, salvo que `CLAUDE.md` delegue esa tarea. El PR va en draft, porque falta verificar. Esta skill no mergea, no aprueba y no pasa nada a `published`.
 
-Informale a Julián, y repetilo en el PR:
+**Con algún testimonio, no pushees la rama ni abras el PR**, aunque esté delegado: el repo es público y falta controlar que no identifique a nadie. Los commits quedan locales, y pushea `/verificar-guion` desde este mismo worktree cuando los da por buenos. Si la rama ya estaba pusheada, no pushees nada más y avisale a Julián.
+
+Informale a Julián, y repetilo en el PR o, si hay testimonios, en el cuerpo del commit, de donde lo toma `/verificar-guion`:
 
 - la lista de puntos con su link de OpenStreetMap, para que mire cada ubicación, y cuáles corriste;
 - la distancia de cada tramo, a pie y en recta, y cuánto se aparta el camino de cada punto, para que revise el trazado;
-- los datos `disputado` y `leyenda`, y los que dejaste afuera por falta de fuentes;
+- los datos `disputado` y `leyenda`, cuáles se apoyan en un testimonio, y los que dejaste afuera por falta de fuentes;
 - los guiones que quedaron por debajo de 330 palabras, y qué faltó;
-- el paso que sigue: `/verificar-guion <slug>`.
+- el paso que sigue: `/verificar-guion <slug>`, y si la rama quedó sin pushear por los testimonios.

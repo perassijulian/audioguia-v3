@@ -1,4 +1,5 @@
 import { formatDistance } from "../geo/format-distance";
+import type { Testimony } from "./claims";
 import { tourDurationS, walkDistanceM } from "./route-stats";
 import { isPlaceholderVoice, type Tour } from "./schema";
 import { currentRoute, type RoutedPoints } from "./walking-route";
@@ -40,6 +41,18 @@ export function distanceNotice(walk: RoutedPoints): string {
 
 export function audioDurationLabel(audio: Tour["audio"], pointId: string): string | null {
   return pointId in audio ? `Audio de ${formatDuration(audio[pointId].durationS)}` : null;
+}
+
+export function testimonyNotice({ teller, heardOn }: Pick<Testimony, "teller" | "heardOn">): string {
+  const [year, month] = heardOn.split("-");
+  const when = month
+    ? new Date(`${heardOn}-01`).toLocaleDateString("es-AR", {
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : year;
+  return `Relato oral: ${teller}, ${when}`;
 }
 
 export function aiNotice(audio: Tour["audio"]): string {

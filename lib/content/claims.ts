@@ -1,11 +1,12 @@
 import { z } from "zod";
-import { pastDate, sha256, text } from "./fields";
+import { pastDate, pastMonthOrYear, sha256, text } from "./fields";
 import { hasReadableOriginal, sourceSite } from "./source-site";
 
 /** `subject` de los datos del título y la descripción del recorrido. */
 export const TOUR_SUBJECT = "tour";
 
-const sourceSchema = z.strictObject({
+const webSourceSchema = z.strictObject({
+  kind: z.undefined().optional(),
   url: z
     .url({ protocol: /^https?$/, hostname: z.regexes.domain })
     .refine(hasReadableOriginal, "the archived address does not say which page it copied"),
@@ -15,6 +16,21 @@ const sourceSchema = z.strictObject({
   class: z.enum(["primaria", "institucional", "otra"]),
 });
 
+/** Lo que alguien contó y nadie publicó. El repo es público: no dice quién es esa persona. */
+const testimonySchema = z.strictObject({
+  kind: z.literal("testimonio"),
+  account: text,
+  teller: text,
+  heardOn: pastMonthOrYear,
+});
+
+const sourceSchema = z.discriminatedUnion("kind", [webSourceSchema, testimonySchema]);
+
+const isWebSource = (source: Source): source is WebSource =>
+  source.kind !== "testimonio";
+
+const hasTestimony = (sources: Source[]): boolean => !sources.every(isWebSource);
+
 const reviewed = { note: text, date: pastDate };
 
 const verdictSchema = z.discriminatedUnion("status", [
@@ -23,18 +39,25 @@ const verdictSchema = z.discriminatedUnion("status", [
   z.strictObject({ status: z.literal("sin-respaldo"), ...reviewed }),
 ]);
 
-const claimSchema = z.strictObject({
-  subject: text,
-  statement: text,
-  type: z.enum(["hecho", "leyenda", "disputado"]),
-  sources: z.array(sourceSchema),
-  verdict: verdictSchema,
-});
+const claimSchema = z
+  .strictObject({
+    subject: text,
+    statement: text,
+    type: z.enum(["hecho", "leyenda", "disputado"]),
+    sources: z.array(sourceSchema),
+    verdict: verdictSchema,
+  })
+  .refine(({ type, sources }) => type === "leyenda" || !hasTestimony(sources), {
+    path: ["sources"],
+    message: 'a testimony can only support a "leyenda"',
+  });
 
 const locationSchema = z.strictObject({
   lat: z.number(),
   lng: z.number(),
-  sources: z.array(sourceSchema),
+  sources: z
+    .array(sourceSchema)
+    .refine((sources) => !hasTestimony(sources), "a testimony cannot support coordinates"),
   verdict: verdictSchema,
 });
 
@@ -44,7 +67,9 @@ export const claimsFileSchema = z.strictObject({
   reviews: z.record(z.string(), z.strictObject({ hash: sha256, date: pastDate })).default({}),
 });
 
-export type Source = z.output<typeof sourceSchema>;
+export type WebSource = z.output<typeof webSourceSchema>;
+export type Testimony = z.output<typeof testimonySchema>;
+export type Source = WebSource | Testimony;
 export type Verdict = z.output<typeof verdictSchema>;
 export type Claim = z.output<typeof claimSchema>;
 /** Las coordenadas que se verificaron, para notar si el punto se movió después. */
@@ -59,9 +84,10 @@ export const claimsOf = ({ claims }: ClaimsFile, subject: string): Claim[] =>
 
 export function hasEnoughSources({ type, sources }: Pick<Claim, "type" | "sources">): boolean {
   if (type !== "hecho") return sources.length > 0;
+  const webSources = sources.filter(isWebSource);
   return (
-    sources.some((source) => source.class !== "otra") ||
-    new Set(sources.map(({ url }) => sourceSite(url)).filter((site) => site !== null)).size >= 2
+    webSources.some((source) => source.class !== "otra") ||
+    new Set(webSources.map(({ url }) => sourceSite(url)).filter((site) => site !== null)).size >= 2
   );
 }
 
