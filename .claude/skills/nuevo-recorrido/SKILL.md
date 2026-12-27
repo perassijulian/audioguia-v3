@@ -2,6 +2,7 @@
 name: nuevo-recorrido
 description: Usar cuando Julián pide investigar, proponer o escribir un recorrido nuevo de la audioguía ("armá un recorrido sobre el presidio", "/nuevo-recorrido \"casco histórico\"").
 argument-hint: "\"<tema>\""
+model: sonnet
 ---
 
 # Nuevo recorrido

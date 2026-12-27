@@ -1,0 +1,58 @@
+{
+  "points": {
+    "01-towora": {
+      "file": "audio/barcos-y-naufragios/01-towora.1626e4e6.mp3",
+      "hash": "1e6332c4f46cb7a3b41b6754be20a56d5dcb262ed0c49954b6314c50cfb5a69e",
+      "fileHash": "1626e4e6a7f8025f3b75f1b0593c9555bad747f3dd71a33fde7a169d23c123df",
+      "durationS": 74.76,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    },
+    "02-saint-christopher": {
+      "file": "audio/barcos-y-naufragios/02-saint-christopher.515e4103.mp3",
+      "hash": "29fb14691e56ab6cc4b03475b13b067a3ef765341380f67f3f348e2e676dff54",
+      "fileHash": "515e4103f2ab4fe92c9abcc67496f1dc0a9063743a65095af780ba7640e0701c",
+      "durationS": 80.35,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    },
+    "03-plaza-25-de-mayo": {
+      "file": "audio/barcos-y-naufragios/03-plaza-25-de-mayo.5d54ca5d.mp3",
+      "hash": "52e0ebf624d497302c58cc1aac56f610180e5141a8305942577f210168b33649",
+      "fileHash": "5d54ca5d9f095952bd9c24d9085a618a23d9b05a0d24838ee750d063979a8f85",
+      "durationS": 62.28,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    },
+    "04-casa-de-gobierno": {
+      "file": "audio/barcos-y-naufragios/04-casa-de-gobierno.4e18ad8e.mp3",
+      "hash": "be606d4e36c022c1704d0c6d1d4da8324cf66e444ac84c04af01f611942932f5",
+      "fileHash": "4e18ad8eaff76ef57d4357f27106bdd2293047536eb5a84b6e32db48ade6f9d7",
+      "durationS": 62.59,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    },
+    "05-museo-del-fin-del-mundo": {
+      "file": "audio/barcos-y-naufragios/05-museo-del-fin-del-mundo.87ae1c35.mp3",
+      "hash": "6e31d4d734bed90db3baef6a0a07eb461b525f99e1af79ecfdc058dbaf5ce870",
+      "fileHash": "87ae1c356a02f5568a8d849b6647c71b115e451a1a915f587f890545df540629",
+      "durationS": 60.29,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    },
+    "06-ara-fournier": {
+      "file": "audio/barcos-y-naufragios/06-ara-fournier.4c22bc78.mp3",
+      "hash": "4752f5efa23bb90a91c7c9c5cb1cc69ee57f126e0e8f3a4309ab679a73354ccc",
+      "fileHash": "4c22bc78749ccc9c15b819c8e2469b1351aade9049ed6b9f5395f09d5660a120",
+      "durationS": 64.29,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    }
+  }
+}

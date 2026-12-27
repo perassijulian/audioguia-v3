@@ -30,4 +30,15 @@ Requisitos previos, todos de Julián: crear la cuenta, leer los términos, contr
 
 **Elección de Julián, 2026-12-26:** voz `YLtqUTaEXb7a9MAYuJu4` y modelo `eleven_v4`, después de escuchar un texto corto en ElevenLabs, fuera del proyecto. También le gustó `eleven_multilingual_v2`, que cuesta lo mismo. Quedaron en `content/voice.json`, sin ajustes propios.
 
-Falta: confirmar los términos de uso público, y anotar el plan, su cuota y lo pagado. Mientras `subscriptionPaidUsd` siga en `null`, el script se niega a generar.
+**Plan, informado por Julián el 2026-12-27:** gratis, US$0, 10.000 créditos por mes. Quedó en `content/voice.json`.
+
+**Condiciones, leídas el 2026-12-27** en los [términos](https://elevenlabs.io/terms-of-use) (versión del 9 de octubre de 2026) y en los [precios](https://elevenlabs.io/pricing):
+
+- El plan gratis solo permite uso no comercial. La licencia comercial empieza en el plan Starter.
+- Una web pública y gratuita parece entrar, pero los términos no definen "comercial".
+- No se encontró si exigen nombrar a ElevenLabs ni si pagar después cubre los audios ya generados: el centro de ayuda no se pudo leer.
+- La página de precios no nombra la API entre lo que incluye el plan gratis. Puede que el script no genere con esta cuenta.
+
+**Julián, 2026-12-27:** confirmó que el proyecto es no comercial y dio el OK para generar los 7.003 caracteres del recorrido.
+
+**Starter, 2026-12-27:** el plan gratis no deja usar por la API una voz de la biblioteca (respondió 402, sin cobrar). Julián pagó un mes de Starter: US$1 por la promoción del primer mes; después cuesta US$6. Incluye 30.000 créditos por mes y licencia comercial. Con ese plan, la voz elegida funciona por la API.
