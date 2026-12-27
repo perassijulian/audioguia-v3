@@ -10,11 +10,13 @@
   font-size: 1rem;
 }
 
-/* Aclara y apaga solo las teselas, para que se destaque lo que va encima. En el panel y no en cada
-   una: al arrastrar se mueve ya filtrado. Con menos brillo, el borde de un punto escuchado no llega a
-   3:1 sobre el agua. */
-.tour-map .leaflet-tile-pane {
-  filter: saturate(0.55) brightness(1.12);
+/* El fondo de MapLibre. Alcanza con esto y con lo de Leaflet: su propia hoja de estilos es para
+   controles y globos que acá no se usan. */
+.tour-map .leaflet-gl-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
 }
 
 /* El borde redondeado recorta lo que queda afuera del mapa. */
