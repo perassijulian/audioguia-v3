@@ -1,7 +1,7 @@
 ---
 id: "038"
 title: Rediseño de la preparación
-status: review
+status: done
 depends_on: ["035"]
 ---
 

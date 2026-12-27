@@ -1,7 +1,7 @@
 ---
 id: "039"
 title: Mapa base sobrio
-status: todo
+status: doing
 depends_on: ["035"]
 ---
 
