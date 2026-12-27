@@ -421,9 +421,9 @@ test.describe(() => {
       await expectFailures(2);
       await page.getByRole("link", { name: "Hacer el recorrido", exact: true }).click();
       await button(page, "Empezar").click();
-      await walk.waitForFix(FAR_AWAY);
+      // Before the location moves anything: a map that moves tries again after a few seconds.
       await expectFailures(3);
-      // A map that is mounted again, by the location or the panel, would warn again.
+      await walk.waitForFix(FAR_AWAY);
       const isServerDown = name === "the server of the map" && hasWebGl;
       const layer = page.locator(".leaflet-gl-layer");
       await expect(layer).toHaveCount(isServerDown ? 1 : 0);
@@ -440,8 +440,9 @@ test.describe(() => {
       await listenButton(page, ONE).click();
       await walk.expectSounding(ONE);
 
+      // Each map warns once: one mounted again, by the location or the panel, would warn too.
+      if (name !== "the server of the map") expect(warnings).toHaveLength(3);
       if (name === "WebGL") {
-        expect(warnings).toHaveLength(3);
         expect(asksToMapServer(), "without WebGL it asks for nothing").toBe(0);
       } else if (hasWebGl) {
         const asksBefore = asksToMapServer();
