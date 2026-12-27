@@ -1,7 +1,7 @@
 ---
 id: "035"
 title: Base visual del rediseño
-status: proposed
+status: todo
 depends_on: ["010"]
 ---
 
