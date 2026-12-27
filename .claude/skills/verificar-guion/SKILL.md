@@ -214,7 +214,7 @@ Por cada sujeto que no está limpio:
 - **Sin declarar:** agregá la entrada con su fuente, o sacá la frase.
 - **Dice de más o copia:** reescribí la frase.
 - **Cierre:** reescribilo según "Cierre" de la skill de abajo. El orden no se toca para que coincida.
-- **Coordenadas:** cambialas a la vez en `points/<id>.md` y en `claims.json`, con sus fuentes. Si el recorrido tiene `route.json`, corré `pnpm content:route <slug>`: el camino a pie venció.
+- **Coordenadas:** cambialas a la vez en `points/<id>.md` y en `claims.json`, con sus fuentes. Si el recorrido tiene `route.json`, corré `pnpm content:route <slug>`: el camino a pie venció. Si tiene `map.json`, corré después `pnpm content:map <slug>`: la imagen del inicio también venció. Commiteá `public/images/<slug>/map.webp` con la corrección.
 
 Seguí las reglas de "Datos", "Guion" y "Cierre" de `.claude/skills/nuevo-recorrido/SKILL.md`. Buscá el dato corregido en los demás textos del recorrido: puede repetirse en un título, un resumen, otro punto o el cierre del punto anterior. Commiteá la corrección (`chore: correct <slug>, run R round N`) y volvé al paso 2 con todos los sujetos que tocaste o reabriste, y solo esos.
 

@@ -62,7 +62,7 @@ Agregá el título, el slug y qué tarea de `tasks/` cubre este recorrido, con s
 
 ## 4. Escribir
 
-Solo los puntos elegidos, en el orden de caminata. Tres clases de archivo, más el `route.json` que genera el paso 5, y ninguna otra: ni `approvals.json`, ni `audio.json`, ni `image`.
+Solo los puntos elegidos, en el orden de caminata. Tres clases de archivo, más el `route.json` y el `map.json` que genera el paso 5, y ninguna otra: ni `approvals.json`, ni `audio.json`, ni `image`.
 
 `tour.json`:
 
@@ -219,7 +219,7 @@ Mal: supone lo anterior, da indicaciones y no nombra el punto:
      const { claims, coordinates, reviews } = tour.claims;
      if (tour.status !== "draft") console.log("status is", tour.status);
      if (Object.keys(reviews).length > 0) console.log("claims.json has reviews");
-     for (const file of fs.readdirSync(`content/tours/${slug}`)) if (!["tour.json", "claims.json", "points", "route.json"].includes(file)) console.log("unexpected file", file);
+     for (const file of fs.readdirSync(`content/tours/${slug}`)) if (!["tour.json", "claims.json", "points", "route.json", "map.json"].includes(file)) console.log("unexpected file", file);
      for (const { statement, verdict } of [...claims, ...Object.entries(coordinates).map(([id, location]) => ({ statement: id, ...location }))]) if (verdict.status !== "pendiente") console.log("verdict", verdict.status, statement);
      const issues = [...publish.tourContentIssues(tour), ...tour.points.flatMap((point) => publish.pointContentIssues(tour, point))];
      for (const { path, message } of issues) if (!/ the verdict "|was not verified|verify it again/.test(message)) console.log(path, message);
@@ -231,10 +231,11 @@ Mal: supone lo anterior, da indicaciones y no nombra el punto:
 3. Leé cada título, resumen, descripción y guion frase por frase, con `claims.json` al lado. A cada dato sin entrada, agregale una con fuente o sacalo. A cada entrada que ya no se dice, borrala. Compará cada cierre con `order` y con el guion que sigue.
 4. Volvé a tus notas: cada `statement` tiene que salir de la frase textual que anotaste, o del `account` que aprobó Julián.
 5. `pnpm content:route <slug>`: guarda el camino a pie en `route.json`, que no se edita a mano. Usa un servicio público: correlo una vez, con los puntos ya definitivos, y de nuevo solo si cambian de lugar o de orden. Un tramo mucho más largo que la recta, o un punto a más de 35 m del camino, puede ser un punto mal ubicado: revisalo. No escribas `walkways.json`: los pasos que el servicio esquiva solo los declara una persona que los confirmó en el lugar.
+6. `pnpm content:map <slug>`, después del camino: guarda la imagen del inicio en `public/images/<slug>/map.webp` y sus datos en `map.json`. Usa el Chromium de Playwright y un servidor de mapas gratuito: correlo una vez, y de nuevo solo si cambian los puntos o el camino. Mirá la imagen. Si no hay navegador o red, no instales nada: seguí sin ella, que un borrador no la necesita, y avisale a Julián.
 
 ## 6. Entregar
 
-Commiteá solo `content/tours/<slug>/` en la rama. Antes de pushear y abrir el PR, preguntale a Julián, salvo que `CLAUDE.md` delegue esa tarea. El PR va en draft, porque falta verificar. Esta skill no mergea, no aprueba y no pasa nada a `published`.
+Commiteá solo `content/tours/<slug>/` y `public/images/<slug>/map.webp` en la rama. Antes de pushear y abrir el PR, preguntale a Julián, salvo que `CLAUDE.md` delegue esa tarea. El PR va en draft, porque falta verificar. Esta skill no mergea, no aprueba y no pasa nada a `published`.
 
 **Con algún testimonio, no pushees la rama ni abras el PR**, aunque esté delegado: el repo es público y falta controlar que no identifique a nadie. Los commits quedan locales, y pushea `/verificar-guion` desde este mismo worktree cuando los da por buenos. Si la rama ya estaba pusheada, no pushees nada más y avisale a Julián.
 

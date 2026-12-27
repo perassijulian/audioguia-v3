@@ -81,15 +81,18 @@ content/tours/<slug>/
   approvals.json       hash de lo aprobado en el recorrido y en cada punto, fecha
   walkways.json        opcional: pasos confirmados por una persona: de qué punto a cuál, trazado, motivo, quién y cuándo
   route.json           generado: camino a pie y distancia de cada tramo, y los puntos y pasos con los que se calculó
+  map.json             generado: hash del camino con el que se hizo la imagen del inicio, y del archivo
   audio.json           generado: archivo, hash de lo pedido, hash del contenido, duración real, voz, modelo
 public/audio/<slug>/<punto>.<hash del contenido>.mp3
+public/images/<slug>/map.webp  generada: la ciudad detrás del camino, para el inicio
 content/voice.json     voz, modelo, ajustes, precios con fuente y fecha, tope, suscripción pagada
 content/voice-spend.json  registro de cada gasto en voz
 ```
 
-- Un esquema valida todo según el estado. Un `draft` puede estar incompleto, se puede mergear y no aparece en producción. Un `published` exige fuentes, aprobaciones, camino a pie y audios vigentes; si falta algo, el build falla. **[Propuesta]**
+- Un esquema valida todo según el estado. Un `draft` puede estar incompleto, se puede mergear y no aparece en producción. Un `published` exige fuentes, aprobaciones, camino a pie, imagen del camino y audios vigentes; si falta algo, el build falla. **[Propuesta]**
 - Duración y distancia se calculan, no se escriben a mano. Salen del camino a pie; un `draft` sin camino usa la línea recta entre puntos.
 - `pnpm content:route <slug>` pide el camino una vez a routing.openstreetmap.de (OSRM de FOSSGIS, datos de OpenStreetMap) y lo guarda. La app y CI nunca llaman a ese servicio. Si cambian los puntos, su orden o los pasos de `walkways.json`, el camino vence y la validación falla. No es parte de lo que se aprueba, y el motor no lo usa: los puntos se disparan por cercanía. Un paso que se camina y el servicio esquiva se declara en `walkways.json`: solo lo declara una persona que lo confirmó en el lugar, nunca la IA por su cuenta.
+- `pnpm content:map <slug>` dibuja una vez, con el Chromium de Playwright y el estilo del mapa sin nombres, la ciudad encuadrada en el camino, y la guarda como imagen. El camino y las paradas no están en la imagen: el inicio los dibuja encima, con el mismo encuadre (`lib/map/route-drawing.ts`). Si cambian los puntos, el camino o el encuadre, la imagen vence y la validación falla. Un cambio de estilo no la vence: hay que rehacerla a mano. CI nunca llama al servidor de mapas.
 - Radio por defecto: 35 m. Dos puntos del mismo recorrido no pueden superponer sus radios.
 - Guion: 150 a 420 palabras, unas 360 si las fuentes alcanzan (dos minutos), español rioplatense neutro con voseo, para escuchar y no para leer. Texto propio, sin copiar fuentes. Texto plano: sin HTML, Markdown ni caracteres invisibles.
 - Cada guion cierra con una o dos frases que invitan al punto que sigue en `order`; el último se despide. El resto del guion se entiende solo, porque los puntos se pueden escuchar salteados. Si cambia el orden, hay que revisar los cierres. **[Julián]** "Barcos y naufragios" queda sin cierres.
@@ -141,15 +144,16 @@ Cada entrada de `claims.json` tiene: punto, afirmación, tipo (`hecho`, `leyenda
 
 ```
 Inicio            Recorrido            Preparación           En vivo
-mapa + lista  ->  descripción,     ->  permiso de GPS,   ->  mapa, tu posición,
+filtros+lista ->  descripción,     ->  permiso de GPS,   ->  mapa, tu posición,
                   puntos, fuentes      descarga, aviso       punto actual,
                                        de pantalla           play / pausa / lista
                                        [Empezar]
 ```
 
 - El inicio agrupa los recorridos por ciudad: primero la que más tiene y después por orden alfabético. Es lo que entrega el servidor.
-- Con un toque, y solo entonces, el inicio pide la ubicación y los separa en "Cerca tuyo", hasta 150 km del primer punto y por distancia, y "Explorar", con el resto. **[Julián]** La posición se lee una vez, no se guarda ni se envía. Si se niega o falla, queda la lista por ciudad.
-- El mapa del inicio muestra una ciudad por vez, la del primer recorrido de la lista, y deja elegir otra. Los números son los de la lista. **[Propuesta]**
+- Cada recorrido se muestra con su camino: la línea y las paradas dibujadas sobre una imagen de la ciudad o, si no la tiene, sobre un color liso. El inicio no carga el mapa ni le pide nada a su servidor, y muestra la atribución. **[Julián]**
+- Arriba, los filtros: `Cerca de mí`, `Todos`, que es el inicial, y cada ciudad si hay más de una. **[Julián]**
+- La ubicación se pide solo al tocar `Cerca de mí`, que deja los recorridos a 150 km o menos de su primer punto, por distancia. **[Julián]** La posición se lee una vez, no se guarda ni se envía. Mientras se busca, si se niega, si falla o si no hay ninguno cerca, queda la lista completa por ciudad, con un aviso.
 - "Empezar" habilita el audio y pide mantener la pantalla despierta. Si el navegador no lo permite, se avisa.
 - Un único elemento de audio para todo el recorrido.
 - Todo punto se puede reproducir a mano, en cualquier orden, con o sin GPS.
@@ -195,7 +199,7 @@ mapa + lista  ->  descripción,     ->  permiso de GPS,   ->  mapa, tu posición
 4. **Exploración con IA:** `/probar-recorrido <slug>` recorre la app como un turista, mira capturas y prueba casos raros. Cada hallazgo reproducible termina en una tarea `proposed`.
 5. **Calle:** Julián camina el recorrido real en Ushuaia con un teléfono antes de publicarlo. **[Julián]** Un recorrido de prueba, solo en desarrollo, permite probar GPS y audio en la calle antes de tener el contenido final.
 
-CI corre typecheck, lint, 1, 2 y 3 en cada PR. No llama a ElevenLabs ni al servicio de rutas.
+CI corre typecheck, lint, 1, 2 y 3 en cada PR. No llama a ElevenLabs, al servicio de rutas ni al servidor de mapas.
 
 ## Terminado cuando
 

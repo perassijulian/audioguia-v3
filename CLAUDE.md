@@ -41,6 +41,7 @@ Si existe `CLAUDE.local.md`, leelo también: tiene reglas de la máquina y no se
 - Un recorrido `draft` no aparece en producción. Un `published` incompleto hace fallar el build.
 - `pnpm content:approve <slug>` aprueba lo pendiente y escribe `approvals.json`. Lo corre solo Julián, en su terminal.
 - `pnpm content:route <slug>` guarda en `route.json` el camino a pie entre los puntos. Se corre a mano, y de nuevo si cambian de lugar o de orden: ni la app ni CI llaman al servicio de rutas. Un `published` lo exige vigente. Un paso que se camina y el servicio esquiva se declara en `walkways.json`: solo lo declara una persona que lo confirmó en el lugar, nunca la IA por su cuenta.
+- `pnpm content:map <slug>` guarda la imagen del mapa que el inicio muestra detrás del camino, en `public/images/<slug>/map.webp`, y sus datos en `map.json`. Se corre a mano después de `content:route`, y de nuevo si cambian los puntos, el camino o el estilo del mapa: ni el inicio ni CI llaman al servidor de mapas. Un `published` la exige vigente; la validación no nota un cambio de estilo.
 - Mapa: fondo vectorial de OpenFreeMap, con datos de OpenStreetMap, dibujado por MapLibre dentro de Leaflet. El estilo es propio (`lib/map/base-style.ts`). Con atribución visible y sin descarga masiva.
 
 ## Secretos y aislamiento
