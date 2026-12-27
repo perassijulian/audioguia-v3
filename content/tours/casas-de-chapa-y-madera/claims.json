@@ -187,8 +187,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo.",
+        "status": "sin-respaldo",
+        "note": "La ficha lo dice; el decreto habla de construida hacia 1920, no de iniciada.",
         "date": "2026-12-27"
       }
     },
@@ -1527,8 +1527,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo: la construcción se inició en 1896.",
+        "status": "sin-respaldo",
+        "note": "Hay otra versión, de 1894, que las fuentes citadas no muestran.",
         "date": "2026-12-27"
       }
     },
@@ -1655,7 +1655,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "El documento de la Legislatura dice que funcionó hasta el templo nuevo, inaugurado en diciembre de 1949; la nota salesiana habla de reemplazo en 1949.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -2768,7 +2770,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "El nodo es la punta del sendero de la costa, a menos de 2 m del punto y a 45 m de la casa, cruzando Maipú. Wikidata ubica la casa a 10 m de la posición calculada. La vista de las figuras la confirmó Julián en el lugar.",
+        "date": "2026-12-27"
       }
     },
     "02-biblioteca-sarmiento": {
@@ -2848,8 +2852,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "El edificio tiene nombre y calle de la iglesia. El punto está a 39 m, en un cruce peatonal del lado de la costa.",
+        "status": "sin-respaldo",
+        "note": "El punto está a 39 m de la iglesia, pero el nodo no es solo vereda: ahí el sendero cruza el acceso a un estacionamiento.",
         "date": "2026-12-27"
       }
     },
@@ -2919,10 +2923,6 @@
     },
     "06-pueblo-viejo": {
       "hash": "9c9019de0014370f9cfb13934183657bb4b5911d4b954cd9b71628ff28e1ed0e",
-      "date": "2026-12-27"
-    },
-    "tour": {
-      "hash": "9c85cd5f769a5207347ec64eb35b9cd2808001defd4cd583320860157c4d176c",
       "date": "2026-12-27"
     }
   }
