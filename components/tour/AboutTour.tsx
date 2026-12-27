@@ -1,3 +1,4 @@
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { sourceGroups } from "@/lib/content/claims";
 import { aiNotice, distanceNotice } from "@/lib/content/labels";
 import { WALKING_SPEED_KMH } from "@/lib/content/route-stats";
@@ -54,20 +55,6 @@ export function AboutTour({ tour }: { tour: Tour }) {
         </Detail>
       </div>
     </section>
-  );
-}
-
-function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="underline underline-offset-4"
-    >
-      {children}
-      <span className="sr-only"> (se abre en otra pestaña)</span>
-    </a>
   );
 }
 
