@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import type { LayerSpecification } from "maplibre-gl";
 import { describe, expect, it } from "vitest";
 import { BASE_STYLE } from "./base-style";
+import { MAX_INITIAL_ZOOM } from "./zoom";
 
 const css = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8");
 const LINE = /--line: (#[0-9a-f]{6});/.exec(css)![1];
@@ -76,6 +77,15 @@ describe("BASE_STYLE", () => {
       ["match", ["get", "class"], ["park", "museum", "garden", "monument"], true, false],
     ]);
   });
+
+  it.each(["highway-name-minor", "highway-name-major", "places"])(
+    "shows %s in the closest view that a map opens with",
+    (id) => {
+      const layer = BASE_STYLE.layers.find((one) => one.id === id);
+      // The zoom of MapLibre is one less than the one of Leaflet.
+      expect(layer?.minzoom).toBeLessThanOrEqual(MAX_INITIAL_ZOOM - 1);
+    },
+  );
 
   it("asks for everything to OpenFreeMap", () => {
     const urls = JSON.stringify(BASE_STYLE).match(/https?:\/\/[^/"]+/g);

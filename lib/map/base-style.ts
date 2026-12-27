@@ -426,7 +426,7 @@ export const BASE_STYLE: StyleSpecification = {
       type: "symbol",
       source: SOURCE,
       "source-layer": "poi",
-      minzoom: 15.5,
+      minzoom: 15,
       filter: ["match", ["get", "class"], ["park", "museum", "garden", "monument"], true, false],
       layout: {
         "text-field": NAME,

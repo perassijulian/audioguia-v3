@@ -22,9 +22,10 @@ import {
   useMap,
   ZoomControl,
 } from "react-leaflet";
-import { addWhenLoaded } from "@/lib/map/add-when-loaded";
 import { NUMBER_BADGE } from "@/components/tour/NumberBadge";
 import { Button } from "@/components/ui/Button";
+import { addBackground } from "@/lib/map/add-background";
+import { MAX_INITIAL_ZOOM } from "@/lib/map/zoom";
 import { pointStage } from "@/lib/session/point-status";
 import type { PointStage } from "@/lib/session/point-status";
 
@@ -69,7 +70,6 @@ const ATTRIBUTION = [
   link("https://www.openstreetmap.org/copyright", "© OpenStreetMap"),
 ].join(" ");
 const MAX_ZOOM = 19;
-const MAX_INITIAL_ZOOM = 16;
 const EDGE_PX = 40;
 const MIN_FREE_HEIGHT_PX = 120;
 const NO_INSETS: MapInsets = { topPx: 0, bottomPx: 0 };
@@ -80,7 +80,7 @@ const HIGHLIGHTED_Z_OFFSET = 1000;
 function BaseMap() {
   const map = useMap();
   useEffect(
-    () => addWhenLoaded(map, async () => (await import("./base-layer")).createBaseLayer()),
+    () => addBackground(map, async () => (await import("./base-layer")).createBaseLayer()),
     [map],
   );
   return null;

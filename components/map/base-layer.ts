@@ -3,6 +3,7 @@ import { Util } from "leaflet";
 import type { Map as LeafletMap } from "leaflet";
 import { setWorkerUrl } from "maplibre-gl";
 import { BASE_STYLE } from "@/lib/map/base-style";
+import { hideUntilDrawn } from "@/lib/map/hide-until-drawn";
 
 // Turbopack emits the file because it finds this exact call.
 setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).href);
@@ -10,6 +11,8 @@ setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url)
 class BaseLayer extends MaplibreGL {
   declare protected _resizeContainer: () => void;
   declare protected _zoomEnd: () => void;
+
+  hasFailed = () => false;
 
   onAdd(map: LeafletMap): this {
     try {
@@ -24,11 +27,7 @@ class BaseLayer extends MaplibreGL {
     const container = this.getContainer();
     // The points have their own names and the list has all of them.
     container.setAttribute("aria-hidden", "true");
-    // Without an answer from the server it would cover the map with the color of the land.
-    container.style.visibility = "hidden";
-    this.getMaplibreMap().on("sourcedata", ({ tile }) => {
-      if (tile) container.style.visibility = "";
-    });
+    this.hasFailed = hideUntilDrawn(this.getMaplibreMap(), container);
     return this;
   }
 
