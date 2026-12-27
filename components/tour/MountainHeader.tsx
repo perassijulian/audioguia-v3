@@ -1,6 +1,6 @@
 export function MountainHeader({ children }: { children: React.ReactNode }) {
   return (
-    <header className="bg-channel text-white">
+    <header className="bg-channel text-surface">
       <div className="mx-auto flex w-full max-w-xl flex-col gap-2 px-4 pt-4">{children}</div>
       <svg
         aria-hidden="true"
@@ -9,7 +9,7 @@ export function MountainHeader({ children }: { children: React.ReactNode }) {
         className="mt-3 -mb-px block h-16 w-full"
       >
         <path
-          className="fill-white/30"
+          className="fill-surface/30"
           d="M0 64V40l38-22 24 14 40-28 30 26 26-12 44 30 36-34 22 12 34-24 40 36 28-16 38 20v22z"
         />
         <path

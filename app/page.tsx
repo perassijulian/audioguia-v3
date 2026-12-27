@@ -24,7 +24,7 @@ export default async function Home() {
   return (
     <>
       <MountainHeader>
-        <h1 className="font-display text-5xl leading-none font-bold">Ushuaia a pie</h1>
+        <h1 className="text-4xl leading-tight font-bold">Ushuaia a pie</h1>
         <p className="text-lg">
           Audioguía para caminar la ciudad: al llegar a cada punto, suena su historia.
         </p>
@@ -37,21 +37,21 @@ export default async function Home() {
           <>
             <TourMap label="Mapa con el inicio de cada recorrido" markers={tourStarts} />
             <section aria-labelledby="recorridos" className="flex flex-col gap-3">
-              <h2 id="recorridos" className="font-display text-3xl font-semibold">
+              <h2 id="recorridos" className="text-2xl font-bold">
                 Recorridos
               </h2>
               <ol className="flex flex-col gap-3">
                 {tours.map(({ slug, title, description, points, audio }, i) => (
                   <li
                     key={slug}
-                    className="relative flex gap-3 rounded-xl border-2 border-channel bg-surface p-4"
+                    className="relative flex gap-3 rounded-base border border-line bg-surface p-4"
                   >
                     <NumberBadge number={i + 1} />
                     <div className="flex min-w-0 flex-col gap-2">
-                      <h3 className="font-display text-2xl leading-tight font-semibold">
+                      <h3 className="text-xl leading-tight font-semibold">
                         <Link
                           href={tourHref(slug)}
-                          className="underline decoration-beacon decoration-2 underline-offset-4 after:absolute after:inset-0"
+                          className="underline underline-offset-4 after:absolute after:inset-0"
                         >
                           {title}
                         </Link>

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/Button";
 import type { StartAction } from "@/lib/session/start-offer";
 
 const LABEL_BY_ACTION: Readonly<Record<StartAction, string>> = {
@@ -5,10 +6,6 @@ const LABEL_BY_ACTION: Readonly<Record<StartAction, string>> = {
   continue: "Continuar",
   restart: "Empezar de nuevo",
 };
-
-const BUTTON = "min-h-16 w-full rounded-xl px-4 text-xl font-bold disabled:opacity-50";
-const MAIN = `${BUTTON} bg-beacon text-white`;
-const SECONDARY = `${BUTTON} border-2 border-channel bg-surface`;
 
 interface StartActionsProps {
   actions: readonly StartAction[];
@@ -19,17 +16,16 @@ interface StartActionsProps {
 
 export function StartActions({ actions, isReady, onStart, onContinue }: StartActionsProps) {
   return (
-    <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 border-t-2 border-line bg-background p-4">
+    <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 border-t border-line bg-background p-4">
       {actions.map((action, i) => (
-        <button
+        <Button
           key={action}
-          type="button"
-          className={i === 0 ? MAIN : SECONDARY}
+          variant={i === 0 ? "primary" : "secondary"}
           disabled={!isReady}
           onClick={action === "continue" ? onContinue : onStart}
         >
           {LABEL_BY_ACTION[action]}
-        </button>
+        </Button>
       ))}
     </div>
   );

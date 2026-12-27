@@ -39,21 +39,21 @@ export function Preparation({
         >
           Volver al recorrido
         </Link>
-        <h1 className="font-display text-4xl leading-none font-bold">{title}</h1>
+        <h1 className="text-3xl leading-tight font-bold">{title}</h1>
       </MountainHeader>
 
       <main className="mx-auto flex w-full max-w-xl grow flex-col gap-6 px-4 pt-2">
         {note && (
           <section className="flex flex-col gap-2 text-lg">
-            <h2 className="font-display text-3xl font-semibold">Ya empezaste este recorrido</h2>
+            <h2 className="text-2xl font-bold">Ya empezaste este recorrido</h2>
             <p>{note}</p>
           </section>
         )}
 
-        <h2 className="font-display text-3xl font-semibold">Antes de empezar</h2>
+        <h2 className="text-2xl font-bold">Antes de empezar</h2>
 
         <section className="flex flex-col gap-2 text-lg">
-          <h3 className="font-display text-2xl font-semibold">Tu ubicación</h3>
+          <h3 className="text-xl font-semibold">Tu ubicación</h3>
           <p>
             Al empezar, el navegador te va a pedir permiso para usarla. Sirve para que cada historia
             suene cuando llegás y para mostrarte en el mapa.
@@ -66,8 +66,8 @@ export function Preparation({
         </section>
 
         <section className="flex flex-col gap-2 text-lg">
-          <h3 className="font-display text-2xl font-semibold">Tu pantalla</h3>
-          <p className="border-l-8 border-beacon bg-surface p-3">
+          <h3 className="text-xl font-semibold">Tu pantalla</h3>
+          <p className="rounded-base border border-line bg-surface p-3">
             Mantené la pantalla prendida durante el recorrido. Si se bloquea, la app puede dejar de
             detectar los puntos.
           </p>
