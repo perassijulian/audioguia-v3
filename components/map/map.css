@@ -15,6 +15,19 @@
   outline-offset: -3px;
 }
 
+/* Los controles quedan sobre el panel de abajo y fuera de la muesca del teléfono. */
+.tour-map .leaflet-bottom {
+  bottom: var(--map-bottom);
+}
+
+.tour-map .leaflet-left {
+  left: env(safe-area-inset-left);
+}
+
+.tour-map .leaflet-right {
+  right: env(safe-area-inset-right);
+}
+
 .tour-map .leaflet-bar {
   border: 1px solid var(--channel);
   border-radius: var(--radius-base);

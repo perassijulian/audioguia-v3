@@ -39,7 +39,7 @@ export function PointList({ points, state, outcomes, heardIds, onPlay }: PointLi
               </div>
               <Button
                 variant="secondary"
-                className="shrink-0 scroll-mb-20"
+                className="shrink-0"
                 aria-label={`Escuchar ${title}`}
                 disabled={!hasAudio}
                 onClick={() => onPlay(id)}

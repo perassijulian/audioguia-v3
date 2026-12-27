@@ -1,9 +1,13 @@
+import type { Viewport } from "next";
 import { notFound } from "next/navigation";
 import { LiveTour } from "@/components/live/LiveTour";
 import { liveTourVersion, toLiveTourData } from "@/lib/content/live-tour";
 import { listVisibleTours, showDrafts } from "@/lib/content/visibility";
 
 export const dynamicParams = false;
+
+// The map fills the screen, and what goes over it keeps clear of the notch and the home bar.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const tours = await listVisibleTours();
