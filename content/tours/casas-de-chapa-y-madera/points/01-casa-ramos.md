@@ -10,7 +10,7 @@ Mirá las puertas y las ventanas de la Casa Ramos, y buscá las figuras de mader
 
 La casa está en la avenida Maipú trescientos sesenta y tres. La empezó la familia Ramos, alrededor de mil novecientos veinte. Es una casa de madera con abrigo: por encima le pusieron chapa lisa y placas de fibrocemento. Tiene dos plantas. Levantá la vista y vas a encontrar un mirador cerrado, que sobresale arriba de la puerta. Más alto todavía, el techo termina en puntas de madera torneada.
 
-Los adornos salieron de la carpintería del penal de Ushuaia. La cárcel también era un lugar de trabajo. Había treinta talleres y sectores, adentro y afuera, y la ciudad aprovechaba lo que salía de ahí. La primera imprenta de la ciudad fue la del presidio. De ahí venían el teléfono y la electricidad.
+Los adornos salieron de la carpintería del penal de Ushuaia. La cárcel también era un lugar de trabajo. Los presos se repartían en treinta sectores, y no todos estaban adentro. La ciudad aprovechaba lo que salía de ahí. La primera imprenta de la ciudad fue la del presidio. De ahí venían el teléfono y la electricidad.
 
 Afuera, los presos hicieron calles, hicieron puentes y cortaron árboles en el bosque. Era un trabajo pago, bajo una disciplina muy dura. Para llegar al monte había un tren. Pasaba por acá, junto a la calle Maipú. Esa cárcel cerró en mil novecientos cuarenta y siete.
 
