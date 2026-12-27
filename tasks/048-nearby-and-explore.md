@@ -1,7 +1,7 @@
 ---
 id: "048"
 title: Recorridos cerca tuyo y para explorar
-status: review
+status: done
 depends_on: ["037"]
 ---
 
