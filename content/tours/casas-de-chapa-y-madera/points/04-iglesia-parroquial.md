@@ -16,7 +16,7 @@ El tiempo la fue gastando. En la década de mil novecientos cuarenta estaba en m
 
 Tuvo otra oportunidad. El edificio cumplió cien años en mil novecientos noventa y ocho. Lo arreglaron, y otra vez fue iglesia. Según la Comisión Nacional de Monumentos, fue por decisión de la comunidad de Ushuaia. Al año siguiente la declararon monumento histórico nacional.
 
-La refacción se hizo con madera y chapa, a partir de los planos originales, y sumó un campanario nuevo. La torre mide catorce metros y medio, y arriba de todo tiene una cruz.
+Cuando la rehicieron, volvieron a los planos originales y a los mismos materiales. El campanario es nuevo. La torre mide catorce metros y medio, y arriba de todo tiene una cruz.
 
 Hay edificios que se conservan porque nadie los toca. Este perdió su función y la recuperó.
 

@@ -12,7 +12,7 @@ La casa está en la avenida Maipú trescientos sesenta y tres. La empezó la fam
 
 Los adornos salieron de la carpintería del penal de Ushuaia. La cárcel también era un lugar de trabajo. Los presos se repartían en treinta sectores, y no todos estaban adentro. La ciudad aprovechaba lo que salía de ahí. La primera imprenta de la ciudad fue la del presidio. De ahí venían el teléfono y la electricidad.
 
-Afuera, los presos hicieron calles, hicieron puentes y cortaron árboles en el bosque. Era un trabajo pago, bajo una disciplina muy dura. Para llegar al monte había un tren. Pasaba por acá, junto a la calle Maipú. Esa cárcel cerró en mil novecientos cuarenta y siete.
+Afuera, los presos hicieron calles, hicieron puentes y cortaron árboles en el bosque. Era un trabajo pago, bajo una disciplina muy dura. Para llegar al monte había un tren. Las vías iban junto a la calle Maipú. Esa cárcel cerró en mil novecientos cuarenta y siete.
 
 Quién talló las figuras de la fachada, no lo sabemos. La ficha oficial del monumento dice en qué taller se hicieron, pero no nombra a quien las talló. Es una firma que falta. La obra quedó a la vista de todos, y el autor no.
 

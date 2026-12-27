@@ -40,7 +40,7 @@
     },
     {
       "subject": "tour",
-      "statement": "La antigua Biblioteca Sarmiento cambió de lugar en 1981.",
+      "statement": "La antigua Biblioteca Sarmiento cambió de lugar.",
       "type": "hecho",
       "sources": [
         {
@@ -51,17 +51,15 @@
           "class": "otra"
         },
         {
-          "url": "https://www.eldiariodelfindelmundo.com/noticias/2021/11/09/93953-la-biblioteca-popular-sarmiento-festejo-su-95-aniversario-con-milonga-y-musica-en-vivo",
-          "title": "La Biblioteca Popular Sarmiento festejó su 95º Aniversario con milonga y música en vivo | Diario del Fin del Mundo",
+          "url": "https://legistdf.gob.ar/lp/despacho/Resoluciones%20Presidencia/2021/565.pdf",
+          "title": "Resolución de Presidencia 565/2021 — Legislatura de Tierra del Fuego",
           "consultedOn": "2026-12-27",
-          "supports": "Palabras de la presidenta de la biblioteca: en 1981 la trasladaron a San Martín y Fadul",
+          "supports": "Considerando sobre el primer emplazamiento: el edificio original, que estaba en 25 de Mayo, se trasladó a San Martín y Fadul",
           "class": "otra"
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las dos fuentes habla del traslado de la institución, no del edificio.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -452,17 +450,15 @@
           "class": "otra"
         },
         {
-          "url": "https://www.eldiariodelfindelmundo.com/noticias/2021/11/09/93953-la-biblioteca-popular-sarmiento-festejo-su-95-aniversario-con-milonga-y-musica-en-vivo",
-          "title": "La Biblioteca Popular Sarmiento festejó su 95º Aniversario con milonga y música en vivo | Diario del Fin del Mundo",
+          "url": "https://legistdf.gob.ar/lp/despacho/Resoluciones%20Presidencia/2021/565.pdf",
+          "title": "Resolución de Presidencia 565/2021 — Legislatura de Tierra del Fuego",
           "consultedOn": "2026-12-27",
-          "supports": "Palabras de la presidenta de la biblioteca sobre el traslado de 1981",
+          "supports": "Considerando sobre el primer emplazamiento: el edificio original, que estaba en 25 de Mayo, se trasladó a San Martín y Fadul",
           "class": "otra"
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las dos fuentes habla del traslado de la institución, no del edificio.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
