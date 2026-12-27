@@ -6,6 +6,7 @@ import { TourMap } from "@/components/map/TourMap";
 import { MountainHeader } from "@/components/tour/MountainHeader";
 import { NumberBadge } from "@/components/tour/NumberBadge";
 import { Sources } from "@/components/tour/Sources";
+import { ButtonLink } from "@/components/ui/Button";
 import { claimEntries, TOUR_SUBJECT } from "@/lib/content/claims";
 import { aiNotice, formatDistance, formatDuration } from "@/lib/content/labels";
 import { routeDistanceM, tourDurationS, WALKING_SPEED_KMH } from "@/lib/content/route-stats";
@@ -49,14 +50,14 @@ export default async function TourPage({ params }: PageProps<"/recorridos/[slug]
         <Link href="/" className="flex min-h-12 items-center self-start text-lg underline">
           Todos los recorridos
         </Link>
-        <h1 className="font-display text-4xl leading-none font-bold">{title}</h1>
+        <h1 className="text-3xl leading-tight font-bold">{title}</h1>
         <p className="text-lg">{description}</p>
       </MountainHeader>
 
       <main className="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 pt-2">
         {image && (
           <figure className="flex flex-col gap-1">
-            <div className="relative aspect-3/2 overflow-hidden rounded-xl">
+            <div className="relative aspect-3/2 overflow-hidden rounded-base">
               <Image
                 src={`/${image.src}`}
                 alt={image.alt}
@@ -72,11 +73,11 @@ export default async function TourPage({ params }: PageProps<"/recorridos/[slug]
         )}
 
         <div className="flex flex-col gap-2">
-          <dl className="grid grid-cols-3 divide-x-2 divide-line rounded-xl border-2 border-channel bg-surface py-3 text-center">
+          <dl className="grid grid-cols-3 divide-x divide-line rounded-base border border-line bg-surface py-3 text-center">
             {stats.map(({ name, value }) => (
               <div key={name} className="flex flex-col-reverse px-1">
                 <dt className="text-muted">{name}</dt>
-                <dd className="font-display text-3xl leading-tight font-bold">{value}</dd>
+                <dd className="text-xl leading-tight font-bold">{value}</dd>
               </div>
             ))}
           </dl>
@@ -86,14 +87,14 @@ export default async function TourPage({ params }: PageProps<"/recorridos/[slug]
           </p>
         </div>
 
-        <p className="border-l-8 border-beacon bg-surface p-3 text-lg">{aiNotice(audio)}</p>
+        <p className="rounded-base border border-line bg-surface p-3 text-lg">{aiNotice(audio)}</p>
 
         <Sources title="Fuentes del recorrido" entries={claimEntries(claims, TOUR_SUBJECT)} />
 
         <TourMap label="Mapa con los puntos del recorrido" markers={points.map(toMarker)} showPath />
 
         <section aria-labelledby="puntos" className="flex flex-col gap-3">
-          <h2 id="puntos" className="font-display text-3xl font-semibold">
+          <h2 id="puntos" className="text-2xl font-bold">
             Puntos
           </h2>
           <ol className="flex flex-col">
@@ -101,10 +102,10 @@ export default async function TourPage({ params }: PageProps<"/recorridos/[slug]
               <li key={point.id} className="group flex gap-3">
                 <div aria-hidden="true" className="flex flex-col items-center">
                   <NumberBadge number={i + 1} />
-                  <span className="w-1 grow bg-channel group-last:hidden" />
+                  <span className="w-px grow bg-line group-last:hidden" />
                 </div>
                 <div className="flex min-w-0 flex-col gap-1 pb-6">
-                  <h3 className="font-display text-2xl leading-9 font-semibold">{point.title}</h3>
+                  <h3 className="text-xl leading-9 font-semibold">{point.title}</h3>
                   <p className="text-lg">{point.summary}</p>
                   <Sources title="Fuentes" entries={claimEntries(claims, point.id)} />
                 </div>
@@ -113,13 +114,14 @@ export default async function TourPage({ params }: PageProps<"/recorridos/[slug]
           </ol>
         </section>
 
-        <div className="sticky bottom-0 -mx-4 border-t-2 border-line bg-background p-4">
-          <Link
+        <div className="sticky bottom-0 -mx-4 border-t border-line bg-background p-4">
+          <ButtonLink
+            variant="primary"
             href={`/recorridos/${slug}/en-vivo`}
-            className="flex min-h-16 items-center justify-center rounded-xl bg-beacon px-4 text-xl font-bold text-white"
+            className="w-full"
           >
             Hacer el recorrido
-          </Link>
+          </ButtonLink>
         </div>
       </main>
     </>

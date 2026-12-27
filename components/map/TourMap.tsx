@@ -24,7 +24,7 @@ export function TourMap({ label, ...canvasProps }: MapCanvasProps & { label: str
   return (
     <section
       aria-label={label}
-      className="tour-map h-[42svh] min-h-64 overflow-hidden rounded-xl border-2 border-channel"
+      className="tour-map h-[42svh] min-h-64 overflow-hidden rounded-base border border-line"
     >
       <MapErrorBoundary>
         <MapCanvas {...canvasProps} />

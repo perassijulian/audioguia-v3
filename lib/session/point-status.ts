@@ -3,6 +3,17 @@ import type { EngineState, PointId } from "../tour-engine";
 import { isStarting } from "./playback";
 import type { PointOutcomes } from "./session";
 
+export type PointStage = "current" | "pending" | "heard";
+
+export function pointStage(
+  id: PointId,
+  currentId: PointId | null,
+  heardIds: readonly PointId[],
+): PointStage {
+  if (id === currentId) return "current";
+  return heardIds.includes(id) ? "heard" : "pending";
+}
+
 export function pointStatus(
   state: EngineState,
   outcomes: PointOutcomes,

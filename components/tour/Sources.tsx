@@ -13,11 +13,11 @@ export function Sources({ title, entries }: SourcesProps) {
       <summary className="min-h-12 cursor-pointer py-2.5 text-lg font-medium underline underline-offset-4">
         {title}
       </summary>
-      <ul className="flex flex-col gap-4 border-l-4 border-line py-1 pl-3">
+      <ul className="flex flex-col gap-4 border-l border-line py-1 pl-3">
         {entries.map(({ label, text, sources }, i) => (
           <li key={i} className="flex flex-col gap-1">
             <p>
-              {label && <strong className="text-beacon">{label}: </strong>}
+              {label && <strong className="text-channel">{label}: </strong>}
               {text}
             </p>
             <ul className="flex flex-col">

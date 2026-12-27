@@ -1,7 +1,7 @@
 ---
 id: "035"
 title: Base visual del rediseño
-status: todo
+status: review
 depends_on: ["010"]
 ---
 
@@ -37,3 +37,30 @@ Sigue el tema claro único, el contraste alto y los botones grandes: se usa cami
 - Lista de los pares de color usados con su contraste medido.
 
 ## Evidencia
+
+**Test en rojo.** Solo había lógica en el estado del número: `pnpm exec vitest run lib/session/point-status.test.ts` dio `TypeError: pointStage is not a function`, 3 fallos. Lo demás es visual y no lleva tests.
+
+**Corrida final, 2026-12-27.** `pnpm exec vitest run lib/session`: 9 archivos y 130 tests en verde. Typecheck, lint, build y caminata simulada corren en CI, sin cambios en `e2e/`.
+
+**Capturas.** Inicio, ficha, Preparación y En vivo a 375 px, antes y después, miradas por quien orquesta: misma estructura y mismos textos. No están en el repo.
+
+**Contraste medido** (fórmula WCAG; texto 4,5:1, lo demás 3:1):
+
+| Par | Uso | Contraste |
+|---|---|---|
+| foreground / surface, background | texto, anillo de foco | 16,33 y 14,99 |
+| muted / surface, background | texto secundario, número escuchado, botón deshabilitado | 8,21 y 7,54 |
+| surface / channel | encabezado, número pendiente | 11,66 |
+| surface / beacon | botón principal, número actual | 6,57 |
+| line / surface, background, mapa vacío | bordes | 3,92, 3,60 y 3,07 |
+| position / surface, mapa vacío | posición de la persona | 5,69 y 4,46 |
+
+Sobre las teselas reales no se midió: queda para la 039.
+
+**Revisión adversarial.** 2 miradas. Arreglado: la lista pintaba de rojo el próximo punto aunque estuviera pendiente. Ahora el rojo es solo del punto con el audio en curso, y el mapa destaca aparte el del encabezado, con tamaño y anillo. Sin hallazgos abiertos.
+
+**Desvíos y límites**
+
+- El botón redondo existe, pero ninguna pantalla lo usa: hoy no hay botones de solo ícono, y convertir uno cambiaría un texto visible. Lo estrena la 036.
+- El enlace de atribución del mapa sigue midiendo menos de 44 px, igual que antes: es un enlace dentro de una línea de texto.
+- Ningún test automático cubre qué punto recibe cada color en pantalla.

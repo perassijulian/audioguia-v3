@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Button } from "@/components/ui/Button";
 import type { OfflineStatus } from "@/lib/browser/tour-download";
 import { offlineNotice, progressText } from "@/lib/session/offline-notice";
 
@@ -23,7 +24,7 @@ export function OfflineSection({ status, onDownload }: OfflineSectionProps) {
 
   return (
     <section className="flex flex-col gap-2 text-lg">
-      <h3 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-semibold">
+      <h3 ref={headingRef} tabIndex={-1} className="text-xl font-semibold">
         Sin conexión
       </h3>
       <p>
@@ -31,14 +32,14 @@ export function OfflineSection({ status, onDownload }: OfflineSectionProps) {
         audios y las pantallas. Sin conexión, el fondo del mapa puede faltar.
       </p>
       <div role="status">
-        {text && <p className="border-l-8 border-channel bg-surface p-3">{text}</p>}
+        {text && <p className="rounded-base border border-line bg-surface p-3">{text}</p>}
       </div>
       {/* Outside the status: reading every step aloud would be noise. */}
       {status.type === "downloading" && (
         <div className="flex flex-col gap-1">
           <progress
             aria-label="Avance de la descarga"
-            className="h-3 w-full accent-beacon"
+            className="h-3 w-full accent-channel"
             // Without a value it shows that it is working, until the total is known.
             value={status.totalBytes === 0 ? undefined : status.savedBytes}
             max={status.totalBytes === 0 ? undefined : status.totalBytes}
@@ -47,13 +48,9 @@ export function OfflineSection({ status, onDownload }: OfflineSectionProps) {
         </div>
       )}
       {action && (
-        <button
-          type="button"
-          className="min-h-12 self-start rounded-lg border-2 border-channel bg-surface px-4 font-semibold"
-          onClick={runAction}
-        >
+        <Button variant="secondary" className="self-start" onClick={runAction}>
           {action.label}
-        </button>
+        </Button>
       )}
     </section>
   );

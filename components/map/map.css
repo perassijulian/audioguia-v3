@@ -5,7 +5,7 @@
 
 .tour-map .leaflet-container {
   height: 100%;
-  background: #dbe6e6;
+  background: var(--map-empty);
   font-family: inherit;
   font-size: 1rem;
 }
@@ -15,17 +15,39 @@
   outline-offset: -3px;
 }
 
+.tour-map .leaflet-bar {
+  border: 1px solid var(--channel);
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-float);
+}
+
 .tour-map .leaflet-bar a {
   width: 48px;
   height: 48px;
+  border-color: var(--line);
+  background-color: var(--surface);
   color: var(--foreground);
   font-size: 1.75rem;
   line-height: 48px;
 }
 
+/* Un píxel menos que el borde de afuera, para que las esquinas coincidan. */
+.tour-map .leaflet-bar a:first-child {
+  border-radius: calc(var(--radius-base) - 1px) calc(var(--radius-base) - 1px) 0 0;
+}
+
+.tour-map .leaflet-bar a:last-child {
+  border-radius: 0 0 calc(var(--radius-base) - 1px) calc(var(--radius-base) - 1px);
+}
+
+.tour-map .leaflet-bar a.leaflet-disabled {
+  background-color: var(--background);
+  color: var(--muted);
+}
+
 .tour-map .leaflet-control-attribution {
   padding: 2px 6px;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--foreground);
   font-size: 0.75rem;
 }
@@ -35,6 +57,12 @@
   text-decoration: underline;
 }
 
+.tour-map .leaflet-popup-content-wrapper {
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-float);
+  color: var(--foreground);
+}
+
 .tour-map .leaflet-popup-content {
   margin: 4px 16px;
   font-size: 1.125rem;
@@ -42,6 +70,6 @@
 }
 
 .tour-map .leaflet-popup-content a {
-  color: var(--beacon);
+  color: var(--channel);
   text-decoration: underline;
 }

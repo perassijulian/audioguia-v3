@@ -17,6 +17,10 @@ import {
   TileLayer,
   ZoomControl,
 } from "react-leaflet";
+import { NUMBER_BADGE } from "@/components/tour/NumberBadge";
+import { Button } from "@/components/ui/Button";
+import { pointStage } from "@/lib/session/point-status";
+import type { PointStage } from "@/lib/session/point-status";
 
 export interface MapMarker {
   id: string;
@@ -36,24 +40,23 @@ export interface MapPosition {
 export interface MapCanvasProps {
   markers: MapMarker[];
   showPath?: boolean;
-  activeId?: string | null;
+  /** El que nombra el encabezado: suena ahora o es el próximo. */
+  highlightedId?: string | null;
+  /** El del audio activo. */
+  currentId?: string | null;
   heardIds?: readonly string[];
   position?: MapPosition | null;
 }
 
-type MarkerState = "active" | "heard" | "default";
-
 const MAX_ZOOM = 19;
 const MAX_INITIAL_ZOOM = 16;
 const MARKER_PX = 48;
-const ACTIVE_Z_OFFSET = 1000;
+const HIGHLIGHTED_Z_OFFSET = 1000;
 
 function createNumberIcon(number: number, title: string) {
   const badge = document.createElement("span");
-  badge.className =
-    "m-1.5 flex size-9 items-center justify-center rounded-full border-2 border-white bg-beacon text-lg font-bold text-white shadow-md " +
-    "in-data-[state=heard]:border-channel in-data-[state=heard]:bg-surface in-data-[state=heard]:text-channel " +
-    "in-data-[state=active]:scale-125 in-data-[state=active]:ring-4 in-data-[state=active]:ring-foreground";
+  badge.className = `m-1.5 shadow-float data-highlighted:scale-125 data-highlighted:ring-4 data-highlighted:ring-foreground ${NUMBER_BADGE}`;
+  badge.dataset.stage = "pending" satisfies PointStage;
   badge.textContent = String(number);
 
   const name = document.createElement("span");
@@ -79,24 +82,27 @@ const NumberedMarker = memo(function NumberedMarker({
   lat,
   lng,
   href,
-  state,
-}: MapMarker & { state: MarkerState }) {
+  stage,
+  isHighlighted,
+}: MapMarker & { stage: PointStage; isHighlighted: boolean }) {
   const markerRef = useRef<LeafletMarker>(null);
   const position = useMemo((): [number, number] => [lat, lng], [lat, lng]);
   // Un ícono nuevo hace que Leaflet recree el marcador y pierda el foco.
   const icon = useMemo(() => createNumberIcon(number, title), [number, title]);
 
-  // Por la misma razón, el estado va en un atributo y no en el ícono.
+  // Por la misma razón, el estado y el destaque van en atributos y no en el ícono.
   useEffect(() => {
-    markerRef.current?.getElement()?.setAttribute("data-state", state);
-  }, [state]);
+    const badge = markerRef.current?.getElement()?.querySelector("[data-stage]");
+    badge?.setAttribute("data-stage", stage);
+    badge?.toggleAttribute("data-highlighted", isHighlighted);
+  }, [stage, isHighlighted, icon]);
 
   return (
     <Marker
       ref={markerRef}
       position={position}
       icon={icon}
-      zIndexOffset={state === "active" ? ACTIVE_Z_OFFSET : 0}
+      zIndexOffset={isHighlighted ? HIGHLIGHTED_Z_OFFSET : 0}
     >
       <Popup closeButton={false}>
         {href === undefined ? (
@@ -117,7 +123,7 @@ const PositionLayer = memo(function PositionLayer({ lat, lng, accuracyM }: MapPo
       <Circle
         center={[lat, lng]}
         radius={accuracyM}
-        className="fill-channel stroke-channel"
+        className="fill-position stroke-position"
         weight={2}
         fillOpacity={0.15}
         interactive={false}
@@ -125,7 +131,7 @@ const PositionLayer = memo(function PositionLayer({ lat, lng, accuracyM }: MapPo
       <CircleMarker
         center={[lat, lng]}
         radius={10}
-        className="fill-foreground stroke-white"
+        className="fill-position stroke-surface"
         weight={4}
         fillOpacity={1}
         interactive={false}
@@ -137,7 +143,8 @@ const PositionLayer = memo(function PositionLayer({ lat, lng, accuracyM }: MapPo
 export default function MapCanvas({
   markers,
   showPath = false,
-  activeId = null,
+  highlightedId = null,
+  currentId = null,
   heardIds = [],
   position = null,
 }: MapCanvasProps) {
@@ -146,11 +153,6 @@ export default function MapCanvas({
     () => markers.map(({ lat, lng }): [number, number] => [lat, lng]),
     [markers],
   );
-
-  const stateOf = (id: string): MarkerState => {
-    if (id === activeId) return "active";
-    return heardIds.includes(id) ? "heard" : "default";
-  };
 
   return (
     <div className="relative h-full">
@@ -183,17 +185,22 @@ export default function MapCanvas({
           <PositionLayer lat={position.lat} lng={position.lng} accuracyM={position.accuracyM} />
         )}
         {markers.map((marker) => (
-          <NumberedMarker key={marker.id} {...marker} state={stateOf(marker.id)} />
+          <NumberedMarker
+            key={marker.id}
+            {...marker}
+            stage={pointStage(marker.id, currentId, heardIds)}
+            isHighlighted={marker.id === highlightedId}
+          />
         ))}
       </MapContainer>
       {position && (
-        <button
-          type="button"
-          className="absolute top-2.5 right-2.5 z-1000 min-h-12 rounded-lg border-2 border-channel bg-surface px-3 font-semibold"
+        <Button
+          variant="secondary"
+          className="absolute top-2.5 right-2.5 z-1000 shadow-float"
           onClick={() => mapRef.current?.panTo([position.lat, position.lng])}
         >
           Centrar en mí
-        </button>
+        </Button>
       )}
     </div>
   );

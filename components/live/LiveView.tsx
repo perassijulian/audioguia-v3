@@ -8,12 +8,13 @@ import { announcement, headline } from "@/lib/session/headline";
 import { pauseNotice } from "@/lib/session/pause-notice";
 import { heardIdsIn } from "@/lib/session/progress";
 import type { PointOutcomes } from "@/lib/session/session";
+import { currentPointId } from "@/lib/tour-engine";
 import type { EngineEvent, EngineState, PointId, PositionFix } from "@/lib/tour-engine";
 import { DebugPanel } from "./DebugPanel";
 import { LiveControls } from "./LiveControls";
 import { PointList } from "./PointList";
 
-const NOTICE = "mb-3 border-l-8 border-beacon bg-surface p-3 text-lg";
+const NOTICE = "mb-3 rounded-base border border-line bg-surface p-3 text-lg";
 
 interface LiveViewProps {
   title: string;
@@ -72,7 +73,7 @@ export function LiveView({
           <div>
             <p className="text-xl font-semibold">{current.label}</p>
             {current.pointId !== null && (
-              <h2 className="font-display text-5xl leading-none font-bold">
+              <h2 className="text-3xl leading-tight font-bold">
                 {titleOf(current.pointId)}
               </h2>
             )}
@@ -103,7 +104,8 @@ export function LiveView({
               label="Mapa con los puntos y tu posición"
               markers={markers}
               showPath
-              activeId={current?.pointId}
+              highlightedId={current?.pointId}
+              currentId={currentPointId(state)}
               heardIds={heardIds}
               position={lastFix}
             />
@@ -111,7 +113,7 @@ export function LiveView({
                 the buttons. */}
             <div role="status" className="absolute top-3 right-3 left-20">
               {downloadNotice && (
-                <div className="flex items-start gap-2 rounded-lg border-2 border-beacon bg-surface pl-3 leading-snug">
+                <div className="flex items-start gap-2 rounded-base border border-line bg-surface shadow-float pl-3 leading-snug">
                   <p className="grow py-2">{downloadNotice}</p>
                   <button
                     type="button"
@@ -131,7 +133,7 @@ export function LiveView({
             {/* Accuracy comes and goes: over the map it moves no button, and it is not announced
                 because it would repeat all along the walk. */}
             {accuracyText && (
-              <p className="pointer-events-none absolute inset-x-3 bottom-9 rounded-lg border-2 border-beacon bg-surface px-2 py-1 leading-snug">
+              <p className="pointer-events-none absolute inset-x-3 bottom-9 rounded-base border border-line bg-surface shadow-float px-2 py-1 leading-snug">
                 {accuracyText}
               </p>
             )}
@@ -142,6 +144,7 @@ export function LiveView({
           points={points}
           state={state}
           outcomes={outcomes}
+          heardIds={heardIds}
           onPlay={(pointId) => onEvent({ type: "user-play", pointId })}
         />
 
