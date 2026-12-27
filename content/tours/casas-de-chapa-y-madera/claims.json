@@ -59,8 +59,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre 1981: la construcción original fue trasladada.",
+        "status": "sin-respaldo",
+        "note": "Una de las dos fuentes habla de la mudanza de la institución, no del edificio.",
         "date": "2026-12-27"
       }
     },
@@ -187,7 +187,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -261,7 +263,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo «El penal tuvo 30 sectores de trabajo».",
+        "date": "2026-12-27"
       }
     },
     {
@@ -399,7 +403,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Final del primer párrafo.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -487,7 +493,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Palabras de Alejandra Palmaz, de la comisión directiva.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -795,9 +803,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Pp. 6-8: traslados de varias casas.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -814,9 +820,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Nota ii.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -833,9 +837,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Introducción y p. 8.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -1313,7 +1315,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la conservación del establecimiento.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -1363,7 +1367,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la reapertura.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -1956,7 +1962,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. La columna misma, firmada por ella y publicada el 4 de agosto de 2011.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -2177,7 +2185,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el año 2007.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -2251,7 +2261,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 7, párrafo sobre la explosión demográfica.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -2332,7 +2344,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 7: adquirida por catálogo desde Suecia.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -2684,7 +2698,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "sin-respaldo",
+        "note": "Ninguna fuente ubica el edificio, solo su dirección. El punto está a 45 m de la posición calculada, en un sendero peatonal, y falta confirmar en el lugar que la fachada se ve.",
+        "date": "2026-12-27"
       }
     },
     "02-biblioteca-sarmiento": {
@@ -2715,7 +2731,7 @@
       ],
       "verdict": {
         "status": "respaldado",
-        "note": "El edificio está en la esquina sudeste que dan las notas. El punto está a 14 m, en una vía peatonal.",
+        "note": "El edificio está en la esquina sudeste que da la nota. El punto está a 14 m, en una vía peatonal.",
         "date": "2026-12-27"
       }
     },
@@ -2814,14 +2830,11 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "El edificio es la Casa Beban. El punto está a 18 m, en el sendero del paseo.",
+        "date": "2026-12-27"
       }
     }
   },
-  "reviews": {
-    "tour": {
-      "hash": "e60e3ae6a71f0057d33072cda41f3a82d7ec0c3831bd58dacbc04c7c2e2e6203",
-      "date": "2026-12-27"
-    }
-  }
+  "reviews": {}
 }
