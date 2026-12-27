@@ -7,9 +7,16 @@
   --foreground: #0b2230;
   --surface: #ffffff;
   --muted: #3a5260;
+  /* También delimita controles: necesita 3:1 sobre los fondos claros. */
   --line: #6d8490;
+  /* Lo pendiente. */
   --channel: #0f3d4f;
+  /* Solo la acción principal y el punto actual. */
   --beacon: #b4231a;
+  /* Dónde está la persona. */
+  --position: #0b63ce;
+  /* El mapa mientras no llegan las teselas. */
+  --map-empty: #dbe6e6;
 }
 
 @theme inline {
@@ -20,9 +27,16 @@
   --color-line: var(--line);
   --color-channel: var(--channel);
   --color-beacon: var(--beacon);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-barlow-condensed);
+  --color-position: var(--position);
+}
+
+/* `static`: map.css también los usa, y Tailwind solo escribe los que ve en una clase. */
+@theme static {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --radius-base: 1rem;
+  /* Solo para lo que flota sobre el mapa. */
+  --shadow-float: 0 2px 10px rgb(11 34 48 / 0.25);
 }
 
 html {
@@ -33,12 +47,11 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
 /* Doble anillo: el blanco se ve sobre fondos oscuros y el oscuro sobre fondos claros. */
 :focus-visible {
   outline: 3px solid var(--foreground);
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px #ffffff;
+  box-shadow: 0 0 0 3px var(--surface);
 }
