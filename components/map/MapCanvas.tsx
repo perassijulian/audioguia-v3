@@ -50,7 +50,7 @@ export interface MapPosition {
 export interface MapInsets {
   topPx: number;
   bottomPx: number;
-  /** No entran en lo que queda libre: asomarían a medias. */
+  /** El zoom y "Centrar en mí" no entran en lo que queda libre: asomarían a medias. */
   areButtonsHidden?: boolean;
 }
 

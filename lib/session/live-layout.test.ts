@@ -4,7 +4,6 @@ import { liveLayout } from "./live-layout";
 const COMPACT = {
   screenPx: 667,
   headerPx: 68,
-  safeTopPx: 0,
   closedPx: 89,
   panelPx: 89,
   remPx: 16,
@@ -19,7 +18,7 @@ describe("liveLayout", () => {
       topPx: 68,
       bottomPx: 89,
       noticesRoomPx: 390,
-      maxPanelPx: null,
+      maxPanelPx: 479,
       areButtonsHidden: false,
     });
   });
@@ -75,11 +74,21 @@ describe("liveLayout", () => {
     expect(areButtonsHidden).toBe(true);
   });
 
-  it("never goes over the button that leaves the tour, nor over the notch", () => {
+  it("under the header there is always room for the attribution of the map", () => {
     const sizes = { ...OPEN, screenPx: 553, closedPx: 333 };
-    expect(liveLayout(sizes).maxPanelPx).toBe(553 - 72);
-    expect(liveLayout({ ...sizes, headerPx: 98, safeTopPx: 30 }).maxPanelPx).toBe(553 - 72 - 30);
+    expect(liveLayout(sizes).maxPanelPx).toBe(553 - 68 - 24);
+    expect(liveLayout({ ...sizes, headerPx: 98 }).maxPanelPx).toBe(553 - 98 - 24);
   });
+
+  it.each([375, 553, 667, 844])(
+    "at %s px, the panel does not grow when it starts to close, nor shrink after a drag up",
+    (screenPx) => {
+      const compactMaxPx = liveLayout({ ...COMPACT, screenPx }).maxPanelPx;
+      const open = liveLayout({ ...OPEN, screenPx, panelPx: screenPx - 72 });
+      expect(compactMaxPx).not.toBeNull();
+      expect(compactMaxPx).toBeLessThanOrEqual(open.maxPanelPx ?? open.bottomPx);
+    },
+  );
 
   it("while it opens, the map goes at once to its last place", () => {
     const bottomAt = (panelPx: number) => liveLayout({ ...OPEN, panelPx }).bottomPx;

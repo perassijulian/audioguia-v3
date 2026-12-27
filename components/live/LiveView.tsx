@@ -91,7 +91,7 @@ export function LiveView({
   const areNoticesHidden = isPanelOpen && !areNoticesInPanel;
 
   return (
-    <div ref={screenRef} className="fixed inset-0 overflow-hidden">
+    <div ref={screenRef} data-live-screen className="fixed inset-0 overflow-hidden">
       <header
         ref={headerRef}
         className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center gap-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] pr-[calc(env(safe-area-inset-right)+0.75rem)] pb-2 pl-[calc(env(safe-area-inset-left)+0.75rem)] *:pointer-events-auto"

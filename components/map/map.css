@@ -29,8 +29,8 @@
   bottom: var(--map-bottom);
 }
 
-/* Así tampoco reciben el foco. */
-.tour-map [data-buttons-hidden] .leaflet-control-container,
+/* Así tampoco reciben el foco. La atribución queda siempre a la vista. */
+.tour-map [data-buttons-hidden] .leaflet-control-zoom,
 .tour-map [data-buttons-hidden] > button {
   visibility: hidden;
 }

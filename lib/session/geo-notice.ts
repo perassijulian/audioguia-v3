@@ -2,7 +2,7 @@ import type { GeoError } from "../browser/geolocation";
 import { MAX_ACCURACY_M } from "../tour-engine";
 import type { PositionFix } from "../tour-engine";
 
-const BY_HAND = 
+const BY_HAND =
   "podés escuchar cada punto a mano: deslizá el panel hacia arriba para ver la lista.";
 const UNUSABLE = `No pudimos usar tu ubicación. Igual ${BY_HAND}`;
 
