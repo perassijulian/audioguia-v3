@@ -32,8 +32,9 @@ beforeEach(async () => {
   const { tour } = await loadTour("dev-test", path.join(repoRoot, "content/tours"));
   version = liveTourVersion(toLiveTourData(tour!, true));
   dir = mkdtempSync(path.join(tmpdir(), "offline-build-"));
-  cpSync(path.join(repoRoot, "content"), path.join(dir, "content"), { recursive: true });
-  cpSync(path.join(repoRoot, "public/audio"), path.join(dir, "public/audio"), { recursive: true });
+  for (const folder of ["content/tours/dev-test", "public/audio/dev-test"]) {
+    cpSync(path.join(repoRoot, folder), path.join(dir, folder), { recursive: true });
+  }
   const audios = tour!.points.map(({ id }) => tour!.audio[id].file);
   write(".next/static/chunks/a.js", "ab");
   write(".next/static/service-worker/root.js", "x");
