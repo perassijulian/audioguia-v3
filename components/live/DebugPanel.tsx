@@ -45,7 +45,6 @@ export function DebugPanel({ points, state, lastFix, onSimulateFix }: DebugPanel
             </span>
             <Button
               variant="secondary"
-              className="scroll-mb-20"
               aria-label={`Simular llegada a ${point.title}`}
               onClick={() => simulateArrival(point)}
             >

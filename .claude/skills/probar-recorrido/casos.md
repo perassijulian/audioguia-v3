@@ -8,8 +8,8 @@ Los camina `e2e/tourist.ts`, con los puntos, radios y audios del recorrido. No s
 
 Incumplir algo de acá alcanza para que el caso sea FAIL, aunque su propio PASS se cumpla.
 
-- **PASS:** el encabezado, la lista y el mapa cuentan lo mismo, y es lo que dice el registro en ese momento. Los textos se leen completos y los botones se pueden tocar.
-- **FAIL:** dos partes de la pantalla se contradicen, un dato no es el del contenido, algo se corta, se pisa o queda tapado sin poder desplazarlo, aparece un error o un texto técnico (salvo el panel `Debug`), o hay un `error de la página` en el registro.
+- **PASS:** la pastilla de arriba, el panel, la lista y el mapa cuentan lo mismo, y es lo que dice el registro en ese momento. Los textos se leen completos y los botones se pueden tocar.
+- **FAIL:** dos partes de la pantalla se contradicen, un dato no es el del contenido, algo se corta, se pisa o queda tapado sin poder desplazarlo (el mapa bajo el panel abierto no cuenta), aparece un error o un texto técnico (salvo el panel `Debug`), o hay un `error de la página` en el registro.
 
 ## 1-camino (los de audio, 1 o más)
 
@@ -26,7 +26,7 @@ Incumplir algo de acá alcanza para que el caso sea FAIL, aunque su propio PASS 
 ## 3-play-bloqueado (1 con audio)
 
 - **Acción:** el navegador rechaza el audio que no nace de un toque (`play-refused`). Llega al primer punto y toca `Tocá para escuchar`.
-- **PASS:** aparece el botón grande y el punto no figura como sonando ni escuchado. Al tocarlo, suena y el botón desaparece.
+- **PASS:** aparece el botón y el punto no figura como sonando ni escuchado. Al tocarlo, suena y en su lugar queda `Pausar`.
 - **FAIL:** la pantalla dice que suena cuando no suena, no hay botón, o hay que tocarlo dos veces.
 
 ## 4-otro-sonando (2 con audio; la parte del tercero, 3)

@@ -10,12 +10,14 @@ import { distanceM } from "../lib/geo/distance";
 import type { LatLng } from "../lib/geo/distance";
 import {
   button,
+  closePoints,
   download,
   followsTap,
   followWalk,
   goOffline,
   listenButton,
   northOf,
+  openPoints,
   openPreparation,
   reloadFromSavedCopy,
   REPORT_PREFIX,
@@ -29,10 +31,13 @@ interface Stop extends WalkPoint {
 // Real audios last minutes: only the beginning and the end of each one sound.
 const CUT = { prefix: REPORT_PREFIX, headS: 6, tailS: 4 };
 const AUDIO_END_TIMEOUT_MS = 20_000;
-// Less than the screen, because the buttons at the bottom cover a part of it.
+// Less than the screen, because the buttons at the bottom of a page cover a part of it.
 const SCROLL_PX = 600;
 // Scrolling less than this shows the same screen again.
 const MIN_SCROLL_PX = 24;
+// The list of points scrolls inside the panel, which leaves less of it in sight.
+const POINTS = "#puntos-del-panel";
+const POINTS_SCROLL_PX = 250;
 
 function cutLongAudios({ prefix, headS, tailS }: typeof CUT) {
   document.addEventListener(
@@ -108,6 +113,8 @@ async function followTourist(context: BrowserContext, page: Page, info: TestInfo
   });
   page.on("pageerror", (error) => note(`    error de la página: ${error.message}`));
   await context.addInitScript(cutLongAudios, CUT);
+  // No picture of the panel half way.
+  await page.emulateMedia({ reducedMotion: "reduce" });
 
   const northernmost = tour.points.reduce((a, b) => (b.lat > a.lat ? b : a));
   const farAway = northOf(northernmost, 500);
@@ -133,6 +140,28 @@ async function followTourist(context: BrowserContext, page: Page, info: TestInfo
     await button(page, name).click();
   };
 
+  // What scrolls, in parts, as whoever scrolls sees it.
+  const shootParts = async (file: string, scroller: string, stepPx: number) => {
+    const element = page.locator(scroller);
+    const scrollablePx = await element.evaluate(
+      ({ scrollHeight, clientHeight }) => scrollHeight - clientHeight,
+    );
+    const lastPart = scrollablePx < MIN_SCROLL_PX ? 0 : Math.ceil(scrollablePx / stepPx);
+    for (let part = 0; part <= lastPart; part += 1) {
+      await element.evaluate((node, top) => node.scrollTo(0, top), part * stepPx);
+      await page
+        .waitForFunction(() =>
+          Array.from(document.images).every((image) => {
+            const { top, bottom } = image.getBoundingClientRect();
+            return image.complete || bottom < 0 || top > window.innerHeight;
+          }),
+        )
+        .catch(() => note("NO PASÓ: terminan de cargar las imágenes"));
+      await page.screenshot({ path: path.join(dir, `${file}-${part + 1}.png`) });
+    }
+    await element.evaluate((node) => node.scrollTo(0, 0));
+  };
+
   let shotCount = 0;
   const tourist = {
     walk,
@@ -142,7 +171,7 @@ async function followTourist(context: BrowserContext, page: Page, info: TestInfo
     saw,
     sawAfterTap,
 
-    // The whole screen, in parts, as whoever scrolls sees it.
+    // The whole screen. During the walk, first with the panel closed and then with it open.
     async shoot(name: string) {
       shotCount += 1;
       const file = `${String(shotCount).padStart(2, "0")}-${name}`;
@@ -151,23 +180,11 @@ async function followTourist(context: BrowserContext, page: Page, info: TestInfo
         .getByText("Cargando el mapa...")
         .waitFor({ state: "detached" })
         .catch(() => note("NO PASÓ: termina de cargar el mapa"));
-      const scrollablePx = await page.evaluate(
-        () => document.documentElement.scrollHeight - window.innerHeight,
-      );
-      const lastPart = scrollablePx < MIN_SCROLL_PX ? 0 : Math.ceil(scrollablePx / SCROLL_PX);
-      for (let part = 0; part <= lastPart; part += 1) {
-        await page.evaluate((top) => window.scrollTo(0, top), part * SCROLL_PX);
-        await page
-          .waitForFunction(() =>
-            Array.from(document.images).every((image) => {
-              const { top, bottom } = image.getBoundingClientRect();
-              return image.complete || bottom < 0 || top > window.innerHeight;
-            }),
-          )
-          .catch(() => note("NO PASÓ: terminan de cargar las imágenes"));
-        await page.screenshot({ path: path.join(dir, `${file}-${part + 1}.png`) });
-      }
-      await page.evaluate(() => window.scrollTo(0, 0));
+      await shootParts(file, "html", SCROLL_PX);
+      if (!(await button(page, "Ver los puntos").isVisible())) return;
+      await openPoints(page);
+      await shootParts(`${file}-puntos`, POINTS, POINTS_SCROLL_PX);
+      await closePoints(page);
     },
 
     tap,
@@ -198,6 +215,12 @@ async function followTourist(context: BrowserContext, page: Page, info: TestInfo
     // In a long tour the markers cover the person until the map is closer. The map opens at zoom 16 or
     // less and ends at 19, so three taps always find the button enabled.
     async zoomOnPerson() {
+      // Without a position there is no button, and Chromium can report an error after the last reading.
+      if (!(await button(page, "Centrar en mí").isVisible())) {
+        note("NO HAY Centrar en mí: repite la lectura");
+        await walk.move(farAway);
+        await walk.move(betweenPoints(stops, farAway));
+      }
       for (const name of ["Centrar en mí", "Acercar", "Acercar", "Acercar"]) {
         await tap(name);
         // The map ignores a tap during its animation, which lasts a quarter of a second.
@@ -285,7 +308,9 @@ test.describe(() => {
     await saw("el navegador niega la ubicación", expect.poll(isDenied).toBe(true));
     await shoot("sin-permiso");
     tourist.note(`TOCA Escuchar ${stops[0].title}`);
+    await openPoints(page);
     await listenButton(page, stops[0]).click();
+    await closePoints(page);
     await sounds(stops[0]);
     await shoot("a-mano");
   });

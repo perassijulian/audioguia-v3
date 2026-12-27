@@ -2,7 +2,7 @@
 
 Teléfono y sistema: ____ Navegador: ____ Commit o preview: ____
 
-Salí con batería, el volumen alto y el preview abierto con tu sesión de Vercel. Tocá `Empezar` lejos del primer punto y abrí `Debug`, abajo de la lista: muestra los metros a cada punto y la precisión.
+Salí con batería, el volumen alto y el preview abierto con tu sesión de Vercel. Tocá `Empezar` lejos del primer punto, después `Ver los puntos`, y abrí `Debug`, abajo de la lista: muestra los metros a cada punto y la precisión.
 
 ## Punto por punto
 

@@ -3,7 +3,12 @@
 import "leaflet/dist/leaflet.css";
 import "./map.css";
 import { divIcon } from "leaflet";
-import type { Map as LeafletMap, Marker as LeafletMarker } from "leaflet";
+import type {
+  Map as LeafletMap,
+  Marker as LeafletMarker,
+  PointTuple,
+  Popup as LeafletPopup,
+} from "leaflet";
 import Link from "next/link";
 import { memo, useEffect, useMemo, useRef } from "react";
 import {
@@ -15,6 +20,7 @@ import {
   Polyline,
   Popup,
   TileLayer,
+  useMap,
   ZoomControl,
 } from "react-leaflet";
 import { NUMBER_BADGE } from "@/components/tour/NumberBadge";
@@ -37,6 +43,12 @@ export interface MapPosition {
   accuracyM: number;
 }
 
+/** Lo que tapan los bordes de la pantalla cuando el mapa la ocupa entera. */
+export interface MapInsets {
+  topPx: number;
+  bottomPx: number;
+}
+
 export interface MapCanvasProps {
   markers: MapMarker[];
   showPath?: boolean;
@@ -46,10 +58,14 @@ export interface MapCanvasProps {
   currentId?: string | null;
   heardIds?: readonly string[];
   position?: MapPosition | null;
+  insets?: MapInsets;
 }
 
 const MAX_ZOOM = 19;
 const MAX_INITIAL_ZOOM = 16;
+const EDGE_PX = 40;
+const MIN_FREE_HEIGHT_PX = 120;
+const NO_INSETS: MapInsets = { topPx: 0, bottomPx: 0 };
 const MARKER_PX = 48;
 const HIGHLIGHTED_Z_OFFSET = 1000;
 
@@ -74,6 +90,48 @@ function createNumberIcon(number: number, title: string) {
   });
 }
 
+// En una pantalla baja el margen no puede comerse todo el alto: Leaflet se alejaría hasta ver el mundo.
+function paddingFor(coveredPx: number, mapHeightPx: number): PointTuple {
+  const maxPx = Math.max(0, (mapHeightPx - MIN_FREE_HEIGHT_PX) / 2);
+  return [EDGE_PX, Math.min(coveredPx + EDGE_PX, maxPx)];
+}
+
+// Al cambiar el punto que suena o el alto del panel. Si después de mostrarlo el mapa se movió por otra
+// razón, un cambio de alto no lo trae de vuelta.
+function KeepCurrentInView({ current, coveredPx }: { current?: MapMarker; coveredPx: number }) {
+  const map = useMap();
+  const shownIdRef = useRef<string | undefined>(undefined);
+  const wasMovedAwayRef = useRef(false);
+  const isOwnMoveRef = useRef(false);
+  const id = current?.id;
+  const lat = current?.lat;
+  const lng = current?.lng;
+
+  useEffect(() => {
+    const onMoveStart = () => {
+      if (!isOwnMoveRef.current) wasMovedAwayRef.current = true;
+    };
+    map.on("movestart", onMoveStart);
+    return () => {
+      map.off("movestart", onMoveStart);
+    };
+  }, [map]);
+
+  useEffect(() => {
+    if (shownIdRef.current !== id) wasMovedAwayRef.current = false;
+    shownIdRef.current = id;
+
+    map.invalidateSize();
+    if (lat === undefined || lng === undefined || wasMovedAwayRef.current) return;
+    const padding = paddingFor(coveredPx, map.getSize().y);
+    isOwnMoveRef.current = true;
+    map.panInside([lat, lng], { paddingTopLeft: padding, paddingBottomRight: padding });
+    isOwnMoveRef.current = false;
+  }, [map, id, lat, lng, coveredPx]);
+
+  return null;
+}
+
 // Sin memo, acá y en la posición, cada render pasa otro array y Leaflet reubica el globo abierto:
 // el mapa salta.
 const NumberedMarker = memo(function NumberedMarker({
@@ -84,8 +142,10 @@ const NumberedMarker = memo(function NumberedMarker({
   href,
   stage,
   isHighlighted,
-}: MapMarker & { stage: PointStage; isHighlighted: boolean }) {
+  coveredPx,
+}: MapMarker & { stage: PointStage; isHighlighted: boolean; coveredPx: number }) {
   const markerRef = useRef<LeafletMarker>(null);
+  const popupRef = useRef<LeafletPopup>(null);
   const position = useMemo((): [number, number] => [lat, lng], [lat, lng]);
   // Un ícono nuevo hace que Leaflet recree el marcador y pierda el foco.
   const icon = useMemo(() => createNumberIcon(number, title), [number, title]);
@@ -97,6 +157,15 @@ const NumberedMarker = memo(function NumberedMarker({
     badge?.toggleAttribute("data-highlighted", isHighlighted);
   }, [stage, isHighlighted, icon]);
 
+  // Las opciones del globo solo se leen al crearlo, y lo tapado cambia con el panel.
+  useEffect(() => {
+    const popup = popupRef.current;
+    if (popup === null) return;
+    const padding: PointTuple = [5, coveredPx + 5];
+    popup.options.autoPanPaddingTopLeft = padding;
+    popup.options.autoPanPaddingBottomRight = padding;
+  }, [coveredPx]);
+
   return (
     <Marker
       ref={markerRef}
@@ -104,7 +173,7 @@ const NumberedMarker = memo(function NumberedMarker({
       icon={icon}
       zIndexOffset={isHighlighted ? HIGHLIGHTED_Z_OFFSET : 0}
     >
-      <Popup closeButton={false}>
+      <Popup ref={popupRef} closeButton={false}>
         {href === undefined ? (
           title
         ) : (
@@ -147,56 +216,80 @@ export default function MapCanvas({
   currentId = null,
   heardIds = [],
   position = null,
+  insets = NO_INSETS,
 }: MapCanvasProps) {
   const mapRef = useRef<LeafletMap>(null);
   const positions = useMemo(
     () => markers.map(({ lat, lng }): [number, number] => [lat, lng]),
     [markers],
   );
+  // El mapa sigue por arriba de la pantalla lo que haga falta para que su centro sea el de la parte
+  // libre. Así centrar, acercar y alejar no necesitan saber que hay un panel.
+  const raisedPx = Math.max(0, insets.bottomPx - insets.topPx);
+  const coveredPx = Math.max(insets.topPx, insets.bottomPx);
+  const isFullScreen = insets !== NO_INSETS;
 
   return (
     <div className="relative h-full">
-      <MapContainer
-        ref={mapRef}
-        bounds={positions}
-        boundsOptions={{ padding: [40, 40], maxZoom: MAX_INITIAL_ZOOM }}
-        maxZoom={MAX_ZOOM}
-        scrollWheelZoom={false}
-        zoomControl={false}
-        attributionControl={false}
-      >
-        <TileLayer
-          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+      <div className="absolute inset-x-0 bottom-0" style={{ top: -raisedPx }}>
+        <MapContainer
+          ref={mapRef}
+          bounds={positions}
+          boundsOptions={{
+            // Todavía no hay mapa que medir. Los demás mapas no tienen nada tapado.
+            padding: paddingFor(coveredPx, window.innerHeight + raisedPx),
+            maxZoom: MAX_INITIAL_ZOOM,
+          }}
           maxZoom={MAX_ZOOM}
-          attribution='© colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-        />
-        <AttributionControl prefix={false} />
-        <ZoomControl zoomInTitle="Acercar" zoomOutTitle="Alejar" />
-        {showPath && (
-          <Polyline
-            positions={positions}
-            className="stroke-channel"
-            weight={4}
-            dashArray="1 9"
-            interactive={false}
+          scrollWheelZoom={false}
+          zoomControl={false}
+          attributionControl={false}
+        >
+          <TileLayer
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            maxZoom={MAX_ZOOM}
+            attribution='© colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
           />
-        )}
-        {position && (
-          <PositionLayer lat={position.lat} lng={position.lng} accuracyM={position.accuracyM} />
-        )}
-        {markers.map((marker) => (
-          <NumberedMarker
-            key={marker.id}
-            {...marker}
-            stage={pointStage(marker.id, currentId, heardIds)}
-            isHighlighted={marker.id === highlightedId}
+          <AttributionControl prefix={false} />
+          <ZoomControl
+            position={isFullScreen ? "bottomleft" : "topleft"}
+            zoomInTitle="Acercar"
+            zoomOutTitle="Alejar"
           />
-        ))}
-      </MapContainer>
+          {isFullScreen && (
+            <KeepCurrentInView
+              current={markers.find(({ id }) => id === currentId)}
+              coveredPx={coveredPx}
+            />
+          )}
+          {showPath && (
+            <Polyline
+              positions={positions}
+              className="stroke-channel"
+              weight={4}
+              dashArray="1 9"
+              interactive={false}
+            />
+          )}
+          {position && (
+            <PositionLayer lat={position.lat} lng={position.lng} accuracyM={position.accuracyM} />
+          )}
+          {markers.map((marker) => (
+            <NumberedMarker
+              key={marker.id}
+              {...marker}
+              stage={pointStage(marker.id, currentId, heardIds)}
+              isHighlighted={marker.id === highlightedId}
+              coveredPx={coveredPx}
+            />
+          ))}
+        </MapContainer>
+      </div>
       {position && (
         <Button
           variant="secondary"
-          className="absolute top-2.5 right-2.5 z-1000 shadow-float"
+          // Arriba de la atribución.
+          className="absolute right-[calc(env(safe-area-inset-right)+0.625rem)] bottom-[calc(var(--map-bottom)+2rem)] z-1000 shadow-float"
           onClick={() => mapRef.current?.panTo([position.lat, position.lng])}
         >
           Centrar en mí
