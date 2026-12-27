@@ -13,7 +13,6 @@ import Link from "next/link";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import {
-  AttributionControl,
   Circle,
   CircleMarker,
   MapContainer,
@@ -31,6 +30,7 @@ import type { MapHold } from "@/lib/map/map-view";
 import { MAX_INITIAL_ZOOM } from "@/lib/map/zoom";
 import { pointStage } from "@/lib/session/point-status";
 import type { PointStage } from "@/lib/session/point-status";
+import { MapCredits } from "./MapCredits";
 
 export interface MapMarker {
   id: string;
@@ -72,13 +72,6 @@ export interface MapCanvasProps {
   insets?: MapInsets;
 }
 
-const link = (href: string, name: string) =>
-  `<a href="${href}" target="_blank" rel="noopener">${name}</a>`;
-const ATTRIBUTION = [
-  link("https://openfreemap.org", "OpenFreeMap"),
-  link("https://openmaptiles.org/", "© OpenMapTiles"),
-  link("https://www.openstreetmap.org/copyright", "© OpenStreetMap"),
-].join(" ");
 const MAX_ZOOM = 19;
 const NO_INSETS: MapInsets = { topPx: 0, bottomPx: 0 };
 const MARKER_PX = 48;
@@ -363,7 +356,6 @@ export default function MapCanvas({
           attributionControl={false}
         >
           <BaseMap />
-          <AttributionControl prefix={ATTRIBUTION} />
           <ZoomControl
             position={isFullScreen ? "bottomleft" : "topleft"}
             zoomInTitle="Acercar"
@@ -402,12 +394,13 @@ export default function MapCanvas({
           ))}
         </MapContainer>
       </div>
+      <MapCredits />
       {position && (
         <Button
           variant="roundFloating"
           aria-label="Centrar en mí"
           aria-pressed={hold === "person"}
-          // Arriba de la atribución.
+          // Arriba de los créditos.
           className="absolute right-[calc(env(safe-area-inset-right)+0.625rem)] bottom-[calc(var(--map-bottom)+1.875rem)] z-1000"
           onClick={() => setHold("person")}
         >
