@@ -1,7 +1,7 @@
 ---
 id: "045"
 title: Panel compacto en En vivo
-status: doing
+status: review
 depends_on: ["036"]
 ---
 
@@ -38,3 +38,32 @@ Propuesta, dos estados:
 La 040 trata detalles del mismo panel. Al tomar esta, revisar cuáles siguen vigentes.
 
 ## Evidencia
+
+2026-12-27.
+
+**CI sobre `9ede091`:** 1.191 pruebas unitarias pasan. De Playwright pasan 60 y fallan 2, "a notice moves no button" a 375 x 553 y a 667 x 375, en Chromium:
+
+```
+Error: with the notice
+Expected: 382
+Received: 289
+```
+
+Al ampliar, el panel se dibujaba un instante con el tope de altura del compacto y después crecía. Se corrigió en el código, midiendo antes de pintar (`d4bea26`), sin cambiar la prueba. El CI del último commit es el que confirma el arreglo, y sin él no se mergea.
+
+**Preview:** visto en Chrome de escritorio, dentro de un marco de 375 x 667 y otro de 375 x 553, con la ubicación simulada, antes de ese último arreglo:
+
+- Compacto: título, "180 m · Suena al llegar" y el botón de escuchar. Sonando, pausa y adelantar.
+- Ampliado: lista y controles completos. A 375 x 553 se ocultan los botones del mapa y la atribución queda visible, entre el encabezado y el panel.
+
+**Revisión adversarial:** dos rondas, y una verificación limitada de los arreglos de la segunda. Nueve hallazgos: ocho corregidos y uno, el de un teléfono apaisado con unos 304 px de alto, anotado en la 040.
+
+**Decisiones:**
+
+- Ampliado, la lista tiene prioridad sobre los botones del mapa, que se ocultan si no entran.
+- Compacto, un audio en pausa se retoma con un ícono, sin texto.
+
+**Sin verificar:**
+
+- En un teléfono: el arrastre con el dedo y que deslizar hacia abajo no recargue la página.
+- A 375 x 553, al cerrarse, el panel puede bajar de golpe hasta unos 95 px antes de la animación. Es una cuenta, sin medir.
