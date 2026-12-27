@@ -86,7 +86,9 @@ async function cutCodeWith(page: Page, mark: string): Promise<string[]> {
 
 const panelOf = (page: Page) => page.getByRole("region", { name: "Reproductor y puntos" });
 
-const boxOf = async (element: Locator) => (await element.boundingBox())!;
+type Box = NonNullable<Awaited<ReturnType<Locator["boundingBox"]>>>;
+
+const boxOf = async (element: Locator): Promise<Box> => (await element.boundingBox())!;
 
 // The app measures in whole pixels.
 const ROUNDING_PX = 1;
@@ -103,6 +105,29 @@ async function expectApart(...elements: Locator[]) {
       ).toBeLessThanOrEqual(ROUNDING_PX);
     }),
   );
+}
+
+const isInside = (inner: Box, outer: Box) =>
+  inner.x >= outer.x - ROUNDING_PX &&
+  inner.y >= outer.y - ROUNDING_PX &&
+  inner.x + inner.width <= outer.x + outer.width + ROUNDING_PX &&
+  inner.y + inner.height <= outer.y + outer.height + ROUNDING_PX;
+
+// With the wheel and by its boxes: a click would first bring the button into sight by itself.
+async function expectToReachLastPoint(page: Page) {
+  const list = page.locator("#puntos-del-panel");
+  // The end of what scrolls is the debug panel. With the list cut, only the button could be reached.
+  const lastOnes = [listenButton(page, THREE), page.getByText("Debug", { exact: true })];
+  const { x, y, width } = await boxOf(list);
+  await page.mouse.move(x + width / 2, y + 40);
+  await expect(async () => {
+    await page.mouse.wheel(0, 150);
+    for (const element of lastOnes) {
+      const box = await boxOf(element);
+      expect(isInside(box, await boxOf(list)), "inside the list").toBe(true);
+      expect(isInside(box, await boxOf(panelOf(page))), "inside the panel").toBe(true);
+    }
+  }).toPass({ timeout: 15_000 });
 }
 
 // By its outline: a straight line has no height, and Playwright could take it as hidden. Leaflet
@@ -382,6 +407,107 @@ for (const viewport of [
   });
 }
 
+for (const viewport of [
+  { width: 375, height: 553 },
+  { width: 375, height: 667 },
+]) {
+  test.describe(() => {
+    test.use({ viewport });
+
+    test(`the whole open list can be reached at ${viewport.width} x ${viewport.height}`, async ({
+      page,
+      walk,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await openPreparation(page);
+      await button(page, "Empezar").click();
+      await walk.waitForFix(FAR_AWAY);
+      const mapButtons = [
+        button(page, "Centrar en mí"),
+        page.locator(".leaflet-control-zoom"),
+        page.locator(".leaflet-control-attribution"),
+      ];
+      for (const element of mapButtons) await expect(element).toBeVisible();
+
+      await openPoints(page);
+      await expectToReachLastPoint(page);
+      await closePoints(page);
+
+      await test.step("paused without an audio, with one more button", async () => {
+        await button(page, "Escuchar ahora").click();
+        await walk.expectSounding(ONE);
+        await button(page, "Pausar").click();
+        await expect(button(page, "Seguir")).toBeVisible();
+        await button(page, "Adelantar 15 segundos").click();
+        await button(page, "Adelantar 15 segundos").click();
+        await expect(button(page, "Escuchar ahora")).toBeVisible();
+        await expect(button(page, "Seguir")).toBeVisible();
+        await openPoints(page);
+        // Without room for all of them, none shows by halves.
+        for (const element of mapButtons) await expect(element).toBeHidden();
+        await expectToReachLastPoint(page);
+        await closePoints(page);
+        for (const element of mapButtons) await expect(element).toBeVisible();
+      });
+    });
+  });
+}
+
+test("a notice out of sight does not take the focus", async ({ browserName, page, walk }) => {
+  // The audios of the download wait until the walk has started, and then they fail.
+  await page.addInitScript(() => {
+    const originalFetch = window.fetch;
+    let isFailing = false;
+    window.addEventListener("fail-download", () => {
+      isFailing = true;
+    });
+    window.fetch = async (input, init) => {
+      if (!String(input).includes("/audio/")) return originalFetch(input, init);
+      while (!isFailing) await new Promise((resolve) => setTimeout(resolve, 50));
+      throw new TypeError("Refused by the test");
+    };
+  });
+  await openPreparation(page);
+  await button(page, "Descargar").click();
+  await expect(page.getByText("Descargando el recorrido.")).toBeVisible();
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+  await page.evaluate(() => window.dispatchEvent(new Event("fail-download")));
+  await expect(page.getByText("La descarga no se completó")).toBeVisible();
+
+  const close = page.getByLabel("Cerrar el aviso de la descarga", { exact: true });
+  const namesWithTab = async () => {
+    const names: string[] = [];
+    // More than what there is to go through: it goes around the page.
+    for (let count = 0; count < 40; count += 1) {
+      await page.keyboard.press("Tab");
+      names.push(
+        await page.evaluate(() => {
+          const { activeElement } = document;
+          return activeElement?.getAttribute("aria-label") ?? activeElement?.textContent ?? "";
+        }),
+      );
+    }
+    return names;
+  };
+  const canTakeFocus = () =>
+    close.evaluate((element) => {
+      (element as HTMLElement).focus();
+      return document.activeElement === element;
+    });
+
+  // WebKit may skip the buttons with the tabulator, by a preference of the system.
+  if (browserName === "chromium") {
+    expect(await namesWithTab(), "compact").toContain("Cerrar el aviso de la descarga");
+  }
+  expect(await canTakeFocus(), "compact").toBe(true);
+  await openPoints(page);
+  expect(await namesWithTab(), "open").not.toContain("Cerrar el aviso de la descarga");
+  expect(await canTakeFocus(), "open").toBe(false);
+  await closePoints(page);
+  expect(await canTakeFocus(), "compact again").toBe(true);
+});
+
 test("neither an arrival nor the end of an audio opens or closes the panel", async ({
   page,
   walk,
@@ -494,6 +620,50 @@ test("dragging the bar moves the audio only when it is released", async ({ page,
 test.describe(() => {
   // With one, `page.route` does not see every request, and it could answer with a saved copy.
   test.use({ serviceWorkers: "block" });
+
+  test("a long title is read whole in the compact panel", async ({ page }) => {
+    const slug = "barcos-y-naufragios";
+    const heardIds = [
+      "01-towora",
+      "02-saint-christopher",
+      "03-plaza-25-de-mayo",
+      "04-casa-de-gobierno",
+      "05-museo-del-fin-del-mundo",
+    ];
+    // Without an answer the audio goes on loading, with its buttons in sight.
+    await page.route(`**/audio/${slug}/**`, () => {});
+    await openPreparation(page, slug);
+    await page.evaluate(
+      ([key, value]) => localStorage.setItem(key, value),
+      [`audioguia:progress:v1:${slug}`, JSON.stringify({ heardIds })],
+    );
+    await page.reload();
+    await button(page, "Continuar").click();
+
+    const title = panelOf(page).getByRole("heading", {
+      name: "Monumento al rastreador Fournier",
+      level: 2,
+    });
+    const expectWhole = async () => {
+      await expect(title).toBeVisible();
+      const hiddenPx = await title.evaluate(
+        ({ scrollHeight, clientHeight }) => scrollHeight - clientHeight,
+      );
+      expect(hiddenPx, "nothing of the title is cut").toBeLessThanOrEqual(ROUNDING_PX);
+      const titleBox = await boxOf(title);
+      expect(titleBox.height, "it takes two lines").toBeGreaterThan(40);
+      const detailBox = await boxOf(title.locator("xpath=following-sibling::p"));
+      const toggleBox = await boxOf(button(page, "Ver los puntos"));
+      expect(isInside(titleBox, toggleBox), "the title opens the panel").toBe(true);
+      expect(isInside(detailBox, toggleBox), "the line under it too").toBe(true);
+      expect((await boxOf(panelOf(page))).height).toBeLessThanOrEqual(120);
+    };
+    await expectWhole();
+    await button(page, "Escuchar ahora").click();
+    await expect(button(page, "Pausar")).toBeVisible();
+    await expect(button(page, "Adelantar 15 segundos")).toBeVisible();
+    await expectWhole();
+  });
 
   test("without the code of the map, the tour is walked from the panel", async ({ page, walk }) => {
     // Only Leaflet writes this class.
@@ -631,6 +801,7 @@ for (const viewport of [
         await expect(notice).toBeHidden();
         expect(await top(), "without it again").toBe(before);
       };
+      expect((await boxOf(panelOf(page))).height, "it does not stretch").toBeLessThanOrEqual(120);
       await expectStill("Escuchar ahora");
       await openPoints(page);
       await expectStill("Escuchar ahora");
