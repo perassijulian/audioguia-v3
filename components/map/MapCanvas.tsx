@@ -4,11 +4,14 @@ import "leaflet/dist/leaflet.css";
 import "./map.css";
 import { divIcon } from "leaflet";
 import type {
+  LeafletEvent,
+  LeafletKeyboardEvent,
   Marker as LeafletMarker,
   Popup as LeafletPopup,
 } from "leaflet";
 import Link from "next/link";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
 import {
   AttributionControl,
   Circle,
@@ -117,7 +120,7 @@ function createNumberIcon(number: number, title: string) {
 
 interface MapViewProps {
   hold: MapHold;
-  onHoldChange: (hold: MapHold) => void;
+  onHoldChange: Dispatch<SetStateAction<MapHold>>;
   /** El punto que nombra el panel. */
   named?: MapMarker;
   position: MapPosition | null;
@@ -126,64 +129,117 @@ interface MapViewProps {
 }
 
 // Mueve el mapa solo mientras la persona no lo haya movido: a mano queda donde lo dejó, y con "Centrar en
-// mí" la sigue a ella.
+// mí" la sigue a ella. Nunca durante un zoom: Leaflet lo termina con el centro que tenía al empezar, y un
+// pellizco perdería el suyo.
 function MapView({ hold, onHoldChange, named, position, coveredPx, sidePx }: MapViewProps) {
   const map = useMap();
   const isOwnMoveRef = useRef(false);
+  const isOwnPanRef = useRef(false);
+  const zoomRef = useRef<{ isPinch: boolean; isOver: boolean } | null>(null);
+  const [isZooming, setIsZooming] = useState(false);
+  const shownRef = useRef("");
   const personLat = position?.lat;
   const personLng = position?.lng;
   const lat = named?.lat;
   const lng = named?.lng;
 
   useEffect(() => {
-    const onDragStart = () => onHoldChange("hand");
+    const takeByHand = () => onHoldChange("hand");
+    const onKeyDown = ({ originalEvent }: LeafletKeyboardEvent) => {
+      const { key, target, altKey, ctrlKey, metaKey } = originalEvent;
+      // Con el foco en un marcador, las flechas no mueven el mapa.
+      if (target !== map.getContainer() || altKey || ctrlKey || metaKey) return;
+      if (key.startsWith("Arrow")) takeByHand();
+    };
+    const onZoomStart = () => {
+      zoomRef.current = { isPinch: false, isOver: false };
+      setIsZooming(true);
+    };
+    const onZoom = (event: LeafletEvent) => {
+      // Leaflet lo agrega al aviso, y sus tipos no lo dicen.
+      const isPinch = "pinch" in event && event.pinch === true;
+      if (isPinch && zoomRef.current !== null) zoomRef.current.isPinch = true;
+    };
+    const onZoomEnd = () => {
+      if (zoomRef.current !== null) zoomRef.current.isOver = true;
+    };
     const onMoveStart = () => {
-      if (!isOwnMoveRef.current && hold === "tour") onHoldChange("hand");
+      if (isOwnMoveRef.current) isOwnPanRef.current = true;
     };
     const onMoveEnd = () => {
-      if (isOwnMoveRef.current || personLat === undefined || personLng === undefined) return;
-      const person = map.latLngToContainerPoint([personLat, personLng]);
-      const nextHold = holdAfterMove(hold, person.distanceTo(map.getSize().divideBy(2)));
-      if (nextHold !== hold) onHoldChange(nextHold);
+      const zoom = zoomRef.current;
+      const hasZoomEnded = zoom !== null && zoom.isOver;
+      if (isOwnMoveRef.current || (isOwnPanRef.current && !hasZoomEnded)) {
+        // También si un toque en el zoom lo cortó a mitad de camino: ese lugar no lo eligió nadie.
+        isOwnPanRef.current = false;
+        return;
+      }
+      if (zoom !== null && !hasZoomEnded) return;
+      zoomRef.current = null;
+      setIsZooming(false);
+      const cause = zoom === null ? "other" : zoom.isPinch ? "pinch" : "zoom";
+      const fromPersonPx =
+        personLat === undefined || personLng === undefined
+          ? null
+          : map
+              .latLngToContainerPoint([personLat, personLng])
+              .distanceTo(map.getSize().divideBy(2));
+      onHoldChange((hold) => holdAfterMove(hold, cause, fromPersonPx));
     };
-    map.on("dragstart", onDragStart);
+    map.on("dragstart", takeByHand);
+    map.on("keydown", onKeyDown);
+    map.on("zoomstart", onZoomStart);
+    map.on("zoom", onZoom);
+    map.on("zoomend", onZoomEnd);
     map.on("movestart", onMoveStart);
     map.on("moveend", onMoveEnd);
     return () => {
-      map.off("dragstart", onDragStart);
+      map.off("dragstart", takeByHand);
+      map.off("keydown", onKeyDown);
+      map.off("zoomstart", onZoomStart);
+      map.off("zoom", onZoom);
+      map.off("zoomend", onZoomEnd);
       map.off("movestart", onMoveStart);
       map.off("moveend", onMoveEnd);
     };
-  }, [map, hold, onHoldChange, personLat, personLng]);
+  }, [map, onHoldChange, personLat, personLng]);
 
-  // Lo que sigue marca como propio lo que Leaflet avisa en el momento. El final de una animación llega
-  // después, con el mapa ya en su lugar.
+  // Marca como propio lo que Leaflet avisa en el momento. El final de una animación llega después.
   const moveOnItsOwn = useCallback((move: () => void) => {
     isOwnMoveRef.current = true;
     move();
     isOwnMoveRef.current = false;
   }, []);
 
+  // El `ref` ya sabe de un zoom que empezó después del último render, y el estado vuelve a correr esto
+  // cuando termina.
   useEffect(() => {
+    if (isZooming || zoomRef.current !== null) return;
     moveOnItsOwn(() => {
       // Una animación a medias seguiría hasta un lugar calculado con el alto de antes.
       map.stop();
       map.invalidateSize();
     });
-  }, [map, moveOnItsOwn, coveredPx]);
+  }, [map, moveOnItsOwn, isZooming, coveredPx]);
 
   useEffect(() => {
-    if (hold !== "tour" || lat === undefined || lng === undefined) return;
+    if (isZooming || zoomRef.current !== null) return;
+    const wanted = [lat, lng, coveredPx, sidePx].join();
+    // Ni después de un zoom con los botones ni al dejar de seguir a la persona: la vista es la que eligió.
+    const isShown = shownRef.current === wanted;
+    shownRef.current = hold === "hand" ? "" : wanted;
+    if (hold !== "tour" || isShown || lat === undefined || lng === undefined) return;
     const padding = pointPadding({ coveredPx, sidePx, mapHeightPx: map.getSize().y });
     moveOnItsOwn(() =>
       map.panInside([lat, lng], { paddingTopLeft: padding, paddingBottomRight: padding }),
     );
-  }, [map, moveOnItsOwn, hold, lat, lng, coveredPx, sidePx]);
+  }, [map, moveOnItsOwn, isZooming, hold, lat, lng, coveredPx, sidePx]);
 
   useEffect(() => {
+    if (isZooming || zoomRef.current !== null) return;
     if (hold !== "person" || personLat === undefined || personLng === undefined) return;
     moveOnItsOwn(() => map.panTo([personLat, personLng]));
-  }, [map, moveOnItsOwn, hold, personLat, personLng, coveredPx]);
+  }, [map, moveOnItsOwn, isZooming, hold, personLat, personLng, coveredPx]);
 
   return null;
 }

@@ -2,19 +2,36 @@ import { describe, expect, it } from "vitest";
 import { fitPadding, holdAfterMove, pointPadding } from "./map-view";
 
 describe("holdAfterMove", () => {
-  it("the map stays with the person while they are in its center, like after a zoom", () => {
-    expect(holdAfterMove("person", 0)).toBe("person");
-    // A reading of the GPS can arrive in the middle of an animation.
-    expect(holdAfterMove("person", 6)).toBe("person");
+  it("only a pinch takes the map from the tour", () => {
+    expect(holdAfterMove("tour", "pinch", 0)).toBe("hand");
+    expect(holdAfterMove("tour", "zoom", 300)).toBe("tour");
+    // The popup of a marker, or its focus with the tabulator.
+    expect(holdAfterMove("tour", "other", 300)).toBe("tour");
   });
 
-  it("moved away from the person, it stays where it was left", () => {
-    expect(holdAfterMove("person", 40)).toBe("hand");
+  it("following the person, the buttons of the zoom go on, wherever it left them", () => {
+    // A tap in the middle of the pan of a reading stops it half way.
+    expect(holdAfterMove("person", "zoom", 73)).toBe("person");
   });
 
-  it("being near the person does not make it follow them", () => {
-    expect(holdAfterMove("hand", 0)).toBe("hand");
-    expect(holdAfterMove("tour", 0)).toBe("tour");
+  it("following the person, a pinch goes on only if they are still in the center", () => {
+    expect(holdAfterMove("person", "pinch", 6)).toBe("person");
+    expect(holdAfterMove("person", "pinch", 40)).toBe("hand");
+  });
+
+  it("does not say that it follows the person when a popup moved it away, nor that it was by hand", () => {
+    expect(holdAfterMove("person", "other", 6)).toBe("person");
+    expect(holdAfterMove("person", "other", 40)).toBe("tour");
+  });
+
+  it("without a position, only a pinch says something", () => {
+    expect(holdAfterMove("person", "other", null)).toBe("person");
+    expect(holdAfterMove("person", "zoom", null)).toBe("person");
+    expect(holdAfterMove("person", "pinch", null)).toBe("hand");
+  });
+
+  it.each(["pinch", "zoom", "other"] as const)("left by hand, it stays there after: %s", (cause) => {
+    expect(holdAfterMove("hand", cause, 0)).toBe("hand");
   });
 });
 

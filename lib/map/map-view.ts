@@ -8,12 +8,28 @@ type Padding = [xPx: number, yPx: number];
 
 const EDGE_PX = 40;
 const MIN_FREE_HEIGHT_PX = 120;
-// A reading of the GPS and a zoom at the same time leave the map a few pixels away.
+// A pinch around the person never leaves them right in the middle.
 const CENTERED_PX = 10;
 
-/** After any move. A zoom with its buttons keeps the center, and a drag does not. */
-export function holdAfterMove(hold: MapHold, fromPersonPx: number): MapHold {
-  return hold === "person" && fromPersonPx > CENTERED_PX ? "hand" : hold;
+/** `zoom`, with the buttons. `other`, like the popup of a marker or its focus with the tabulator. */
+export type MoveCause = "pinch" | "zoom" | "other";
+
+/**
+ * After a move that the app did not make. Dragging and the arrow keys are not here: they take the map from
+ * their beginning. `fromPersonPx` is `null` without a position.
+ */
+export function holdAfterMove(
+  hold: MapHold,
+  cause: MoveCause,
+  fromPersonPx: number | null,
+): MapHold {
+  if (hold === "tour") return cause === "pinch" ? "hand" : "tour";
+  // After the buttons of the zoom, the map goes back to the person.
+  if (hold === "hand" || cause === "zoom") return hold;
+  if (cause === "pinch") {
+    return fromPersonPx !== null && fromPersonPx <= CENTERED_PX ? "person" : "hand";
+  }
+  return fromPersonPx !== null && fromPersonPx > CENTERED_PX ? "tour" : "person";
 }
 
 // On a low screen the padding cannot take the whole height: Leaflet would zoom out to see the world.
