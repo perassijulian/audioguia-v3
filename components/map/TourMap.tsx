@@ -15,7 +15,7 @@ const MapCanvas = dynamic(() => import("./MapCanvas"), {
 });
 
 function MapFallback() {
-  return <p className={MESSAGE}>No se pudo cargar el mapa. Podés seguir con la lista.</p>;
+  return <p className={MESSAGE}>No se pudo cargar el mapa. Podés seguir sin él.</p>;
 }
 
 const MapErrorBoundary = catchError(MapFallback);

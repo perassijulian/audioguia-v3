@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { aiNotice, formatDistance, formatDuration, formatPointCount } from "./labels";
+import {
+  aiNotice,
+  audioDurationLabel,
+  formatDistance,
+  formatDuration,
+  formatPointCount,
+  tourFacts,
+} from "./labels";
 
 describe("formatDistance", () => {
   it.each([
@@ -36,17 +43,40 @@ describe("formatPointCount", () => {
   });
 });
 
-describe("aiNotice", () => {
-  const audioWith = (voice: string) => ({
-    file: "audio/x/01-uno.00000000.mp3",
-    hash: "00000000",
-    fileHash: "00000000",
-    durationS: 20,
-    voice,
-    model: "m",
-    settings: {},
+const audioWith = (voice: string, durationS = 20) => ({
+  file: "audio/x/01-uno.00000000.mp3",
+  hash: "00000000",
+  fileHash: "00000000",
+  durationS,
+  voice,
+  model: "m",
+  settings: {},
+});
+
+describe("tourFacts", () => {
+  it("joins the points, the distance and the duration in one line", () => {
+    const points = [
+      { lat: -54.8075, lng: -68.304 },
+      { lat: -54.8075, lng: -68.306 },
+    ];
+    const audio = { "01-uno": audioWith("una-voz", 60) };
+    expect(tourFacts({ points, audio })).toBe("2 puntos · 130 m · 3 min");
+  });
+});
+
+describe("audioDurationLabel", () => {
+  const audio = { "01-uno": audioWith("una-voz", 95) };
+
+  it("says how long the audio of a point is", () => {
+    expect(audioDurationLabel(audio, "01-uno")).toBe("Audio de 2 min");
   });
 
+  it("says nothing for a point without audio", () => {
+    expect(audioDurationLabel(audio, "02-dos")).toBeNull();
+  });
+});
+
+describe("aiNotice", () => {
   it("says that script and voice are made with AI", () => {
     expect(aiNotice({ "01-uno": audioWith("una-voz") })).toBe(
       "El guion y la voz de este recorrido están hechos con inteligencia artificial.",

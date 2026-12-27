@@ -85,3 +85,18 @@ export function claimEntries(claims: ClaimsFile, subject: string): ClaimEntry[] 
     ...(location ? [{ label: null, text: "Ubicación en el mapa", sources: location.sources }] : []),
   ].filter(({ sources }) => sources.length > 0);
 }
+
+export interface SourceGroup {
+  subject: string;
+  title: string;
+  entries: ClaimEntry[];
+}
+
+export function sourceGroups(
+  claims: ClaimsFile,
+  points: readonly { id: string; title: string }[],
+): SourceGroup[] {
+  return [{ id: TOUR_SUBJECT, title: "Sobre el recorrido" }, ...points]
+    .map(({ id, title }) => ({ subject: id, title, entries: claimEntries(claims, id) }))
+    .filter(({ entries }) => entries.length > 0);
+}

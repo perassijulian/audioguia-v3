@@ -30,7 +30,7 @@ const NOTICE_BY_STATUS: Readonly<Record<OfflineStatus["type"], OfflineNotice>> =
     action: RETRY,
   },
   "no-space": {
-    text: `No hay lugar suficiente en este dispositivo. Liberá espacio y reintentá, o empezá igual: ${WITH_CONNECTION}`,
+    text: "No hay lugar en este dispositivo. Liberá espacio y reintentá, o empezá igual con conexión.",
     action: RETRY,
   },
 };

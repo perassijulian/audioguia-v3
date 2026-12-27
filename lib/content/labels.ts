@@ -1,3 +1,5 @@
+import type { LatLng } from "../geo/distance";
+import { routeDistanceM, tourDurationS } from "./route-stats";
 import { isPlaceholderVoice, type Tour } from "./schema";
 
 export { formatDistance } from "../geo/format-distance";
@@ -12,6 +14,24 @@ export function formatDuration(seconds: number): string {
 
 export function formatPointCount(count: number): string {
   return `${count} ${count === 1 ? "punto" : "puntos"}`;
+}
+
+export function tourFacts({
+  points,
+  audio,
+}: {
+  points: readonly LatLng[];
+  audio: Tour["audio"];
+}): string {
+  return [
+    formatPointCount(points.length),
+    formatDistance(routeDistanceM(points)),
+    formatDuration(tourDurationS({ points, audio })),
+  ].join(" · ");
+}
+
+export function audioDurationLabel(audio: Tour["audio"], pointId: string): string | null {
+  return pointId in audio ? `Audio de ${formatDuration(audio[pointId].durationS)}` : null;
 }
 
 export function aiNotice(audio: Tour["audio"]): string {
