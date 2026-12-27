@@ -36,6 +36,7 @@ export function createAudioPlayer(
   onEvent: (event: AudioPlayerEvent) => void,
 ): AudioPlayer & AudioTimeline {
   let currentId: PointId | null = null;
+  let hasSounded = false;
   let progress = NO_PROGRESS;
   const progressListeners = new Set<() => void>();
 
@@ -67,11 +68,17 @@ export function createAudioPlayer(
     if (targetS === durationS && el.paused) emit("audio-ended");
   };
 
-  const onPlaying = () => emit("audio-playing");
+  const onPlaying = () => {
+    hasSounded = true;
+    emit("audio-playing");
+  };
   const onPause = () => {
     if (!el.ended) emit("audio-paused");
   };
-  const onEnded = () => emit("audio-ended");
+  const onEnded = () => {
+    // Changing src can emit a late end from the previous audio.
+    if (el.ended || hasSounded) emit("audio-ended");
+  };
   const onError = () => emit("audio-failed");
   // The lock screen can also move a paused audio to its end.
   const onSeeked = () => {
@@ -112,6 +119,7 @@ export function createAudioPlayer(
     },
     play(pointId, src) {
       currentId = pointId;
+      hasSounded = false;
       el.src = src;
       publishProgress();
       startPlayback();

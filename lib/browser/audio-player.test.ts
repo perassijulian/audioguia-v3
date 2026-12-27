@@ -1,26 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createAudioPlayer } from "./audio-player";
 import type { AudioPlayer, AudioPlayerEvent, AudioTimeline } from "./audio-player";
-
-class FakeAudio extends EventTarget {
-  assignedSrcs: string[] = [];
-  currentTime = 0;
-  duration = NaN;
-  ended = false;
-  paused = true;
-  pause = vi.fn();
-  play = vi.fn(async (): Promise<void> => {});
-
-  get src() {
-    return this.assignedSrcs.at(-1) ?? "";
-  }
-
-  set src(value: string) {
-    this.assignedSrcs.push(value);
-    this.currentTime = 0;
-    this.duration = NaN;
-  }
-}
+import { FakeAudio } from "./fake-audio";
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const rejection = (name: string) => new DOMException("", name);
@@ -292,6 +273,26 @@ describe("progress of the audio", () => {
     el.currentTime = 100;
     el.ended = true;
     el.dispatchEvent(new Event("seeked"));
+    expect(onEvent.mock.calls).toEqual([[{ type: "audio-ended", pointId: "a" }]]);
+  });
+});
+
+describe("an end that does not belong to the audio", () => {
+  it("is ignored when it arrives after the change to another point", () => {
+    player.play("a", "/a.wav");
+    el.dispatchEvent(new Event("playing"));
+    player.play("b", "/b.wav");
+    onEvent.mockClear();
+    el.dispatchEvent(new Event("ended"));
+    el.dispatchEvent(new Event("seeked"));
+    expect(onEvent).not.toHaveBeenCalled();
+  });
+
+  it("does not hide the real one, even if the element stopped a bit before its end", () => {
+    player.play("a", "/a.wav");
+    el.dispatchEvent(new Event("playing"));
+    onEvent.mockClear();
+    el.dispatchEvent(new Event("ended"));
     expect(onEvent.mock.calls).toEqual([[{ type: "audio-ended", pointId: "a" }]]);
   });
 });
