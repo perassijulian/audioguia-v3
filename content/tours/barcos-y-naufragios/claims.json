@@ -1571,8 +1571,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "El Museo Marítimo no nombra al capitán ni dice que llegaron; las otras dos sí.",
+        "status": "respaldado",
+        "note": "Vairo reproduce la crónica de 1893 con el capitán en el bote y la llegada; Estudios Patagónicos coincide.",
         "date": "2026-12-27"
       }
     },
@@ -1597,8 +1597,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Vairo dice por tierra, no por la costa.",
+        "status": "respaldado",
+        "note": "Vairo reproduce dos textos de 1893: el resto prefirió ir caminando.",
         "date": "2026-12-27"
       }
     },
@@ -2195,6 +2195,14 @@
     },
     "04-casa-de-gobierno": {
       "hash": "1ede5c5eea476c1477719c0647be284d8d01e342a8e3638dbed02b9f8586cc65",
+      "date": "2026-12-27"
+    },
+    "tour": {
+      "hash": "63849a0e9faf4b4c8611d0ad05fb8106f352c8d59410c04bd7f1f3f7312a6048",
+      "date": "2026-12-27"
+    },
+    "05-museo-del-fin-del-mundo": {
+      "hash": "24b27e53c31e2bdaa1cfca061fabba50bacecd806453b2c711febd41d925cca5",
       "date": "2026-12-27"
     }
   }
