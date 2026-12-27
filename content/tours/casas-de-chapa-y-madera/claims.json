@@ -1636,28 +1636,26 @@
     },
     {
       "subject": "04-iglesia-parroquial",
-      "statement": "La iglesia vieja dejó de funcionar cuando se inauguró el templo nuevo, en 1949.",
+      "statement": "En 1949 un templo nuevo reemplazó a la iglesia vieja.",
       "type": "hecho",
       "sources": [
-        {
-          "url": "https://legistdf.gob.ar/lp/novedadesip/Asuntos%20Entrados%202018/As.%20N%c2%ba%20624-18.pdf",
-          "title": "Asunto 624/18 — Legislatura de Tierra del Fuego",
-          "consultedOn": "2026-12-27",
-          "supports": "Folleto adjunto sobre el templo antiguo: la capilla dejó de funcionar al inaugurarse el templo actual, el 7 de diciembre de 1949",
-          "class": "otra"
-        },
         {
           "url": "https://legistdf.gob.ar/lp/novedadesip/Asuntos%20Entrados%202006/As.%20N%c2%ba%20113-06.pdf",
           "title": "Asunto 113/06 — Legislatura de Tierra del Fuego",
           "consultedOn": "2026-12-27",
           "supports": "Guía de la ciudad adjunta, párrafo sobre la Iglesia Parroquial: funcionó hasta que se construyó el templo nuevo, inaugurado el 7 de diciembre de 1949",
           "class": "otra"
+        },
+        {
+          "url": "https://misionerosdigitales.com/2021/05/los-salesianos-del-fin-del-mundo-ushuaia-argentina/",
+          "title": "Los Salesianos del fin del mundo - Ushuaia — Misioneros Digitales",
+          "consultedOn": "2026-12-27",
+          "supports": "Sección Historia: la gestión de fondos terminó en 1949 con un templo nuevo, en reemplazo del viejo edificio",
+          "class": "otra"
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Folleto adjunto sobre el templo antiguo: la capilla dejó de funcionar al inaugurarse el templo actual, el 7 de diciembre de 1949.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -2748,6 +2746,13 @@
           "class": "otra"
         },
         {
+          "url": "https://www.wikidata.org/wiki/Q18817128",
+          "title": "Casa Ramos — Wikidata",
+          "consultedOn": "2026-12-27",
+          "supports": "Ubica la Casa Ramos en -54.806667, -68.3025, a unos 10 m de la posición calculada por la numeración",
+          "class": "otra"
+        },
+        {
           "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-64-1999-55843/texto",
           "title": "Decreto 64/1999 | Argentina.gob.ar",
           "consultedOn": "2026-12-27",
@@ -2763,9 +2768,7 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Ninguna fuente ubica el edificio, solo su dirección. El punto está a 45 m de la posición calculada, en un sendero peatonal, y falta confirmar en el lugar que la fachada se ve.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     "02-biblioteca-sarmiento": {
