@@ -1,7 +1,7 @@
 ---
 id: "021"
 title: Producir el recorrido de Ushuaia
-status: review
+status: done
 depends_on: ["017", "018", "019", "020"]
 ---
 
