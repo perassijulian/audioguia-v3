@@ -79,6 +79,7 @@ export function LiveTour({
   };
 
   const simulateFix = (fix: PositionFix) => {
+    setGeoError(null);
     setLastFix(fix);
     session?.dispatch({ type: "position", fix });
   };
