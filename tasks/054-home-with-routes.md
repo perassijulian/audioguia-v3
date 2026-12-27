@@ -1,7 +1,7 @@
 ---
 id: "054"
 title: Inicio con el camino de cada recorrido
-status: doing
+status: review
 depends_on: ["048"]
 ---
 
@@ -40,3 +40,22 @@ Decisiones del mockup:
 - Julián lo mira en su iPhone.
 
 ## Evidencia
+
+[CI sobre `86a7062`](https://github.com/perassijulian/audioguia-v3/actions/runs/52174711757), en verde:
+
+```
+Test Files  61 passed (61)
+     Tests  1257 passed (1257)
+Playwright  72 passed
+```
+
+- **Revisión adversarial:** un hallazgo medio y cinco bajos, todos corregidos en `20eb1d0`, `70bb07a` y `86a7062`.
+- **Preview** mirado a 390 px de ancho en Chrome de escritorio: coincide con el mockup. El camino de "Barcos y naufragios" cae sobre las calles, y los borradores sin imagen muestran el suyo sobre un fondo liso.
+- **Imagen generada:** 19 KB. Se dibujó con otra versión de Chromium que la que pide Playwright, porque esa no estaba instalada.
+
+Queda pendiente:
+
+- Julián lo mira en su iPhone.
+- La descripción de "Barcos y naufragios" no entra en dos renglones y se corta. Acortarla vence su aprobación.
+- El contraste se calculó por los colores, sin medirlo en pantalla.
+- Ninguna prueba detecta si el inicio descarga el código del mapa sin usarlo.
