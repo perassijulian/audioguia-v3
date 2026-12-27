@@ -10,8 +10,7 @@ export function useLiveLayout(isOpen: boolean) {
   const closedPartRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<LiveLayout | null>(null);
 
-  // Before the browser paints: with the limits of the other state, the panel would show one height and
-  // then jump to its own.
+  // Before the browser paints: the map takes its first view with these measures.
   useLayoutEffect(() => {
     const screen = screenRef.current;
     const header = headerRef.current;
@@ -22,15 +21,16 @@ export function useLiveLayout(isOpen: boolean) {
     const measure = () => {
       const next = liveLayout({
         screenPx: screen.offsetHeight,
-        headerPx: header.offsetHeight,
-        closedPx: closedPart.offsetHeight,
-        panelPx: panel.offsetHeight,
+        headerPx: header.offsetTop + header.offsetHeight,
+        // Under it, the panel keeps clear of the bar of the phone.
+        closedPx: closedPart.offsetHeight + parseFloat(getComputedStyle(panel).paddingBottom),
         remPx: parseFloat(getComputedStyle(document.documentElement).fontSize),
         isOpen,
       });
       setLayout((previous) =>
         previous?.topPx === next.topPx &&
         previous.bottomPx === next.bottomPx &&
+        previous.sidePx === next.sidePx &&
         previous.noticesRoomPx === next.noticesRoomPx &&
         previous.maxPanelPx === next.maxPanelPx &&
         previous.areButtonsHidden === next.areButtonsHidden
@@ -40,7 +40,7 @@ export function useLiveLayout(isOpen: boolean) {
     };
     measure();
     const observer = new ResizeObserver(measure);
-    for (const element of [screen, header, panel, closedPart]) {
+    for (const element of [screen, header, closedPart]) {
       observer.observe(element, { box: "border-box" });
     }
     return () => observer.disconnect();
