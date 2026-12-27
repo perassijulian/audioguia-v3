@@ -1,7 +1,7 @@
 ---
 id: "037"
 title: Rediseño del inicio y de la ficha del recorrido
-status: doing
+status: review
 depends_on: ["035"]
 ---
 
@@ -38,3 +38,29 @@ La imagen del recorrido ya existe en el esquema y es opcional. Las fotos reales 
 - Capturas a 375 px con imagen, sin imagen, con un solo recorrido y con "Acerca de" abierto.
 
 ## Evidencia
+
+**Test en rojo.** `pnpm exec vitest run lib/content/labels.test.ts lib/content/claims.test.ts`: 5 fallos, porque todavía no existían `tourFacts`, `audioDurationLabel` ni `sourceGroups`.
+
+**Corrida final, 2026-12-27.** Los cuatro archivos de `lib/content` que cubren textos, fuentes, distancias y visibilidad: 138 tests en verde. Typecheck, lint, build y caminata simulada corren en CI, sin cambios en `e2e/`.
+
+**Capturas a 375 px, miradas por quien orquesta.** No están en el repo.
+
+- Inicio con un solo recorrido sin imagen, y con dos, el primero con imagen.
+- Ficha sin imagen, y con imagen y crédito largo.
+- "Acerca de" abierto con el recorrido de prueba. Con fuentes no quedó una captura de esa parte.
+- Sin desborde horizontal en ninguna.
+- Al recorrer la ficha con el teclado, hasta 90 pasos y con las fuentes abiertas, el botón fijo no tapó ningún control.
+
+La imagen y el segundo recorrido fueron contenido temporal, sin commitear.
+
+**Mapa bloqueado en el navegador.** El recorrido se elige y los puntos se ven. En esa prueba, de un segundo y medio, el recuadro quedó en "Cargando el mapa...": el aviso de error no llegó a verse.
+
+**Revisión adversarial.** 2 miradas. Arreglado: el aviso del mapa caído mandaba a una lista que el inicio ya no tiene con un solo recorrido. Sin hallazgos abiertos.
+
+**Decisiones menores**
+
+- Sin imagen, el destacado usa el azul oscuro de la base.
+- La duración de cada audio redondea hacia arriba, como la del recorrido: un tono de 20 segundos dice "Audio de 1 min".
+- `MountainHeader` no se borra acá: lo usan otras pantallas. Lo borra la última de 036, 037 y 038 en mergear.
+
+**Límite.** Ningún test automático cubre cómo se arman las páginas.
