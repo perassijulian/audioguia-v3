@@ -43,7 +43,7 @@ Imprime la URL de la corrida, que termina en su id. Si no la imprime, buscala co
 2. `gh run view <id> --json headSha,conclusion`: el commit tiene que ser el de `git rev-parse HEAD`.
 3. Termine verde o roja, bajá las capturas a una carpeta nueva fuera del repo: `gh run download <id> -n caminata -D <carpeta>`. Si no hay artefacto, falló antes de caminar: mostrá `gh run view <id> --log-failed` y frená.
 
-Queda `<caso>/<navegador>-<vuelta>/`, con `registro.txt` y las capturas numeradas; el último número es la parte de la pantalla, de arriba hacia abajo. Cada caso corre dos veces en Chromium y dos en WebKit.
+Queda `<caso>/<navegador>-<vuelta>/`, con `registro.txt` y las capturas numeradas; el último número es la parte de la pantalla, de arriba hacia abajo. En la pantalla en vivo, cada momento tiene una captura con el panel cerrado y otras con el panel abierto, que dicen `-puntos-`. Cada caso corre dos veces en Chromium y dos en WebKit.
 
 ## 4. Mirar y juzgar
 

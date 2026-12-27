@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/Button";
 import type { LiveTourData } from "@/lib/content/live-tour";
 import { distanceM } from "@/lib/geo/distance";
 import type { LatLng } from "@/lib/geo/distance";
@@ -31,7 +32,7 @@ export function DebugPanel({ points, state, lastFix, onSimulateFix }: DebugPanel
   };
 
   return (
-    <details className="rounded-lg border border-dashed px-3 font-mono text-sm">
+    <details className="rounded-base border border-dashed border-line px-3 font-mono text-sm">
       <summary className="min-h-12 content-center font-bold">Debug</summary>
       <p>Precisión: {describeAccuracy(lastFix)}</p>
       <p>audio.status: {state.audio.status}</p>
@@ -42,14 +43,13 @@ export function DebugPanel({ points, state, lastFix, onSimulateFix }: DebugPanel
             <span>
               {point.title}: {lastFix ? `${Math.round(distanceM(point, lastFix))} m` : "sin distancia"}
             </span>
-            <button
-              type="button"
-              className="min-h-12 scroll-mb-20 rounded-lg border px-3 py-2"
+            <Button
+              variant="secondary"
               aria-label={`Simular llegada a ${point.title}`}
               onClick={() => simulateArrival(point)}
             >
               Simular llegada
-            </button>
+            </Button>
           </li>
         ))}
       </ul>

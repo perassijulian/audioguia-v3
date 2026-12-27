@@ -49,6 +49,12 @@ describe("offlineNotice", () => {
   );
 });
 
+it("without space says why, what to do and that the tour can start anyway, in few words", () => {
+  expect(offlineNotice("no-space").text).toBe(
+    "No hay lugar en este dispositivo. Liberá espacio y reintentá, o empezá igual con conexión.",
+  );
+});
+
 it("a newer version is called that, not a change of the tour", () => {
   expect(offlineNotice("stale").text).toContain("Hay una versión más nueva");
 });

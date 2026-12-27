@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createEngine } from "../tour-engine";
 import type { AudioStatus, EnginePoint, EngineState } from "../tour-engine";
-import { pointStatus } from "./point-status";
+import { pointStage, pointStatus } from "./point-status";
 
 const POINTS: EnginePoint[] = ["a", "b"].map((id) => ({ id, lat: 0, lng: 0, radiusM: 35 }));
 
@@ -61,5 +61,21 @@ describe("pointStatus", () => {
   it("a retry paused before it sounds is still failed", () => {
     const state = stateWith({ status: "paused", pointId: "a" });
     expect(pointStatus(state, { a: "failed" }, "a")).toBe("No se pudo reproducir");
+  });
+});
+
+describe("pointStage", () => {
+  it("pending until it is heard", () => {
+    expect(pointStage("b", "a", [])).toBe("pending");
+    expect(pointStage("a", null, [])).toBe("pending");
+  });
+
+  it("heard", () => {
+    expect(pointStage("a", "b", ["a"])).toBe("heard");
+  });
+
+  it("current, also when it was heard before", () => {
+    expect(pointStage("a", "a", [])).toBe("current");
+    expect(pointStage("a", "a", ["a"])).toBe("current");
   });
 });

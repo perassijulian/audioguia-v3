@@ -7,7 +7,7 @@ depends_on: ["010"]
 
 ## Contexto
 
-Salió de la 013. Si el navegador entrega una posición con `NaN`, el motor la ignora pero el mapa no: Leaflet corta con `Invalid LatLng object: (NaN, NaN)` y la pantalla en vivo queda en "No se pudo cargar el mapa. Podés seguir con la lista." hasta recargar. Además se va el aviso de que se está buscando la ubicación, como si hubiera una.
+Salió de la 013. Si el navegador entrega una posición con `NaN`, el motor la ignora pero el mapa no: Leaflet corta con `Invalid LatLng object: (NaN, NaN)` y la pantalla en vivo queda en "No se pudo cargar el mapa. Podés seguir sin él." hasta recargar. Además se va el aviso de que se está buscando la ubicación, como si hubiera una.
 
 Solo se vio en el WebKit de Playwright, con el permiso dado y sin ninguna ubicación fijada. No hay evidencia de que un navegador real lo haga: es una protección barata, no la corrección de una falla vista en la calle.
 

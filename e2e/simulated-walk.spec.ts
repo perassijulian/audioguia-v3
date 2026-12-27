@@ -4,6 +4,7 @@ import type { OfflineManifest } from "../lib/offline/files";
 import {
   AUDIO_DURATION_S,
   button,
+  closePoints,
   download,
   expectFromWorker,
   FAR_AWAY,
@@ -13,6 +14,7 @@ import {
   listenButton,
   northOf,
   ONE,
+  openPoints,
   openPreparation,
   openSavedCopy,
   pointItem,
@@ -73,6 +75,7 @@ test("walks the three points, with a reload without connection in the middle", a
   await download(page);
   await button(page, "Empezar").click();
   await walk.waitForFix(FAR_AWAY);
+  await openPoints(page);
 
   await test.step("two readings with an accuracy of 80 m start nothing", async () => {
     await walk.move(northOf(ONE, 10, 80));
@@ -116,6 +119,7 @@ test("walks the three points, with a reload without connection in the middle", a
     await reloadFromSavedCopy(page);
     await expect(page.getByText("Escuchaste 2 de 3 puntos.")).toBeVisible();
     await button(page, "Continuar").click();
+    await openPoints(page);
     return answers;
   });
 
@@ -193,6 +197,7 @@ test("Empezar unlocks the audio that later sounds by itself", async ({
 test("Empezar de nuevo forgets the points already heard", async ({ page, walk }) => {
   await openPreparation(page);
   await button(page, "Empezar").click();
+  await openPoints(page);
   await listenButton(page, ONE).click();
   await walk.expectSounding(ONE);
 
@@ -202,6 +207,7 @@ test("Empezar de nuevo forgets the points already heard", async ({ page, walk })
   await button(page, "Empezar de nuevo").click();
   await walk.waitForFix(FAR_AWAY);
   expect(walk.asked()).toStrictEqual([]);
+  await openPoints(page);
   await expect(pointItem(page, ONE)).toBeVisible();
   await expect(pointItem(page, ONE), "the walk starts with nothing heard").not.toContainText(
     "Ya sonó",
@@ -211,6 +217,220 @@ test("Empezar de nuevo forgets the points already heard", async ({ page, walk })
   await expect(button(page, "Empezar")).toBeEnabled();
   await expect(button(page, "Continuar")).toHaveCount(0);
   await expect(button(page, "Empezar de nuevo")).toHaveCount(0);
+});
+
+test("the panel opens with the keyboard and dragging, and closed it hides the list", async ({
+  page,
+  walk,
+}) => {
+  // The panel changes at once, so it is still when the mouse takes it.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+  await expect(page.getByText("300 m", { exact: true })).toBeVisible();
+
+  const canFocusList = () =>
+    page.getByLabel(`Escuchar ${ONE.title}`, { exact: true }).evaluate((element) => {
+      (element as HTMLElement).focus();
+      return document.activeElement === element;
+    });
+  expect(await canFocusList(), "closed, the list takes no focus").toBe(false);
+
+  await button(page, "Ver los puntos").press("Enter");
+  await expect(button(page, "Ocultar los puntos")).toBeFocused();
+  expect(await canFocusList()).toBe(true);
+  await button(page, "Ocultar los puntos").press("Enter");
+  expect(await canFocusList()).toBe(false);
+
+  const dragFrom = async (name: string, downPx: number) => {
+    const box = (await button(page, name).boundingBox())!;
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y + downPx, { steps: 5 });
+    await page.mouse.up();
+  };
+  await dragFrom("Ver los puntos", -200);
+  await expect(button(page, "Ocultar los puntos")).toBeVisible();
+  expect(await canFocusList()).toBe(true);
+  await dragFrom("Ocultar los puntos", 200);
+  await expect(button(page, "Ver los puntos")).toBeVisible();
+});
+
+test("moving through a paused audio does not play it, and its end ends the point", async ({
+  page,
+  walk,
+}) => {
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+  await button(page, "Escuchar ahora").click();
+  await walk.expectSounding(ONE);
+  await button(page, "Pausar").click();
+  await expect(button(page, "Seguir")).toBeVisible();
+  await expect.poll(() => walk.audioEvents("pause", ONE).length).toBeGreaterThan(0);
+  const playingCount = walk.audioEvents("playing", ONE).length;
+
+  const position = async () => Number(await page.getByRole("slider").inputValue());
+  await button(page, "Adelantar 15 segundos").click();
+  await expect.poll(position).toBeGreaterThanOrEqual(15);
+  await button(page, "Retroceder 15 segundos").click();
+  await button(page, "Retroceder 15 segundos").click();
+  await expect.poll(position).toBe(0);
+  await page.getByRole("slider").fill("10");
+  await expect.poll(position).toBe(10);
+  await expect(button(page, "Seguir")).toBeVisible();
+
+  await button(page, "Adelantar 15 segundos").click();
+  await expect(page.getByRole("heading", { name: TWO.title, level: 2 })).toBeVisible();
+  await expect(page.getByText("Recorrido en pausa:")).toBeVisible();
+  await openPoints(page);
+  await expect(pointItem(page, ONE)).toContainText("Ya sonó");
+  expect(walk.audioEvents("playing", ONE)).toHaveLength(playingCount);
+  expect(walk.asked()).toStrictEqual([ONE.id]);
+});
+
+test("dragging the bar moves the audio only when it is released", async ({ page, walk }) => {
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+  await button(page, "Escuchar ahora").click();
+  await walk.expectSounding(ONE);
+  const bar = page.getByRole("slider");
+  const position = async () => Number(await bar.inputValue());
+  const box = (await bar.boundingBox())!;
+  const moveTo = (part: number) =>
+    page.mouse.move(box.x + box.width * part, box.y + box.height / 2, { steps: 4 });
+
+  await test.step("going over the end and back does not end the point", async () => {
+    await button(page, "Pausar").click();
+    await expect(button(page, "Seguir")).toBeVisible();
+    await moveTo(0.25);
+    await page.mouse.down();
+    await moveTo(1);
+    await expect.poll(position).toBe(AUDIO_DURATION_S);
+    await moveTo(0.5);
+    await page.mouse.up();
+    await expect.poll(position).toBeGreaterThan(7);
+    expect(await position()).toBeLessThan(13);
+    await expect(page.getByRole("heading", { name: ONE.title, level: 2 })).toBeVisible();
+    expect(walk.audioEvents("ended", ONE)).toHaveLength(0);
+  });
+
+  await test.step("a drag that began in a point does not move the next one", async () => {
+    await button(page, "Seguir").click();
+    await walk.move(northOf(TWO, 20));
+    await walk.move(northOf(TWO, 10));
+    await moveTo(0.6);
+    await page.mouse.down();
+    await moveTo(0.7);
+    await walk.expectSounding(TWO, 20_000);
+    await moveTo(0.9);
+    await page.mouse.up();
+    const [start] = walk.audioEvents("playing", TWO);
+    const seen = walk.audioEvents("timeupdate", TWO).length;
+    await expect.poll(() => walk.audioEvents("timeupdate", TWO).length).toBeGreaterThan(seen + 1);
+    expect(start.time).toBeLessThan(1);
+    expect(walk.audioEvents("timeupdate", TWO).at(-1)!.time, "it goes on alone").toBeLessThan(10);
+  });
+});
+
+test.describe(() => {
+  // With one, `page.route` does not see every request, and it could answer with a saved copy.
+  test.use({ serviceWorkers: "block" });
+
+  test("without the code of the map, the tour is walked from the panel", async ({ page, walk }) => {
+    const cutUrls: string[] = [];
+    await page.route(
+      ({ pathname }) => pathname.startsWith("/_next/static/") && pathname.endsWith(".js"),
+      async (route) => {
+        const response = await route.fetch();
+        const body = await response.text();
+        // Only Leaflet writes this class.
+        if (!body.includes("leaflet-container")) return route.fulfill({ response, body });
+        cutUrls.push(route.request().url());
+        return route.abort();
+      },
+    );
+    await openPreparation(page);
+    await button(page, "Empezar").click();
+    await expect(page.getByText("No se pudo cargar el mapa.")).toBeVisible();
+    expect(cutUrls.length, "the code of the map was cut").toBeGreaterThan(0);
+
+    await openPoints(page);
+    await listenButton(page, ONE).click();
+    await walk.expectSounding(ONE);
+    await expect(pointItem(page, ONE)).toContainText("Sonando");
+  });
+});
+
+test.describe(() => {
+  test.use({ permissions: [], viewport: { width: 375, height: 667 } });
+
+  test("the open panel stays over the notices of the map", async ({ page }) => {
+    await openPreparation(page);
+    await button(page, "Empezar").click();
+    await expect(page.getByText("No tenemos permiso para usar tu ubicación.")).toBeVisible();
+    // Each click fails if something else would receive it.
+    await openPoints(page);
+    await closePoints(page);
+    await openPoints(page);
+  });
+});
+
+for (const viewport of [
+  { width: 375, height: 553 },
+  { width: 667, height: 375 },
+]) {
+  test.describe(() => {
+    test.use({ viewport });
+
+    test(`a notice moves no button at ${viewport.width} x ${viewport.height}`, async ({
+      page,
+      walk,
+    }) => {
+      await openPreparation(page);
+      await button(page, "Empezar").click();
+      await walk.move(northOf(ONE, 300, 20));
+
+      const expectStill = async (name: string) => {
+        const top = async () => (await button(page, name).boundingBox())!.y;
+        const notice = page.getByText("GPS poco preciso");
+        const before = await top();
+        await walk.move(northOf(ONE, 300, 60));
+        await expect(notice).toBeVisible();
+        expect(await top(), "with the notice").toBe(before);
+        await walk.move(northOf(ONE, 300, 20));
+        await expect(notice).toBeHidden();
+        expect(await top(), "without it again").toBe(before);
+      };
+      await expectStill("Escuchar ahora");
+      await button(page, "Escuchar ahora").click();
+      await walk.expectSounding(ONE);
+      await expectStill("Pausar");
+    });
+  });
+}
+
+test("the notices can be read whole on a phone on its side", async ({ page, walk }) => {
+  await page.setViewportSize({ width: 667, height: 375 });
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+  await button(page, "Escuchar ahora").click();
+  await button(page, "Pausar").click();
+  const notice = page.getByText("Recorrido en pausa:");
+  await notice.scrollIntoViewIfNeeded();
+  // Where the notice is, there is nothing over it.
+  await expect
+    .poll(() =>
+      notice.evaluate((element) => {
+        const { left, top, bottom } = element.getBoundingClientRect();
+        return [top + 2, bottom - 2].every((y) => document.elementFromPoint(left + 20, y) === element);
+      }),
+    )
+    .toBe(true);
 });
 
 test("without connection, the worker answers every file of the page", async ({ page }) => {

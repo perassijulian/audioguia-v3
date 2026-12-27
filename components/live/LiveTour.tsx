@@ -30,7 +30,8 @@ export function LiveTour({
   version,
 }: LiveTourData & { version: string }) {
   const playablePoints = toPlayablePoints(points);
-  const { audioRef, session, startSession, state, outcomes } = useTourSession(playablePoints);
+  const { audioRef, session, timeline, startSession, state, outcomes } =
+    useTourSession(playablePoints);
   const progress = useSavedProgress(
     slug,
     playablePoints.map(({ id }) => id),
@@ -78,6 +79,7 @@ export function LiveTour({
   };
 
   const simulateFix = (fix: PositionFix) => {
+    setGeoError(null);
     setLastFix(fix);
     session?.dispatch({ type: "position", fix });
   };
@@ -87,13 +89,15 @@ export function LiveTour({
       {/* Outside both screens: the element unlocked by the tap has to survive the change. */}
       {/* The offline download reads the version from the HTML, and only an attribute is whole there. */}
       <audio ref={audioRef} data-tour-version={version} preload="auto" playsInline />
-      {session !== null && state !== null ? (
+      {session !== null && timeline !== null && state !== null ? (
         <LiveView
+          slug={slug}
           title={title}
           points={points}
           debug={debug}
           state={state}
           outcomes={outcomes}
+          timeline={timeline}
           geoError={geoError}
           lastFix={lastFix}
           canScreenTurnOff={wakeLockResult === "unsupported" || wakeLockResult === "denied"}

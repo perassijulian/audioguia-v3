@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { AudioPlayerEvent } from "../browser/audio-player";
+import { createAudioPlayer } from "../browser/audio-player";
+import type { AudioPlayerEvent, AudioTimeline } from "../browser/audio-player";
+import { FakeAudio } from "../browser/fake-audio";
 import { isPlaying } from "../tour-engine";
 import type { EngineEvent, EnginePoint } from "../tour-engine";
 import { headline } from "./headline";
@@ -121,6 +123,34 @@ describe("audio-failed reported twice for the same point", () => {
   });
 });
 
+describe("a paused point taken to its end with another one pending", () => {
+  it.each(["ended", "seeked"])("a late %s does not end the second one", (lateEvent) => {
+    const el = new FakeAudio();
+    let timeline!: AudioTimeline;
+    session = createTourSession({
+      points: [A, B],
+      srcFor: (pointId) => pointId,
+      createPlayer: (onEvent) => {
+        const realPlayer = createAudioPlayer(el as unknown as HTMLAudioElement, onEvent);
+        timeline = realPlayer;
+        return realPlayer;
+      },
+    });
+    arrive(A);
+    el.dispatchEvent(new Event("playing"));
+    arrive(B);
+    // By the system: a pause by hand would hold the second one.
+    el.dispatchEvent(new Event("pause"));
+    el.duration = 100;
+    timeline.seekTo(100);
+    expect(session.getState().audio).toEqual({ status: "requested", pointId: "b" });
+
+    el.dispatchEvent(new Event(lateEvent));
+    expect(session.getState().audio).toEqual({ status: "requested", pointId: "b" });
+    expect(session.getOutcomes()).toEqual({ a: "heard" });
+  });
+});
+
 describe("point outcomes", () => {
   it("nothing is recorded before an audio plays or fails", () => {
     arrive(A);
@@ -131,6 +161,14 @@ describe("point outcomes", () => {
     arrive(A);
     emit({ type: "audio-playing", pointId: "a" });
     expect(session.getOutcomes()).toEqual({ a: "heard" });
+  });
+
+  it("a point taken to its end before it sounded is heard", () => {
+    arrive(A);
+    session.dispatch({ type: "user-pause" });
+    emit({ type: "audio-ended", pointId: "a" });
+    expect(session.getOutcomes()).toEqual({ a: "heard" });
+    expect(session.getState().audio).toEqual({ status: "idle" });
   });
 
   it.each(["audio-failed", "audio-blocked"] as const)(
