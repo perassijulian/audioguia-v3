@@ -6,8 +6,10 @@ describe("locationNotice", () => {
     expect(locationNotice("idle", 0)).toBeNull();
   });
 
-  it("says that it is looking for the position", () => {
-    expect(locationNotice("locating", 0)).toBe("Buscando tu ubicación...");
+  it("while it looks for the position, says that it stays in the phone", () => {
+    expect(locationNotice("locating", 0)).toBe(
+      "Buscando tu ubicación... Se usa solo en este dispositivo: no se guarda ni se envía.",
+    );
   });
 
   it.each([

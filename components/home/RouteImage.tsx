@@ -6,14 +6,19 @@ interface RouteImageProps {
   drawing: RouteDrawing;
   /** The city behind the walk. Without one, a plain color. */
   background: string | null;
+  loading: "eager" | "lazy";
 }
 
 // Decorative: the text next to it says the same.
-export function RouteImage({ drawing: { path, stops }, background }: RouteImageProps) {
+export function RouteImage({
+  drawing: { path, stops },
+  background,
+  loading,
+}: RouteImageProps) {
   return (
     <div className="relative overflow-hidden rounded-base bg-(--map-empty)">
       {/* It is already as small as it gets, so nothing has to resize it. */}
-      {background && <Image src={background} alt="" fill unoptimized />}
+      {background && <Image src={background} alt="" fill unoptimized loading={loading} />}
       <svg
         aria-hidden="true"
         viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}

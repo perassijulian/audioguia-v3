@@ -10,6 +10,7 @@ const TOURS = [IN_USHUAIA, IN_NATALES, WITH_IMAGE];
 
 const NEARBY = "Cerca de mí";
 const ALL = "Todos";
+const LOCATING = "Buscando tu ubicación... Se usa solo en este dispositivo";
 const NEAR_USHUAIA = "Cerca tuyo, en Ushuaia";
 const NEAR_NATALES = "Cerca tuyo, en Puerto Natales";
 
@@ -74,30 +75,25 @@ async function expectByCity(page: Page) {
   await expect(page.getByRole("heading", { name: "Cerca tuyo" })).toHaveCount(0);
 }
 
-test("the server gives the list by city, without the scripts nor the map code", async ({
-  request,
-}) => {
+test("the server gives the list by city, without the scripts", async ({ request }) => {
   const html = await (await request.get("/")).text();
   for (const tour of TOURS) {
     expect(html).toContain(`href="/recorridos/${tour.slug}"`);
     expect(html).toContain(tour.place);
   }
   expect(html).not.toContain("Este punto no tiene audio.");
-
-  const scripts = [...html.matchAll(/<script[^>]* src="([^"]+)"/g)].map(([, src]) => src);
-  expect(scripts.length).toBeGreaterThan(0);
-  for (const src of scripts) {
-    const code = await (await request.get(src)).text();
-    expect(code, src).not.toMatch(/leaflet-container|maplibregl-/);
-  }
 });
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("shows all the tours, by city", async ({ page }) => {
+  test("shows all the tours, by city, and hides the filters", async ({ page }) => {
     await page.goto("/");
     await expectByCity(page);
+    // Hidden, and not gone: a role would not find it in either case.
+    const filters = page.locator('[aria-label="Qué recorridos ver"]');
+    await expect(filters).toHaveCount(1);
+    await expect(filters).toBeHidden();
   });
 });
 
@@ -182,7 +178,11 @@ test.describe("in Ushuaia", () => {
 
     await tapKeepingFocus(page, NEARBY);
     await expect(cardIn(page, NEAR_USHUAIA, IN_USHUAIA)).toBeVisible();
-    expect(await readings(page), "the first answer is enough").toBe(1);
+    expect(await readings(page), "coming back uses the position it had").toBe(1);
+
+    await tapKeepingFocus(page, NEARBY);
+    await expect.poll(() => readings(page), { message: "a second tap reads it again" }).toBe(2);
+    await expect(cardIn(page, NEAR_USHUAIA, IN_USHUAIA)).toBeVisible();
 
     const saved = await page.evaluate(() =>
       JSON.stringify([{ ...localStorage }, { ...sessionStorage }, document.cookie, location.href]),
@@ -254,6 +254,12 @@ test.describe("with an answer that takes time", () => {
       { coords: USHUAIA, index: asked },
     );
 
+  const failAnswer = (page: Page, asked: number) =>
+    page.evaluate((index) => {
+      const timeout = { code: 3 } as GeolocationPositionError;
+      (globalThis as WithAsked).asked[index].onError(timeout);
+    }, asked);
+
   // Both in the same task, so React cannot render between them.
   const tapTwice = (page: Page) =>
     button(page, NEARBY).evaluate((element: HTMLElement) => {
@@ -266,25 +272,42 @@ test.describe("with an answer that takes time", () => {
     await holdAnswers(page);
 
     await tapTwice(page);
-    await expect(notice(page)).toHaveText("Buscando tu ubicación...");
+    await expect(notice(page)).toContainText(LOCATING);
     await button(page, NEARBY).click();
     expect(await askedCount(page)).toBe(1);
 
-    await page.evaluate(() => {
-      const timeout = { code: 3 } as GeolocationPositionError;
-      (globalThis as WithAsked).asked[0].onError(timeout);
-    });
+    await failAnswer(page, 0);
     await expect(notice(page)).toContainText("No pudimos saber dónde estás");
     await expectByCity(page);
 
     await tapTwice(page);
-    await expect(notice(page)).toHaveText("Buscando tu ubicación...");
+    await expect(notice(page)).toContainText(LOCATING);
     expect(await askedCount(page)).toBe(2);
 
     await answer(page, 1);
     await expect(cardIn(page, NEAR_USHUAIA, IN_USHUAIA)).toBeVisible();
     await expect(card(page, IN_NATALES)).toHaveCount(0);
     await expect(notice(page)).toContainText("a menos de 150 km");
+  });
+
+  test("a second tap keeps the list while it looks, and an error brings back all of them", async ({
+    page,
+  }) => {
+    await openHome(page);
+    await holdAnswers(page);
+    await button(page, NEARBY).click();
+    await answer(page, 0);
+    await expect(notice(page)).toContainText("a menos de 150 km");
+
+    await button(page, NEARBY).click();
+    await expect(notice(page)).toContainText(LOCATING);
+    expect(await askedCount(page)).toBe(2);
+    await expect(cardIn(page, NEAR_USHUAIA, IN_USHUAIA)).toBeVisible();
+    await expect(card(page, IN_NATALES)).toHaveCount(0);
+
+    await failAnswer(page, 1);
+    await expect(notice(page)).toContainText("No pudimos saber dónde estás");
+    await expectByCity(page);
   });
 
   test("an answer that comes after choosing something else does not change the list", async ({

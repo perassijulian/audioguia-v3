@@ -36,10 +36,10 @@ export function HomeTours({ tours }: { tours: HomeTour[] }) {
   const notice = filter === NEARBY ? locationNotice(status, nearbyCount) : null;
 
   function locate() {
-    // Once found, it is not read again: nobody walks out of the radius with the page open.
-    if (isLocatingRef.current || position !== null) return;
+    if (isLocatingRef.current) return;
     isLocatingRef.current = true;
-    setLocation({ status: "locating", position: null });
+    // The list of the previous position stays while there is no answer.
+    setLocation((previous) => ({ ...previous, status: "locating" }));
 
     const settle = (answer: Location) => {
       isLocatingRef.current = false;
@@ -53,7 +53,8 @@ export function HomeTours({ tours }: { tours: HomeTour[] }) {
 
   function choose(chosen: string) {
     setFilter(chosen);
-    if (chosen === NEARBY) locate();
+    // Coming back from another filter uses the position it had, and a second tap reads it again.
+    if (chosen === NEARBY && (filter === NEARBY || position === null)) locate();
   }
 
   return (
@@ -74,8 +75,8 @@ export function HomeTours({ tours }: { tours: HomeTour[] }) {
               {title}
             </h2>
             <ol className="flex flex-col gap-7">
-              {grouped.map((tour) => (
-                <TourCard key={tour.slug} tour={tour} />
+              {grouped.map((tour, j) => (
+                <TourCard key={tour.slug} tour={tour} isFirst={i === 0 && j === 0} />
               ))}
             </ol>
           </section>

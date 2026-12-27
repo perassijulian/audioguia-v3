@@ -7,7 +7,7 @@ const UNKNOWN =
   "No pudimos saber dónde estás. Los recorridos siguen por ciudad. Podés probar de nuevo.";
 
 const NOTICE_BY_STATUS: Readonly<Record<Exclude<LocationStatus, "idle" | "located">, string>> = {
-  locating: "Buscando tu ubicación...",
+  locating: "Buscando tu ubicación... Se usa solo en este dispositivo: no se guarda ni se envía.",
   denied:
     "No tenemos permiso para usar tu ubicación. Los recorridos siguen por ciudad. Podés habilitarla en los ajustes del navegador.",
   unavailable: UNKNOWN,
