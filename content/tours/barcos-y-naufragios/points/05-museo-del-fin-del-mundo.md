@@ -10,6 +10,6 @@ La pieza de esta historia está puertas adentro, en la sala principal del Museo 
 
 El velero se llamaba Duchess of Albany, duquesa de Albany. Era inglés, tenía tres palos y lo habían construido en Liverpool en mil ochocientos ochenta y cuatro. Nueve años más tarde, una noche de invierno, encalló en Península Mitre, sobre la costa atlántica de Tierra del Fuego. No hay acuerdo sobre la causa. Hay quienes hablan de niebla densa y errores de navegación. El Museo Marítimo de Ushuaia no da ninguna por segura.
 
-El capitán se fue en bote con parte de la tripulación y llegó a bahía Thetis. Los demás prefirieron caminar por la costa. A ese grupo lo rescató más tarde el vapor Amadeo. No todos volvieron, y no hay acuerdo sobre cuántos faltaron: el Museo Marítimo habla de uno, y otras investigaciones, de dos. De uno de ellos hay relatos que dicen que no se perdió: eligió quedarse con los selk'nam.
+El capitán se fue en bote con parte de la tripulación y llegó a bahía Thetis. Los demás prefirieron caminar. No todos volvieron, y no hay acuerdo sobre cuántos faltaron: el Museo Marítimo habla de uno, y otras investigaciones, de dos. De uno de ellos hay relatos que dicen que no se perdió: eligió quedarse con los selk'nam.
 
 Los restos del barco quedaron en aquella costa. El mascarón, en cambio, terminó en Ushuaia.

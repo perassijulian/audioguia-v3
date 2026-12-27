@@ -1443,7 +1443,7 @@
           "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Museos-del-Fin-del-Mundo.pdf",
           "title": "Museo del Fin del Mundo y Antigua Casa de Gobierno — Turismo Ushuaia",
           "consultedOn": "2026-12-26",
-          "supports": "Párrafo del mascarón: velero de bandera inglesa",
+          "supports": "Párrafo del mascarón: nave de bandera inglesa",
           "class": "institucional"
         }
       ],
@@ -1568,13 +1568,6 @@
           "consultedOn": "2026-12-27",
           "supports": "Parte I: siete tripulantes, cuatro oficiales y el capitán llegaron en bote a bahía Thetis",
           "class": "otra"
-        },
-        {
-          "url": "https://museomaritimo.com/naufragios",
-          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
-          "consultedOn": "2026-12-27",
-          "supports": "Sección «Duchess of Albany», último párrafo: un grupo fue en botes hacia bahía Thetis",
-          "class": "institucional"
         }
       ],
       "verdict": {
@@ -1585,14 +1578,14 @@
     },
     {
       "subject": "05-museo-del-fin-del-mundo",
-      "statement": "El resto de la tripulación prefirió ir por tierra, por la costa.",
+      "statement": "El resto de la tripulación prefirió ir por tierra, caminando.",
       "type": "hecho",
       "sources": [
         {
           "url": "https://www.carlosvairo.com/duchess-of-albany",
           "title": "Duchess of Albany — Carlos Pedro Vairo",
           "consultedOn": "2026-12-27",
-          "supports": "Crónica de la época que reproduce: el resto no quiso ir en los botes y prefirió ir por tierra",
+          "supports": "Crónica y carta del misionero Lawrence, de 1893, que reproduce: el resto prefirió caminar antes que ir en los botes",
           "class": "otra"
         },
         {
@@ -1611,39 +1604,6 @@
     },
     {
       "subject": "05-museo-del-fin-del-mundo",
-      "statement": "Al grupo que siguió a pie lo rescató más tarde el vapor Amadeo.",
-      "type": "hecho",
-      "sources": [
-        {
-          "url": "https://www.estudiospatagonicos.com.ar/informes/naufragio_duchess_albany.htm",
-          "title": "El Naufragio del Duchess of Albany, Roberto Hilson Foot – Estudios Patagónicos",
-          "consultedOn": "2026-12-27",
-          "supports": "Parte I: el Amadeo rescató después a los que caminaban",
-          "class": "otra"
-        },
-        {
-          "url": "https://www.carlosvairo.com/duchess-of-albany",
-          "title": "Duchess of Albany — Carlos Pedro Vairo",
-          "consultedOn": "2026-12-27",
-          "supports": "Notas de 1893 que reproduce: el Amadeo llegó a Ushuaia el 28 de agosto con náufragos encontrados cerca de bahía Thetis",
-          "class": "otra"
-        },
-        {
-          "url": "https://museomaritimo.com/naufragios",
-          "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
-          "consultedOn": "2026-12-27",
-          "supports": "Sección «Duchess of Albany», último párrafo: los demás fueron rescatados por el Amadeo",
-          "class": "institucional"
-        }
-      ],
-      "verdict": {
-        "status": "sin-respaldo",
-        "note": "Las tres lo dicen, pero los documentos de 1893 cuentan 13 o 14 rescatados de 16.",
-        "date": "2026-12-27"
-      }
-    },
-    {
-      "subject": "05-museo-del-fin-del-mundo",
       "statement": "No hay acuerdo sobre cuántos no volvieron: el Museo Marítimo habla de uno; otras investigaciones, de dos.",
       "type": "disputado",
       "sources": [
@@ -1651,7 +1611,7 @@
           "url": "https://museomaritimo.com/naufragios",
           "title": "NAUFRAGIOS — Museo Marítimo de Ushuaia",
           "consultedOn": "2026-12-26",
-          "supports": "Sección «Duchess of Albany», último párrafo: un solo desaparecido",
+          "supports": "Sección «Duchess of Albany», párrafo sobre la tripulación: un solo desaparecido",
           "class": "institucional"
         },
         {
