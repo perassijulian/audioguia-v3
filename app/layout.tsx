@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Audioguía",
-  description: "Audioguía para caminar por Ushuaia: al llegar a cada punto, suena su historia.",
+  title: "Historias a pie | Audioguía",
+  description: "Audioguía para caminar: al llegar a cada punto, suena su historia.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
