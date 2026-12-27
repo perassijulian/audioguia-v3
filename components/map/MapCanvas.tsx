@@ -3,7 +3,12 @@
 import "leaflet/dist/leaflet.css";
 import "./map.css";
 import { divIcon } from "leaflet";
-import type { Map as LeafletMap, Marker as LeafletMarker, PointTuple } from "leaflet";
+import type {
+  Map as LeafletMap,
+  Marker as LeafletMarker,
+  PointTuple,
+  Popup as LeafletPopup,
+} from "leaflet";
 import Link from "next/link";
 import { memo, useEffect, useMemo, useRef } from "react";
 import {
@@ -140,8 +145,8 @@ const NumberedMarker = memo(function NumberedMarker({
   coveredPx,
 }: MapMarker & { stage: PointStage; isHighlighted: boolean; coveredPx: number }) {
   const markerRef = useRef<LeafletMarker>(null);
+  const popupRef = useRef<LeafletPopup>(null);
   const position = useMemo((): [number, number] => [lat, lng], [lat, lng]);
-  const popupPadding: PointTuple = [5, coveredPx + 5];
   // Un ícono nuevo hace que Leaflet recree el marcador y pierda el foco.
   const icon = useMemo(() => createNumberIcon(number, title), [number, title]);
 
@@ -152,6 +157,15 @@ const NumberedMarker = memo(function NumberedMarker({
     badge?.toggleAttribute("data-highlighted", isHighlighted);
   }, [stage, isHighlighted, icon]);
 
+  // Las opciones del globo solo se leen al crearlo, y lo tapado cambia con el panel.
+  useEffect(() => {
+    const popup = popupRef.current;
+    if (popup === null) return;
+    const padding: PointTuple = [5, coveredPx + 5];
+    popup.options.autoPanPaddingTopLeft = padding;
+    popup.options.autoPanPaddingBottomRight = padding;
+  }, [coveredPx]);
+
   return (
     <Marker
       ref={markerRef}
@@ -159,11 +173,7 @@ const NumberedMarker = memo(function NumberedMarker({
       icon={icon}
       zIndexOffset={isHighlighted ? HIGHLIGHTED_Z_OFFSET : 0}
     >
-      <Popup
-        closeButton={false}
-        autoPanPaddingTopLeft={popupPadding}
-        autoPanPaddingBottomRight={popupPadding}
-      >
+      <Popup ref={popupRef} closeButton={false}>
         {href === undefined ? (
           title
         ) : (
