@@ -15,7 +15,7 @@ Si existe `CLAUDE.local.md`, leelo también: tiene reglas de la máquina y no se
 - Estados: `proposed`, `todo`, `doing`, `review`, `done`, `blocked`.
 - La IA crea tareas en `proposed`. Solo Julián las pasa a `todo`.
 - Una rama `task/NNN-slug` y un PR por tarea. Solo Julián mergea; `done` llega con el merge.
-- Excepción, delegada por Julián el 2026-12-26 para las tareas 009 a 013, 015 a 019 y 024 a 030: quien orquesta las pasa a `todo`, pushea sus ramas y mergea sus PRs. Condiciones: revisión adversarial sin hallazgos abiertos, CI verde sobre el último commit y diff leído por quien orquesta. Si algo no cierra, el PR queda en draft y decide Julián. Quien implementa o revisa no mergea nunca.
+- Excepción, delegada por Julián el 2026-12-26 para las tareas 009 a 013, 015 a 019 y 024 a 030, y el 2026-12-27 para las tareas 035 a 039: quien orquesta las pasa a `todo`, pushea sus ramas y mergea sus PRs. Condiciones: revisión adversarial sin hallazgos abiertos, CI verde sobre el último commit y diff leído por quien orquesta. Si algo no cierra, el PR queda en draft y decide Julián. Quien implementa o revisa no mergea nunca.
 - Al terminar, la tarea queda en `review` con la salida real de las pruebas en "Evidencia".
 - Lo que quede fuera del alcance de una tarea se propone como tarea nueva.
 

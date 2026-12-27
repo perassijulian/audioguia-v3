@@ -1,7 +1,7 @@
 ---
 id: "039"
 title: Mapa base sobrio
-status: proposed
+status: todo
 depends_on: ["035"]
 ---
 
@@ -14,6 +14,8 @@ Ese aspecto necesita otra fuente de teselas u otro estilo. Hoy `CLAUDE.md` y el 
 - **Quedarse con las teselas actuales y suavizarlas con CSS.** Sin proveedor nuevo ni costo, pero los textos y los íconos del mapa también se apagan.
 - **Teselas claras de un proveedor.** Poco código, a cambio de una cuenta, límites de uso y otro tercero que recibe la zona que se mira.
 - **Mapa vectorial propio de Ushuaia.** Control total del estilo y posible uso sin conexión, a cambio de más código y de reemplazar o complementar Leaflet.
+
+**Decisión de Julián, 2026-12-27:** quedarse con las teselas de OpenStreetMap y suavizarlas con CSS. La comparación se escribe igual en "Evidencia".
 
 ## Criterios de aceptación
 
