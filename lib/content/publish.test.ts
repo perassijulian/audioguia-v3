@@ -162,14 +162,14 @@ describe("script length", () => {
   it.each([
     [149, false],
     [150, true],
-    [300, true],
-    [301, false],
+    [420, true],
+    [421, false],
   ])("%i words is valid: %s", async (words, isValid) => {
     await setScript("01-faro", words);
     await approveEverything();
     await generateAudio("01-faro");
     expect(await problems()).toEqual(
-      isValid ? [] : [`points/01-faro.md: the script has ${words} words, it needs 150 to 300`],
+      isValid ? [] : [`points/01-faro.md: the script has ${words} words, it needs 150 to 420`],
     );
   });
 
