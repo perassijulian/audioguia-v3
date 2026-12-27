@@ -134,7 +134,7 @@ export function LiveView({
           {announcement(state, outcomes, titleOf)}
         </p>
 
-        {/* It waits for the measures, one frame, because the map takes its first view only once. */}
+        {/* It waits for the measures, because the map takes its first view only once. */}
         {layout && (
           <TourMap
             label="Mapa con los puntos y tu posición"
