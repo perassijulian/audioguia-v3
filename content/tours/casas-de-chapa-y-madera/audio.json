@@ -1,0 +1,58 @@
+{
+  "points": {
+    "01-casa-ramos": {
+      "file": "audio/casas-de-chapa-y-madera/01-casa-ramos.8ef22ffc.mp3",
+      "hash": "19eff0f0976e4a3a6f90c7087835c57eee43515e5b6f2f39423ee79fe1d59ab9",
+      "fileHash": "8ef22ffcb665e80fc90303fc9bbba9ab156c5f6e147ca150c99dcfe454ffe00b",
+      "durationS": 104.05,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    },
+    "02-biblioteca-sarmiento": {
+      "file": "audio/casas-de-chapa-y-madera/02-biblioteca-sarmiento.e5bf86bd.mp3",
+      "hash": "ff839563ebe8a3d8305d0d030a28f2980450ec9f58fe7d00c07a535c0f5db2c4",
+      "fileHash": "e5bf86bd4bd3f2bf7069ad91f82cce0fcce8c1c3c3687d870c9211f9c496af89",
+      "durationS": 102.84,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    },
+    "03-ramos-generales": {
+      "file": "audio/casas-de-chapa-y-madera/03-ramos-generales.5502c653.mp3",
+      "hash": "c78a507c0529a8af35a919a60f26a6cd94fceab1dae63950c5fbb1dc16d8ad8e",
+      "fileHash": "5502c6530d31b7761f626efa6f0035e12383b08fcae4b08dc7d45cacaaa3b1ba",
+      "durationS": 93.31,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    },
+    "04-iglesia-parroquial": {
+      "file": "audio/casas-de-chapa-y-madera/04-iglesia-parroquial.522f170f.mp3",
+      "hash": "f73285d8d4a28d3d3459bbc9bd7c61abf0b4a982c700e9ca6114bfdf9c6e9358",
+      "fileHash": "522f170f2ecd77bfbbc72831408e2b34668263a49b4f2207e2908f915dcec348",
+      "durationS": 99.32,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    },
+    "05-la-escuelita": {
+      "file": "audio/casas-de-chapa-y-madera/05-la-escuelita.0d158140.mp3",
+      "hash": "9b813bf4095ed6c96ab66146f1bea0008cbb105f271358e0f90cb826e5c79e60",
+      "fileHash": "0d1581401a19a52a522d2dec17e09f0b7a98bd32a06df940454f33e139fdf7d3",
+      "durationS": 111.88,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    },
+    "06-pueblo-viejo": {
+      "file": "audio/casas-de-chapa-y-madera/06-pueblo-viejo.c761eb49.mp3",
+      "hash": "0f3e299e6bc965fc2d21d75c1e93096ebcdae453d168808ec8a8f862d23d909a",
+      "fileHash": "c761eb498ac26dfeebb593326ddfe32cae4256deaf5fe15b6e61e05f3601e9f4",
+      "durationS": 118.13,
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "settings": {}
+    }
+  }
+}

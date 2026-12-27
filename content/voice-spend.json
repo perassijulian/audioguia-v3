@@ -77,6 +77,84 @@
       "costUsd": 0.084,
       "outcome": "generated",
       "fileHash": "4c22bc78749ccc9c15b819c8e2469b1351aade9049ed6b9f5395f09d5660a120"
+    },
+    {
+      "id": "bde59b5e-c896-4e07-a999-bd6c15b1e5ff",
+      "date": "2026-12-27",
+      "tour": "casas-de-chapa-y-madera",
+      "point": "01-casa-ramos",
+      "hash": "19eff0f0976e4a3a6f90c7087835c57eee43515e5b6f2f39423ee79fe1d59ab9",
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "characters": 1815,
+      "costUsd": 0.1452,
+      "outcome": "generated",
+      "fileHash": "8ef22ffcb665e80fc90303fc9bbba9ab156c5f6e147ca150c99dcfe454ffe00b"
+    },
+    {
+      "id": "944d5467-5c55-43a4-ab1b-3d1192874d8c",
+      "date": "2026-12-27",
+      "tour": "casas-de-chapa-y-madera",
+      "point": "02-biblioteca-sarmiento",
+      "hash": "ff839563ebe8a3d8305d0d030a28f2980450ec9f58fe7d00c07a535c0f5db2c4",
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "characters": 1828,
+      "costUsd": 0.14624,
+      "outcome": "generated",
+      "fileHash": "e5bf86bd4bd3f2bf7069ad91f82cce0fcce8c1c3c3687d870c9211f9c496af89"
+    },
+    {
+      "id": "4bbcbd80-ab3c-443a-a9c9-3ecd521c8801",
+      "date": "2026-12-27",
+      "tour": "casas-de-chapa-y-madera",
+      "point": "03-ramos-generales",
+      "hash": "c78a507c0529a8af35a919a60f26a6cd94fceab1dae63950c5fbb1dc16d8ad8e",
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "characters": 1576,
+      "costUsd": 0.12608,
+      "outcome": "generated",
+      "fileHash": "5502c6530d31b7761f626efa6f0035e12383b08fcae4b08dc7d45cacaaa3b1ba"
+    },
+    {
+      "id": "cd1a2b30-dcf8-49e5-9b1d-e15ff6fee014",
+      "date": "2026-12-27",
+      "tour": "casas-de-chapa-y-madera",
+      "point": "04-iglesia-parroquial",
+      "hash": "f73285d8d4a28d3d3459bbc9bd7c61abf0b4a982c700e9ca6114bfdf9c6e9358",
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "characters": 1706,
+      "costUsd": 0.13648,
+      "outcome": "generated",
+      "fileHash": "522f170f2ecd77bfbbc72831408e2b34668263a49b4f2207e2908f915dcec348"
+    },
+    {
+      "id": "5eae7b45-600f-49c6-ae2d-fd01c441974c",
+      "date": "2026-12-27",
+      "tour": "casas-de-chapa-y-madera",
+      "point": "05-la-escuelita",
+      "hash": "9b813bf4095ed6c96ab66146f1bea0008cbb105f271358e0f90cb826e5c79e60",
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "characters": 1966,
+      "costUsd": 0.15728,
+      "outcome": "generated",
+      "fileHash": "0d1581401a19a52a522d2dec17e09f0b7a98bd32a06df940454f33e139fdf7d3"
+    },
+    {
+      "id": "d47ecbfc-b8a9-4e3d-893a-4f620785fb1b",
+      "date": "2026-12-27",
+      "tour": "casas-de-chapa-y-madera",
+      "point": "06-pueblo-viejo",
+      "hash": "0f3e299e6bc965fc2d21d75c1e93096ebcdae453d168808ec8a8f862d23d909a",
+      "voice": "YLtqUTaEXb7a9MAYuJu4",
+      "model": "eleven_v4",
+      "characters": 1995,
+      "costUsd": 0.1596,
+      "outcome": "generated",
+      "fileHash": "c761eb498ac26dfeebb593326ddfe32cae4256deaf5fe15b6e61e05f3601e9f4"
     }
   ]
 }
