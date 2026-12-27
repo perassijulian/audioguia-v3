@@ -250,6 +250,11 @@ describe("hasEnoughSources", () => {
     expect(hasEnoughSources(claim({ sources }))).toBe(false);
   });
 
+  it("a testimony is not enough for a fact, nor counts as an independent source", () => {
+    expect(hasEnoughSources(claim({ sources: [testimony()] }))).toBe(false);
+    expect(hasEnoughSources(claim({ sources: [source(), testimony()] }))).toBe(false);
+  });
+
   it.each(["leyenda", "disputado"] as const)("a %s needs at least one source", (type) => {
     expect(hasEnoughSources(claim({ type }))).toBe(true);
     expect(hasEnoughSources(claim({ type, sources: [] }))).toBe(false);

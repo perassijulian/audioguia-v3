@@ -26,8 +26,10 @@ const testimonySchema = z.strictObject({
 
 const sourceSchema = z.discriminatedUnion("kind", [webSourceSchema, testimonySchema]);
 
-const isWebSource = (source: z.output<typeof sourceSchema>): source is WebSource =>
+const isWebSource = (source: Source): source is WebSource =>
   source.kind !== "testimonio";
+
+const hasTestimony = (sources: Source[]): boolean => !sources.every(isWebSource);
 
 const reviewed = { note: text, date: pastDate };
 
@@ -45,7 +47,7 @@ const claimSchema = z
     sources: z.array(sourceSchema),
     verdict: verdictSchema,
   })
-  .refine(({ type, sources }) => type === "leyenda" || sources.every(isWebSource), {
+  .refine(({ type, sources }) => type === "leyenda" || !hasTestimony(sources), {
     path: ["sources"],
     message: 'a testimony can only support a "leyenda"',
   });
@@ -55,7 +57,7 @@ const locationSchema = z.strictObject({
   lng: z.number(),
   sources: z
     .array(sourceSchema)
-    .refine((sources) => sources.every(isWebSource), "a testimony cannot support coordinates"),
+    .refine((sources) => !hasTestimony(sources), "a testimony cannot support coordinates"),
   verdict: verdictSchema,
 });
 
