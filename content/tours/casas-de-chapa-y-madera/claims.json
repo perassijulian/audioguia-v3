@@ -59,7 +59,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre 1981: la construcción original fue trasladada.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -465,7 +467,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el traslado de 1981.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -780,7 +784,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre 1981: la construcción original fue trasladada.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -797,7 +803,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Pp. 6-8: traslados de varias casas.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -814,7 +822,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Nota ii.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -831,7 +841,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Introducción y p. 8.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -1056,8 +1068,8 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Ficha «Casa Salomón», p. 23.",
+        "status": "sin-respaldo",
+        "note": "Las dos fuentes dan 1917, pero una se apoya en trabajos del autor de la otra: no son claramente independientes.",
         "date": "2026-12-27"
       }
     },
@@ -1757,7 +1769,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Tercer párrafo.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -1800,7 +1814,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Nota 1 y párrafo sobre la ley de 1936.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -2746,7 +2762,7 @@
       ],
       "verdict": {
         "status": "respaldado",
-        "note": "El nodo tiene nombre y dirección del almacén. El punto está a 19 m, en la vereda de la costa.",
+        "note": "El nodo tiene nombre y dirección del almacén. El punto está a 19 m, en la vereda de la costa, donde cruza una calle de servicio.",
         "date": "2026-12-27"
       }
     },
@@ -2826,5 +2842,14 @@
       }
     }
   },
-  "reviews": {}
+  "reviews": {
+    "tour": {
+      "hash": "9c85cd5f769a5207347ec64eb35b9cd2808001defd4cd583320860157c4d176c",
+      "date": "2026-12-27"
+    },
+    "05-la-escuelita": {
+      "hash": "3f2e7070048f0994680558f938027a11771da69d2673a36d6476680506dd08d0",
+      "date": "2026-12-27"
+    }
+  }
 }
