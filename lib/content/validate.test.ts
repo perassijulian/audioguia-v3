@@ -288,6 +288,17 @@ describe("malformed content", () => {
       { tour: "ok", path: "tour.json", message: expect.stringContaining("status") },
     ]);
   });
+
+  it.each(["city", "country"])("needs the %s", async (field) => {
+    for (const value of [undefined, " "]) {
+      await editTour({ [field]: value });
+      const { tour, issues } = await check();
+      expect(tour).toBeNull();
+      expect(issues).toEqual([
+        { tour: "ok", path: "tour.json", message: expect.stringMatching(`^${field}: `) },
+      ]);
+    }
+  });
 });
 
 describe("audio", () => {

@@ -50,6 +50,8 @@ export interface Tour {
   status: TourStatus;
   title: string;
   description: string;
+  city: string;
+  country: string;
   language: "es";
   image?: { src: string; alt: string; license: string; credit: string };
   points: TourPoint[];
@@ -80,6 +82,8 @@ export const tourFileSchema = z.strictObject({
   status: z.enum(["draft", "published"]),
   title: text,
   description: text,
+  city: text,
+  country: text,
   language: z.literal("es"),
   order: z.array(text),
   image: z.strictObject({ src: publicImage, alt: text, license: text, credit: text }).optional(),

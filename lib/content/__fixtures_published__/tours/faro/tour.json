@@ -2,6 +2,8 @@
   "status": "published",
   "title": "Recorrido del faro inventado",
   "description": "Dos paradas inventadas para probar la publicación.",
+  "city": "Ushuaia",
+  "country": "Argentina",
   "language": "es",
   "order": [
     "01-faro",

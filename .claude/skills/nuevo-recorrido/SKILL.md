@@ -69,10 +69,14 @@ Solo los puntos elegidos, en el orden de caminata. Tres clases de archivo, más 
   "status": "draft",
   "title": "...",
   "description": "...",
+  "city": "Ushuaia",
+  "country": "Argentina",
   "language": "es",
   "order": ["01-faro", "02-muelle"]
 }
 ```
+
+`city` y `country` son obligatorios y se leen en el inicio, que agrupa por ciudad: escribilos en español e iguales a los de los demás recorridos de esa ciudad.
 
 `points/01-faro.md` (dos dígitos y slug en minúsculas, sin tildes; el id es el nombre sin `.md`):
 
