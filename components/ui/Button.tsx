@@ -8,7 +8,7 @@ const DISABLED = "disabled:border-line disabled:bg-background disabled:text-mute
 
 const CLASS_BY_VARIANT = {
   primary: `${LABELED} border-beacon bg-beacon text-surface ${DISABLED}`,
-  secondary: `${LABELED} border-channel bg-surface text-foreground ${DISABLED}`,
+  secondary: `${LABELED} border-channel bg-surface text-foreground aria-pressed:bg-channel aria-pressed:text-surface ${DISABLED}`,
   round: `inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-channel bg-surface text-channel ${DISABLED}`,
 } as const;
 
