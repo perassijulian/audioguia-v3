@@ -1065,12 +1065,17 @@
           "consultedOn": "2026-12-27",
           "supports": "Primer párrafo",
           "class": "otra"
+        },
+        {
+          "url": "https://ramosgeneralesush.com.ar/historia/",
+          "title": "Historia - Ramos Generales",
+          "consultedOn": "2026-12-27",
+          "supports": "Cronología, 1913/17: Salomón adquirió el lugar en 1917",
+          "class": "otra"
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Las dos fuentes dan 1917, pero una se apoya en trabajos del autor de la otra: no son claramente independientes.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -1625,6 +1630,30 @@
         "status": "respaldado",
         "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo: estado de conservación, gestión de fondos y construcción de Nuestra Señora de la Merced.",
         "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "La iglesia vieja dejó de funcionar cuando se inauguró el templo nuevo, en 1949.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://legistdf.gob.ar/lp/novedadesip/Asuntos%20Entrados%202018/As.%20N%c2%ba%20624-18.pdf",
+          "title": "Asunto 624/18 — Legislatura de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Folleto adjunto sobre el templo antiguo: la capilla dejó de funcionar al inaugurarse el templo actual, el 7 de diciembre de 1949",
+          "class": "otra"
+        },
+        {
+          "url": "https://legistdf.gob.ar/lp/novedadesip/Asuntos%20Entrados%202006/As.%20N%c2%ba%20113-06.pdf",
+          "title": "Asunto 113/06 — Legislatura de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Guía de la ciudad adjunta, párrafo sobre la Iglesia Parroquial: funcionó hasta que se construyó el templo nuevo, inaugurado el 7 de diciembre de 1949",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
       }
     },
     {
@@ -2315,6 +2344,30 @@
         "status": "respaldado",
         "note": "Cada fuente citada abrió y sostiene el dato. P. 7, sobre Pueblo Viejo y el Paseo de las Rosas.",
         "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "El paseo también se llama Paseo de los Antiguos Pobladores.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "P. 7: la zona se promociona como Paseo de los Antiguos Pobladores",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/actividad/museo-de-la-ciudad/",
+          "title": "Museo de la Ciudad - Secretaría de Turismo Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la ubicación del museo, en la costanera",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "pendiente"
       }
     },
     {
