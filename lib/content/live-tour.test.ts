@@ -19,6 +19,8 @@ const tour: Tour = {
   status: "draft",
   title: "Centro",
   description: "Descripción",
+  city: "Ushuaia",
+  country: "Argentina",
   language: "es",
   points: [point("01-uno", -54.8), point("02-dos", -54.81)],
   audio: {

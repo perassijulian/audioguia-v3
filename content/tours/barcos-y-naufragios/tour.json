@@ -2,6 +2,8 @@
   "status": "draft",
   "title": "Barcos y naufragios de Ushuaia",
   "description": "Seis historias contadas en Ushuaia: una torpedera, un remolcador que quedó varado frente a la costa, un muelle enterrado y tres naufragios.",
+  "city": "Ushuaia",
+  "country": "Argentina",
   "language": "es",
   "order": [
     "01-towora",

@@ -6,7 +6,7 @@ Marcas: **[Julián]** = decidido por Julián. **[Propuesta]** = decisión de Cla
 
 ## Intención
 
-Audioguía web para turistas en Ushuaia. La persona camina con el teléfono y, al llegar a cada punto, escucha su historia. La IA investiga, escribe y pone la voz. **[Julián]**
+Audioguía web para turistas, que empieza en Ushuaia y suma otras ciudades. La persona camina con el teléfono y, al llegar a cada punto, escucha su historia. La IA investiga, escribe y pone la voz. **[Julián]**
 
 Es un side project para experimentar con skills, agentes y herramientas nuevas. El proceso importa tanto como la app. **[Julián]**
 
@@ -24,7 +24,7 @@ Es un side project para experimentar con skills, agentes y herramientas nuevas. 
 - Programa propio sobre la API de Claude y panel web. **[Julián]**
 - Login, base de datos, pagos, comentarios de usuarios.
 - Audio generado en vivo.
-- Otras ciudades e idiomas. El formato los permite, no se construyen ahora.
+- Otros idiomas. El formato los permite, no se construyen ahora.
 - Mapa offline y audio con la pantalla bloqueada.
 
 ## Qué sería un fracaso
@@ -75,7 +75,7 @@ Repo nuevo, sin copiar código de v2. De v2 quedan como referencia el modelo rec
 
 ```
 content/tours/<slug>/
-  tour.json            estado (draft o published), título, descripción, idioma, orden sugerido, imagen y su licencia
+  tour.json            estado (draft o published), título, descripción, ciudad, país, idioma, orden sugerido, imagen y su licencia
   points/01-<slug>.md  frontmatter: título, resumen, lat, lng, radio; cuerpo: guion
   claims.json          datos y coordenadas con fuentes y veredicto, y hash de lo que se verificó
   approvals.json       hash de lo aprobado en el recorrido y en cada punto, fecha
@@ -147,6 +147,9 @@ mapa + lista  ->  descripción,     ->  permiso de GPS,   ->  mapa, tu posición
                                        [Empezar]
 ```
 
+- El inicio agrupa los recorridos por ciudad: primero la que más tiene y después por orden alfabético. Es lo que entrega el servidor.
+- Con un toque, y solo entonces, el inicio pide la ubicación y los separa en "Cerca tuyo", hasta 150 km del primer punto y por distancia, y "Explorar", con el resto. **[Julián]** La posición se lee una vez, no se guarda ni se envía. Si se niega o falla, queda la lista por ciudad.
+- El mapa del inicio muestra una ciudad por vez, la del primer recorrido de la lista, y deja elegir otra. Los números son los de la lista. **[Propuesta]**
 - "Empezar" habilita el audio y pide mantener la pantalla despierta. Si el navegador no lo permite, se avisa.
 - Un único elemento de audio para todo el recorrido.
 - Todo punto se puede reproducir a mano, en cualquier orden, con o sin GPS.
