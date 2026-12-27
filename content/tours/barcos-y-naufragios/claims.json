@@ -1512,8 +1512,8 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "El folleto da el lugar, pero dice que naufragó, no que encalló.",
+        "status": "respaldado",
+        "note": "El folleto da el lugar e Infobae dice que encalló en marea alta.",
         "date": "2026-12-27"
       }
     },
@@ -1578,7 +1578,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "sin-respaldo",
+        "note": "El Museo Marítimo no nombra al capitán ni dice que llegaron; las otras dos sí.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -1602,7 +1604,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "sin-respaldo",
+        "note": "Vairo dice por tierra, no por la costa.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -1633,7 +1637,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "sin-respaldo",
+        "note": "Las tres lo dicen, pero los documentos de 1893 cuentan 13 o 14 rescatados de 16.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -2180,7 +2186,7 @@
       ],
       "verdict": {
         "status": "respaldado",
-        "note": "El node coincide con el punto (0 m), a 36,9 m del edificio, en una senda peatonal frente a él.",
+        "note": "El node coincide con el punto (0 m), a 36,8 m del edificio, en una senda peatonal frente a él.",
         "date": "2026-12-27"
       }
     },
