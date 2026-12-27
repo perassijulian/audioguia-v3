@@ -4,6 +4,7 @@ import type { OfflineManifest } from "../lib/offline/files";
 import {
   AUDIO_DURATION_S,
   button,
+  closePoints,
   download,
   expectFromWorker,
   FAR_AWAY,
@@ -363,6 +364,54 @@ test.describe(() => {
     await expect(pointItem(page, ONE)).toContainText("Sonando");
   });
 });
+
+test.describe(() => {
+  test.use({ permissions: [], viewport: { width: 375, height: 667 } });
+
+  test("the open panel stays over the notices of the map", async ({ page }) => {
+    await openPreparation(page);
+    await button(page, "Empezar").click();
+    await expect(page.getByText("No tenemos permiso para usar tu ubicación.")).toBeVisible();
+    // Each click fails if something else would receive it.
+    await openPoints(page);
+    await closePoints(page);
+    await openPoints(page);
+  });
+});
+
+for (const viewport of [
+  { width: 375, height: 553 },
+  { width: 667, height: 375 },
+]) {
+  test.describe(() => {
+    test.use({ viewport });
+
+    test(`a notice moves no button at ${viewport.width} x ${viewport.height}`, async ({
+      page,
+      walk,
+    }) => {
+      await openPreparation(page);
+      await button(page, "Empezar").click();
+      await walk.move(northOf(ONE, 300, 20));
+
+      const expectStill = async (name: string) => {
+        const top = async () => (await button(page, name).boundingBox())!.y;
+        const notice = page.getByText("GPS poco preciso");
+        const before = await top();
+        await walk.move(northOf(ONE, 300, 60));
+        await expect(notice).toBeVisible();
+        expect(await top(), "with the notice").toBe(before);
+        await walk.move(northOf(ONE, 300, 20));
+        await expect(notice).toBeHidden();
+        expect(await top(), "without it again").toBe(before);
+      };
+      await expectStill("Escuchar ahora");
+      await button(page, "Escuchar ahora").click();
+      await walk.expectSounding(ONE);
+      await expectStill("Pausar");
+    });
+  });
+}
 
 test("the notices can be read whole on a phone on its side", async ({ page, walk }) => {
   await page.setViewportSize({ width: 667, height: 375 });
