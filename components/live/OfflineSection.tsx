@@ -23,20 +23,20 @@ export function OfflineSection({ status, onDownload }: OfflineSectionProps) {
   };
 
   return (
-    <section className="flex flex-col gap-2 text-lg">
-      <h3 ref={headingRef} tabIndex={-1} className="text-xl font-semibold">
-        Sin conexión
-      </h3>
-      <p>
-        Podés descargar el recorrido y hacerlo sin datos. En este dispositivo quedan guardados los
-        audios y las pantallas. Sin conexión, el fondo del mapa puede faltar.
-      </p>
+    <>
+      <h2 ref={headingRef} tabIndex={-1} className="font-semibold">
+        Descargalo para ir sin datos
+      </h2>
+      {status.type !== "unsupported" && <p>El fondo del mapa puede faltar.</p>}
+      {/* Always there, even empty: a status that arrives with its text may not be announced. */}
       <div role="status">
-        {text && <p className="rounded-base border border-line bg-surface p-3">{text}</p>}
+        {text && (
+          <p className="mt-2 rounded-base border border-line bg-surface p-3">{text}</p>
+        )}
       </div>
       {/* Outside the status: reading every step aloud would be noise. */}
       {status.type === "downloading" && (
-        <div className="flex flex-col gap-1">
+        <div className="mt-2 flex flex-col gap-1">
           <progress
             aria-label="Avance de la descarga"
             className="h-3 w-full accent-channel"
@@ -48,10 +48,10 @@ export function OfflineSection({ status, onDownload }: OfflineSectionProps) {
         </div>
       )}
       {action && (
-        <Button variant="secondary" className="self-start" onClick={runAction}>
+        <Button variant="secondary" className="mt-2" onClick={runAction}>
           {action.label}
         </Button>
       )}
-    </section>
+    </>
   );
 }
