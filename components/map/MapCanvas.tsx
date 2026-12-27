@@ -40,7 +40,10 @@ export interface MapPosition {
 export interface MapCanvasProps {
   markers: MapMarker[];
   showPath?: boolean;
-  activeId?: string | null;
+  /** El que nombra el encabezado: suena ahora o es el próximo. */
+  highlightedId?: string | null;
+  /** El del audio activo. */
+  currentId?: string | null;
   heardIds?: readonly string[];
   position?: MapPosition | null;
 }
@@ -48,11 +51,11 @@ export interface MapCanvasProps {
 const MAX_ZOOM = 19;
 const MAX_INITIAL_ZOOM = 16;
 const MARKER_PX = 48;
-const ACTIVE_Z_OFFSET = 1000;
+const HIGHLIGHTED_Z_OFFSET = 1000;
 
 function createNumberIcon(number: number, title: string) {
   const badge = document.createElement("span");
-  badge.className = `m-1.5 shadow-float data-[stage=current]:scale-125 data-[stage=current]:ring-4 data-[stage=current]:ring-foreground ${NUMBER_BADGE}`;
+  badge.className = `m-1.5 shadow-float data-highlighted:scale-125 data-highlighted:ring-4 data-highlighted:ring-foreground ${NUMBER_BADGE}`;
   badge.dataset.stage = "pending" satisfies PointStage;
   badge.textContent = String(number);
 
@@ -80,24 +83,26 @@ const NumberedMarker = memo(function NumberedMarker({
   lng,
   href,
   stage,
-}: MapMarker & { stage: PointStage }) {
+  isHighlighted,
+}: MapMarker & { stage: PointStage; isHighlighted: boolean }) {
   const markerRef = useRef<LeafletMarker>(null);
   const position = useMemo((): [number, number] => [lat, lng], [lat, lng]);
   // Un ícono nuevo hace que Leaflet recree el marcador y pierda el foco.
   const icon = useMemo(() => createNumberIcon(number, title), [number, title]);
 
-  // Por la misma razón, el estado va en un atributo y no en el ícono.
+  // Por la misma razón, el estado y el destaque van en atributos y no en el ícono.
   useEffect(() => {
     const badge = markerRef.current?.getElement()?.querySelector("[data-stage]");
     badge?.setAttribute("data-stage", stage);
-  }, [stage, icon]);
+    badge?.toggleAttribute("data-highlighted", isHighlighted);
+  }, [stage, isHighlighted, icon]);
 
   return (
     <Marker
       ref={markerRef}
       position={position}
       icon={icon}
-      zIndexOffset={stage === "current" ? ACTIVE_Z_OFFSET : 0}
+      zIndexOffset={isHighlighted ? HIGHLIGHTED_Z_OFFSET : 0}
     >
       <Popup closeButton={false}>
         {href === undefined ? (
@@ -138,7 +143,8 @@ const PositionLayer = memo(function PositionLayer({ lat, lng, accuracyM }: MapPo
 export default function MapCanvas({
   markers,
   showPath = false,
-  activeId = null,
+  highlightedId = null,
+  currentId = null,
   heardIds = [],
   position = null,
 }: MapCanvasProps) {
@@ -182,7 +188,8 @@ export default function MapCanvas({
           <NumberedMarker
             key={marker.id}
             {...marker}
-            stage={pointStage(marker.id, activeId, heardIds)}
+            stage={pointStage(marker.id, currentId, heardIds)}
+            isHighlighted={marker.id === highlightedId}
           />
         ))}
       </MapContainer>

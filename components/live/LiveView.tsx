@@ -8,6 +8,7 @@ import { announcement, headline } from "@/lib/session/headline";
 import { pauseNotice } from "@/lib/session/pause-notice";
 import { heardIdsIn } from "@/lib/session/progress";
 import type { PointOutcomes } from "@/lib/session/session";
+import { currentPointId } from "@/lib/tour-engine";
 import type { EngineEvent, EngineState, PointId, PositionFix } from "@/lib/tour-engine";
 import { DebugPanel } from "./DebugPanel";
 import { LiveControls } from "./LiveControls";
@@ -103,7 +104,8 @@ export function LiveView({
               label="Mapa con los puntos y tu posición"
               markers={markers}
               showPath
-              activeId={current?.pointId}
+              highlightedId={current?.pointId}
+              currentId={currentPointId(state)}
               heardIds={heardIds}
               position={lastFix}
             />
@@ -142,7 +144,6 @@ export function LiveView({
           points={points}
           state={state}
           outcomes={outcomes}
-          activeId={current?.pointId ?? null}
           heardIds={heardIds}
           onPlay={(pointId) => onEvent({ type: "user-play", pointId })}
         />

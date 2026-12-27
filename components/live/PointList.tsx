@@ -10,19 +10,13 @@ interface PointListProps {
   points: LiveTourData["points"];
   state: EngineState;
   outcomes: PointOutcomes;
-  activeId: PointId | null;
   heardIds: readonly PointId[];
   onPlay: (pointId: PointId) => void;
 }
 
-export function PointList({
-  points,
-  state,
-  outcomes,
-  activeId,
-  heardIds,
-  onPlay,
-}: PointListProps) {
+export function PointList({ points, state, outcomes, heardIds, onPlay }: PointListProps) {
+  const currentId = currentPointId(state);
+
   return (
     <section aria-labelledby="puntos" className="flex flex-col gap-3">
       <h2 id="puntos" className="text-2xl font-bold">
@@ -35,10 +29,10 @@ export function PointList({
           return (
             <li
               key={id}
-              aria-current={currentPointId(state) === id ? "true" : undefined}
+              aria-current={currentId === id ? "true" : undefined}
               className="flex items-center gap-3 rounded-base border border-line bg-surface p-3 aria-[current=true]:border-beacon"
             >
-              <NumberBadge number={i + 1} stage={pointStage(id, activeId, heardIds)} />
+              <NumberBadge number={i + 1} stage={pointStage(id, currentId, heardIds)} />
               <div className="min-w-0 grow">
                 <h3 className="text-xl leading-tight font-semibold">{title}</h3>
                 {status && <p className="text-lg text-muted">{status}</p>}
