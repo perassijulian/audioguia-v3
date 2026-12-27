@@ -290,6 +290,100 @@ test("moving through a paused audio does not play it, and its end ends the point
   expect(walk.asked()).toStrictEqual([ONE.id]);
 });
 
+test("dragging the bar moves the audio only when it is released", async ({ page, walk }) => {
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+  await button(page, "Escuchar ahora").click();
+  await walk.expectSounding(ONE);
+  const bar = page.getByRole("slider");
+  const position = async () => Number(await bar.inputValue());
+  const box = (await bar.boundingBox())!;
+  const moveTo = (part: number) =>
+    page.mouse.move(box.x + box.width * part, box.y + box.height / 2, { steps: 4 });
+
+  await test.step("going over the end and back does not end the point", async () => {
+    await button(page, "Pausar").click();
+    await expect(button(page, "Seguir")).toBeVisible();
+    await moveTo(0.25);
+    await page.mouse.down();
+    await moveTo(1);
+    await expect.poll(position).toBe(AUDIO_DURATION_S);
+    await moveTo(0.5);
+    await page.mouse.up();
+    await expect.poll(position).toBeGreaterThan(7);
+    expect(await position()).toBeLessThan(13);
+    await expect(page.getByRole("heading", { name: ONE.title, level: 2 })).toBeVisible();
+    expect(walk.audioEvents("ended", ONE)).toHaveLength(0);
+  });
+
+  await test.step("a drag that began in a point does not move the next one", async () => {
+    await button(page, "Seguir").click();
+    await walk.move(northOf(TWO, 20));
+    await walk.move(northOf(TWO, 10));
+    await moveTo(0.6);
+    await page.mouse.down();
+    await moveTo(0.7);
+    await walk.expectSounding(TWO, 20_000);
+    await moveTo(0.9);
+    await page.mouse.up();
+    const [start] = walk.audioEvents("playing", TWO);
+    const seen = walk.audioEvents("timeupdate", TWO).length;
+    await expect.poll(() => walk.audioEvents("timeupdate", TWO).length).toBeGreaterThan(seen + 1);
+    expect(start.time).toBeLessThan(1);
+    expect(walk.audioEvents("timeupdate", TWO).at(-1)!.time, "it goes on alone").toBeLessThan(10);
+  });
+});
+
+test.describe(() => {
+  // With one, `page.route` does not see every request, and it could answer with a saved copy.
+  test.use({ serviceWorkers: "block" });
+
+  test("without the code of the map, the tour is walked from the panel", async ({ page, walk }) => {
+    const cutUrls: string[] = [];
+    await page.route(
+      ({ pathname }) => pathname.startsWith("/_next/static/") && pathname.endsWith(".js"),
+      async (route) => {
+        const response = await route.fetch();
+        const body = await response.text();
+        // Only Leaflet writes this class.
+        if (!body.includes("leaflet-container")) return route.fulfill({ response, body });
+        cutUrls.push(route.request().url());
+        return route.abort();
+      },
+    );
+    await openPreparation(page);
+    await button(page, "Empezar").click();
+    await expect(page.getByText("No se pudo cargar el mapa.")).toBeVisible();
+    expect(cutUrls.length, "the code of the map was cut").toBeGreaterThan(0);
+
+    await openPoints(page);
+    await listenButton(page, ONE).click();
+    await walk.expectSounding(ONE);
+    await expect(pointItem(page, ONE)).toContainText("Sonando");
+  });
+});
+
+test("the notices can be read whole on a phone on its side", async ({ page, walk }) => {
+  await page.setViewportSize({ width: 667, height: 375 });
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+  await button(page, "Escuchar ahora").click();
+  await button(page, "Pausar").click();
+  const notice = page.getByText("Recorrido en pausa:");
+  await notice.scrollIntoViewIfNeeded();
+  // Where the notice is, there is nothing over it.
+  await expect
+    .poll(() =>
+      notice.evaluate((element) => {
+        const { left, top, bottom } = element.getBoundingClientRect();
+        return [top + 2, bottom - 2].every((y) => document.elementFromPoint(left + 20, y) === element);
+      }),
+    )
+    .toBe(true);
+});
+
 test("without connection, the worker answers every file of the page", async ({ page }) => {
   await openPreparation(page);
   await download(page);
