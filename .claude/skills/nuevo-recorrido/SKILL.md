@@ -31,7 +31,7 @@ curl -sSL -A 'tour-research/1.0' 'https://nominatim.openstreetmap.org/search?q=<
 curl -sSL -A 'tour-research/1.0' 'https://nominatim.openstreetmap.org/lookup?osm_ids=W<id>&format=json'
 ```
 
-**El punto va donde la persona se puede parar**, no en el centro del objeto. Si es un edificio grande, un predio cerrado o algo en el agua, corrélo a la vereda, el acceso o el sendero desde donde se ve, sobre un `node` de esa vía (en Overpass, `way(around:100,LAT,LNG)[highway];node(w)(around:100,LAT,LNG);out;`).
+**El punto va donde la persona se puede parar**, no en el centro del objeto. Si es un edificio grande, un predio cerrado o algo en el agua, correlo a la vereda, el acceso o el sendero desde donde se ve, sobre un `node` de esa vía (en Overpass, `way(around:100,LAT,LNG)[highway];node(w)(around:100,LAT,LNG);out;`).
 
 ## 2. Proponer y frenar
 
