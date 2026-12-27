@@ -25,4 +25,6 @@ Las licencias no dejan sacarlos del todo. La [guía de OpenStreetMap](https://os
 
 ## Evidencia
 
-Pendiente de CI: las pruebas de navegador no corren en la máquina local.
+CI en verde sobre el commit de la función, el 2026-12-27: [corrida 52187537204](https://github.com/perassijulian/audioguia-v3/actions/runs/52187537204). Pasaron 1.276 pruebas unitarias y 108 de navegador, con la nueva en Chromium y WebKit: "the credits of the map fold into a button that opens them again".
+
+Falta que Julián lo mire en su iPhone.
