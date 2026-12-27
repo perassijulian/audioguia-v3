@@ -79,14 +79,16 @@ content/tours/<slug>/
   points/01-<slug>.md  frontmatter: título, resumen, lat, lng, radio; cuerpo: guion
   claims.json          datos y coordenadas con fuentes y veredicto, y hash de lo que se verificó
   approvals.json       hash de lo aprobado en el recorrido y en cada punto, fecha
+  route.json           generado: camino a pie y distancia de cada tramo, y los puntos con los que se calculó
   audio.json           generado: archivo, hash de lo pedido, hash del contenido, duración real, voz, modelo
 public/audio/<slug>/<punto>.<hash del contenido>.mp3
 content/voice.json     voz, modelo, ajustes, precios con fuente y fecha, tope, suscripción pagada
 content/voice-spend.json  registro de cada gasto en voz
 ```
 
-- Un esquema valida todo según el estado. Un `draft` puede estar incompleto, se puede mergear y no aparece en producción. Un `published` exige fuentes, aprobaciones y audios vigentes; si falta algo, el build falla. **[Propuesta]**
-- Duración y distancia se calculan, no se escriben a mano.
+- Un esquema valida todo según el estado. Un `draft` puede estar incompleto, se puede mergear y no aparece en producción. Un `published` exige fuentes, aprobaciones, camino a pie y audios vigentes; si falta algo, el build falla. **[Propuesta]**
+- Duración y distancia se calculan, no se escriben a mano. Salen del camino a pie; un `draft` sin camino usa la línea recta entre puntos.
+- `pnpm content:route <slug>` pide el camino una vez a routing.openstreetmap.de (OSRM de FOSSGIS, datos de OpenStreetMap) y lo guarda. La app y CI nunca llaman a ese servicio. Si un punto cambia de lugar o de orden, el camino vence y la validación falla. No es parte de lo que se aprueba, y el motor no lo usa: los puntos se disparan por cercanía.
 - Radio por defecto: 35 m. Dos puntos del mismo recorrido no pueden superponer sus radios.
 - Guion: 150 a 300 palabras, español rioplatense neutro con voseo, para escuchar y no para leer. Texto propio, sin copiar fuentes. Texto plano: sin HTML, Markdown ni caracteres invisibles.
 
@@ -105,12 +107,12 @@ Cada entrada de `claims.json` tiene: punto, afirmación, tipo (`hecho`, `leyenda
 ## Flujo para producir un recorrido
 
 1. `/nuevo-recorrido "<tema>"` investiga y propone los puntos. Julián elige.
-2. La skill escribe guiones y `claims.json`.
+2. La skill escribe guiones y `claims.json`, y genera el camino a pie. Julián mira el trazado.
 3. `/verificar-guion <slug>` lanza un agente que recibe solo guion y fuentes. Abre cada fuente, marca lo que no se sostiene y busca datos sin declarar.
 4. Se corrige y se repite hasta no tener pendientes. Tras dos vueltas, lo que siga sin respaldo se elimina.
 5. Julián lee los guiones y los aprueba con un comando que corre él en su terminal y pide confirmación interactiva. El hash de cada punto cubre título, resumen, guion, datos con fuentes y veredictos, y coordenadas. El título y la descripción del recorrido se aprueban aparte. Si algo cambia, esa aprobación se vence. Una regla de permisos del proyecto bloquea que Claude corra ese comando o edite `approvals.json`. No es una barrera absoluta; el segundo control es la revisión del PR. **[Propuesta]**
 6. `/generar-audio <slug>` genera los MP3.
-7. Julián escucha los audios y camina el recorrido en Ushuaia con su teléfono, sobre una versión preview donde los borradores sí se ven. Se corrigen coordenadas y radios. Cambiar una coordenada vence la aprobación de ese punto, pero no obliga a regenerar el audio.
+7. Julián escucha los audios y camina el recorrido en Ushuaia con su teléfono, sobre una versión preview donde los borradores sí se ven. Se corrigen coordenadas y radios. Cambiar una coordenada vence el camino a pie y la aprobación de ese punto, pero no obliga a regenerar el audio.
 8. El recorrido pasa a `published` y Julián mergea el PR.
 
 ### Generación de audio
@@ -180,7 +182,7 @@ mapa + lista  ->  descripción,     ->  permiso de GPS,   ->  mapa, tu posición
 4. **Exploración con IA:** `/probar-recorrido <slug>` recorre la app como un turista, mira capturas y prueba casos raros. Cada hallazgo reproducible termina en una tarea `proposed`.
 5. **Calle:** Julián camina el recorrido real en Ushuaia con un teléfono antes de publicarlo. **[Julián]** Un recorrido de prueba, solo en desarrollo, permite probar GPS y audio en la calle antes de tener el contenido final.
 
-CI corre typecheck, lint, 1, 2 y 3 en cada PR. No llama a ElevenLabs.
+CI corre typecheck, lint, 1, 2 y 3 en cada PR. No llama a ElevenLabs ni al servicio de rutas.
 
 ## Terminado cuando
 

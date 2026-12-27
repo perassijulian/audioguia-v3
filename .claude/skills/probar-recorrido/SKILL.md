@@ -26,7 +26,7 @@ Antes de lanzar, leé [casos.md](casos.md) y, en `docs/superpowers/specs/`, "Exp
 
 - Título, descripción, y títulos y resúmenes de los puntos, en el orden de `tour.json`.
 - Cuántos puntos tienen audio y cuáles no. Cada caso dice cuántos pide: anotá los que no se van a poder probar.
-- Distancia en línea recta entre puntos, y duración: los audios más esa caminata a 4,5 km/h. Una cuenta aproximada tuya alcanza.
+- Distancia: la suma de los tramos de `route.json` o, si no está, la línea recta entre puntos. Duración: los audios más esa caminata a 4,5 km/h. Una cuenta aproximada tuya alcanza.
 - Imagen, fuentes y si los audios son tonos o voz.
 
 Ni los casos ni lo esperado cambian después de lanzar.
