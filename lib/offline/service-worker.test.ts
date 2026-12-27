@@ -63,7 +63,7 @@ it("answers a saved audio", async () => {
 });
 
 it("does not answer for a map tile", () => {
-  const request = { url: "https://tile.openstreetmap.org/1/1/1.png", method: "GET" };
+  const request = { url: "https://tiles.openfreemap.org/planet/1/1/1/1.pbf", method: "GET" };
   expect(scope.send("fetch", { request }).respondWith).not.toHaveBeenCalled();
 });
 

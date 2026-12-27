@@ -36,7 +36,7 @@ afterEach(() => vi.useRealTimers());
 
 describe("what it leaves to the browser", () => {
   it.each([
-    { name: "a map tile", req: request("https://tile.openstreetmap.org/16/1/2.png") },
+    { name: "a map tile", req: request("https://tiles.openfreemap.org/planet/1/16/1/2.pbf") },
     { name: "an audio of another site", req: request("https://otro.test/audio/centro/x.mp3") },
     { name: "a post", req: request(CHUNK, { method: "POST" }) },
     { name: "the home", req: request(`${ORIGIN}/`, { mode: "navigate" }) },

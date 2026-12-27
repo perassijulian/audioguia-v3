@@ -1,4 +1,5 @@
 import { expect, test as base } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { cacheNameFor, livePathFor, manifestPathFor } from "../lib/offline/files";
 import type { OfflineManifest } from "../lib/offline/files";
 import {
@@ -25,6 +26,8 @@ import {
   TWO,
 } from "./walk";
 import type { Walk, WalkEntry } from "./walk";
+
+const MAP_SERVER = "https://tiles.openfreemap.org/";
 
 const isLocal = (url: string) => new URL(url).hostname === "localhost";
 
@@ -65,7 +68,24 @@ const test = base.extend<{ walk: Walk; externalUrls: string[] }>({
   ],
 });
 
+// Needs the service workers blocked: see the first test that uses it.
+async function cutCodeWith(page: Page, mark: string): Promise<string[]> {
+  const cutUrls: string[] = [];
+  await page.route(
+    ({ pathname }) => pathname.startsWith("/_next/static/") && pathname.endsWith(".js"),
+    async (route) => {
+      const response = await route.fetch();
+      const body = await response.text();
+      if (!body.includes(mark)) return route.fulfill({ response, body });
+      cutUrls.push(route.request().url());
+      return route.abort();
+    },
+  );
+  return cutUrls;
+}
+
 test("walks the three points, with a reload without connection in the middle", async ({
+  browserName,
   page,
   walk,
   externalUrls,
@@ -142,8 +162,13 @@ test("walks the three points, with a reload without connection in the middle", a
     expectFromWorker(files, `/audio/dev-test/${THREE.id}.`);
   });
 
-  // If the map stopped asking for tiles, that no other site answers would prove nothing.
-  expect(externalUrls.some((url) => url.includes("tile.openstreetmap.org"))).toBe(true);
+  // If the map stopped asking for its background, that no other site answers would prove nothing.
+  // Without WebGL it asks for nothing, and WebKit may not have it here.
+  const hasWebGl = await page.evaluate(
+    () => document.createElement("canvas").getContext("webgl2") !== null,
+  );
+  if (browserName === "chromium") expect(hasWebGl, "this browser has WebGL").toBe(true);
+  expect(externalUrls.some((url) => url.startsWith(MAP_SERVER))).toBe(hasWebGl);
 });
 
 test("Empezar unlocks the audio that later sounds by itself", async ({
@@ -341,18 +366,8 @@ test.describe(() => {
   test.use({ serviceWorkers: "block" });
 
   test("without the code of the map, the tour is walked from the panel", async ({ page, walk }) => {
-    const cutUrls: string[] = [];
-    await page.route(
-      ({ pathname }) => pathname.startsWith("/_next/static/") && pathname.endsWith(".js"),
-      async (route) => {
-        const response = await route.fetch();
-        const body = await response.text();
-        // Only Leaflet writes this class.
-        if (!body.includes("leaflet-container")) return route.fulfill({ response, body });
-        cutUrls.push(route.request().url());
-        return route.abort();
-      },
-    );
+    // Only Leaflet writes this class.
+    const cutUrls = await cutCodeWith(page, "leaflet-container");
     await openPreparation(page);
     await button(page, "Empezar").click();
     await expect(page.getByText("No se pudo cargar el mapa.")).toBeVisible();
@@ -363,6 +378,53 @@ test.describe(() => {
     await walk.expectSounding(ONE);
     await expect(pointItem(page, ONE)).toContainText("Sonando");
   });
+
+  const BACKGROUND_FAILURES: { name: string; prepare: (page: Page) => Promise<unknown> }[] = [
+    { name: "the server of the map", prepare: async () => {} },
+    // Only MapLibre writes this class.
+    { name: "the code of MapLibre", prepare: (page) => cutCodeWith(page, "maplibregl-canvas") },
+    {
+      name: "WebGL",
+      prepare: (page) =>
+        page.addInitScript(() => {
+          HTMLCanvasElement.prototype.getContext = () => null;
+        }),
+    },
+  ];
+  for (const { name, prepare } of BACKGROUND_FAILURES) {
+    test(`without ${name}, the points, the position and the audio go on`, async ({
+      page,
+      walk,
+      externalUrls,
+    }) => {
+      const pageErrors: string[] = [];
+      const warnings: string[] = [];
+      page.on("pageerror", (error) => pageErrors.push(error.message));
+      page.on("console", (message) => {
+        if (message.text().startsWith("The map has no background")) warnings.push(message.text());
+      });
+      await prepare(page);
+      await openPreparation(page);
+      await button(page, "Empezar").click();
+      await walk.waitForFix(FAR_AWAY);
+
+      const failures = () =>
+        warnings.length + externalUrls.filter((url) => url.startsWith(MAP_SERVER)).length;
+      await expect.poll(failures, { message: "the background failed" }).toBeGreaterThan(0);
+      if (name !== "the server of the map") expect(warnings).toHaveLength(1);
+
+      const markers = page.locator(".leaflet-marker-icon");
+      await expect(markers).toHaveCount(3);
+      for (const marker of await markers.all()) await expect(marker).toBeVisible();
+      await button(page, "Centrar en mí").click();
+      await expect(page.locator(".leaflet-container path.stroke-surface")).toBeVisible();
+
+      await openPoints(page);
+      await listenButton(page, ONE).click();
+      await walk.expectSounding(ONE);
+      expect(pageErrors).toStrictEqual([]);
+    });
+  }
 });
 
 test.describe(() => {
