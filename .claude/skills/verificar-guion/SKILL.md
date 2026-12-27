@@ -152,9 +152,17 @@ Si al informe le falta una entrada, una fuente citada o una sección, pedísela 
 
 ## 4. Escribir los veredictos
 
-**Antes que nada**, si el informe observa un sujeto que no estaba en la lista, reabrilo con `open`, aunque no te queden vueltas: si ya estaba registrado, su revisión no vale más. Ignorá la carpeta que imprime: para registrar se usa la de esta pasada.
+**Antes que nada, la marca.** Si la rama tiene testimonios, o los tuvo, y el informe marca, en cualquier campo o texto, que se identifica a alguien, se cuenta un delito o la vida privada de alguien, o se señala una casa, commiteá esto apenas lo leés, sin repetir el dato y antes de tocar un archivo. Si la sesión se corta, es lo único que queda de esa objeción:
 
-Después, en `claims.json`, por cada entrada de los sujetos verificados, coordenadas incluidas:
+```bash
+git commit --allow-empty -m 'chore: hold <slug>, run R pass N' -m 'no push: testimony'
+```
+
+Si la rama ya estaba pusheada, no sigas: es el último caso de "Testimonios y push", en el paso 8.
+
+**Después**, si el informe observa un sujeto que no estaba en la lista, reabrilo con `open`, aunque no te queden vueltas: si ya estaba registrado, su revisión no vale más. Ignorá la carpeta que imprime: para registrar se usa la de esta pasada.
+
+Por último, en `claims.json`, por cada entrada de los sujetos verificados, coordenadas incluidas:
 
 | Informe | Veredicto |
 |---|---|
@@ -235,11 +243,15 @@ Ninguno de los dos detecta un cierre viejo. Compará vos cada uno con `order` y 
 
 El push y el PR siguen "Flujo de tareas" de `CLAUDE.md`. Esta skill no toca `approvals.json`, no aprueba y no publica.
 
-**Testimonios y push.** El repo es público, así que una rama con testimonios no se pushea ni tiene PR hasta que estén todos dados por buenos. Esto vale aunque el push esté delegado:
+**Testimonios y push.** El repo es público, así que una rama con testimonios no se pushea ni tiene PR hasta que estén todos dados por buenos. Esto vale aunque el push esté delegado, y aunque ya hayas sacado los testimonios: siguen en los commits. Antes de pushear, buscá la marca del paso 4 en todos los commits que no están en `origin/main`. Si el comando falla, no pushees:
 
-- **Todos pasaron:** en la última pasada, cada entrada con testimonio quedó `respaldado`, y ninguna pasada objetó lo que dicen `account` o `teller`. Pusheá vos, según "Flujo de tareas", y si no hay PR abrilo en draft, con el informe que `/nuevo-recorrido` dejó en el cuerpo de su commit.
-- **Alguno falló y la rama no se pusheó:** si identificaba a alguien, contaba un delito o la vida privada de alguien, o señalaba una casa, no pushees aunque ya lo hayas sacado: sigue en los commits. Decide Julián.
-- **Alguno falló así y la rama ya se había pusheado:** frená sin corregir ni pushear. Avisale a Julián qué entrada es y qué regla no cumple, sin repetir el dato, tampoco en un commit o en el PR. No reescribas el historial ni borres la rama por tu cuenta.
+```bash
+git log --format='%h %s' --grep='^no push: testimony$' origin/main..HEAD
+```
+
+- **Todos pasaron:** el comando no imprime nada, cada entrada con testimonio quedó `respaldado` en la última pasada, y ninguna pasada marcó, en ningún campo ni texto, que se identifique a alguien, se cuente un delito o la vida privada de alguien, o se señale una casa. Pusheá vos, según "Flujo de tareas", y si no hay PR abrilo en draft, con el informe que `/nuevo-recorrido` dejó en el cuerpo de su commit.
+- **Hay una marca y la rama no se pusheó:** no pushees, aunque lo hayas corregido y la última pasada esté limpia. Decide Julián.
+- **Hay una marca y la rama ya se había pusheado:** frená sin corregir ni pushear. Avisale a Julián qué entrada es y qué regla no cumple, sin repetir el dato, tampoco en un commit o en el PR. No reescribas el historial ni borres la rama por tu cuenta.
 
 Informale a Julián:
 
