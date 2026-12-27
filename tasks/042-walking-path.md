@@ -31,7 +31,9 @@ La línea y la distancia unen los puntos en recta. En un recorrido real eso cruz
 
 **Revisión adversarial.** Sin errores de comportamiento. Resueltos: ninguna prueba miraba que la línea llegara al mapa; un corte de red se informaba como falta de camino; un comentario prometía de más.
 
-**Paso confirmado.** OpenStreetMap marca con `foot=no` el paso Luis Pedro Fique, entre los puntos 1 y 2, y la ruta rodeaba la Bahía Encerrada: 2.372 m. Julián confirmó el 2026-12-27 que se puede caminar. Quedó declarado en `walkways.json` y el tramo mide 1.113 m. Después de ese cambio: 24 archivos, 603 pruebas, todas verdes.
+**Paso confirmado.** OpenStreetMap marca con `foot=no` el paso Luis Pedro Fique, entre los puntos 1 y 2, y la ruta rodeaba la Bahía Encerrada: 2.372 m. Julián confirmó el 2026-12-27 que se puede caminar. Quedó declarado en `walkways.json` y el tramo mide 1.113 m. Después de ese cambio: 24 archivos, 608 pruebas, todas verdes.
+
+**Límite conocido.** Si un paso es la única conexión entre dos zonas, el servicio no da la vuelta que se descarta y el comando falla con un error, sin guardar nada.
 
 **Desvíos**
 - `dev-test` sigue en línea recta: otra rama está moviendo sus puntos.
