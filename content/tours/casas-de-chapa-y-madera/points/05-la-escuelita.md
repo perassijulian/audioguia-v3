@@ -14,7 +14,7 @@ Para entenderlo hay que empezar por el Estado. En mil novecientos treinta y seis
 
 Ushuaia tenía una base naval. Y La Escuelita funcionaba para los marineros.
 
-Eva Giberti la conoció, y mucho después lo contó en un diario. Según su relato, el ministro de Salud la había enviado a Ushuaia por un trabajo sobre maternidad e infancia. Fue entre mil novecientos cincuenta y ocho y mil novecientos sesenta y dos. Preguntó por una casa, y le respondieron que era el prostíbulo y que pertenecía a la Base Naval. Entonces pidió entrar. Pasó cuatro días con esas mujeres.
+Eva Giberti la conoció, y mucho después lo contó en un diario. Según su relato, el ministro de Salud la había enviado a Ushuaia por un trabajo sobre maternidad e infancia. Fue alrededor de mil novecientos sesenta. Preguntó por una casa, y le respondieron que era el prostíbulo y que pertenecía a la Base Naval. Entonces pidió entrar, y pasó cuatro días con esas mujeres.
 
 Giberti escribió que, cuando llegaban los barcos, se armaban filas en la puerta, y que la policía naval cuidaba el orden. Que el apodo había nacido para darles alguna explicación a los chicos. Y que a las mujeres las llevaban al hospital en un auto con cortinas, para que no se las viera desde la calle. También escribió que las vigilaban y que no podían escapar.
 
