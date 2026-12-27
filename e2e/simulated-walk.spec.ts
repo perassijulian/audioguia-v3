@@ -113,6 +113,69 @@ const isInside = (inner: Box, outer: Box) =>
   inner.x + inner.width <= outer.x + outer.width + ROUNDING_PX &&
   inner.y + inner.height <= outer.y + outer.height + ROUNDING_PX;
 
+const mapPartsOf = (page: Page) => ({
+  header: page.getByRole("banner"),
+  panel: panelOf(page),
+  centerOnMe: button(page, "Centrar en mí"),
+  zoom: page.locator(".leaflet-control-zoom"),
+  attribution: page.locator(".leaflet-control-attribution"),
+});
+
+// Where the header ends and the panel begins.
+async function freeMapOf(page: Page) {
+  const { header, panel } = mapPartsOf(page);
+  const { y, height } = await boxOf(header);
+  const top = y + height;
+  return { x: 0, y: top, width: page.viewportSize()!.width, height: (await boxOf(panel)).y - top };
+}
+
+// The one of the point that the panel names.
+const namedMarkerOf = (page: Page) => page.locator(".leaflet-marker-icon [data-highlighted]");
+
+// The whole way there: the map moves for a quarter of a second.
+const expectNamedPointInSight = (page: Page) =>
+  expect
+    .poll(async () => isInside(await boxOf(namedMarkerOf(page)), await freeMapOf(page)), {
+      message: "the named point is between the header and the panel",
+    })
+    .toBe(true);
+
+const expectPersonInMiddle = (page: Page) =>
+  expect
+    .poll(async () => {
+      const person = await boxOf(page.locator(".leaflet-container path.stroke-surface"));
+      const free = await freeMapOf(page);
+      return Math.abs(person.y + person.height / 2 - (free.y + free.height / 2));
+    })
+    .toBeLessThanOrEqual(2);
+
+async function dragMap(page: Page, byX: number) {
+  const { y, width, height } = await freeMapOf(page);
+  const [startX, middleY] = [width / 2, y + height / 2];
+  await page.mouse.move(startX, middleY);
+  await page.mouse.down();
+  await page.mouse.move(startX + byX, middleY, { steps: 8 });
+  await page.mouse.up();
+}
+
+// A tour with six points. Without an answer the audio goes on loading, with its buttons in sight.
+// Needs the service workers blocked, or `page.route` does not see every request.
+async function startLongTour(page: Page, heardIds: string[] = []) {
+  const slug = "barcos-y-naufragios";
+  await page.route(`**/audio/${slug}/**`, () => {});
+  await openPreparation(page, slug);
+  if (heardIds.length === 0) {
+    await button(page, "Empezar").click();
+    return;
+  }
+  await page.evaluate(
+    ([key, value]) => localStorage.setItem(key, value),
+    [`audioguia:progress:v1:${slug}`, JSON.stringify({ heardIds })],
+  );
+  await page.reload();
+  await button(page, "Continuar").click();
+}
+
 // With the wheel and by its boxes: a click would first bring the button into sight by itself.
 async function expectToReachLastPoint(page: Page) {
   const list = page.locator("#puntos-del-panel");
@@ -286,6 +349,10 @@ test("Empezar de nuevo forgets the points already heard", async ({ page, walk })
   await openPoints(page);
   await listenButton(page, ONE).click();
   await walk.expectSounding(ONE);
+  // The same button of the list stops it and goes on.
+  await button(page, `Pausar ${ONE.title}`).click();
+  await button(page, `Seguir ${ONE.title}`).click();
+  await expect(button(page, `Pausar ${ONE.title}`)).toBeVisible();
 
   await page.reload();
   await expect(button(page, "Continuar")).toBeEnabled();
@@ -325,7 +392,7 @@ test("the panel opens with the keyboard and dragging, and closed it hides the li
 
   await button(page, "Ver los puntos").press("Enter");
   await expect(button(page, "Ocultar los puntos")).toBeFocused();
-  await expect(page.getByText("300 m", { exact: true })).toBeVisible();
+  await expect(page.getByText("300 m · Suena al llegar", { exact: true })).toBeVisible();
   expect(await canFocusList()).toBe(true);
   await button(page, "Ocultar los puntos").press("Enter");
   expect(await canFocusList()).toBe(false);
@@ -347,7 +414,9 @@ test("the panel opens with the keyboard and dragging, and closed it hides the li
 
 for (const viewport of [
   { width: 390, height: 844 },
+  { width: 390, height: 664 },
   { width: 375, height: 667 },
+  { width: 375, height: 553 },
 ]) {
   test.describe(() => {
     test.use({ viewport });
@@ -360,11 +429,7 @@ for (const viewport of [
       await openPreparation(page);
       await button(page, "Empezar").click();
       await walk.waitForFix(FAR_AWAY);
-      const header = page.getByRole("banner");
-      const panel = panelOf(page);
-      const centerOnMe = button(page, "Centrar en mí");
-      const zoom = page.locator(".leaflet-control-zoom");
-      const attribution = page.locator(".leaflet-control-attribution");
+      const { header, panel, centerOnMe, zoom, attribution } = mapPartsOf(page);
 
       const expectMapInSight = async () => {
         for (const element of [centerOnMe, zoom, attribution]) {
@@ -372,16 +437,6 @@ for (const viewport of [
         }
         await expectApart(header, panel, centerOnMe, zoom, attribution);
       };
-      // The whole way there: the map moves for a quarter of a second.
-      const expectPersonInMiddle = () =>
-        expect
-          .poll(async () => {
-            const person = await boxOf(page.locator(".leaflet-container path.stroke-surface"));
-            const { y, height } = await boxOf(header);
-            const middle = (y + height + (await boxOf(panel)).y) / 2;
-            return Math.abs(person.y + person.height / 2 - middle);
-          })
-          .toBeLessThanOrEqual(2);
 
       await test.step("compact", async () => {
         await expect(centerOnMe).toBeVisible();
@@ -390,26 +445,97 @@ for (const viewport of [
           const { width, height } = await boxOf(button(page, name));
           expect(Math.min(width, height), name).toBeGreaterThanOrEqual(48);
         }
+        expect((await boxOf(header)).height).toBeCloseTo(44);
         await expectMapInSight();
         for (const marker of await page.locator(".leaflet-marker-icon").all()) {
           await expectApart(header, panel, marker);
         }
         await centerOnMe.click();
-        await expectPersonInMiddle();
+        await expectPersonInMiddle(page);
       });
 
       await test.step("open", async () => {
         await openPoints(page);
         await expect(expectMapInSight).toPass({ timeout: 10_000 });
-        await expectPersonInMiddle();
+        await expectPersonInMiddle(page);
+        for (const element of [
+          centerOnMe,
+          button(page, "Acercar"),
+          button(page, "Alejar"),
+          page.getByRole("link", { name: "Volver al recorrido", exact: true }),
+          listenButton(page, ONE),
+        ]) {
+          const { width, height } = await boxOf(element);
+          expect(Math.min(width, height), String(element)).toBeGreaterThanOrEqual(44);
+        }
       });
+    });
+
+    test(`the row of the panel does not change when it opens at ${viewport.width} x ${viewport.height}`, async ({
+      page,
+      walk,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await openPreparation(page);
+      await button(page, "Empezar").click();
+      await walk.waitForFix(FAR_AWAY);
+
+      const placesInPanel = async (names: string[]) => {
+        const panelTop = (await boxOf(panelOf(page))).y;
+        const title = page.getByRole("heading", { name: ONE.title, level: 2 });
+        const places: number[] = [];
+        for (const element of [title, ...names.map((name) => button(page, name))]) {
+          const { x, y, width, height } = await boxOf(element);
+          places.push(...[x, y - panelTop, width, height].map(Math.round));
+        }
+        return places;
+      };
+      const expectSame = async (...names: string[]) => {
+        const compact = await placesInPanel(names);
+        await openPoints(page);
+        expect(await placesInPanel(names)).toStrictEqual(compact);
+        await closePoints(page);
+      };
+      await expectSame("Escuchar ahora");
+      await button(page, "Escuchar ahora").click();
+      await walk.expectSounding(ONE);
+      await expectSame("Pausar", "Adelantar 15 segundos");
     });
   });
 }
 
+test("Centrar en mí follows the person until the map is moved by hand", async ({ page, walk }) => {
+  await openPreparation(page);
+  await button(page, "Empezar").click();
+  await walk.waitForFix(FAR_AWAY);
+  const { centerOnMe } = mapPartsOf(page);
+  const expectPressed = (isPressed: boolean) =>
+    expect(centerOnMe).toHaveAttribute("aria-pressed", String(isPressed));
+
+  await expectPressed(false);
+  await centerOnMe.click();
+  await expectPersonInMiddle(page);
+  await expectPressed(true);
+
+  await walk.move(northOf(ONE, 200));
+  await expectPersonInMiddle(page);
+  await button(page, "Acercar").click();
+  await expectPersonInMiddle(page);
+  await expectPressed(true);
+
+  await dragMap(page, 120);
+  await expectPressed(false);
+  await openPoints(page);
+  await closePoints(page);
+  await expectPressed(false);
+  await centerOnMe.click();
+  await expectPressed(true);
+});
+
 for (const viewport of [
   { width: 375, height: 553 },
   { width: 375, height: 667 },
+  { width: 667, height: 375 },
 ]) {
   test.describe(() => {
     test.use({ viewport });
@@ -444,10 +570,16 @@ for (const viewport of [
         await expect(button(page, "Seguir")).toBeVisible();
         await openPoints(page);
         // Without room for all of them, none shows by halves.
-        for (const element of mapButtons) await expect(element).toBeHidden();
+        const areShown = viewport.height > 500;
+        for (const element of mapButtons) await expect(element).toBeVisible({ visible: areShown });
         await expect(attribution).toBeVisible();
         await expect(attribution).toBeInViewport({ ratio: 0.99 });
-        await expectApart(page.getByRole("banner"), panelOf(page), attribution);
+        await expectApart(
+          page.getByRole("banner"),
+          panelOf(page),
+          attribution,
+          ...(areShown ? mapButtons : []),
+        );
         await expectToReachLastPoint(page);
         await closePoints(page);
         for (const element of mapButtons) await expect(element).toBeVisible();
@@ -625,23 +757,13 @@ test.describe(() => {
   test.use({ serviceWorkers: "block" });
 
   test("a long title is read whole in the compact panel", async ({ page }) => {
-    const slug = "barcos-y-naufragios";
-    const heardIds = [
+    await startLongTour(page, [
       "01-towora",
       "02-saint-christopher",
       "03-plaza-25-de-mayo",
       "04-casa-de-gobierno",
       "05-museo-del-fin-del-mundo",
-    ];
-    // Without an answer the audio goes on loading, with its buttons in sight.
-    await page.route(`**/audio/${slug}/**`, () => {});
-    await openPreparation(page, slug);
-    await page.evaluate(
-      ([key, value]) => localStorage.setItem(key, value),
-      [`audioguia:progress:v1:${slug}`, JSON.stringify({ heardIds })],
-    );
-    await page.reload();
-    await button(page, "Continuar").click();
+    ]);
 
     const title = panelOf(page).getByRole("heading", {
       name: "Monumento al rastreador Fournier",
@@ -666,6 +788,77 @@ test.describe(() => {
     await expect(button(page, "Pausar")).toBeVisible();
     await expect(button(page, "Adelantar 15 segundos")).toBeVisible();
     await expectWhole();
+  });
+
+  test("a long title of the tour is cut in the header, which keeps its height", async ({ page }) => {
+    await openPreparation(page);
+    await button(page, "Empezar").click();
+    const header = page.getByRole("banner");
+    const longTitle = "Barcos, naufragios y faros de la costa de Ushuaia y del canal Beagle";
+    const isCut = await header.getByRole("heading", { level: 1 }).evaluate((element, text) => {
+      element.textContent = text;
+      return element.scrollWidth > element.clientWidth;
+    }, longTitle);
+    expect(isCut).toBe(true);
+    await expect(header.getByRole("heading", { name: longTitle, exact: true })).toBeVisible();
+    const headerBox = await boxOf(header);
+    expect(headerBox.height).toBeCloseTo(44);
+    expect(isInside(await boxOf(header.getByText("1 de 3")), headerBox)).toBe(true);
+  });
+
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 390, height: 664 },
+    { width: 375, height: 667 },
+    { width: 375, height: 553 },
+    { width: 667, height: 375 },
+  ]) {
+    test.describe(() => {
+      test.use({ viewport });
+
+      test(`the open panel leaves its point in sight at ${viewport.width} x ${viewport.height}`, async ({
+        page,
+      }) => {
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await startLongTour(page);
+        await expect(namedMarkerOf(page)).toBeVisible();
+        await expectNamedPointInSight(page);
+        await openPoints(page);
+        await expectNamedPointInSight(page);
+        await closePoints(page);
+
+        await test.step("moved by hand, the map stays where it was left", async () => {
+          for (let count = 0; count < 3; count += 1) await dragMap(page, 10 - viewport.width / 2);
+          await expect(namedMarkerOf(page)).not.toBeInViewport();
+          await openPoints(page);
+          // Longer than what a move of the map lasts.
+          await page.waitForTimeout(500);
+          await expect(namedMarkerOf(page)).not.toBeInViewport();
+        });
+      });
+    });
+  }
+
+  test.describe(() => {
+    test.use({ viewport: { width: 390, height: 664 } });
+
+    test("four points of a long tour are seen whole at 390 x 664", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await startLongTour(page);
+      const items = page.locator("#puntos-del-panel ol").first().locator("> li");
+      const expectFourWhole = async () => {
+        const listBox = await boxOf(page.locator("#puntos-del-panel"));
+        await expect(items).toHaveCount(6);
+        for (let i = 0; i < 4; i += 1) {
+          expect(isInside(await boxOf(items.nth(i)), listBox), `point ${i + 1}`).toBe(true);
+        }
+      };
+      await openPoints(page);
+      await expectFourWhole();
+      await button(page, "Escuchar ahora").click();
+      await expect(page.getByRole("slider")).toBeVisible();
+      await expectFourWhole();
+    });
   });
 
   test("without the code of the map, the tour is walked from the panel", async ({ page, walk }) => {
