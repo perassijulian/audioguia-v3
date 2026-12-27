@@ -1,7 +1,7 @@
 ---
 id: "039"
 title: Mapa base sobrio
-status: doing
+status: review
 depends_on: ["035"]
 ---
 
@@ -51,11 +51,11 @@ Leído el 2026-12-27 en las páginas oficiales enlazadas. "No dice" es que esas 
 | **MapTiler** | Estilos propios | [Gratis hasta 100.000 pedidos y 5.000 sesiones por mes](https://www.maptiler.com/cloud/pricing/), sin uso comercial. Después, desde USD 30 por mes | [Puede usar la IP de quien mira el mapa para controles de seguridad, hasta 2 meses](https://www.maptiler.com/privacy-policy/) | [MapTiler y OpenStreetMap](https://www.maptiler.com/copyright/), más su logo en el plan gratis | [No lo nombra](https://www.maptiler.com/terms/cloud/). Permite la caché de una sola persona y prohíbe bajar en masa |
 | **Mapa vectorial propio** (Protomaps) | Control total del estilo | Datos sin costo; se paga el alojamiento, sin precio en lo leído. [Se recorta la zona de un archivo mundial de unos 120 GB](https://docs.protomaps.com/basemaps/downloads). No se midió cuánto pesa Ushuaia | Solo recibe pedidos quien aloja el archivo | [OpenStreetMap](https://docs.protomaps.com/basemaps/downloads) | Posible, porque el archivo es propio, pero hay que programarlo. Con Leaflet, el complemento está [solo en mantenimiento](https://docs.protomaps.com/pmtiles/leaflet) y recomiendan MapLibre |
 
-**Qué dice OpenStreetMap sobre nuestro caso** ([política de teselas](https://operations.osmfoundation.org/policies/tiles/)): acepta que una persona mire el mapa y se pidan solo las teselas de esa vista. Pide atribución a la vista, la dirección exacta de las teselas, el `Referer` real y respetar la caché. Prohíbe precargar zonas y ofrecerlas sin conexión. No menciona cambiarles el aspecto: ni lo permite ni lo prohíbe. La app cumple: usa la dirección indicada, no precarga y su modo sin conexión deja afuera el mapa.
+**Qué dice OpenStreetMap sobre nuestro caso** ([política de teselas](https://operations.osmfoundation.org/policies/tiles/)): acepta que una persona mire el mapa y se pidan solo las teselas de esa vista. Pide atribución a la vista, la dirección exacta de las teselas, el `Referer` real y respetar la caché. Prohíbe precargar zonas y ofrecerlas sin conexión. No menciona cambiarles el aspecto: ni lo permite ni lo prohíbe. La app cumple lo obligatorio: usa la dirección indicada, no precarga y su modo sin conexión deja afuera el mapa. No sigue dos recomendaciones, y tampoco las seguía antes: poder cambiar la dirección de las teselas sin publicar otra versión, y un enlace para reportar errores del mapa.
 
 ### Filtro elegido
 
-`saturate(0.55) brightness(1.12)` sobre el panel de teselas de Leaflet, en `components/map/map.css`. Es el mismo en inicio, ficha y En vivo. Entre las combinaciones probadas es la más suave que deja el borde de un punto escuchado a 3:1 sobre el agua. Con más brillo las manzanas se confunden con las calles; bajar el contraste u opacar las teselas empeora los nombres.
+`saturate(0.55) brightness(1.12)` sobre el panel de teselas de Leaflet, en `components/map/map.css`. Es el mismo en inicio, ficha y En vivo. Entre las combinaciones probadas es la más suave que deja el borde de un punto escuchado a 3:1 sobre el agua. Con más brillo las manzanas se confunden más con las calles; bajar el contraste u opacar las teselas empeora los nombres.
 
 | Filtro | Borde del escuchado, color frecuente más difícil | Avenida San Martín | 9 de Julio |
 |---|---|---|---|
@@ -67,6 +67,8 @@ Leído el 2026-12-27 en las páginas oficiales enlazadas. "No dice" es que esas 
 | `saturate(0.7) brightness(1.15)` | 3,27 | 8,1 | 6,8 |
 | `saturate(0.55) contrast(0.85) brightness(1.18)` | 3,05 | 6,1 | 5,2 |
 | `opacity(0.6) saturate(0.7)` | 2,97 | 2,7 | 2,5 |
+
+**Lo que se pierde:** el suelo más claro de OpenStreetMap ya queda casi blanco con este filtro. Donde no hay edificios, una calle menor se reconoce por su borde gris y su nombre, no por el color. Hay que mirarlo en la prueba al aire libre.
 
 ### Contraste medido
 
@@ -101,4 +103,8 @@ El borde blanco de los puntos y de la posición no llega a 3:1 sobre un fondo cl
 - **Capturas a 375 x 667**, antes y después: inicio, ficha y En vivo caminando y sonando. No están en el repo.
 - No se agregaron tests: el cambio es una regla de CSS.
 
-**Sin comprobar:** un teléfono real, afuera y de día; Safari; la caminata simulada, que corre en CI.
+**Revisión adversarial.** 1 mirada, sin errores de comportamiento. Contrastó la comparación con las páginas enlazadas y no encontró datos falsos. Se corrigió esta evidencia: la pérdida de color entre calles y suelo, y las recomendaciones de OpenStreetMap.
+
+**CI.** Typecheck, lint, tests, build y caminata simulada en Chromium y WebKit, con la recarga sin conexión, corren sobre el PR. Se mergea solo con CI verde en el último commit.
+
+**Sin comprobar:** un teléfono real, afuera y de día, así que falta confirmar que se distingue a pleno sol; la fluidez al acercar y alejar; Safari.
