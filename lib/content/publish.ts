@@ -11,7 +11,7 @@ import { INVISIBLE, visible } from "./visible";
 import { ROUTE_FILE } from "./walking-route";
 
 export const MIN_SCRIPT_WORDS = 150;
-export const MAX_SCRIPT_WORDS = 300;
+export const MAX_SCRIPT_WORDS = 420;
 
 const HTML = /<[!?/a-z]|&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i;
 const MARKDOWN = /\*\*|`|\[[^\]]*\]\(|^ {0,3}#{1,6}(?:\s|$)/m;
