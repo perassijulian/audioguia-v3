@@ -1,7 +1,7 @@
 ---
 id: "045"
 title: Panel compacto en En vivo
-status: todo
+status: doing
 depends_on: ["036"]
 ---
 
