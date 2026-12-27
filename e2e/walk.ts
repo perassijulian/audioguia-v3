@@ -202,6 +202,17 @@ export const listenButton = (page: Page, { title }: WalkPoint) => button(page, `
 export const pointItem = (page: Page, point: WalkPoint) =>
   page.getByRole("listitem").filter({ has: listenButton(page, point) });
 
+// The list is inside the panel, which starts closed each time the tour starts.
+export async function openPoints(page: Page) {
+  await button(page, "Ver los puntos").click();
+  await expect(button(page, "Ocultar los puntos")).toBeVisible();
+}
+
+export async function closePoints(page: Page) {
+  await button(page, "Ocultar los puntos").click();
+  await expect(button(page, "Ver los puntos")).toBeVisible();
+}
+
 // Through the links: a visit that starts in another page once broke the download.
 export async function openPreparation(page: Page, slug = "dev-test") {
   await page.goto("/");
