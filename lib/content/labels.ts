@@ -1,8 +1,10 @@
+import { formatDistance } from "../geo/format-distance";
 import type { LatLng } from "../geo/distance";
 import { routeDistanceM, tourDurationS } from "./route-stats";
 import { isPlaceholderVoice, type Tour } from "./schema";
 
-export { formatDistance } from "../geo/format-distance";
+export { formatDistance };
+
 
 export function formatDuration(seconds: number): string {
   const totalMinutes = Math.ceil(seconds / 60);
