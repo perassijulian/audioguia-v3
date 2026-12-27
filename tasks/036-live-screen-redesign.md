@@ -1,7 +1,7 @@
 ---
 id: "036"
 title: En vivo con mapa completo y reproductor
-status: todo
+status: doing
 depends_on: ["035"]
 ---
 
