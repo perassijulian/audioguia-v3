@@ -42,5 +42,6 @@ El 2026-12-27, sobre el recorrido `casas-de-chapa-y-madera`, en `draft`:
 - **Aprobación:** Julián aprobó la descripción y los seis puntos.
 - **Camino:** 1.730 m a pie. El paso entre el sendero y la calle, en Maipú y General Roca, lo confirmó Julián en el lugar.
 - **Audios:** seis, 10,5 minutos en total, de 93 a 118 segundos cada uno. Costo estimado de US$0,87; el gasto acumulado quedó en US$2,43.
+- **Imagen del inicio:** generada con el código de `content:map`, 27 KB, con el Chromium ya instalado en la máquina.
 
-Falta que Julián escuche los audios y diga si la duración y los cierres funcionan. Para publicar faltan, además, la imagen del camino y la caminata en el lugar, con la vista desde el punto de la iglesia.
+Falta que Julián escuche los audios y diga si la duración y los cierres funcionan. Para publicar falta, además, la caminata en el lugar, con la vista desde el punto de la iglesia.
