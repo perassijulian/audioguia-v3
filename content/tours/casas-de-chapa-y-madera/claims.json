@@ -1075,7 +1075,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Ficha «Casa Salomón», p. 23.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -1653,7 +1655,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Folleto adjunto sobre el templo antiguo: la capilla dejó de funcionar al inaugurarse el templo actual, el 7 de diciembre de 1949.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -2367,7 +2371,9 @@
         }
       ],
       "verdict": {
-        "status": "pendiente"
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 7: la zona se promociona como Paseo de los Antiguos Pobladores.",
+        "date": "2026-12-27"
       }
     },
     {
@@ -2896,12 +2902,24 @@
     }
   },
   "reviews": {
+    "05-la-escuelita": {
+      "hash": "3f2e7070048f0994680558f938027a11771da69d2673a36d6476680506dd08d0",
+      "date": "2026-12-27"
+    },
     "tour": {
       "hash": "9c85cd5f769a5207347ec64eb35b9cd2808001defd4cd583320860157c4d176c",
       "date": "2026-12-27"
     },
-    "05-la-escuelita": {
-      "hash": "3f2e7070048f0994680558f938027a11771da69d2673a36d6476680506dd08d0",
+    "02-biblioteca-sarmiento": {
+      "hash": "950abd94eb236b6db5211711227a7a67bd945c4ebe6720989f5f2b6b90113b61",
+      "date": "2026-12-27"
+    },
+    "03-ramos-generales": {
+      "hash": "c5be6b2d5a5bd17d8b2366061993869ff5a02ef893c5b75b67abb8e388e50c39",
+      "date": "2026-12-27"
+    },
+    "06-pueblo-viejo": {
+      "hash": "9c9019de0014370f9cfb13934183657bb4b5911d4b954cd9b71628ff28e1ed0e",
       "date": "2026-12-27"
     }
   }
