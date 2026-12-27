@@ -177,19 +177,10 @@
           "consultedOn": "2026-12-27",
           "supports": "Primer párrafo",
           "class": "institucional"
-        },
-        {
-          "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-64-1999-55843/texto",
-          "title": "Decreto 64/1999 | Argentina.gob.ar",
-          "consultedOn": "2026-12-27",
-          "supports": "Considerando sobre la residencia de la familia Ramos",
-          "class": "institucional"
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "La ficha lo dice; el decreto habla de construida hacia 1920, no de iniciada.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -1508,32 +1499,6 @@
     },
     {
       "subject": "04-iglesia-parroquial",
-      "statement": "La construcción empezó en 1896.",
-      "type": "hecho",
-      "sources": [
-        {
-          "url": "https://misionerosdigitales.com/2021/05/los-salesianos-del-fin-del-mundo-ushuaia-argentina/",
-          "title": "Los Salesianos del fin del mundo - Ushuaia — Misioneros Digitales",
-          "consultedOn": "2026-12-27",
-          "supports": "Segundo párrafo: la construcción se inició en 1896",
-          "class": "otra"
-        },
-        {
-          "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-64-1999-55843/texto",
-          "title": "Decreto 64/1999 | Argentina.gob.ar",
-          "consultedOn": "2026-12-27",
-          "supports": "Considerando sobre la Iglesia Parroquial: comenzada en 1896",
-          "class": "institucional"
-        }
-      ],
-      "verdict": {
-        "status": "sin-respaldo",
-        "note": "Hay otra versión, de 1894, que las fuentes citadas no muestran.",
-        "date": "2026-12-27"
-      }
-    },
-    {
-      "subject": "04-iglesia-parroquial",
       "statement": "La iglesia se inauguró el 24 de diciembre de 1898.",
       "type": "hecho",
       "sources": [
@@ -2840,21 +2805,19 @@
           "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=W829442066&format=json",
           "title": "Antigua iglesia parroquial, Avenida Maipú 939, Ushuaia — OpenStreetMap",
           "consultedOn": "2026-12-27",
-          "supports": "Ubicación del edificio: -54.808565, -68.31035. El punto se corrió 39 m al este, a la vereda de enfrente, para ver la fachada y el campanario",
+          "supports": "Ubicación del edificio: -54.808565, -68.31035. El punto se corrió 39 m al este, al sendero de enfrente, para ver la fachada y el campanario",
           "class": "otra"
         },
         {
           "url": "https://www.openstreetmap.org/node/8113700861",
           "title": "Nodo 8113700861 — OpenStreetMap",
           "consultedOn": "2026-12-27",
-          "supports": "Vereda de la costa, vía 871039639, en un cruce peatonal marcado",
+          "supports": "Sendero de la costa, vía 871039639, en el cruce peatonal marcado donde pasa por el acceso a un estacionamiento",
           "class": "otra"
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "El punto está a 39 m de la iglesia, pero el nodo no es solo vereda: ahí el sendero cruza el acceso a un estacionamiento.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     "05-la-escuelita": {
