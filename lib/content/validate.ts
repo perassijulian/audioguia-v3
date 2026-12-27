@@ -24,7 +24,7 @@ function findOverlaps({ slug, points }: Tour): ContentIssue[] {
 
 function findStaleRoute(tour: Tour): ContentIssue[] {
   if (tour.route === null || currentRoute(tour) !== null) return [];
-  const message = `the walking route is stale, the points moved or changed order: run pnpm content:route ${tour.slug}`;
+  const message = `the walking route is stale, the points or the confirmed walkways changed: run pnpm content:route ${tour.slug}`;
   return [{ tour: tour.slug, path: ROUTE_FILE, message }];
 }
 

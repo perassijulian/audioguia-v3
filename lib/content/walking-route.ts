@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { distanceM, type LatLng } from "../geo/distance";
+import { pastDate, text } from "./fields";
 
 export const ROUTE_FILE = "route.json";
+export const WALKWAYS_FILE = "walkways.json";
 
 /** Más lejos que esto, el camino no lleva al punto. */
 const MAX_GAP_M = 100;
@@ -12,14 +14,15 @@ const LENGTH_TOLERANCE = { ratio: 0.05, meters: 20 };
 const lat = z.number().min(-90).max(90);
 const lng = z.number().min(-180).max(180);
 const vertexSchema = z.tuple([lat, lng]);
+const pathSchema = z.array(vertexSchema).min(2);
 
 /** `[lat, lng]`, como los espera Leaflet. */
 export type Vertex = z.output<typeof vertexSchema>;
 
-const toLatLng = ([vertexLat, vertexLng]: Vertex): LatLng => ({ lat: vertexLat, lng: vertexLng });
+export const toLatLng = ([vertexLat, vertexLng]: Vertex): LatLng => ({ lat: vertexLat, lng: vertexLng });
 const toVertex = (point: LatLng): Vertex => [point.lat, point.lng];
 
-const pathLengthM = (path: readonly Vertex[]) =>
+export const pathLengthM = (path: readonly Vertex[]) =>
   path
     .slice(1)
     .reduce((total, vertex, i) => total + distanceM(toLatLng(path[i]), toLatLng(vertex)), 0);
@@ -27,7 +30,7 @@ const pathLengthM = (path: readonly Vertex[]) =>
 const legSchema = z
   .strictObject({
     distanceM: z.number().positive().max(MAX_LEG_M),
-    path: z.array(vertexSchema).min(2),
+    path: pathSchema,
   })
   .refine(
     (leg) => {
@@ -38,10 +41,25 @@ const legSchema = z
     { path: ["distanceM"], message: "is not the length of its path" },
   );
 
-/** El camino a pie, con los puntos con los que se calculó: si ya no son esos, venció. */
+const usedWalkwaySchema = z.strictObject({ from: text, path: pathSchema });
+
+/**
+ * Pasos que el servicio de rutas esquiva y que una persona confirmó en el lugar. Cada uno va entre el
+ * punto `from` y el siguiente, trazado en el sentido de la caminata.
+ */
+export const walkwaysFileSchema = z.strictObject({
+  walkways: z.array(
+    usedWalkwaySchema.extend({ reason: text, confirmedBy: text, confirmedOn: pastDate }),
+  ),
+});
+
+export type Walkway = z.output<typeof walkwaysFileSchema>["walkways"][number];
+
+/** El camino a pie, con los puntos y los pasos con los que se calculó: si ya no son esos, venció. */
 export const walkingRouteSchema = z
   .strictObject({
     points: z.array(z.strictObject({ lat, lng })).min(2),
+    walkways: z.array(usedWalkwaySchema),
     legs: z.array(legSchema),
   })
   .superRefine(({ points, legs }, context) => {
@@ -73,15 +91,21 @@ export type WalkingRoute = z.output<typeof walkingRouteSchema>;
 
 export interface RoutedPoints {
   points: readonly LatLng[];
+  walkways: readonly Walkway[];
   route: WalkingRoute | null;
 }
 
-/** El camino guardado, o `null` si no hay o si los puntos cambiaron de lugar o de orden. */
-export function currentRoute({ points, route }: RoutedPoints): WalkingRoute | null {
+/** De un paso, lo que cambia el camino. */
+export const toUsedWalkways = (walkways: readonly z.output<typeof usedWalkwaySchema>[]) =>
+  walkways.map(({ from, path }) => ({ from, path }));
+
+/** El camino guardado, o `null` si no hay o si cambiaron los puntos, su orden o los pasos. */
+export function currentRoute({ points, walkways, route }: RoutedPoints): WalkingRoute | null {
   const isCurrent =
     route !== null &&
     route.points.length === points.length &&
-    route.points.every((saved, i) => saved.lat === points[i].lat && saved.lng === points[i].lng);
+    route.points.every((saved, i) => saved.lat === points[i].lat && saved.lng === points[i].lng) &&
+    JSON.stringify(toUsedWalkways(walkways)) === JSON.stringify(toUsedWalkways(route.walkways));
   return isCurrent ? route : null;
 }
 
@@ -100,8 +124,8 @@ const isSameVertex = (a: Vertex, b: Vertex) => a[0] === b[0] && a[1] === b[1];
  * entre los mismos dos vértices va una sola vez, en cualquier sentido: dos líneas de puntos encimadas
  * se ven como una mancha. Los que se enciman con otros vértices quedan repetidos.
  */
-export function pathLines({ points, route }: RoutedPoints): Vertex[][] {
-  const legs = currentRoute({ points, route })?.legs ?? [];
+export function pathLines({ points, walkways, route }: RoutedPoints): Vertex[][] {
+  const legs = currentRoute({ points, walkways, route })?.legs ?? [];
   const walked = points.flatMap((point, i) => [toVertex(point), ...(legs[i]?.path ?? [])]);
 
   const drawn = new Set<string>();

@@ -5,12 +5,8 @@ import type { Tour } from "@/lib/content/schema";
 import { currentRoute } from "@/lib/content/walking-route";
 import { Sources } from "./Sources";
 
-export function AboutTour({
-  audio,
-  claims,
-  points,
-  route,
-}: Pick<Tour, "audio" | "claims" | "points" | "route">) {
+export function AboutTour({ tour }: { tour: Tour }) {
+  const { audio, claims, points } = tour;
   const groups = sourceGroups(claims, points);
 
   return (
@@ -38,9 +34,9 @@ export function AboutTour({
           <p>
             Es aproximada: suma los audios y la caminata a{" "}
             {WALKING_SPEED_KMH.toLocaleString("es-AR")} km/h.{" "}
-            {distanceNotice({ points, route })}
+            {distanceNotice(tour)}
           </p>
-          {currentRoute({ points, route }) && (
+          {currentRoute(tour) && (
             <p className="mt-3">
               El camino sale de{" "}
               <ExternalLink href="https://www.openstreetmap.org/copyright">OpenStreetMap</ExternalLink>

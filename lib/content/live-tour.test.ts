@@ -34,11 +34,13 @@ const tour: Tour = {
   },
   claims: EMPTY_CLAIMS,
   approvals: NO_APPROVALS,
+  walkways: [],
   route: null,
 };
 
 const route: Tour["route"] = {
   points: tour.points.map(({ lat, lng }) => ({ lat, lng })),
+  walkways: [],
   legs: [
     {
       distanceM: 1500,

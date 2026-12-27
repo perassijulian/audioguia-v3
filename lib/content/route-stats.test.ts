@@ -9,6 +9,7 @@ const tres = { lat: -54.8065, lng: -68.306 };
 
 const route = {
   points: [uno, dos],
+  walkways: [],
   legs: [{ distanceM: 350, path: [] }],
 };
 
@@ -24,47 +25,47 @@ const audioOf = (durationS: number) => ({
 
 describe("walkDistanceM", () => {
   it.each([[[]], [[uno]]])("is 0 without legs", (points) => {
-    expect(walkDistanceM({ points, route: null })).toBe(0);
+    expect(walkDistanceM({ points, walkways: [], route: null })).toBe(0);
   });
 
   it("adds up the legs in order", () => {
-    const distance = walkDistanceM({ points: [uno, dos, tres], route: null });
+    const distance = walkDistanceM({ points: [uno, dos, tres], walkways: [], route: null });
     expect(distance).toBeGreaterThan(236);
     expect(distance).toBeLessThan(242);
   });
 
   it("depends on the order of the points", () => {
-    expect(walkDistanceM({ points: [uno, tres, dos], route: null })).toBeGreaterThan(
-      walkDistanceM({ points: [uno, dos, tres], route: null }),
+    expect(walkDistanceM({ points: [uno, tres, dos], walkways: [], route: null })).toBeGreaterThan(
+      walkDistanceM({ points: [uno, dos, tres], walkways: [], route: null }),
     );
   });
 
   it("adds up the legs of the walking route", () => {
-    expect(walkDistanceM({ points: [uno, dos], route })).toBe(350);
+    expect(walkDistanceM({ points: [uno, dos], walkways: [], route })).toBe(350);
   });
 
   it("goes back to the straight line when the route is stale", () => {
     const points = [dos, uno];
-    expect(walkDistanceM({ points, route })).toBe(walkDistanceM({ points, route: null }));
+    expect(walkDistanceM({ points, walkways: [], route })).toBe(walkDistanceM({ points, walkways: [], route: null }));
   });
 });
 
 describe("tourDurationS", () => {
   it("is the audio alone when there is nothing to walk", () => {
-    expect(tourDurationS({ points: [], route: null, audio: { a: audioOf(20), b: audioOf(12.5) } })).toBe(32.5);
+    expect(tourDurationS({ points: [], walkways: [], route: null, audio: { a: audioOf(20), b: audioOf(12.5) } })).toBe(32.5);
   });
 
   it("adds the walk at a constant pace", () => {
     const points = [uno, dos];
-    const walkS = tourDurationS({ points, route: null, audio: {} });
-    expect(walkS).toBeCloseTo((walkDistanceM({ points, route: null }) / 1000 / WALKING_SPEED_KMH) * 3600);
+    const walkS = tourDurationS({ points, walkways: [], route: null, audio: {} });
+    expect(walkS).toBeCloseTo((walkDistanceM({ points, walkways: [], route: null }) / 1000 / WALKING_SPEED_KMH) * 3600);
     expect(walkS).toBeGreaterThan(100);
     expect(walkS).toBeLessThan(105);
-    expect(tourDurationS({ points, route: null, audio: { a: audioOf(60) } })).toBeCloseTo(walkS + 60);
+    expect(tourDurationS({ points, walkways: [], route: null, audio: { a: audioOf(60) } })).toBeCloseTo(walkS + 60);
   });
 
   it("walks the saved route", () => {
-    const walkS = tourDurationS({ points: [uno, dos], route, audio: {} });
+    const walkS = tourDurationS({ points: [uno, dos], walkways: [], route, audio: {} });
     expect(walkS).toBeCloseTo((0.35 / WALKING_SPEED_KMH) * 3600);
   });
 

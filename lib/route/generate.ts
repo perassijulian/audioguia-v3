@@ -8,12 +8,22 @@ import { visible } from "../content/visible";
 import {
   currentRoute,
   ROUTE_FILE,
+  pathLengthM,
   routeGapsM,
+  toLatLng,
+  toUsedWalkways,
   type WalkingRoute,
   walkingRouteSchema,
+  type Walkway,
 } from "../content/walking-route";
 import { distanceM } from "../geo/distance";
-import { fetchLegs } from "./osrm";
+import { fetchLegs, type ServiceLeg } from "./osrm";
+
+/**
+ * Más estricto que el de los puntos: lo que falte entre el paso y el camino se une en línea recta, y un
+ * paso confirmado puede estar rodeado de agua. Alcanza para lo que se corre un trazado.
+ */
+const MAX_WALKWAY_GAP_M = 20;
 
 export interface RouteContext {
   root: string;
@@ -34,10 +44,54 @@ async function loadRoutableTour(slug: string, contentDir: string): Promise<Tour>
   return tour;
 }
 
-async function requestRoute({ points }: Tour, fetchFn: typeof fetch): Promise<WalkingRoute> {
+const walkwayFrom = ({ walkways }: Tour, id: string) => walkways.find(({ from }) => from === id);
+
+/** Une los tramos del servicio hasta el paso y desde el paso, con el paso en el medio. */
+function throughWalkway(before: ServiceLeg, { from, path }: Walkway, after: ServiceLeg) {
+  const joints = [
+    { end: "inicio", vertex: before.path.at(-1), walkwayEnd: path[0] },
+    { end: "fin", vertex: after.path[0], walkwayEnd: path[path.length - 1] },
+  ];
+  const gapsM = joints.map(({ end, vertex, walkwayEnd }) => {
+    if (!vertex) throw new Error(`el servicio no llega al ${end} del paso de ${from}`);
+    const gapM = distanceM(toLatLng(vertex), toLatLng(walkwayEnd));
+    if (gapM > MAX_WALKWAY_GAP_M) {
+      throw new Error(
+        `el ${end} del paso de ${from} queda a ${Math.round(gapM)} m del camino más cercano, y el máximo es ${MAX_WALKWAY_GAP_M} m`,
+      );
+    }
+    return gapM;
+  });
+  const walkwayM = gapsM[0] + pathLengthM(path) + gapsM[1];
+  return {
+    distanceM: Math.round(before.distanceM + walkwayM + after.distanceM),
+    path: [...before.path, ...path, ...after.path],
+  };
+}
+
+async function requestLegs(tour: Tour, fetchFn: typeof fetch): Promise<ServiceLeg[]> {
+  const { points } = tour;
+  const stops = points.flatMap((point) => {
+    const path = walkwayFrom(tour, point.id)?.path;
+    return path ? [point, toLatLng(path[0]), toLatLng(path[path.length - 1])] : [point];
+  });
+  const answered = await fetchLegs(stops, fetchFn);
+  let next = 0;
+  return points.slice(0, -1).map(({ id }) => {
+    const walkway = walkwayFrom(tour, id);
+    const before = answered[next++];
+    if (!walkway) return before;
+    // Entre el inicio y el fin del paso, el servicio da la vuelta que se quiere evitar.
+    next++;
+    return throughWalkway(before, walkway, answered[next++]);
+  });
+}
+
+async function requestRoute(tour: Tour, fetchFn: typeof fetch): Promise<WalkingRoute> {
   const result = walkingRouteSchema.safeParse({
-    points: points.map(({ lat, lng }) => ({ lat, lng })),
-    legs: await fetchLegs(points, fetchFn),
+    points: tour.points.map(({ lat, lng }) => ({ lat, lng })),
+    walkways: toUsedWalkways(tour.walkways),
+    legs: await requestLegs(tour, fetchFn),
   });
   if (result.success) return result.data;
   const problems = result.error.issues.map(
@@ -50,7 +104,14 @@ async function requestRoute({ points }: Tour, fetchFn: typeof fetch): Promise<Wa
 const toJson = (route: WalkingRoute) =>
   `${JSON.stringify(route, null, 2).replace(/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g, "[$1, $2]")}\n`;
 
-function describe({ slug, points }: Tour, route: WalkingRoute): string {
+function describeWalkway(walkway: Walkway | undefined): string {
+  if (!walkway) return "";
+  const { reason, confirmedBy, confirmedOn } = walkway;
+  return `, por un paso confirmado por ${visible(confirmedBy)} el ${confirmedOn}: ${visible(reason)}`;
+}
+
+function describe(tour: Tour, route: WalkingRoute): string {
+  const { slug, points } = tour;
   const meters = (value: number) => `${Math.round(value)} m`;
   const straight = points.slice(1).map((point, i) => distanceM(points[i], point));
   const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
@@ -60,7 +121,7 @@ function describe({ slug, points }: Tour, route: WalkingRoute): string {
     `${slug}: camino a pie`,
     ...route.legs.map(
       (leg, i) =>
-        `- ${points[i].id} a ${points[i + 1].id}: ${compare(leg.distanceM, straight[i])}`,
+        `- ${points[i].id} a ${points[i + 1].id}: ${compare(leg.distanceM, straight[i])}${describeWalkway(walkwayFrom(tour, points[i].id))}`,
     ),
     `Total: ${compare(sum(route.legs.map((leg) => leg.distanceM)), sum(straight))}`,
     "Distancia de cada punto al camino:",
@@ -88,7 +149,7 @@ export async function runGenerateRoute(
     const saved = currentRoute(tour);
     if (saved) {
       print(describe(tour, saved));
-      print(`Los puntos no cambiaron: no se pidió de nuevo. Para rehacerlo, borrá ${file}.`);
+      print(`Los puntos y los pasos no cambiaron: no se pidió de nuevo. Para rehacerlo, borrá ${file}.`);
       return 0;
     }
 

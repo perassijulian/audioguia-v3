@@ -20,12 +20,13 @@ export function formatPointCount(count: number): string {
 export function tourFacts({
   points,
   audio,
+  walkways,
   route,
 }: RoutedPoints & Pick<Tour, "audio">): string {
   return [
     formatPointCount(points.length),
-    formatDistance(walkDistanceM({ points, route })),
-    formatDuration(tourDurationS({ points, audio, route })),
+    formatDistance(walkDistanceM({ points, walkways, route })),
+    formatDuration(tourDurationS({ points, audio, walkways, route })),
   ].join(" · ");
 }
 

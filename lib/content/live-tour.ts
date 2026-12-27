@@ -20,7 +20,7 @@ export interface LiveTourData {
 }
 
 export function toLiveTourData(
-  { slug, title, points, audio, route }: Tour,
+  { slug, title, points, audio, walkways, route }: Tour,
   debug: boolean,
 ): LiveTourData {
   return {
@@ -35,7 +35,7 @@ export function toLiveTourData(
       radiusM,
       audioSrc: id in audio ? `/${audio[id].file}` : null,
     })),
-    path: pathLines({ points, route }),
+    path: pathLines({ points, walkways, route }),
   };
 }
 

@@ -73,6 +73,7 @@ it("asks once for the walk between the points, in order, and saves it", async ()
       { lat: -54.8075, lng: -68.304 },
       { lat: -54.8075, lng: -68.306 },
     ],
+    walkways: [],
     legs: [
       {
         distanceM: 128,
@@ -113,6 +114,89 @@ it("replaces a stale route", async () => {
   expect(await run()).toBe(0);
   expect(fetchFn).toHaveBeenCalledTimes(2);
   expect(JSON.parse((await saved())!).points[0].lng).toBe(-68.304);
+});
+
+const WALKWAY = {
+  from: "01-uno",
+  path: [
+    [-54.8073, -68.3045],
+    [-54.8072, -68.305],
+    [-54.8073, -68.3055],
+  ],
+  reason: "El mapa lo da por cerrado.",
+  confirmedBy: "Ana",
+  confirmedOn: "2026-12-27",
+};
+const declare = (changes: object = {}) =>
+  writeFile(at("walkways.json"), JSON.stringify({ walkways: [{ ...WALKWAY, ...changes }] }));
+
+const straightLeg = (from: number[], to: number[], distance: number) => ({
+  distance,
+  steps: [{ geometry: { coordinates: [from, to] } }],
+});
+// Hasta el inicio del paso, la vuelta que da el servicio para esquivarlo, y desde el fin.
+const aroundWalkway = (start = [-68.3045, -54.8074], end = [-68.3055, -54.8074]) => ({
+  code: "Ok",
+  routes: [
+    {
+      legs: [
+        straightLeg(START, start, 32),
+        straightLeg(start, [-68.3, -54.8], 9000),
+        straightLeg(end, END, 32),
+      ],
+    },
+  ],
+});
+
+it("goes through a confirmed walkway, still with a single request", async () => {
+  await declare();
+  fetchFn.mockImplementation(async () => Response.json(aroundWalkway()));
+  expect(await run()).toBe(0);
+  expect(fetchFn).toHaveBeenCalledTimes(1);
+  expect(String(fetchFn.mock.calls[0][0])).toContain(
+    "/foot/-68.304,-54.8075;-68.3045,-54.8073;-68.3055,-54.8073;-68.306,-54.8075?",
+  );
+
+  const { tour, issues } = await loadTour("ok", path.join(root, "content/tours"));
+  expect(issues).toEqual([]);
+  expect(tour?.route?.walkways).toEqual([{ from: WALKWAY.from, path: WALKWAY.path }]);
+  expect(tour?.route?.legs).toHaveLength(1);
+  const [leg] = tour!.route!.legs;
+  expect(leg.path).toEqual([
+    [-54.8074, -68.304],
+    [-54.8074, -68.3045],
+    ...WALKWAY.path,
+    [-54.8074, -68.3055],
+    [-54.8074, -68.306],
+  ]);
+  // 32 m + 11 m hasta el paso + 68 m del paso + 11 m + 32 m.
+  expect(leg.distanceM).toBe(154);
+  expect(output).toMatch(/01-uno a 02-dos: 154 m a pie.*paso confirmado por Ana el 2026-12-27/);
+});
+
+it("asks again when a walkway is declared", async () => {
+  await run();
+  await declare();
+  fetchFn.mockImplementation(async () => Response.json(aroundWalkway()));
+  expect(await run()).toBe(0);
+  expect(fetchFn).toHaveBeenCalledTimes(2);
+});
+
+it.each([
+  { name: "start", answered: aroundWalkway([-68.3045, -54.8077]) },
+  { name: "end", answered: aroundWalkway(undefined, [-68.3055, -54.8077]) },
+])("saves nothing when no path reaches the $name of the walkway", async ({ answered }) => {
+  await declare();
+  fetchFn.mockImplementation(async () => Response.json(answered));
+  expect(await run()).toBe(1);
+  expect(await saved()).toBeNull();
+  expect(output).toMatch(/No se guardó nada: .*01-uno.* a 44 m/);
+});
+
+it("saves nothing when the service does not answer every stop", async () => {
+  await declare();
+  expect(await run()).toBe(1);
+  expect(await saved()).toBeNull();
 });
 
 it("replaces a broken file", async () => {

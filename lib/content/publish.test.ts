@@ -52,7 +52,7 @@ const retraceRoute = async () => {
     distanceM: distanceM(points[i], to),
     path: [points[i], to].map(({ lat, lng }) => [lat, lng]),
   }));
-  await writeFile(tourPath("route.json"), JSON.stringify({ points, legs }));
+  await writeFile(tourPath("route.json"), JSON.stringify({ points, walkways: [], legs }));
 };
 
 /** Deja vigentes las revisiones, para ver sola la regla que se rompió. */

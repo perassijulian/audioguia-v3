@@ -19,19 +19,20 @@ const legUnoDos = {
     [-54.8074, -68.306],
   ],
 };
-const route = walkingRouteSchema.parse({ points: [uno, dos], legs: [legUnoDos] });
+const route = walkingRouteSchema.parse({ points: [uno, dos], walkways: [], legs: [legUnoDos] });
 
 describe("walkingRouteSchema", () => {
   const withLeg = (changes: object) => ({
     points: [uno, dos],
+    walkways: [],
     legs: [{ ...legUnoDos, ...changes }],
   });
 
   it.each([
-    { name: "without legs", data: { points: [uno, dos], legs: [] } },
+    { name: "without legs", data: { points: [uno, dos], walkways: [], legs: [] } },
     {
       name: "with a leg for each point",
-      data: { points: [uno, dos], legs: [legUnoDos, legUnoDos] },
+      data: { points: [uno, dos], walkways: [], legs: [legUnoDos, legUnoDos] },
     },
     { name: "with an empty path", data: withLeg({ path: [] }) },
     { name: "with a path of one vertex", data: withLeg({ path: legUnoDos.path.slice(0, 1) }) },
@@ -52,6 +53,7 @@ describe("walkingRouteSchema", () => {
       name: "of many kilometers",
       data: {
         points: [uno, { lat: -54.6, lng: -68.304 }],
+        walkways: [],
         legs: [
           {
             distanceM: 23_073,
@@ -71,7 +73,7 @@ describe("walkingRouteSchema", () => {
 
 describe("currentRoute", () => {
   it("is the saved one while the points are the same", () => {
-    expect(currentRoute({ points: [uno, dos], route })).toBe(route);
+    expect(currentRoute({ points: [uno, dos], walkways: [], route })).toBe(route);
   });
 
   it.each([
@@ -80,13 +82,47 @@ describe("currentRoute", () => {
     { name: "is added", points: [uno, dos, tres] },
     { name: "is removed", points: [uno] },
   ])("is none when a point $name", ({ points }) => {
-    expect(currentRoute({ points, route })).toBeNull();
+    expect(currentRoute({ points, walkways: [], route })).toBeNull();
+  });
+});
+
+describe("currentRoute with confirmed walkways", () => {
+  const walkway = {
+    from: "01-uno",
+    path: [
+      [-54.8073, -68.3045],
+      [-54.8073, -68.3055],
+    ] satisfies [number, number][],
+    reason: "El mapa lo da por cerrado.",
+    confirmedBy: "Ana",
+    confirmedOn: "2026-12-27",
+  };
+  const { from, path: trace } = walkway;
+  const withWalkway = { ...route, walkways: [{ from, path: trace }] };
+  const points = [uno, dos];
+
+  it("is the saved one while they are the same, whatever their explanation says", () => {
+    const walkways = [{ ...walkway, reason: "Otro motivo." }];
+    expect(currentRoute({ points, walkways, route: withWalkway })).toBe(withWalkway);
+  });
+
+  it.each([
+    { name: "is added", walkways: [walkway], route },
+    { name: "is removed", walkways: [], route: withWalkway },
+    { name: "changes leg", walkways: [{ ...walkway, from: "02-dos" }], route: withWalkway },
+    {
+      name: "changes its path",
+      walkways: [{ ...walkway, path: [...trace].reverse() }],
+      route: withWalkway,
+    },
+  ])("is none when one $name", ({ walkways, route: saved }) => {
+    expect(currentRoute({ points, walkways, route: saved })).toBeNull();
   });
 });
 
 describe("pathLines", () => {
   it("reaches every point, although the path passes a few meters away", () => {
-    expect(pathLines({ points: [uno, dos], route })).toEqual([
+    expect(pathLines({ points: [uno, dos], walkways: [], route })).toEqual([
       [[uno.lat, uno.lng], ...legUnoDos.path, [dos.lat, dos.lng]],
     ]);
   });
@@ -95,7 +131,7 @@ describe("pathLines", () => {
     { name: "without a route", route: null },
     { name: "with a stale one", route },
   ])("joins the points in a straight line $name", ({ route: saved }) => {
-    expect(pathLines({ points: [uno, dos, tres], route: saved })).toEqual([
+    expect(pathLines({ points: [uno, dos, tres], walkways: [], route: saved })).toEqual([
       [
         [uno.lat, uno.lng],
         [dos.lat, dos.lng],
@@ -105,12 +141,13 @@ describe("pathLines", () => {
   });
 
   it("has no line with a single point", () => {
-    expect(pathLines({ points: [uno], route: null })).toEqual([]);
+    expect(pathLines({ points: [uno], walkways: [], route: null })).toEqual([]);
   });
 
   it("draws once what is walked twice, in any direction", () => {
     const back = walkingRouteSchema.parse({
       points: [uno, dos, tres],
+      walkways: [],
       legs: [
         legUnoDos,
         {
@@ -124,7 +161,7 @@ describe("pathLines", () => {
         },
       ],
     });
-    expect(pathLines({ points: [uno, dos, tres], route: back })).toEqual([
+    expect(pathLines({ points: [uno, dos, tres], walkways: [], route: back })).toEqual([
       [[uno.lat, uno.lng], ...legUnoDos.path, [dos.lat, dos.lng]],
       [
         [-54.8074, -68.305],
@@ -169,7 +206,55 @@ describe("route.json", () => {
   it("is stale when the points it was made with are others", async () => {
     await write({ ...route, points: [uno, { ...dos, lng: -68.3061 }] });
     expect((await check()).problems).toEqual([
-      "route.json: the walking route is stale, the points moved or changed order: run pnpm content:route ok",
+      "route.json: the walking route is stale, the points or the confirmed walkways changed: run pnpm content:route ok",
+    ]);
+  });
+
+  const walkway = {
+    from: "01-uno",
+    path: [
+      [-54.8073, -68.3045],
+      [-54.8073, -68.3055],
+    ],
+    reason: "El mapa lo da por cerrado.",
+    confirmedBy: "Ana",
+    confirmedOn: "2026-12-27",
+  };
+  const writeWalkways = (walkways: unknown[]) =>
+    writeFile(path.join(contentDir, "ok/walkways.json"), JSON.stringify({ walkways }));
+
+  it("is stale when a confirmed walkway is added", async () => {
+    await write(route);
+    await writeWalkways([walkway]);
+    const { tour, problems } = await check();
+    expect(problems).toEqual([expect.stringContaining("the walking route is stale")]);
+    expect(tour?.walkways).toEqual([walkway]);
+  });
+
+  it.each([
+    { name: "of an unknown point", walkways: [{ ...walkway, from: "09-otro" }], problem: "not a" },
+    { name: "from the last point", walkways: [{ ...walkway, from: "02-dos" }], problem: "last" },
+    { name: "twice in a leg", walkways: [walkway, walkway], problem: "more than one" },
+    {
+      name: "of one vertex",
+      walkways: [{ ...walkway, path: walkway.path.slice(0, 1) }],
+      problem: "path",
+    },
+    { name: "without a reason", walkways: [{ ...walkway, reason: " " }], problem: "reason" },
+    {
+      name: "that nobody confirmed",
+      walkways: [{ ...walkway, confirmedBy: undefined }],
+      problem: "confirmedBy",
+    },
+    {
+      name: "confirmed in the future",
+      walkways: [{ ...walkway, confirmedOn: "2999-01-01" }],
+      problem: "future",
+    },
+  ])("rejects a walkway $name", async ({ walkways, problem }) => {
+    await writeWalkways(walkways);
+    expect((await check()).problems).toEqual([
+      expect.stringMatching(new RegExp(`^walkways\\.json: .*${problem}`)),
     ]);
   });
 

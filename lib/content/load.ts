@@ -14,7 +14,13 @@ import {
   tourFileSchema,
   type TourPoint,
 } from "./schema";
-import { ROUTE_FILE, walkingRouteSchema } from "./walking-route";
+import {
+  ROUTE_FILE,
+  walkingRouteSchema,
+  type Walkway,
+  WALKWAYS_FILE,
+  walkwaysFileSchema,
+} from "./walking-route";
 
 const POINT_FILE = /^\d{2}-[a-z0-9-]+\.md$/;
 const AUDIO_EXTENSIONS = ["mp3", "wav"];
@@ -165,6 +171,28 @@ async function loadClaims(tourDir: string, pointIds: Set<string>, report: Report
   return claims;
 }
 
+async function loadWalkways(
+  tourDir: string,
+  order: string[],
+  pointIds: Set<string>,
+  report: Report,
+): Promise<Walkway[]> {
+  const file = WALKWAYS_FILE;
+  const { walkways } = (await loadOptionalJson(walkwaysFileSchema, tourDir, file, report)) ?? {
+    walkways: [],
+  };
+  const ids = walkways.map(({ from }) => from);
+  for (const id of new Set(ids)) {
+    if (!pointIds.has(id)) {
+      report(file, `"${id}" is not a point of this tour`);
+    } else if (id === order.at(-1)) {
+      report(file, `"${id}" is the last point, no leg starts there`);
+    }
+    if (ids.indexOf(id) !== ids.lastIndexOf(id)) report(file, `"${id}" has more than one walkway`);
+  }
+  return walkways;
+}
+
 export async function listTourSlugs(contentDir = defaultContentDir()): Promise<string[]> {
   const entries = await readdir(contentDir, { withFileTypes: true });
   return entries
@@ -189,10 +217,11 @@ export async function loadTour(
   const { order, ...details } = tourFile;
   const { points, fileIds } = await loadPoints(tourDir, order, report);
   const audio = await loadAudio(slug, tourDir, fileIds, report);
+  const walkways = await loadWalkways(tourDir, order, fileIds, report);
   const route = await loadOptionalJson(walkingRouteSchema, tourDir, ROUTE_FILE, report);
   const claims = await loadClaims(tourDir, fileIds, report);
   // Una aprobación de un punto borrado no es un problema: solo el comando de aprobación la quita.
   const approvals =
     (await loadOptionalJson(approvalsFileSchema, tourDir, "approvals.json", report)) ?? NO_APPROVALS;
-  return { tour: { slug, ...details, points, audio, route, claims, approvals }, issues };
+  return { tour: { slug, ...details, points, audio, walkways, route, claims, approvals }, issues };
 }

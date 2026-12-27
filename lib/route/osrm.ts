@@ -33,6 +33,11 @@ const answerSchema = z.object({
 });
 const rejectionSchema = z.object({ code: z.string().max(40) });
 
+export interface ServiceLeg {
+  distanceM: number;
+  path: Vertex[];
+}
+
 const round = (degrees: number) => Number(degrees.toFixed(DECIMALS));
 
 function networkErrorCode(error: unknown): string {
@@ -49,14 +54,14 @@ function parseJson(text: string): unknown {
   }
 }
 
-/** Los tramos a pie entre los puntos, en orden y como los contesta el servicio: falta revisarlos. */
+/** Un tramo a pie entre cada parada y la siguiente, como los contesta el servicio: falta revisarlos. */
 export async function fetchLegs(
-  points: readonly LatLng[],
+  stops: readonly LatLng[],
   fetchFn: typeof fetch,
-): Promise<{ distanceM: number; path: Vertex[] }[]> {
-  const stops = points.map(({ lat, lng }) => `${lng},${lat}`).join(";");
+): Promise<ServiceLeg[]> {
+  const coordinates = stops.map(({ lat, lng }) => `${lng},${lat}`).join(";");
   // El trazado se pide por paso: el de la ruta entera no dice dónde termina cada tramo.
-  const url = `${ENDPOINT}/${stops}?overview=false&steps=true&geometries=geojson`;
+  const url = `${ENDPOINT}/${coordinates}?overview=false&steps=true&geometries=geojson`;
   let status: number;
   let text: string;
   try {
@@ -78,7 +83,11 @@ export async function fetchLegs(
     const code = rejection.success ? `, ${visible(rejection.data.code)}` : "";
     throw new Error(`el servicio de rutas no dio un camino (${status}${code})`);
   }
-  return answer.data.routes[0].legs.map(({ distance, steps }) => ({
+  const { legs } = answer.data.routes[0];
+  if (legs.length !== stops.length - 1) {
+    throw new Error(`el servicio de rutas dio ${legs.length} tramos en vez de ${stops.length - 1}`);
+  }
+  return legs.map(({ distance, steps }) => ({
     distanceM: Math.round(distance),
     path: steps
       .flatMap(({ geometry }) => geometry.coordinates)
