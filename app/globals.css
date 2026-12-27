@@ -15,7 +15,7 @@
   --beacon: #b4231a;
   /* Dónde está la persona. */
   --position: #0b63ce;
-  /* El mapa mientras no llegan las teselas. */
+  /* El mapa mientras no llega el fondo, o si no se puede dibujar. */
   --map-empty: #dbe6e6;
 }
 

@@ -19,10 +19,10 @@ import {
   Marker,
   Polyline,
   Popup,
-  TileLayer,
   useMap,
   ZoomControl,
 } from "react-leaflet";
+import { addWhenLoaded } from "@/lib/map/add-when-loaded";
 import { NUMBER_BADGE } from "@/components/tour/NumberBadge";
 import { Button } from "@/components/ui/Button";
 import { pointStage } from "@/lib/session/point-status";
@@ -61,6 +61,13 @@ export interface MapCanvasProps {
   insets?: MapInsets;
 }
 
+const link = (href: string, name: string) =>
+  `<a href="${href}" target="_blank" rel="noopener">${name}</a>`;
+const ATTRIBUTION = [
+  link("https://openfreemap.org", "OpenFreeMap"),
+  link("https://openmaptiles.org/", "© OpenMapTiles"),
+  link("https://www.openstreetmap.org/copyright", "© OpenStreetMap"),
+].join(" ");
 const MAX_ZOOM = 19;
 const MAX_INITIAL_ZOOM = 16;
 const EDGE_PX = 40;
@@ -68,6 +75,16 @@ const MIN_FREE_HEIGHT_PX = 120;
 const NO_INSETS: MapInsets = { topPx: 0, bottomPx: 0 };
 const MARKER_PX = 48;
 const HIGHLIGHTED_Z_OFFSET = 1000;
+
+// MapLibre is heavy: it loads apart, and the points do not wait for it.
+function BaseMap() {
+  const map = useMap();
+  useEffect(
+    () => addWhenLoaded(map, async () => (await import("./base-layer")).createBaseLayer()),
+    [map],
+  );
+  return null;
+}
 
 function createNumberIcon(number: number, title: string) {
   const badge = document.createElement("span");
@@ -245,12 +262,8 @@ export default function MapCanvas({
           zoomControl={false}
           attributionControl={false}
         >
-          <TileLayer
-            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-            maxZoom={MAX_ZOOM}
-            attribution='© colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-          />
-          <AttributionControl prefix={false} />
+          <BaseMap />
+          <AttributionControl prefix={ATTRIBUTION} />
           <ZoomControl
             position={isFullScreen ? "bottomleft" : "topleft"}
             zoomInTitle="Acercar"

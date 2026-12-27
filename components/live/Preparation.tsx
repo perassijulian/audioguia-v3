@@ -74,8 +74,8 @@ export function Preparation({
               </summary>
               <p>
                 Tu ubicación se usa solo en este dispositivo, para que suenen las historias y para
-                mostrarte en el mapa. El mapa se descarga de OpenStreetMap, que puede saber qué
-                zona estás mirando.
+                mostrarte en el mapa. El mapa se descarga de OpenFreeMap, que puede saber qué zona
+                estás mirando.
               </p>
             </details>
           </PreparationItem>
