@@ -37,7 +37,7 @@ Si existe `CLAUDE.local.md`, leelo también: tiene reglas de la máquina y no se
 ## Contenido
 
 - Radio por defecto: 35 m. Dos puntos del mismo recorrido no superponen radios.
-- Guion de 150 a 300 palabras (se exige al publicar).
+- Guion de 150 a 420 palabras (se exige al publicar).
 - Un recorrido `draft` no aparece en producción. Un `published` incompleto hace fallar el build.
 - `pnpm content:approve <slug>` aprueba lo pendiente y escribe `approvals.json`. Lo corre solo Julián, en su terminal.
 - `pnpm content:route <slug>` guarda en `route.json` el camino a pie entre los puntos. Se corre a mano, y de nuevo si cambian de lugar o de orden: ni la app ni CI llaman al servicio de rutas. Un `published` lo exige vigente. Un paso que se camina y el servicio esquiva se declara en `walkways.json`: solo lo declara una persona que lo confirmó en el lugar, nunca la IA por su cuenta.
