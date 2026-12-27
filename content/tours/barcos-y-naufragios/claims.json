@@ -1270,39 +1270,6 @@
     },
     {
       "subject": "04-casa-de-gobierno",
-      "statement": "No hay acuerdo sobre cuántos habitantes tenía Ushuaia en 1930: las cifras van de 800 a 1.400, y la más alta no cuenta soldados ni presos.",
-      "type": "disputado",
-      "sources": [
-        {
-          "url": "https://www.diarioprensa.com.ar/lo-que-nadie-sabe-del-naufragio-del-monte-cervantes/",
-          "title": "Lo que nadie sabe del naufragio del Monte Cervantes… - Diario Prensa",
-          "consultedOn": "2026-12-26",
-          "supports": "Una Ushuaia con 800 habitantes",
-          "class": "otra"
-        },
-        {
-          "url": "https://urn.dsm.museum/DSA/DSA13_1990_143162_DreyerJasper.pdf",
-          "title": "Der Untergang der Monte Cervantes, Deutsches Schiffahrtsarchiv 13 (1990)",
-          "consultedOn": "2026-12-26",
-          "supports": "Capítulo «Das Leben der Geretteten in Ushuaia»: 1.400 habitantes, sin contar soldados ni presos",
-          "class": "institucional"
-        },
-        {
-          "url": "https://www.lanacion.com.ar/lifestyle/se-hundio-dos-veces-y-no-se-supo-nada-mas-del-capitan-la-tragica-historia-del-monte-cervantes-el-nid20062022/",
-          "title": "Se hundió dos veces y no se supo nada más del capitán: la trágica historia del Monte Cervantes - LA NACION",
-          "consultedOn": "2026-12-26",
-          "supports": "Versión intermedia: entre 900 y 1.000 habitantes",
-          "class": "otra"
-        }
-      ],
-      "verdict": {
-        "status": "respaldado",
-        "note": "Lo dice: Una Ushuaia con 800 habitantes; Capítulo «Das Leben der Geretteten in Ushuaia»: 1.400 habitantes, sin contar soldados ni presos; Versión intermedia: entre 900 y 1.000 habitantes.",
-        "date": "2026-12-26"
-      }
-    },
-    {
-      "subject": "04-casa-de-gobierno",
       "statement": "El Monte Sarmiento, de la misma compañía, recogió a los náufragos días después.",
       "type": "hecho",
       "sources": [
@@ -1578,7 +1545,7 @@
     },
     {
       "subject": "05-museo-del-fin-del-mundo",
-      "statement": "Los náufragos se separaron: un grupo salió en bote hacia bahía Thetis y a otros los rescató el vapor Amadeo.",
+      "statement": "El vapor Amadeo rescató a una parte de los náufragos y otra parte se dirigió en bote a bahía Thetis.",
       "type": "hecho",
       "sources": [
         {
