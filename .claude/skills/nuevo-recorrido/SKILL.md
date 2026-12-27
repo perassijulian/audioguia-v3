@@ -163,7 +163,7 @@ Un testimonio es lo que alguien contó y nadie publicó. Va en `sources` de una 
 - No señales una casa particular como prostíbulo solo por un testimonio: hace falta una fuente publicada que lo respalde. Tampoco des pistas para reconocerla.
 - Si lo que contó Julián no cumple estas reglas, no lo suavices por tu cuenta: decile qué parte no entra y que decida.
 - **Mostrale la entrada completa antes de seguir**, con su `statement`, y esperá su OK. Hasta entonces no la escribas en el repo ni en el guion.
-- `statement` y guion dicen que se cuenta, no que pasó: "En el barrio cuentan que de noche canta un marinero". Cada frase del relato se tiene que oír como relato: no pases a afirmar en la siguiente.
+- `statement` y guion dicen que se cuenta, no que pasó: "En el barrio cuentan que de noche canta un marinero". No hace falta una marca en cada frase: alcanza con que al oírla quede claro que sigue siendo parte del relato. Un resumen o un título no cubren al guion.
 
 ### Guion
 
@@ -232,10 +232,12 @@ Mal: supone lo anterior, da indicaciones y no nombra el punto:
 
 Commiteá solo `content/tours/<slug>/` en la rama. Antes de pushear y abrir el PR, preguntale a Julián, salvo que `CLAUDE.md` delegue esa tarea. El PR va en draft, porque falta verificar. Esta skill no mergea, no aprueba y no pasa nada a `published`.
 
-Informale a Julián, y repetilo en el PR:
+**Con algún testimonio, no pushees la rama ni abras el PR**, aunque esté delegado: el repo es público y falta controlar que no identifique a nadie. Los commits quedan locales, y pushea `/verificar-guion` desde este mismo worktree cuando los da por buenos. Si la rama ya estaba pusheada, no pushees nada más y avisale a Julián.
+
+Informale a Julián, y repetilo en el PR o, si hay testimonios, en el cuerpo del commit, de donde lo toma `/verificar-guion`:
 
 - la lista de puntos con su link de OpenStreetMap, para que mire cada ubicación, y cuáles corriste;
 - la distancia de cada tramo, a pie y en recta, y cuánto se aparta el camino de cada punto, para que revise el trazado;
 - los datos `disputado` y `leyenda`, cuáles se apoyan en un testimonio, y los que dejaste afuera por falta de fuentes;
 - los guiones que quedaron por debajo de 330 palabras, y qué faltó;
-- el paso que sigue: `/verificar-guion <slug>`.
+- el paso que sigue: `/verificar-guion <slug>`, y si la rama quedó sin pushear por los testimonios.

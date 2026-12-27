@@ -105,7 +105,8 @@ Cada entrada de `claims.json` tiene: punto, afirmación, tipo (`hecho`, `leyenda
   - Solo lo aporta Julián, y ve la entrada antes de que se use. Una IA no lo inventa, no lo completa ni lo deduce.
   - Nunca respalda un `hecho`, un `disputado` ni unas coordenadas, tampoco junto a otras fuentes: el esquema lo rechaza.
   - No identifica a quien lo cuenta ni a nadie del relato, porque el repo es público.
-  - El verificador controla cómo se cuenta, no si es cierto: que suene a relato, que no diga más que lo contado y que cumpla estas reglas. Ahí, `respaldado` quiere decir bien contado.
+  - El verificador controla cómo se cuenta, no si es cierto: que suene a relato, que no diga más que lo contado y lo que sostienen las páginas citadas, y que cumpla estas reglas. Ahí, `respaldado` quiere decir bien contado.
+  - Una rama con testimonios no se pushea ni tiene PR hasta que `/verificar-guion` los da por buenos: un push ya publica.
   - La app lo muestra entre las fuentes como relato oral, sin link.
 - Ninguna `leyenda` cuenta un delito ni la vida privada de alguien identificable. Una casa particular no se señala como prostíbulo solo por un testimonio.
 - Dos fuentes son independientes si las publican sitios distintos. Una copia archivada cuenta como el sitio original; un espejo o un acortador que no dice qué hay detrás no suma.
