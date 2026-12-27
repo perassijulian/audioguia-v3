@@ -26,7 +26,7 @@ const WATER_INK = "#0f3d4f";
 const GREEN_INK = "#2b5030";
 const HALO = "#fbfaf6";
 
-const SOURCE = "openmaptiles";
+export const BASE_SOURCE = "openmaptiles";
 const REGULAR = ["Noto Sans Regular"];
 const ITALIC = ["Noto Sans Italic"];
 
@@ -105,7 +105,7 @@ const PLACE_NAME_PAINT: SymbolLayerSpecification["paint"] = {
 export const BASE_STYLE: StyleSpecification = {
   version: 8,
   sources: {
-    [SOURCE]: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
+    [BASE_SOURCE]: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
   },
   glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
   layers: [
@@ -113,7 +113,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "park",
       type: "fill",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "park",
       filter: AREAS,
       paint: { "fill-color": GREEN },
@@ -121,7 +121,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "water",
       type: "fill",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "water",
       filter: ["all", AREAS, ["!=", ["get", "brunnel"], "tunnel"]],
       paint: { "fill-color": WATER },
@@ -129,7 +129,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "landuse_residential",
       type: "fill",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "landuse",
       maxzoom: 16,
       filter: ["all", AREAS, ["==", ["get", "class"], "residential"]],
@@ -138,7 +138,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "landcover_wood",
       type: "fill",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "landcover",
       minzoom: 10,
       filter: ["all", AREAS, ["==", ["get", "class"], "wood"]],
@@ -150,7 +150,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "grass",
       type: "fill",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "landcover",
       filter: ["==", ["get", "class"], "grass"],
       paint: { "fill-color": GREEN },
@@ -158,7 +158,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "waterway",
       type: "line",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "waterway",
       filter: LINES,
       paint: { "line-color": WATER },
@@ -166,7 +166,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "building",
       type: "fill",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "building",
       minzoom: 12,
       paint: { "fill-color": BUILDING, "fill-outline-color": "#d5cdbd" },
@@ -174,7 +174,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "aeroway-taxiway",
       type: "line",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "aeroway",
       minzoom: 12,
       filter: ["==", ["get", "class"], "taxiway"],
@@ -187,7 +187,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "aeroway-runway-casing",
       type: "line",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "aeroway",
       minzoom: 11,
       filter: ["==", ["get", "class"], "runway"],
@@ -200,7 +200,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "aeroway-area",
       type: "fill",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "aeroway",
       minzoom: 13,
       filter: ["all", AREAS, ["match", ["get", "class"], ["runway", "taxiway"], true, false]],
@@ -212,7 +212,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "aeroway-runway",
       type: "line",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "aeroway",
       minzoom: 11,
       filter: ["all", LINES, ["==", ["get", "class"], "runway"]],
@@ -225,7 +225,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "road_area_pier",
       type: "fill",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "transportation",
       filter: ["all", AREAS, ["==", ["get", "class"], "pier"]],
       paint: { "fill-color": LAND },
@@ -233,7 +233,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "road_pier",
       type: "line",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "transportation",
       filter: ["all", LINES, ["==", ["get", "class"], "pier"]],
       layout: ROUND,
@@ -245,7 +245,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "highway_path",
       type: "line",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "transportation",
       filter: ["all", LINES, ["==", ["get", "class"], "path"]],
       layout: ROUND,
@@ -257,7 +257,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "highway_minor",
       type: "line",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "transportation",
       minzoom: 8,
       filter: ["all", LINES, MINOR],
@@ -270,7 +270,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "highway_major_casing",
       type: "line",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "transportation",
       minzoom: 11,
       filter: ["all", LINES, MAJOR],
@@ -282,7 +282,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "highway_major_inner",
       type: "line",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "transportation",
       minzoom: 11,
       filter: ["all", LINES, MAJOR],
@@ -295,7 +295,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "waterway_line_label",
       type: "symbol",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "waterway",
       minzoom: 10,
       filter: LINES,
@@ -305,7 +305,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "water_name_point_label",
       type: "symbol",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "water_name",
       filter: POINTS,
       layout: WATER_NAME,
@@ -314,7 +314,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "water_name_line_label",
       type: "symbol",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "water_name",
       filter: LINES,
       layout: { ...WATER_NAME, "symbol-placement": "line", "symbol-spacing": 350 },
@@ -323,7 +323,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "highway-name-path",
       type: "symbol",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "transportation_name",
       minzoom: 15.5,
       filter: ["==", ["get", "class"], "path"],
@@ -333,7 +333,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "highway-name-minor",
       type: "symbol",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "transportation_name",
       minzoom: 15,
       filter: ["all", LINES, MINOR],
@@ -343,7 +343,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "highway-name-major",
       type: "symbol",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "transportation_name",
       minzoom: 12.2,
       filter: MAJOR,
@@ -353,7 +353,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "label_other",
       type: "symbol",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "place",
       minzoom: 8,
       filter: [
@@ -376,7 +376,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "label_village",
       type: "symbol",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "place",
       minzoom: 9,
       filter: ["==", ["get", "class"], "village"],
@@ -392,7 +392,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "label_town",
       type: "symbol",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "place",
       minzoom: 6,
       filter: ["==", ["get", "class"], "town"],
@@ -408,7 +408,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "label_city",
       type: "symbol",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "place",
       minzoom: 3,
       filter: ["==", ["get", "class"], "city"],
@@ -424,7 +424,7 @@ export const BASE_STYLE: StyleSpecification = {
     {
       id: "places",
       type: "symbol",
-      source: SOURCE,
+      source: BASE_SOURCE,
       "source-layer": "poi",
       minzoom: 15,
       filter: ["match", ["get", "class"], ["park", "museum", "garden", "monument"], true, false],

@@ -14,16 +14,19 @@ const network = {
   removeEventListener: (_type: "online", listener: Listener) => networkListeners.delete(listener),
 };
 
-const fakeBackground = (hasFailed = false) => ({
+type State = "pending" | "failed" | "done";
+
+const fakeBackground = (state: State = "done", canRepair = false) => ({
   addTo: vi.fn(),
   remove: vi.fn(),
-  hasFailed: () => hasFailed,
+  state: vi.fn(() => state),
+  repair: vi.fn(() => canRepair),
 });
 const comeBack = () => networkListeners.forEach((listener) => listener());
 const move = () => mapListeners.forEach((listener) => listener());
 const wait = (ms: number) => vi.advanceTimersByTimeAsync(ms);
 const settle = () => wait(0);
-const add = (load: () => Promise<ReturnType<typeof fakeBackground>>) =>
+const add = (load: (onSettled: () => void) => Promise<ReturnType<typeof fakeBackground>>) =>
   addBackground(map, load, network);
 
 const TRIGGERS: [string, () => void][] = [
@@ -73,7 +76,7 @@ it.each(TRIGGERS)("loads the code again when %s", async (_name, trigger) => {
 });
 
 it.each(TRIGGERS)("replaces the one that got no answer when %s", async (_name, trigger) => {
-  const failed = fakeBackground(true);
+  const failed = fakeBackground("failed");
   const good = fakeBackground();
   let failedRemovals = 0;
   good.addTo.mockImplementation(() => (failedRemovals = failed.remove.mock.calls.length));
@@ -87,7 +90,7 @@ it.each(TRIGGERS)("replaces the one that got no answer when %s", async (_name, t
 });
 
 it("does not ask in bursts, and does not forget the last request", async () => {
-  const load = vi.fn(async () => fakeBackground(true));
+  const load = vi.fn(async () => fakeBackground("failed"));
   add(load);
   await settle();
   comeBack();
@@ -98,6 +101,84 @@ it("does not ask in bursts, and does not forget the last request", async () => {
   expect(load).toHaveBeenCalledTimes(2);
   await wait(60_000);
   expect(load).toHaveBeenCalledTimes(2);
+});
+
+it.each(TRIGGERS)("repairs the one that is seen, without replacing it, when %s", async (_name, trigger) => {
+  const background = fakeBackground("failed", true);
+  const load = vi.fn(async () => background);
+  add(load);
+  await wait(60_000);
+  expect(background.repair).not.toHaveBeenCalled();
+  trigger();
+  trigger();
+  await settle();
+  expect(background.repair).toHaveBeenCalledOnce();
+  trigger();
+  await wait(4_900);
+  expect(background.repair, "not in bursts").toHaveBeenCalledOnce();
+  await wait(100);
+  expect(background.repair).toHaveBeenCalledTimes(2);
+  await wait(60_000);
+  expect(background.repair, "not by itself").toHaveBeenCalledTimes(2);
+  expect(load).toHaveBeenCalledOnce();
+  expect(background.remove).not.toHaveBeenCalled();
+});
+
+it.each(TRIGGERS)("remembers that %s while the code loads", async (_name, trigger) => {
+  let fail = (_error: Error) => {};
+  const load = vi
+    .fn(async () => fakeBackground())
+    .mockImplementationOnce(() => new Promise((_resolve, reject) => (fail = reject)));
+  add(load);
+  await wait(60_000);
+  trigger();
+  await wait(60_000);
+  expect(load).toHaveBeenCalledTimes(1);
+  fail(new Error("ChunkLoadError"));
+  await settle();
+  expect(load).toHaveBeenCalledTimes(2);
+});
+
+it.each(TRIGGERS)("remembers that %s while the server does not answer", async (_name, trigger) => {
+  const background = fakeBackground("pending");
+  let settled = () => {};
+  const load = vi.fn(async (onSettled: () => void) => {
+    settled = onSettled;
+    return background;
+  });
+  add(load);
+  await settle();
+  trigger();
+  await wait(60_000);
+  expect(load).toHaveBeenCalledTimes(1);
+  background.state.mockReturnValue("failed");
+  settled();
+  await settle();
+  expect(load).toHaveBeenCalledTimes(2);
+  settled();
+  await wait(60_000);
+  expect(load, "only once for each request").toHaveBeenCalledTimes(2);
+});
+
+it("forgets the request when what was pending ends well", async () => {
+  const background = fakeBackground("pending");
+  let settled = () => {};
+  const load = vi.fn(async (onSettled: () => void) => {
+    settled = onSettled;
+    return background;
+  });
+  add(load);
+  await settle();
+  comeBack();
+  await wait(60_000);
+  background.state.mockReturnValue("done");
+  settled();
+  await wait(60_000);
+  background.state.mockReturnValue("failed");
+  settled();
+  await wait(60_000);
+  expect(load).toHaveBeenCalledTimes(1);
+  expect(background.repair).not.toHaveBeenCalled();
 });
 
 it("does not ask again while it waits for the code", async () => {
@@ -151,7 +232,7 @@ it("warns once, however many times it fails", async () => {
 });
 
 it("leaves no listeners and no pending retry at the end", async () => {
-  const load = vi.fn(async () => fakeBackground(true));
+  const load = vi.fn(async () => fakeBackground("failed"));
   const stop = add(load);
   await settle();
   expect([mapListeners.size, networkListeners.size]).toEqual([1, 1]);

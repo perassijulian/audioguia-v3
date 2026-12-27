@@ -80,7 +80,10 @@ const HIGHLIGHTED_Z_OFFSET = 1000;
 function BaseMap() {
   const map = useMap();
   useEffect(
-    () => addBackground(map, async () => (await import("./base-layer")).createBaseLayer()),
+    () =>
+      addBackground(map, async (onSettled) =>
+        (await import("./base-layer")).createBaseLayer(onSettled),
+      ),
     [map],
   );
   return null;
