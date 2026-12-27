@@ -1,29 +1,27 @@
 ---
 title: "La Escuelita"
-summary: "Un prostíbulo que el Estado hizo posible, y la mujer que años después lo contó."
-lat: -54.8073805
-lng: -68.3123393
+summary: "El prostíbulo que en Ushuaia llamaban La Escuelita, y la mujer que años después contó lo que vio."
+lat: -54.8106173
+lng: -68.3142059
 radiusM: 35
 ---
 
-En esta parada no hay un edificio para mirar. La historia es sobre un prostíbulo que hubo en Ushuaia, y sobre las mujeres que estuvieron ahí. No sabemos con certeza en qué lugar funcionó.
+Esta parada la elegimos para escuchar. No marca el lugar donde funcionó La Escuelita. Ese lugar no lo conocemos con certeza, y no señalamos ningún edificio.
 
-En la ciudad le decían La Escuelita. No era una escuela.
+La Escuelita no era una escuela. Era un prostíbulo. Esta es también la historia de las mujeres que estuvieron ahí.
 
-Para entenderlo hay que empezar por el Estado. En mil novecientos treinta y seis, la Argentina había terminado con los prostíbulos autorizados. Pero en mil novecientos cuarenta y cuatro, un gobierno militar volvió a permitirlos cerca de los cuarteles. Tres años después, esa excepción se convirtió en ley. Recién se anuló en mil novecientos sesenta y cinco.
-
-Ushuaia tenía una base naval. Y La Escuelita funcionaba para los marineros.
+Ushuaia tenía una base naval, y La Escuelita funcionaba para los marineros.
 
 Eva Giberti la conoció, y mucho después lo contó en un diario. Según su relato, el ministro de Salud la había enviado a Ushuaia por un trabajo sobre maternidad e infancia. Fue alrededor de mil novecientos sesenta. Preguntó por una casa, y le respondieron que era el prostíbulo y que pertenecía a la Base Naval. Entonces pidió entrar, y pasó cuatro días con esas mujeres.
 
-Giberti escribió que, cuando llegaban los barcos, se armaban filas en la puerta, y que la policía naval cuidaba el orden. Que el apodo había nacido para darles alguna explicación a los chicos. Y que a las mujeres las llevaban al hospital en un auto con cortinas, para que no se las viera desde la calle. También escribió que las vigilaban y que no podían escapar.
+Giberti escribió que, cuando llegaban los barcos, se armaban filas en la puerta, y que la policía naval cuidaba el orden. Que el apodo había nacido para darles alguna explicación a los chicos. Y que a las mujeres las llevaban al hospital en un auto con cortinas, que las ocultaban. También escribió que las vigilaban y que no podían escapar.
 
 Pasaron años hasta que le puso nombre a lo que había visto: trata de personas. En su relato dice que esas mujeres no habían elegido estar ahí, y las compara con esclavas.
 
-La investigadora Patricia Halvorsen estudió la historia de la prostitución en Santa Cruz y Tierra del Fuego. Sostiene que en la Patagonia el mayor proxeneta, el que más recaudaba con esa explotación, fue el Estado.
+En todo el país, los prostíbulos autorizados se habían terminado en mil novecientos treinta y seis. En mil novecientos cuarenta y cuatro, un gobierno militar volvió a permitirlos cerca de los cuarteles. Esa excepción se hizo ley, y duró hasta mil novecientos sesenta y cinco. Si La Escuelita funcionó con ese permiso, no lo sabemos.
 
-Giberti cuenta que en dos mil siete creó una oficina para rescatar y acompañar a víctimas de trata. Y que no improvisó: se acordó de lo que había vivido décadas antes, en Ushuaia.
+La investigadora Patricia Halvorsen habla de toda la Patagonia, no de esta casa en particular. Sostiene que ahí el principal proxeneta fue el Estado.
 
-Acá no señalamos ninguna casa ni damos los nombres de esas mujeres. Alcanza con saber que estuvieron, y que alguien las escuchó.
+Giberti cuenta que en dos mil siete creó una oficina para rescatar y acompañar a víctimas de trata. Y que, para armarla, se apoyó en el recuerdo de Ushuaia.
 
 En Pueblo Viejo hay casas que cambiaron de lugar. A una de ellas, un grupo de estudiantes le dio un abrazo.

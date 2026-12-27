@@ -8,16 +8,16 @@ radiusM: 35
 
 La casita de chapa de esta esquina, la de San Martín y Juana Fadul, fue una biblioteca. Y no nació acá.
 
-En mil novecientos veintiséis, un grupo de vecinos fundó la Biblioteca Popular Sarmiento. La comisión la encabezaba un maestro, Jorge Reynoso. Tenían las ganas, pero faltaba el edificio. Para levantarlo pidieron ayuda en un lugar inesperado: la cárcel.
+En mil novecientos veintiséis, un grupo de vecinos fundó la Biblioteca Popular Sarmiento. El primer presidente fue Jorge Reynoso. Había biblioteca, pero faltaba el edificio. Para levantarlo se recurrió a un lugar inesperado: la cárcel.
 
-La ayuda llegó. Los presos trabajaron en la construcción, en mil novecientos veintisiete. A la cárcel también se le pidieron los muebles. Los libros tuvieron un techo, en parte, gracias a gente que estaba presa.
+De ahí tenían que salir la mano de obra y también los muebles. Los presos trabajaron en la construcción, en mil novecientos veintisiete. Los libros tuvieron un techo, en parte, gracias a gente que estaba presa.
 
 La biblioteca no fue solo una sala de lectura. En mil novecientos treinta, cuando se hundió el crucero Monte Cervantes, alojó a náufragos. Y unos años más tarde tuvo un visitante famoso, que tampoco estaba en Ushuaia por gusto.
 
-Era el escritor Ricardo Rojas. Lo habían mandado confinado por razones políticas, en mil novecientos treinta y cuatro. No dormía en la cárcel: vivía en una casa precaria y tenía que presentarse todos los días ante la policía. En esos meses se concentró en escribir un libro sobre Tierra del Fuego. También iba seguido a la biblioteca, y dejó su agradecimiento en el libro de visitas.
+Era el escritor Ricardo Rojas. En mil novecientos treinta y cuatro lo confinaron acá por razones políticas. No lo encerraron en el penal, pero libre no era: la policía le controlaba la presencia todos los días. El lugar donde vivía era muy precario. De esos meses salió Archipiélago, su libro sobre Tierra del Fuego. Y en el libro de visitas de la biblioteca quedaron unas líneas suyas.
 
-Todo eso pasó en otro lugar. El edificio estaba cerca de San Martín y Veinticinco de Mayo. En mil novecientos ochenta y uno lo trasladaron a esta esquina. Suena raro mudar una casa, pero en Ushuaia pasó varias veces. Muchas casas viejas son livianas, con estructura de madera y paredes de madera o de chapa. Se armaron en seco, y eso permite sacarlas de su terreno y llevarlas a otro.
+Todo eso pasó en otro lugar. El edificio estaba cerca de San Martín y Veinticinco de Mayo. En mil novecientos ochenta y uno lo trasladaron a esta esquina. Cómo fue esa mudanza, no lo sabemos. Pero no es un caso único: otras casas viejas de Ushuaia también cambiaron de terreno. Son livianas, de madera y chapa, armadas en seco. A esas, la forma de construir les permitió viajar.
 
 En mil novecientos noventa y seis la biblioteca inauguró un edificio nuevo, siempre sobre la calle San Martín. La casita cambió de oficio: ahora trabaja ahí la Secretaría de Turismo de la ciudad. Los libros ya no están. La casa, sí.
 
-En el Almacén de Ramos Generales se vendía de todo y a todo el pueblo. Uno de sus clientes era muy particular: tenía cientos de personas adentro, y ninguna podía salir a hacer las compras.
+El Almacén de Ramos Generales vendía de todo un poco. Uno de sus clientes era muy particular: adentro vivían cientos de personas, y no por elección.
