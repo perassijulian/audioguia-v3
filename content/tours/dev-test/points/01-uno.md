@@ -1,8 +1,8 @@
 ---
 title: Punto uno
-summary: Primer punto de prueba.
-lat: -54.8075
-lng: -68.3040
+summary: Arriba de la escalera del Hotel Ushuaia.
+lat: -54.79697
+lng: -68.31110
 radiusM: 35
 ---
 
