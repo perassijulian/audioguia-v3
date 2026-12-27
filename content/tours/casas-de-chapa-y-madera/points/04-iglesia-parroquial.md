@@ -8,7 +8,7 @@ radiusM: 35
 
 Esta iglesia dejó de ser iglesia. Muchos años después, volvió a serlo.
 
-Al principio, los católicos no tenían templo propio en Ushuaia. Los anglicanos sí tenían sus lugares de culto: su misión había llegado antes. Tampoco había un sacerdote católico estable, y por eso el gobernador Godoy impulsó una capilla. El gobierno nacional le autorizó tres mil ochocientos cincuenta pesos, para comprar los materiales.
+Al principio, los católicos no tenían templo propio en Ushuaia. Los anglicanos sí tenían sus lugares de culto: su misión había llegado antes. Tampoco tenían un sacerdote que viviera en el pueblo. La respuesta del gobernador Godoy fue una capilla. El gobierno nacional le autorizó tres mil ochocientos cincuenta pesos, para comprar los materiales.
 
 La obra empezó en mil ochocientos noventa y seis. Se inauguró dos años más tarde, el veinticuatro de diciembre: una Nochebuena. Los católicos de Ushuaia tenían, por primera vez, un lugar fijo. Adentro hay un solo espacio, sin naves a los costados. Las paredes son de madera, y la chapa ondulada las cubre por fuera. Los mismos materiales de muchas casas viejas de la ciudad.
 
