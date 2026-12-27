@@ -1,0 +1,52 @@
+import { sourceGroups } from "@/lib/content/claims";
+import { aiNotice } from "@/lib/content/labels";
+import { WALKING_SPEED_KMH } from "@/lib/content/route-stats";
+import type { Tour } from "@/lib/content/schema";
+import { Sources } from "./Sources";
+
+export function AboutTour({ audio, claims, points }: Pick<Tour, "audio" | "claims" | "points">) {
+  const groups = sourceGroups(claims, points);
+
+  return (
+    <section aria-labelledby="acerca" className="flex flex-col gap-3">
+      <h2 id="acerca" className="text-2xl font-bold">
+        Acerca de este recorrido
+      </h2>
+      <div className="divide-y divide-line rounded-base border border-line bg-surface">
+        <Detail title="Hecho con inteligencia artificial">
+          <p>{aiNotice(audio)}</p>
+        </Detail>
+        {groups.length > 0 && (
+          <Detail title="Fuentes">
+            <div className="flex flex-col gap-6">
+              {groups.map(({ subject, title, entries }) => (
+                <section key={subject} className="flex flex-col gap-2">
+                  <h3 className="font-semibold">{title}</h3>
+                  <Sources entries={entries} />
+                </section>
+              ))}
+            </div>
+          </Detail>
+        )}
+        <Detail title="Cómo se calcula la duración">
+          <p>
+            Es aproximada: suma los audios y la caminata a{" "}
+            {WALKING_SPEED_KMH.toLocaleString("es-AR")} km/h. La distancia también es aproximada: se
+            mide en línea recta entre puntos.
+          </p>
+        </Detail>
+      </div>
+    </section>
+  );
+}
+
+function Detail({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <details className="text-lg">
+      <summary className="min-h-14 cursor-pointer rounded-base px-4 py-3.5 font-medium">
+        {title}
+      </summary>
+      <div className="px-4 pb-4">{children}</div>
+    </details>
+  );
+}
