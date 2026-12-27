@@ -25,8 +25,8 @@ const costanera = tour("costanera", PUERTO_NATALES, "Puerto Natales", "Chile");
 const isla = tour("isla", GILI, "Gili Trawangan", "Indonesia");
 const tours = [barcos, isla, costanera, presidio];
 
-const summary = (...args: Parameters<typeof groupTours>) =>
-  groupTours(...args).map(({ kind, title, tours: grouped }) => ({
+const summary = (placed: typeof tours, position: LatLng | null) =>
+  groupTours(placed, position).map(({ kind, title, tours: grouped }) => ({
     kind,
     title,
     tours: grouped.map(({ number, slug }) => `${number} ${slug}`),
