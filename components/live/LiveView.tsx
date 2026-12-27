@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import type { AudioTimeline } from "@/lib/browser/audio-player";
 import type { GeoError } from "@/lib/browser/geolocation";
 import { accuracyNotice, geoNotice } from "@/lib/session/geo-notice";
-import { announcement, compactDetail, headline } from "@/lib/session/headline";
+import { announcement, headline, panelText } from "@/lib/session/headline";
 import { pauseNotice } from "@/lib/session/pause-notice";
 import { heardIdsIn } from "@/lib/session/progress";
 import type { PointOutcomes } from "@/lib/session/session";
@@ -16,10 +16,13 @@ import { DebugPanel } from "./DebugPanel";
 import { LivePanel } from "./LivePanel";
 import { PlayerControls } from "./PlayerControls";
 import { PointList } from "./PointList";
+import { SeekBar } from "./SeekBar";
 import { useLiveLayout } from "./useLiveLayout";
 
 const NOTICE =
   "pointer-events-auto mb-2 rounded-base border border-line bg-surface p-3 leading-snug shadow-float";
+
+const PANEL_TITLE = "text-[1.1875rem] leading-6 font-bold";
 
 interface LiveViewProps {
   slug: string;
@@ -84,28 +87,26 @@ export function LiveView({
   const distance = nextPoint && position ? distanceText(position, nextPoint) : null;
   const arrival =
     nextPoint && playsOnArrival(state, nextPoint.id, position) ? "Suena al llegar" : null;
-  // The open panel fills from the top, and a line less would move the buttons and the list.
-  const keepsGpsLines = state.audio.status === "idle" && shownId !== null;
-  // The open panel leaves room for the buttons of the map at most. Out of sight, the notices are still
-  // announced.
+  const text = current && panelText(state, current.label, [distance, arrival]);
+  const { audio } = state;
+  const movablePointId =
+    audio.status === "requested" || audio.status === "playing" || audio.status === "paused"
+      ? audio.pointId
+      : null;
+  // Over what the open panel leaves of the map, they would cover the point. They are still announced.
   const areNoticesHidden = isPanelOpen && !areNoticesInPanel;
 
   return (
     <div ref={screenRef} data-live-screen className="fixed inset-0 overflow-hidden">
       <header
         ref={headerRef}
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center gap-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] pr-[calc(env(safe-area-inset-right)+0.75rem)] pb-2 pl-[calc(env(safe-area-inset-left)+0.75rem)] *:pointer-events-auto"
+        className="absolute top-[calc(env(safe-area-inset-top)+0.625rem)] right-[calc(env(safe-area-inset-right)+0.625rem)] left-[calc(env(safe-area-inset-left)+0.625rem)] z-10 mx-auto flex h-11 max-w-xl items-center rounded-full bg-surface shadow-float"
       >
-        <ButtonLink
-          variant="round"
-          href={`/recorridos/${slug}`}
-          aria-label="Volver al recorrido"
-          className="shadow-float"
-        >
+        <ButtonLink variant="round" href={`/recorridos/${slug}`} aria-label="Volver al recorrido">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
-            className="size-7 fill-none stroke-current"
+            className="size-5.5 fill-none stroke-current"
             strokeWidth={2.5}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -113,20 +114,19 @@ export function LiveView({
             <path d="M15 5l-7 7 7 7" />
           </svg>
         </ButtonLink>
-        <div className="flex min-h-12 min-w-0 items-center gap-3 rounded-base border border-line bg-surface px-4 py-1 leading-tight shadow-float">
-          <h1 ref={headingRef} tabIndex={-1} className="min-w-0 text-lg leading-tight font-semibold">
-            {title}
-          </h1>
-          {current && (
-            <p className="shrink-0 text-muted">
-              <span className="sr-only">Punto </span>
-              {stepText(
-                points.map(({ id }) => id),
-                shownId,
-              )}
-            </p>
-          )}
-        </div>
+        {/* Cut only for the eyes: a screen reader reads the whole title. */}
+        <h1 ref={headingRef} tabIndex={-1} className="min-w-0 grow truncate font-semibold">
+          {title}
+        </h1>
+        {current && (
+          <p className="shrink-0 pr-4 pl-2.5 text-[0.9375rem] font-semibold text-muted">
+            <span className="sr-only">Punto </span>
+            {stepText(
+              points.map(({ id }) => id),
+              shownId,
+            )}
+          </p>
+        )}
       </header>
 
       <main className="flex h-full flex-col justify-end">
@@ -154,28 +154,16 @@ export function LiveView({
           isOpen={isPanelOpen}
           onOpenChange={setIsPanelOpen}
           summary={
-            current &&
-            (isPanelOpen ? (
-              <>
-                <p className="text-lg text-muted">{current.label}</p>
-                {shownId !== null && (
-                  <h2 className="text-2xl leading-tight font-bold">{titleOf(shownId)}</h2>
-                )}
-                <GpsLine
-                  className="text-4xl leading-tight font-bold"
-                  text={distance}
-                  keepsPlace={keepsGpsLines}
-                />
-                <GpsLine className="text-lg" text={arrival} keepsPlace={keepsGpsLines} />
-              </>
-            ) : shownId === null ? (
-              <p className="text-xl leading-tight font-bold">{current.label}</p>
+            text &&
+            (shownId === null ? (
+              <p className={PANEL_TITLE}>{text.detail}</p>
             ) : (
               <>
-                <h2 className="line-clamp-2 text-xl leading-tight font-bold">{titleOf(shownId)}</h2>
-                <p className="truncate text-lg leading-snug">
-                  {compactDetail(state, current.label, [distance, arrival])}
-                </p>
+                <h2 className={`line-clamp-2 ${PANEL_TITLE}`}>
+                  {text.spokenLabel && <span className="sr-only">{text.spokenLabel}: </span>}
+                  {titleOf(shownId)}
+                </h2>
+                <p className="truncate leading-snug text-muted">{text.detail}</p>
               </>
             ))
           }
@@ -183,10 +171,12 @@ export function LiveView({
             <PlayerControls
               state={state}
               shownId={shownId}
-              isCompact={!isPanelOpen}
-              timeline={timeline}
+              timeline={movablePointId === null ? null : timeline}
               onEvent={onEvent}
             />
+          }
+          openControls={
+            movablePointId !== null && <SeekBar key={movablePointId} timeline={timeline} />
           }
           isFullHeight={areNoticesInPanel}
           maxHeightPx={layout?.maxPanelPx ?? null}
@@ -197,7 +187,7 @@ export function LiveView({
             <div
               className={
                 areNoticesInPanel
-                  ? "shrink-0 px-4 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]"
+                  ? "shrink-0 px-4 pt-2"
                   : areNoticesHidden
                     ? "sr-only"
                     : "pointer-events-none absolute inset-x-0 mx-auto max-w-xl overflow-y-auto px-3 pt-2"
@@ -249,29 +239,21 @@ export function LiveView({
             state={state}
             outcomes={outcomes}
             heardIds={heardIds}
-            onPlay={(pointId) => onEvent({ type: "user-play", pointId })}
+            shownId={shownId}
+            onEvent={onEvent}
           />
           {debug && (
-            <DebugPanel
-              points={points}
-              state={state}
-              lastFix={lastFix}
-              onSimulateFix={onSimulateFix}
-            />
+            <div className="p-4">
+              <DebugPanel
+                points={points}
+                state={state}
+                lastFix={lastFix}
+                onSimulateFix={onSimulateFix}
+              />
+            </div>
           )}
         </LivePanel>
       </main>
     </div>
   );
-}
-
-interface GpsLineProps {
-  className: string;
-  text: string | null;
-  keepsPlace: boolean;
-}
-
-function GpsLine({ className, text, keepsPlace }: GpsLineProps) {
-  if (text !== null) return <p className={className}>{text}</p>;
-  return keepsPlace ? <p className={`invisible ${className}`}>&nbsp;</p> : null;
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { EngineEvent, EnginePoint, PointId } from "../tour-engine";
-import { announcement, compactDetail, headline } from "./headline";
+import { announcement, headline, panelText } from "./headline";
 import { createTourSession } from "./session";
 
 const A: EnginePoint = { id: "a", lat: -54.8075, lng: -68.304, radiusM: 35 };
@@ -112,27 +112,36 @@ describe("headline", () => {
   });
 });
 
-describe("compactDetail", () => {
-  const detailAfter = (events: EngineEvent[], ...walkingTexts: (string | null)[]) => {
+describe("panelText", () => {
+  const textAfter = (events: EngineEvent[], ...walkingTexts: (string | null)[]) => {
     const { state, outcomes } = tourWith([A, B, C], events);
-    return compactDetail(state, headline(state, outcomes)!.label, walkingTexts);
+    return panelText(state, headline(state, outcomes)!.label, walkingTexts);
   };
 
-  it("puts what is known of the walk in one line", () => {
-    expect(detailAfter([], "1,3 km", "Suena al llegar")).toBe("1,3 km · Suena al llegar");
-    expect(detailAfter([], "1,3 km aprox.", null)).toBe("1,3 km aprox.");
+  it("puts what is known of the walk in one line, and the label is only spoken", () => {
+    expect(textAfter([], "1,3 km", "Suena al llegar")).toEqual({
+      detail: "1,3 km · Suena al llegar",
+      spokenLabel: "Próximo punto",
+    });
+    expect(textAfter([], "1,3 km aprox.", null).detail).toBe("1,3 km aprox.");
   });
 
-  it("is never empty, so the panel keeps its height", () => {
-    expect(detailAfter([], null, null)).toBe("Próximo punto");
+  it("is never empty, so the panel keeps its height, and says the label once", () => {
+    expect(textAfter([], null, null)).toEqual({ detail: "Próximo punto", spokenLabel: null });
   });
 
   it("says what happens with the audio", () => {
-    expect(detailAfter([play("a"), playing("a")], null, null)).toBe("Sonando");
+    expect(textAfter([play("a"), playing("a")], null, null)).toEqual({
+      detail: "Sonando",
+      spokenLabel: null,
+    });
   });
 
   it("goes after the title, so the arrival is a whole sentence", () => {
-    expect(detailAfter([PAUSE, ...arriveAt(B)], null, null)).toBe("Ya llegaste");
+    expect(textAfter([PAUSE, ...arriveAt(B)], null, null)).toEqual({
+      detail: "Ya llegaste",
+      spokenLabel: null,
+    });
   });
 });
 

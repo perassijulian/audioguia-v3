@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { createEngine, step } from "../tour-engine";
 import type { EngineEvent, EnginePoint, EngineState } from "../tour-engine";
-import { areClearAsIcons, formatTime, isStarting, mainControl, panelControls } from "./playback";
+import {
+  areClearAsIcons,
+  formatTime,
+  isStarting,
+  mainControl,
+  panelControls,
+  pointControl,
+} from "./playback";
 
 const A: EnginePoint = { id: "a", lat: -54.8075, lng: -68.304, radiusM: 35 };
 
@@ -113,6 +120,34 @@ describe("areClearAsIcons", () => {
 
   it("not the one that goes on with the tour when there is no audio to play", () => {
     expect(areClear([PAUSE], null)).toBe(false);
+  });
+});
+
+describe("pointControl", () => {
+  const listen = { label: "Escuchar", event: PLAY };
+
+  it.each([
+    ["nothing sounds", []],
+    ["its audio ended", [PLAY, PLAYING, ENDED]],
+    ["its audio failed", [PLAY, FAILED]],
+    ["the browser stopped it", [PLAY, { type: "audio-blocked", pointId: "a" }]],
+  ] satisfies [string, EngineEvent[]][])("plays the point when %s", (_, events) => {
+    expect(pointControl(after(...events), "a")).toEqual(listen);
+  });
+
+  it("the point that sounds stops and goes on, like in the panel", () => {
+    expect(pointControl(after(PLAY, PLAYING), "a")).toEqual({ label: "Pausar", event: PAUSE });
+    expect(pointControl(after(PLAY, PLAYING, PAUSE, PAUSED), "a")).toEqual({
+      label: "Seguir",
+      event: RESUME,
+    });
+  });
+
+  it("the other points can be played while one sounds", () => {
+    expect(pointControl(after(PLAY, PLAYING), "b")).toEqual({
+      label: "Escuchar",
+      event: { type: "user-play", pointId: "b" },
+    });
   });
 });
 

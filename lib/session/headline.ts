@@ -37,15 +37,26 @@ export function headline(state: EngineState, outcomes: PointOutcomes): Headline 
   return nextPoint(state, outcomes);
 }
 
-// The line under the title in the compact panel. Never empty: with a line less, the panel would move.
-export function compactDetail(
+export interface PanelText {
+  /** The line under the title. Never empty: with a line less, the panel would move. */
+  detail: string;
+  /** What the point is, when that line does not say it. Only for who does not see the panel. */
+  spokenLabel: string | null;
+}
+
+export function panelText(
   { audio, pendingId }: EngineState,
   label: string,
   walkingTexts: readonly (string | null)[],
-): string {
+): PanelText {
   // The label of the headline goes before the title, and this line goes after it.
-  if (audio.status === "idle" && pendingId !== null) return "Ya llegaste";
-  return walkingTexts.filter((text) => text !== null).join(" · ") || label;
+  if (audio.status === "idle" && pendingId !== null) {
+    return { detail: "Ya llegaste", spokenLabel: null };
+  }
+  const walkingText = walkingTexts.filter((text) => text !== null).join(" · ");
+  return walkingText === ""
+    ? { detail: label, spokenLabel: null }
+    : { detail: walkingText, spokenLabel: label };
 }
 
 // Leaves out what depends on the position: at the edge of a radius it would repeat itself.

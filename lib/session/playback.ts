@@ -48,6 +48,20 @@ export function panelControls(state: EngineState, shownId: PointId | null): Pane
   }
 }
 
+export interface PointControl {
+  label: MainControl["label"] | "Escuchar";
+  event: EngineEvent;
+}
+
+// The one of each point in the list.
+export function pointControl(state: EngineState, id: PointId): PointControl {
+  const { audio } = state;
+  const isIts = audio.status !== "idle" && audio.pointId === id;
+  return isIts && audio.status !== "blocked" && audio.status !== "failed"
+    ? mainControl(state)
+    : { label: "Escuchar", event: { type: "user-play", pointId: id } };
+}
+
 const NEEDS_TEXT: readonly PanelControl["label"][] = ["Tocá para escuchar", "Reintentar"];
 
 // Without their text, two of them would be the same icon, one that solves a problem would not say how,

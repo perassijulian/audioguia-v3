@@ -199,8 +199,9 @@ export const button = (page: Page, name: string) =>
 
 export const listenButton = (page: Page, { title }: WalkPoint) => button(page, `Escuchar ${title}`);
 
-export const pointItem = (page: Page, point: WalkPoint) =>
-  page.getByRole("listitem").filter({ has: listenButton(page, point) });
+// By its title: the button of the point that sounds says Pausar.
+export const pointItem = (page: Page, { title }: WalkPoint) =>
+  page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: title, exact: true }) });
 
 // The list is inside the panel, which starts closed each time the tour starts.
 export async function openPoints(page: Page) {

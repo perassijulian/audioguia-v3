@@ -14,6 +14,8 @@ export interface LiveTourData {
     lng: number;
     radiusM: number;
     audioSrc: string | null;
+    /** `null` without audio. */
+    durationS: number | null;
   }[];
   /** Las líneas que se dibujan entre los puntos. */
   path: Vertex[][];
@@ -34,6 +36,7 @@ export function toLiveTourData(
       lng,
       radiusM,
       audioSrc: id in audio ? `/${audio[id].file}` : null,
+      durationS: id in audio ? audio[id].durationS : null,
     })),
     path: pathLines({ points, walkways, route }),
   };
