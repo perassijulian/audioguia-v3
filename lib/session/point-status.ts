@@ -1,6 +1,6 @@
 import { currentPointId, isPlaying } from "../tour-engine";
 import type { EngineState, PointId } from "../tour-engine";
-import { isStarting } from "./playback";
+import { formatTime, isStarting } from "./playback";
 import type { PointOutcomes } from "./session";
 
 export type PointStage = "current" | "pending" | "heard";
@@ -31,4 +31,11 @@ export function pointStatus(
   }
   if (state.pendingId === id) return "Pendiente";
   return outcomes[id] === "heard" ? "Ya sonó" : null;
+}
+
+// The line under the title in the list. Without a duration, the point has no audio.
+export function pointDetail(status: string | null, durationS: number | null): string {
+  if (durationS === null) return "Sin audio";
+  const length = formatTime(durationS);
+  return status === null ? length : `${status} · ${length}`;
 }

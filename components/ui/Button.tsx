@@ -6,19 +6,22 @@ const LABELED =
 // Not with opacity: a disabled text also has to be read under the sun.
 const DISABLED = "disabled:border-line disabled:bg-background disabled:text-muted";
 
-const ROUND = "inline-flex shrink-0 items-center justify-center rounded-full border";
+const ROUND = "inline-flex shrink-0 items-center justify-center rounded-full";
 
 const CLASS_BY_VARIANT = {
   primary: `${LABELED} border-beacon bg-beacon text-surface ${DISABLED}`,
   secondary: `${LABELED} border-channel bg-surface text-foreground aria-pressed:bg-channel aria-pressed:text-surface ${DISABLED}`,
-  round: `${ROUND} size-12 border-channel bg-surface text-channel ${DISABLED}`,
-  roundPrimary: `${ROUND} size-14 border-beacon bg-beacon text-surface ${DISABLED}`,
+  // Without a border nor a background: what delimits it is its icon.
+  round: `${ROUND} size-11 text-channel disabled:text-line`,
+  roundPrimary: `${ROUND} size-13 bg-beacon text-surface`,
+  // Over the map.
+  roundFloating: `${ROUND} size-12 bg-surface text-foreground shadow-float aria-pressed:text-position`,
 } as const;
 
 // The round ones only have an icon, so they need a name.
 type Look =
   | { variant: "primary" | "secondary" }
-  | { variant: "round" | "roundPrimary"; "aria-label": string };
+  | { variant: "round" | "roundPrimary" | "roundFloating"; "aria-label": string };
 
 // `className` is for the place on the screen: width, position, margin or shadow.
 export function Button({ variant, className = "", ...props }: ComponentProps<"button"> & Look) {

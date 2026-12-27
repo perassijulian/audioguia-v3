@@ -4,13 +4,14 @@ import "leaflet/dist/leaflet.css";
 import "./map.css";
 import { divIcon } from "leaflet";
 import type {
-  Map as LeafletMap,
+  LeafletEvent,
+  LeafletKeyboardEvent,
   Marker as LeafletMarker,
-  PointTuple,
   Popup as LeafletPopup,
 } from "leaflet";
 import Link from "next/link";
-import { memo, useEffect, useMemo, useRef } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
 import {
   AttributionControl,
   Circle,
@@ -25,6 +26,8 @@ import {
 import { NUMBER_BADGE } from "@/components/tour/NumberBadge";
 import { Button } from "@/components/ui/Button";
 import { addBackground } from "@/lib/map/add-background";
+import { fitPadding, holdAfterMove, pointPadding } from "@/lib/map/map-view";
+import type { MapHold } from "@/lib/map/map-view";
 import { MAX_INITIAL_ZOOM } from "@/lib/map/zoom";
 import { pointStage } from "@/lib/session/point-status";
 import type { PointStage } from "@/lib/session/point-status";
@@ -50,6 +53,8 @@ export interface MapPosition {
 export interface MapInsets {
   topPx: number;
   bottomPx: number;
+  /** De cada costado, lo que ocupan los botones del mapa cuando queda poco alto. */
+  sidePx?: number;
   /** El zoom y "Centrar en mí" no entran en lo que queda libre: asomarían a medias. */
   areButtonsHidden?: boolean;
 }
@@ -58,7 +63,7 @@ export interface MapCanvasProps {
   markers: MapMarker[];
   /** Las líneas que unen los puntos. Vacío, sin líneas. */
   path: PathLines;
-  /** El que nombra el encabezado: suena ahora o es el próximo. */
+  /** El que nombra el panel: suena ahora o es el próximo. */
   highlightedId?: string | null;
   /** El del audio activo. */
   currentId?: string | null;
@@ -75,8 +80,6 @@ const ATTRIBUTION = [
   link("https://www.openstreetmap.org/copyright", "© OpenStreetMap"),
 ].join(" ");
 const MAX_ZOOM = 19;
-const EDGE_PX = 40;
-const MIN_FREE_HEIGHT_PX = 120;
 const NO_INSETS: MapInsets = { topPx: 0, bottomPx: 0 };
 const MARKER_PX = 48;
 const HIGHLIGHTED_Z_OFFSET = 1000;
@@ -111,48 +114,134 @@ function createNumberIcon(number: number, title: string) {
     html: content,
     className: "",
     iconSize: [MARKER_PX, MARKER_PX],
+    // Ya se dibuja centrado, pero sin esto el foco del teclado lo trae a la vista solo por la mitad.
+    iconAnchor: [MARKER_PX / 2, MARKER_PX / 2],
     popupAnchor: [0, -MARKER_PX / 3],
   });
 }
 
-// En una pantalla baja el margen no puede comerse todo el alto: Leaflet se alejaría hasta ver el mundo.
-function paddingFor(coveredPx: number, mapHeightPx: number): PointTuple {
-  const maxPx = Math.max(0, (mapHeightPx - MIN_FREE_HEIGHT_PX) / 2);
-  return [EDGE_PX, Math.min(coveredPx + EDGE_PX, maxPx)];
+interface MapViewProps {
+  hold: MapHold;
+  onHoldChange: Dispatch<SetStateAction<MapHold>>;
+  /** El punto que nombra el panel. */
+  named?: MapMarker;
+  position: MapPosition | null;
+  coveredPx: number;
+  sidePx: number;
 }
 
-// Al cambiar el punto que suena o el alto del panel. Si después de mostrarlo el mapa se movió por otra
-// razón, un cambio de alto no lo trae de vuelta.
-function KeepCurrentInView({ current, coveredPx }: { current?: MapMarker; coveredPx: number }) {
+// Mueve el mapa solo mientras la persona no lo haya movido: a mano queda donde lo dejó, y con "Centrar en
+// mí" la sigue a ella. Nunca durante un zoom: Leaflet lo termina con el centro que tenía al empezar, y un
+// pellizco perdería el suyo.
+function MapView({ hold, onHoldChange, named, position, coveredPx, sidePx }: MapViewProps) {
   const map = useMap();
-  const shownIdRef = useRef<string | undefined>(undefined);
-  const wasMovedAwayRef = useRef(false);
   const isOwnMoveRef = useRef(false);
-  const id = current?.id;
-  const lat = current?.lat;
-  const lng = current?.lng;
+  const isOwnPanRef = useRef(false);
+  const zoomRef = useRef<{ isPinch: boolean; isOver: boolean } | null>(null);
+  const [isZooming, setIsZooming] = useState(false);
+  const shownRef = useRef("");
+  const personLat = position?.lat;
+  const personLng = position?.lng;
+  const lat = named?.lat;
+  const lng = named?.lng;
 
   useEffect(() => {
+    const takeByHand = () => onHoldChange("hand");
+    const onKeyDown = ({ originalEvent }: LeafletKeyboardEvent) => {
+      const { key, target, altKey, ctrlKey, metaKey } = originalEvent;
+      // Con el foco en un marcador, las flechas no mueven el mapa.
+      if (target !== map.getContainer() || altKey || ctrlKey || metaKey) return;
+      if (key.startsWith("Arrow")) takeByHand();
+    };
+    const onZoomStart = () => {
+      zoomRef.current = { isPinch: false, isOver: false };
+      setIsZooming(true);
+    };
+    const onZoom = (event: LeafletEvent) => {
+      // Leaflet lo agrega al aviso, y sus tipos no lo dicen.
+      const isPinch = "pinch" in event && event.pinch === true;
+      if (isPinch && zoomRef.current !== null) zoomRef.current.isPinch = true;
+    };
+    const onZoomEnd = () => {
+      if (zoomRef.current !== null) zoomRef.current.isOver = true;
+    };
     const onMoveStart = () => {
-      if (!isOwnMoveRef.current) wasMovedAwayRef.current = true;
+      if (isOwnMoveRef.current) isOwnPanRef.current = true;
     };
+    const onMoveEnd = () => {
+      const zoom = zoomRef.current;
+      const hasZoomEnded = zoom !== null && zoom.isOver;
+      if (isOwnMoveRef.current || (isOwnPanRef.current && !hasZoomEnded)) {
+        // También si un toque en el zoom lo cortó a mitad de camino: ese lugar no lo eligió nadie.
+        isOwnPanRef.current = false;
+        return;
+      }
+      if (zoom !== null && !hasZoomEnded) return;
+      zoomRef.current = null;
+      setIsZooming(false);
+      const cause = zoom === null ? "other" : zoom.isPinch ? "pinch" : "zoom";
+      const fromPersonPx =
+        personLat === undefined || personLng === undefined
+          ? null
+          : map
+              .latLngToContainerPoint([personLat, personLng])
+              .distanceTo(map.getSize().divideBy(2));
+      onHoldChange((hold) => holdAfterMove(hold, cause, fromPersonPx));
+    };
+    map.on("dragstart", takeByHand);
+    map.on("keydown", onKeyDown);
+    map.on("zoomstart", onZoomStart);
+    map.on("zoom", onZoom);
+    map.on("zoomend", onZoomEnd);
     map.on("movestart", onMoveStart);
+    map.on("moveend", onMoveEnd);
     return () => {
+      map.off("dragstart", takeByHand);
+      map.off("keydown", onKeyDown);
+      map.off("zoomstart", onZoomStart);
+      map.off("zoom", onZoom);
+      map.off("zoomend", onZoomEnd);
       map.off("movestart", onMoveStart);
+      map.off("moveend", onMoveEnd);
     };
-  }, [map]);
+  }, [map, onHoldChange, personLat, personLng]);
+
+  // Marca como propio lo que Leaflet avisa en el momento. El final de una animación llega después.
+  const moveOnItsOwn = useCallback((move: () => void) => {
+    isOwnMoveRef.current = true;
+    move();
+    isOwnMoveRef.current = false;
+  }, []);
+
+  // El `ref` ya sabe de un zoom que empezó después del último render, y el estado vuelve a correr esto
+  // cuando termina.
+  useEffect(() => {
+    if (isZooming || zoomRef.current !== null) return;
+    moveOnItsOwn(() => {
+      // Una animación a medias seguiría hasta un lugar calculado con el alto de antes.
+      map.stop();
+      map.invalidateSize();
+    });
+  }, [map, moveOnItsOwn, isZooming, coveredPx]);
 
   useEffect(() => {
-    if (shownIdRef.current !== id) wasMovedAwayRef.current = false;
-    shownIdRef.current = id;
+    if (isZooming || zoomRef.current !== null) return;
+    const wanted = [lat, lng, coveredPx, sidePx].join();
+    // Ni después de un zoom con los botones ni al dejar de seguir a la persona: la vista es la que eligió.
+    const isShown = shownRef.current === wanted;
+    shownRef.current = hold === "hand" ? "" : wanted;
+    if (hold !== "tour" || isShown || lat === undefined || lng === undefined) return;
+    const padding = pointPadding({ coveredPx, sidePx, mapHeightPx: map.getSize().y });
+    moveOnItsOwn(() =>
+      map.panInside([lat, lng], { paddingTopLeft: padding, paddingBottomRight: padding }),
+    );
+  }, [map, moveOnItsOwn, isZooming, hold, lat, lng, coveredPx, sidePx]);
 
-    map.invalidateSize();
-    if (lat === undefined || lng === undefined || wasMovedAwayRef.current) return;
-    const padding = paddingFor(coveredPx, map.getSize().y);
-    isOwnMoveRef.current = true;
-    map.panInside([lat, lng], { paddingTopLeft: padding, paddingBottomRight: padding });
-    isOwnMoveRef.current = false;
-  }, [map, id, lat, lng, coveredPx]);
+  useEffect(() => {
+    if (isZooming || zoomRef.current !== null) return;
+    if (hold !== "person" || personLat === undefined || personLng === undefined) return;
+    moveOnItsOwn(() => map.panTo([personLat, personLng]));
+  }, [map, moveOnItsOwn, isZooming, hold, personLat, personLng, coveredPx]);
 
   return null;
 }
@@ -186,7 +275,7 @@ const NumberedMarker = memo(function NumberedMarker({
   useEffect(() => {
     const popup = popupRef.current;
     if (popup === null) return;
-    const padding: PointTuple = [5, coveredPx + 5];
+    const padding: [number, number] = [5, coveredPx + 5];
     popup.options.autoPanPaddingTopLeft = padding;
     popup.options.autoPanPaddingBottomRight = padding;
   }, [coveredPx]);
@@ -243,7 +332,13 @@ export default function MapCanvas({
   position = null,
   insets = NO_INSETS,
 }: MapCanvasProps) {
-  const mapRef = useRef<LeafletMap>(null);
+  const [hold, setHold] = useState<MapHold>("tour");
+  const [lastSoundingId, setLastSoundingId] = useState(currentId);
+  // Un punto que empieza a sonar se muestra aunque la persona haya movido el mapa, salvo que la siga a ella.
+  if (currentId !== lastSoundingId) {
+    setLastSoundingId(currentId);
+    if (currentId !== null && hold === "hand") setHold("tour");
+  }
   // Solo cuentan al crear el mapa. Con el camino, que puede dar una vuelta por afuera de los puntos.
   const bounds = [...markers.map(({ lat, lng }): [number, number] => [lat, lng]), ...path.flat()];
   // El mapa sigue por arriba de la pantalla lo que haga falta para que su centro sea el de la parte
@@ -256,11 +351,10 @@ export default function MapCanvas({
     <div className="relative h-full" data-buttons-hidden={insets.areButtonsHidden || undefined}>
       <div className="absolute inset-x-0 bottom-0" style={{ top: -raisedPx }}>
         <MapContainer
-          ref={mapRef}
           bounds={bounds}
           boundsOptions={{
             // Todavía no hay mapa que medir. Los demás mapas no tienen nada tapado.
-            padding: paddingFor(coveredPx, window.innerHeight + raisedPx),
+            padding: fitPadding(coveredPx, window.innerHeight + raisedPx),
             maxZoom: MAX_INITIAL_ZOOM,
           }}
           maxZoom={MAX_ZOOM}
@@ -276,9 +370,13 @@ export default function MapCanvas({
             zoomOutTitle="Alejar"
           />
           {isFullScreen && (
-            <KeepCurrentInView
-              current={markers.find(({ id }) => id === currentId)}
+            <MapView
+              hold={hold}
+              onHoldChange={setHold}
+              named={markers.find(({ id }) => id === highlightedId)}
+              position={position}
               coveredPx={coveredPx}
+              sidePx={insets.sidePx ?? 0}
             />
           )}
           {path.length > 0 && (
@@ -306,12 +404,24 @@ export default function MapCanvas({
       </div>
       {position && (
         <Button
-          variant="secondary"
+          variant="roundFloating"
+          aria-label="Centrar en mí"
+          aria-pressed={hold === "person"}
           // Arriba de la atribución.
-          className="absolute right-[calc(env(safe-area-inset-right)+0.625rem)] bottom-[calc(var(--map-bottom)+2rem)] z-1000 shadow-float"
-          onClick={() => mapRef.current?.panTo([position.lat, position.lng])}
+          className="absolute right-[calc(env(safe-area-inset-right)+0.625rem)] bottom-[calc(var(--map-bottom)+1.875rem)] z-1000"
+          onClick={() => setHold("person")}
         >
-          Centrar en mí
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="size-6 fill-none stroke-current"
+            strokeWidth={2}
+            strokeLinecap="round"
+          >
+            <circle cx="12" cy="12" r="6.5" />
+            <circle cx="12" cy="12" r="2.6" className="fill-current stroke-none" />
+            <path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4" />
+          </svg>
         </Button>
       )}
     </div>

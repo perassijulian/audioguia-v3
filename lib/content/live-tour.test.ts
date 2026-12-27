@@ -38,6 +38,7 @@ const tour: Tour = {
   approvals: NO_APPROVALS,
   walkways: [],
   route: null,
+  mapImage: null,
 };
 
 const route: Tour["route"] = {
@@ -70,6 +71,13 @@ describe("toLiveTourData", () => {
         [-54.81, -68.3],
       ],
     ]);
+  });
+});
+
+describe("the length of each audio", () => {
+  it("goes with its point, and is null without audio", () => {
+    const { points } = toLiveTourData(tour, false);
+    expect(points.map(({ durationS }) => durationS)).toEqual([1, null]);
   });
 });
 

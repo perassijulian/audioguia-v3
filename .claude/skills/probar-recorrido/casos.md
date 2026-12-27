@@ -2,6 +2,8 @@
 
 Los camina `e2e/tourist.ts`, con los puntos, radios y audios del recorrido. No se cambian durante una corrida. Si uno está mal escrito, queda sin veredicto, se informa y se corrige en otra tarea.
 
+Un botón que solo tiene un ícono se nombra por su nombre accesible, que no se ve en la captura: `Escuchar`, `Pausar`, `Seguir`, `Centrar en mí`. `Tocá para escuchar` y `Reintentar` sí llevan su texto. El título del recorrido, en la barra de arriba de la pantalla en vivo, se corta con puntos suspensivos si no entra: está pensado así y no es un hallazgo.
+
 "Suena" es `playing` en el registro, con el archivo de ese punto. "Llega" son dos lecturas seguidas dentro del radio.
 
 ## En todas las capturas
@@ -10,6 +12,7 @@ Incumplir algo de acá alcanza para que el caso sea FAIL, aunque su propio PASS 
 
 - **PASS:** la pastilla de arriba, el panel, la lista y el mapa cuentan lo mismo, y es lo que dice el registro en ese momento. Los textos se leen completos y los botones se pueden tocar.
 - **FAIL:** dos partes de la pantalla se contradicen, un dato no es el del contenido, algo se corta, se pisa o queda tapado sin poder desplazarlo (el mapa bajo el panel abierto no cuenta), aparece un error o un texto técnico (salvo el panel `Debug`), o hay un `error de la página` en el registro.
+- **No es un hallazgo:** en Inicio, la descripción cortada a dos renglones y la fila de filtros que sigue fuera de la pantalla, porque se desliza.
 
 ## 1-camino (los de audio, 1 o más)
 

@@ -1,26 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent, ReactNode, RefObject } from "react";
-import { MIN_LIST_REM } from "@/lib/session/live-layout";
+import { MIN_OPEN_PART_REM } from "@/lib/session/live-layout";
 import { isOpenAfterDrag } from "@/lib/session/panel-drag";
 
 // Less than this is a tap with an unsteady finger.
 const DRAG_START_PX = 8;
-const HANDLE = "h-1 w-10 rounded-full bg-line";
 
 interface LivePanelProps {
   panelRef: RefObject<HTMLElement | null>;
   closedPartRef: RefObject<HTMLDivElement | null>;
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
+  /** The same in both states, so nothing of it moves when the panel opens. */
   summary: ReactNode;
   controls: ReactNode;
   /** They position themselves: over the map, or here when they do not fit there. */
   notices: ReactNode;
   /** Compact too, so what comes and goes inside does not move the buttons. */
   isFullHeight: boolean;
-  /** `null` for the one of the screen. */
+  /** `null` until the screen is measured. */
   maxHeightPx: number | null;
-  /** What only shows when it is open. */
+  /** What only shows when it is open: over the list, what does not scroll with it. */
+  openControls: ReactNode;
   children: ReactNode;
 }
 
@@ -34,11 +35,12 @@ export function LivePanel({
   notices,
   isFullHeight,
   maxHeightPx,
+  openControls,
   children,
 }: LivePanelProps) {
   const [draggedHeightPx, setDraggedHeightPx] = useState<number | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const openPartRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ pointerId: number; startY: number; startHeightPx: number } | null>(null);
   const wasDraggedRef = useRef(false);
   const hasFocusRef = useRef(false);
@@ -52,8 +54,8 @@ export function LivePanel({
   });
 
   const changeTo = (nextIsOpen: boolean) => {
-    // A closed list cannot keep the focus.
-    if (!nextIsOpen && listRef.current?.contains(document.activeElement)) {
+    // The closed part cannot keep the focus.
+    if (!nextIsOpen && openPartRef.current?.contains(document.activeElement)) {
       toggleRef.current?.focus({ preventScroll: true });
     }
     onOpenChange(nextIsOpen);
@@ -68,7 +70,7 @@ export function LivePanel({
     const toggle = toggleRef.current;
     const isOnToggle = target instanceof Node && toggle?.contains(target);
     (isOnToggle ? toggle : currentTarget)?.setPointerCapture(pointerId);
-    dragRef.current = { pointerId, startY, startHeightPx: listRef.current?.offsetHeight ?? 0 };
+    dragRef.current = { pointerId, startY, startHeightPx: openPartRef.current?.offsetHeight ?? 0 };
     wasDraggedRef.current = false;
     setDraggedHeightPx(null);
   };
@@ -100,7 +102,7 @@ export function LivePanel({
       ref={panelRef}
       aria-label="Reproductor y puntos"
       // Not positioned: the notices are placed over the map from here, and its scroll would cut them.
-      className={`z-10 mx-auto flex max-h-[calc(100%-4.5rem-env(safe-area-inset-top))] w-full max-w-xl flex-col overflow-y-auto overscroll-contain rounded-t-base bg-background shadow-float ${isFullHeight ? "h-full" : ""}`}
+      className={`z-10 mx-auto flex w-full max-w-xl flex-col overflow-y-auto overscroll-contain rounded-t-base bg-surface pb-[env(safe-area-inset-bottom)] shadow-float ${isFullHeight ? "h-full" : ""}`}
       style={{ maxHeight: maxHeightPx ?? undefined }}
       onFocus={() => {
         hasFocusRef.current = true;
@@ -112,14 +114,10 @@ export function LivePanel({
       <div
         ref={closedPartRef}
         // Over the notices of the map, like the list: they are painted from inside this panel.
-        className={`relative z-1 shrink-0 rounded-t-base border-t border-line bg-background px-4 ${
-          isOpen
-            ? "pt-1.5 pb-[calc(env(safe-area-inset-bottom)+1rem)]"
-            : "flex flex-wrap items-center gap-x-3 gap-y-2 pt-5 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]"
-        }`}
+        className="relative z-1 flex shrink-0 flex-wrap items-center gap-2 rounded-t-base bg-surface pt-3.5 pr-3.5 pb-2.5 pl-4"
       >
         <div
-          className={`touch-none select-none ${isOpen ? "pb-2" : "relative flex min-h-14 min-w-0 flex-1 flex-col justify-center"}`}
+          className="relative flex min-h-14 min-w-0 flex-1 touch-none flex-col justify-center select-none"
           onPointerDown={startDrag}
           onPointerMove={drag}
           onPointerUp={(event) => endDrag(event, false)}
@@ -128,49 +126,43 @@ export function LivePanel({
           <button
             ref={toggleRef}
             type="button"
-            // Compact, it lies over the title and the line under it, and reaches the handle: all of that
-            // opens it.
-            className={`flex flex-col items-center gap-1.5 font-semibold ${
-              isOpen
-                ? "min-h-12 w-full justify-center"
-                : "absolute -top-3.5 -right-1.5 -bottom-1.5 -left-2.5 rounded-base"
-            }`}
+            // It lies over the title and the line under it, and reaches the handle: all of that opens
+            // and closes the panel.
+            className="absolute -top-2 -right-1 -bottom-1 -left-2.5 rounded-base"
             onClick={({ detail }) => {
               // The end of a drag is also a click, with at least 1 in `detail`. The keyboard gives 0.
               if (wasDraggedRef.current && detail !== 0) return;
               changeTo(!isOpen);
             }}
           >
-            {isOpen && <span aria-hidden="true" className={HANDLE} />}
-            <span className={isOpen ? "" : "sr-only"}>
-              {isOpen ? "Ocultar los puntos" : "Ver los puntos"}
-            </span>
+            <span className="sr-only">{isOpen ? "Ocultar los puntos" : "Ver los puntos"}</span>
           </button>
           {summary}
         </div>
         {/* In the middle of the panel, and not of the button, which leaves room for the controls. */}
-        {!isOpen && (
-          <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-x-0 top-2 mx-auto ${HANDLE}`}
-          />
-        )}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-1.5 mx-auto h-1 w-10 rounded-full bg-line"
+        />
         {controls}
       </div>
 
-      {/* With little height it does not shrink below its minimum, and the whole panel scrolls. At its end
-          the finger goes on with the panel, or the last point would stay under the edge. */}
+      {/* With little height it does not shrink below its minimum, and the whole panel scrolls. */}
       <div
-        id="puntos-del-panel"
-        ref={listRef}
+        ref={openPartRef}
         inert={!isOpen}
-        className={`relative z-1 shrink overflow-y-auto bg-background ${isDragging ? "" : "motion-safe:transition-[height,min-height] motion-safe:duration-300"}`}
+        className={`relative z-1 flex shrink flex-col overflow-hidden bg-surface ${isDragging ? "" : "motion-safe:transition-[height,min-height] motion-safe:duration-300"}`}
         style={{
           height: draggedHeightPx ?? (isOpen ? "70svh" : 0),
-          minHeight: isOpen && !isDragging ? `${MIN_LIST_REM}rem` : 0,
+          minHeight: isOpen && !isDragging ? `${MIN_OPEN_PART_REM}rem` : 0,
         }}
       >
-        <div className="flex flex-col gap-6 border-t border-line px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+        {openControls}
+        {/* At its end the finger goes on with the panel, or the last point would stay under the edge. */}
+        <div
+          id="puntos-del-panel"
+          className="relative min-h-0 grow overflow-y-auto border-t border-line/40"
+        >
           {children}
         </div>
       </div>

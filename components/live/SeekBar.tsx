@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { AudioTimeline } from "@/lib/browser/audio-player";
 import { formatTime } from "@/lib/session/playback";
+import { SkipButton } from "./SkipButton";
 
 export function SeekBar({ timeline }: { timeline: AudioTimeline }) {
   const { getProgress, subscribeToProgress, seekTo } = timeline;
@@ -36,13 +37,15 @@ export function SeekBar({ timeline }: { timeline: AudioTimeline }) {
   const durationText = formatTime(durationS);
 
   return (
-    <div>
+    <div className="flex shrink-0 items-center gap-2.5 pr-4 pb-2 pl-2 text-sm font-semibold text-muted tabular-nums">
+      <SkipButton timeline={timeline} />
+      <span aria-hidden="true">{shownText}</span>
       <input
         ref={inputRef}
         type="range"
         aria-label="Posición del audio"
         aria-valuetext={durationS === null ? "Cargando" : `${shownText} de ${durationText}`}
-        className="block h-11 w-full accent-channel"
+        className="block h-11 min-w-0 grow accent-channel"
         min={0}
         // Rounded up: the bar moves by whole seconds and has to reach the end.
         max={Math.ceil(durationS ?? 1)}
@@ -58,10 +61,7 @@ export function SeekBar({ timeline }: { timeline: AudioTimeline }) {
         onPointerCancel={settle}
         onBlur={settle}
       />
-      <p aria-hidden="true" className="flex justify-between text-muted tabular-nums">
-        <span>{shownText}</span>
-        <span>{durationText}</span>
-      </p>
+      <span aria-hidden="true">{durationText}</span>
     </div>
   );
 }

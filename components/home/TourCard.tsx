@@ -1,95 +1,28 @@
-import Image from "next/image";
 import Link from "next/link";
-import { NumberBadge } from "@/components/tour/NumberBadge";
-import { placeName } from "@/lib/home/tour-groups";
 import type { HomeTour } from "./HomeTours";
+import { RouteImage } from "./RouteImage";
 
 interface TourCardProps {
-  tour: HomeTour & { number: number };
-  isFeatured: boolean;
-  showsPlace: boolean;
+  tour: HomeTour;
+  isFirst: boolean;
 }
 
-export function TourCard({ tour, isFeatured, showsPlace }: TourCardProps) {
-  const place = showsPlace ? placeName(tour) : null;
-  const Card = isFeatured ? FeaturedTour : TourItem;
-  return <Card tour={tour} place={place} />;
-}
-
-interface CardProps {
-  tour: TourCardProps["tour"];
-  place: string | null;
-}
-
-function FeaturedTour({ tour, place }: CardProps) {
-  const { slug, title, description, facts, image, number } = tour;
-  // Without a photo, the color takes its place.
-  const look = image ? "border border-line bg-surface" : "bg-channel text-surface";
-  const secondary = `font-medium ${image ? "text-muted" : ""}`;
+export function TourCard({ tour, isFirst }: TourCardProps) {
+  const { slug, title, facts, description, drawing, background } = tour;
 
   return (
-    <li className={`relative overflow-hidden rounded-base ${look}`}>
-      {image && (
-        <div className="relative aspect-4/3">
-          <Image
-            src={`/${image.src}`}
-            alt={image.alt}
-            fill
-            preload
-            sizes="(max-width: 36rem) 100vw, 36rem"
-            className="object-cover"
-          />
-        </div>
-      )}
-      <div className="flex gap-3 p-4">
-        <NumberBadge number={number} />
-        <div className="flex min-w-0 flex-col gap-2">
-          <h3 className="text-2xl leading-9 font-bold">
-            <TourLink slug={slug} title={title} />
-          </h3>
-          {place && <p className={secondary}>{place}</p>}
-          <p className={secondary}>{facts}</p>
-          <p className="text-lg">{description}</p>
-        </div>
-      </div>
-    </li>
-  );
-}
-
-function TourItem({ tour, place }: CardProps) {
-  const { slug, title, facts, image, number } = tour;
-
-  return (
-    <li className="relative flex gap-3 rounded-base border border-line bg-surface p-3">
-      {image && (
-        <Image
-          src={`/${image.src}`}
-          alt={image.alt}
-          width={120}
-          height={80}
-          className="size-20 shrink-0 rounded-base object-cover"
-        />
-      )}
-      <NumberBadge number={number} />
-      <div className="flex min-w-0 flex-col gap-1">
-        <h3 className="text-xl leading-9 font-semibold">
-          <TourLink slug={slug} title={title} />
+    <li className="relative flex flex-col gap-2.5">
+      <RouteImage drawing={drawing} background={background} loading={isFirst ? "eager" : "lazy"} />
+      <div className="flex flex-col gap-0.5">
+        <h3 className="text-xl leading-tight font-bold">
+          {/* Its area covers the whole tour, so there is a single link. */}
+          <Link href={`/recorridos/${slug}`} className="after:absolute after:inset-0">
+            {title}
+          </Link>
         </h3>
-        {place && <p className="font-medium text-muted">{place}</p>}
-        <p className="font-medium text-muted">{facts}</p>
+        <p className="text-[0.9375rem] leading-5 font-semibold text-muted">{facts}</p>
+        <p className="line-clamp-2 leading-snug">{description}</p>
       </div>
     </li>
-  );
-}
-
-// Its area covers the whole card, so each tour has a single link outside the map.
-function TourLink({ slug, title }: Pick<HomeTour, "slug" | "title">) {
-  return (
-    <Link
-      href={`/recorridos/${slug}`}
-      className="underline underline-offset-4 after:absolute after:inset-0"
-    >
-      {title}
-    </Link>
   );
 }

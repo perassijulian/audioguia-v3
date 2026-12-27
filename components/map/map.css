@@ -44,28 +44,27 @@
 }
 
 .tour-map .leaflet-bar {
-  border: 1px solid var(--channel);
+  border: 0;
   border-radius: var(--radius-base);
   box-shadow: var(--shadow-float);
 }
 
 .tour-map .leaflet-bar a {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-color: var(--line);
   background-color: var(--surface);
   color: var(--foreground);
-  font-size: 1.75rem;
-  line-height: 48px;
+  font-size: 1.5rem;
+  line-height: 44px;
 }
 
-/* Un píxel menos que el borde de afuera, para que las esquinas coincidan. */
 .tour-map .leaflet-bar a:first-child {
-  border-radius: calc(var(--radius-base) - 1px) calc(var(--radius-base) - 1px) 0 0;
+  border-radius: var(--radius-base) var(--radius-base) 0 0;
 }
 
 .tour-map .leaflet-bar a:last-child {
-  border-radius: 0 0 calc(var(--radius-base) - 1px) calc(var(--radius-base) - 1px);
+  border-radius: 0 0 var(--radius-base) var(--radius-base);
 }
 
 .tour-map .leaflet-bar a.leaflet-disabled {

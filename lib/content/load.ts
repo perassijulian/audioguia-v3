@@ -5,6 +5,7 @@ import { parseYamlFrontmatter } from "../frontmatter";
 import { approvalsFileSchema, NO_APPROVALS } from "./approvals";
 import { claimsFileSchema, EMPTY_CLAIMS, TOUR_SUBJECT } from "./claims";
 import { audioPath } from "./hashes";
+import { MAP_FILE, mapImageSchema } from "./map-image";
 import {
   type AudioEntry,
   audioFileSchema,
@@ -224,9 +225,13 @@ export async function loadTour(
   const audio = await loadAudio(slug, tourDir, fileIds, report);
   const walkways = await loadWalkways(tourDir, order, fileIds, report);
   const route = await loadOptionalJson(walkingRouteSchema, tourDir, ROUTE_FILE, report);
+  const mapImage = await loadOptionalJson(mapImageSchema, tourDir, MAP_FILE, report);
   const claims = await loadClaims(tourDir, fileIds, report);
   // Una aprobación de un punto borrado no es un problema: solo el comando de aprobación la quita.
   const approvals =
     (await loadOptionalJson(approvalsFileSchema, tourDir, "approvals.json", report)) ?? NO_APPROVALS;
-  return { tour: { slug, ...details, points, audio, walkways, route, claims, approvals }, issues };
+  return {
+    tour: { slug, ...details, points, audio, walkways, route, mapImage, claims, approvals },
+    issues,
+  };
 }

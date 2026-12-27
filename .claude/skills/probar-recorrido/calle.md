@@ -17,7 +17,7 @@ Después de abrir `Debug`, no toques la pantalla hasta que suene el primero. En 
 | Hacé | Tiene que pasar | No puede pasar | Qué pasó |
 |---|---|---|---|
 | Llegá a un punto con otro sonando | Espera y suena después | Que corte al otro | |
-| Pausá, llegá a un punto y tocá `Seguir` | Recién ahí sigue el audio | Que algo suene en pausa | |
+| Pausá, llegá a un punto y tocá el botón de reproducir | Recién ahí sigue el audio | Que algo suene en pausa | |
 | Bloqueá la pantalla 30 segundos con un audio sonando y volvé | La app dice lo mismo que se escucha | Que diga que suena en silencio | |
 | Bloqueá la pantalla, entrá a un punto y desbloqueá ahí | Suena al volver, en unos segundos | Que ese punto se pierda | |
 | Cambiá de app con un audio sonando y volvé | Se puede seguir | Que haya que recargar | |

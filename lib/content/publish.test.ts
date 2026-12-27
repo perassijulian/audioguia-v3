@@ -7,6 +7,7 @@ import { distanceM } from "../geo/distance";
 import type { Claim, ClaimsFile, Testimony } from "./claims";
 import { approvalHash, audioHash, audioPath, reviewHash, tourApprovalHash } from "./hashes";
 import { loadTour } from "./load";
+import { mapImageHash, walkOf } from "./map-image";
 import { wordCount } from "./publish";
 import type { AudioEntry } from "./schema";
 import { validateTour } from "./validate";
@@ -60,6 +61,14 @@ const retraceRoute = async () => {
     path: [points[i], to].map(({ lat, lng }) => [lat, lng]),
   }));
   await writeFile(tourPath("route.json"), JSON.stringify({ points, walkways: [], legs }));
+};
+
+/** Deja vigente la imagen del camino. */
+const redrawMap = async () => {
+  const { tour } = await loadTour("faro", contentDir);
+  await editJson<Record<string, unknown>>("map.json", (image) => {
+    image.madeWith = mapImageHash(walkOf(tour!));
+  });
 };
 
 /** Deja vigentes las revisiones, para ver sola la regla que se rompió. */
@@ -134,6 +143,7 @@ describe("published tours", () => {
     await rm(tourPath("points"), { recursive: true });
     await rm(tourPath("audio.json"));
     await rm(tourPath("route.json"));
+    await rm(tourPath("map.json"));
     await editClaims((claims) => {
       claims.claims = claims.claims.filter(({ subject }) => subject === "tour");
       claims.coordinates = {};
@@ -144,6 +154,7 @@ describe("published tours", () => {
 
   it("needs the walking route", async () => {
     await rm(tourPath("route.json"));
+    await redrawMap();
     expect(await problems()).toEqual([
       "route.json: a published tour needs its walking route: run pnpm content:route faro",
     ]);
@@ -151,7 +162,20 @@ describe("published tours", () => {
 
   it("needs a walking route that is not stale", async () => {
     await editTour({ order: ["02-muelle", "01-faro"] });
+    await redrawMap();
     expect(await problems()).toEqual([expect.stringMatching(/^route\.json: .* is stale/)]);
+  });
+
+  it("needs the image of the walk", async () => {
+    await rm(tourPath("map.json"));
+    expect(await problems()).toEqual([
+      "map.json: a published tour needs the image of its walk: run pnpm content:map faro",
+    ]);
+  });
+
+  it("needs an image of the walk that is not stale", async () => {
+    await retraceRoute();
+    expect(await problems()).toEqual([expect.stringMatching(/^map\.json: .* is stale/)]);
   });
 
   it("still checks the radii", async () => {
@@ -160,6 +184,7 @@ describe("published tours", () => {
       claims.coordinates["02-muelle"].lng = -68.3045;
     });
     await retraceRoute();
+    await redrawMap();
     await approveEverything();
     expect(await problems()).toEqual([expect.stringContaining("radii overlap")]);
   });
@@ -437,6 +462,7 @@ describe("approvals", () => {
     await editClaims((all) => (all.coordinates["01-faro"].lng = -68.3039));
     await reviewEverything();
     await retraceRoute();
+    await redrawMap();
     expect(await problems()).toEqual([
       "approvals.json: 01-faro: the approval expired, the content changed",
     ]);

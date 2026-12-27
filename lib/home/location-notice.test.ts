@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 import { locationNotice } from "./location-notice";
 
 describe("locationNotice", () => {
-  it("before asking, says what the position is for and that it stays in the phone", () => {
-    const notice = locationNotice("idle", 0);
-    expect(notice).toContain("cerca");
-    expect(notice).toContain("no se guarda ni se envía");
+  it("says nothing before asking", () => {
+    expect(locationNotice("idle", 0)).toBeNull();
   });
 
-  it("says that it is looking for the position", () => {
-    expect(locationNotice("locating", 0)).toBe("Buscando tu ubicación...");
+  it("while it looks for the position, says that it stays in the phone", () => {
+    expect(locationNotice("locating", 0)).toBe(
+      "Buscando tu ubicación... Se usa solo en este dispositivo: no se guarda ni se envía.",
+    );
   });
 
   it.each([
