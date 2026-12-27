@@ -32,7 +32,7 @@ export function Preparation({
 
   return (
     <>
-      <header className="mx-auto w-full max-w-xl px-4">
+      <header className="mx-auto w-full max-w-xl px-4 pt-[env(safe-area-inset-top)]">
         <Link
           href={`/recorridos/${slug}`}
           className="inline-flex min-h-12 items-center text-lg underline underline-offset-4"

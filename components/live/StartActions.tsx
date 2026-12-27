@@ -16,7 +16,7 @@ interface StartActionsProps {
 
 export function StartActions({ actions, isReady, onStart, onContinue }: StartActionsProps) {
   return (
-    <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 border-t border-line bg-background p-4">
+    <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 border-t border-line bg-background px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
       {actions.map((action, i) => (
         <Button
           key={action}
