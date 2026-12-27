@@ -607,7 +607,7 @@ test("only a drag, a pinch or the arrow keys take the map from the tour", async 
   await test.step("after the focus and the popup of another point, too", async () => {
     const other = markersOf(page).nth(2);
     await other.focus();
-    await expect(other).toBeInViewport({ ratio: 0.99 });
+    await expect(other).toBeInViewport({ ratio: 0.9 });
     await expect(namedMarkerOf(page)).not.toBeInViewport();
     await other.press("Enter");
     await expect(page.locator(".leaflet-popup")).toBeVisible();

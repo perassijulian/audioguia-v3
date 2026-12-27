@@ -114,6 +114,8 @@ function createNumberIcon(number: number, title: string) {
     html: content,
     className: "",
     iconSize: [MARKER_PX, MARKER_PX],
+    // Ya se dibuja centrado, pero sin esto el foco del teclado lo trae a la vista solo por la mitad.
+    iconAnchor: [MARKER_PX / 2, MARKER_PX / 2],
     popupAnchor: [0, -MARKER_PX / 3],
   });
 }
