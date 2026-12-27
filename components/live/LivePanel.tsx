@@ -10,6 +10,8 @@ interface LivePanelProps {
   closedPartRef: RefObject<HTMLDivElement | null>;
   summary: ReactNode;
   controls: ReactNode;
+  /** They position themselves: over the map, or here when they do not fit there. */
+  notices: ReactNode;
   /** What only shows when it is open. */
   children: ReactNode;
 }
@@ -19,13 +21,14 @@ export function LivePanel({
   closedPartRef,
   summary,
   controls,
+  notices,
   children,
 }: LivePanelProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [draggedHeightPx, setDraggedHeightPx] = useState<number | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{ startY: number; startHeightPx: number } | null>(null);
+  const dragRef = useRef<{ pointerId: number; startY: number; startHeightPx: number } | null>(null);
   const wasDraggedRef = useRef(false);
   const hasFocusRef = useRef(false);
 
@@ -45,31 +48,33 @@ export function LivePanel({
     setIsOpen(nextIsOpen);
   };
 
-  const startDrag = ({ isPrimary, button, clientY }: PointerEvent) => {
+  const startDrag = (event: PointerEvent) => {
+    // A second finger changes nothing of the drag of the first one.
+    if (!event.isPrimary || event.button !== 0) return;
+    const { pointerId, clientY: startY, currentTarget, target } = event;
+    // From the beginning: the first move of a quick mouse already falls outside. The click that comes
+    // next goes to whoever has the pointer, so a tap on the button has to stay in the button.
+    const toggle = toggleRef.current;
+    const isOnToggle = target instanceof Node && toggle?.contains(target);
+    (isOnToggle ? toggle : currentTarget)?.setPointerCapture(pointerId);
+    dragRef.current = { pointerId, startY, startHeightPx: listRef.current?.offsetHeight ?? 0 };
     wasDraggedRef.current = false;
-    if (!isPrimary || button !== 0) return;
-    dragRef.current = { startY: clientY, startHeightPx: listRef.current?.offsetHeight ?? 0 };
+    setDraggedHeightPx(null);
   };
 
   const drag = (event: PointerEvent) => {
-    if (dragRef.current === null || !event.isPrimary) return;
-    // The mouse was released outside, before the drag began.
-    if (event.buttons === 0) {
-      dragRef.current = null;
-      return;
-    }
+    if (dragRef.current?.pointerId !== event.pointerId) return;
     const { startY, startHeightPx } = dragRef.current;
     const movedUpPx = startY - event.clientY;
     if (!wasDraggedRef.current) {
       if (Math.abs(movedUpPx) < DRAG_START_PX) return;
       wasDraggedRef.current = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
     }
     setDraggedHeightPx(Math.max(0, startHeightPx + movedUpPx));
   };
 
   const endDrag = (event: PointerEvent, isCancelled: boolean) => {
-    if (dragRef.current === null || !event.isPrimary) return;
+    if (dragRef.current?.pointerId !== event.pointerId) return;
     const movedUpPx = isCancelled ? 0 : dragRef.current.startY - event.clientY;
     dragRef.current = null;
     if (!wasDraggedRef.current) return;
@@ -83,7 +88,8 @@ export function LivePanel({
     <section
       ref={panelRef}
       aria-label="Reproductor y puntos"
-      className="absolute inset-x-0 bottom-0 z-10 mx-auto flex max-h-[calc(100%-4.5rem-env(safe-area-inset-top))] w-full max-w-xl flex-col overflow-y-auto overscroll-contain rounded-t-base border-t border-line bg-background shadow-float"
+      // Not positioned: the notices are placed over the map from here, and its scroll would cut them.
+      className="z-10 mx-auto flex max-h-[calc(100%-4.5rem-env(safe-area-inset-top))] w-full max-w-xl flex-col overflow-y-auto overscroll-contain rounded-t-base border-t border-line bg-background shadow-float"
       onFocus={() => {
         hasFocusRef.current = true;
       }}
@@ -107,7 +113,7 @@ export function LivePanel({
             type="button"
             className="flex min-h-12 w-full flex-col items-center justify-center gap-1.5 font-semibold"
             onClick={({ detail }) => {
-              // The end of a drag is also a click. With the keyboard, `detail` is 0.
+              // The end of a drag is also a click, with at least 1 in `detail`. The keyboard gives 0.
               if (wasDraggedRef.current && detail !== 0) return;
               changeTo(!isOpen);
             }}
@@ -119,6 +125,8 @@ export function LivePanel({
         </div>
         {controls}
       </div>
+
+      {notices}
 
       {/* With little height it does not shrink below its minimum, and the whole panel scrolls. */}
       <div

@@ -16,12 +16,10 @@ import { DebugPanel } from "./DebugPanel";
 import { LivePanel } from "./LivePanel";
 import { PlayerControls } from "./PlayerControls";
 import { PointList } from "./PointList";
-import { useMapInsets } from "./useMapInsets";
+import { useLiveLayout } from "./useLiveLayout";
 
 const NOTICE =
   "pointer-events-auto mb-2 rounded-base border border-line bg-surface p-3 leading-snug shadow-float";
-// The buttons of the map, between the notices and the panel.
-const MAP_BUTTONS_PX = 120;
 
 interface LiveViewProps {
   slug: string;
@@ -57,7 +55,7 @@ export function LiveView({
   onSimulateFix,
 }: LiveViewProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const { headerRef, panelRef, closedPartRef, insets } = useMapInsets();
+  const { screenRef, headerRef, panelRef, closedPartRef, noticesRef, layout } = useLiveLayout();
   const markers = useMemo(
     () => points.map(({ id, title, lat, lng }, i) => ({ id, number: i + 1, title, lat, lng })),
     [points],
@@ -78,10 +76,10 @@ export function LiveView({
   const geoText = geoNotice(geoError, lastFix);
   const accuracyText = geoText === null ? accuracyNotice(lastFix) : null;
   const heardIds = heardIdsIn(outcomes);
-  const coveredPx = (insets?.topPx ?? 0) + (insets?.bottomPx ?? 0) + MAP_BUTTONS_PX;
+  const areNoticesInPanel = layout?.noticesRoomPx === null;
 
   return (
-    <div className="fixed inset-0 overflow-hidden">
+    <div ref={screenRef} className="fixed inset-0 overflow-hidden">
       <header
         ref={headerRef}
         className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center gap-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] pr-[calc(env(safe-area-inset-right)+0.75rem)] pb-2 pl-[calc(env(safe-area-inset-left)+0.75rem)] *:pointer-events-auto"
@@ -119,52 +117,13 @@ export function LiveView({
         </div>
       </header>
 
-      <main>
+      <main className="flex h-full flex-col justify-end">
         <p role="status" className="sr-only">
           {announcement(state, outcomes, titleOf)}
         </p>
 
-        {/* Over the map: they come and go in the middle of the walk and must not move the buttons. */}
-        <div
-          className="pointer-events-none absolute inset-x-0 z-5 mx-auto max-w-xl overflow-y-auto px-3 pt-2"
-          style={{ top: insets?.topPx, maxHeight: `max(5rem, calc(100% - ${coveredPx}px))` }}
-        >
-          <div role="status">
-            {downloadNotice && (
-              <div className="pointer-events-auto mb-2 flex items-start gap-2 rounded-base border border-line bg-surface pl-3 leading-snug shadow-float">
-                <p className="grow py-3">{downloadNotice}</p>
-                <button
-                  type="button"
-                  className="min-h-12 shrink-0 px-3 font-semibold underline"
-                  aria-label="Cerrar el aviso de la descarga"
-                  onClick={() => {
-                    // This button goes away with the tap, and the focus would go with it.
-                    headingRef.current?.focus();
-                    onDismissDownloadNotice();
-                  }}
-                >
-                  Cerrar
-                </button>
-              </div>
-            )}
-          </div>
-          {/* Not atomic: a new notice must not read the others again. */}
-          <div role="status" aria-atomic="false">
-            {pausedText && <p className={NOTICE}>{pausedText}</p>}
-            {geoText && <p className={NOTICE}>{geoText}</p>}
-            {canScreenTurnOff && (
-              <p className={NOTICE}>
-                Tu navegador no puede mantener la pantalla prendida. Tocala cada tanto para que no
-                se bloquee.
-              </p>
-            )}
-          </div>
-          {/* Not announced: accuracy comes and goes, and it would repeat all along the walk. */}
-          {accuracyText && <p className={NOTICE}>{accuracyText}</p>}
-        </div>
-
         {/* It waits for the measures, one frame, because the map takes its first view only once. */}
-        {insets && (
+        {layout && (
           <TourMap
             label="Mapa con los puntos y tu posición"
             markers={markers}
@@ -173,7 +132,7 @@ export function LiveView({
             currentId={currentPointId(state)}
             heardIds={heardIds}
             position={position}
-            insets={insets}
+            insets={layout}
           />
         )}
 
@@ -205,6 +164,57 @@ export function LiveView({
               timeline={timeline}
               onEvent={onEvent}
             />
+          }
+          notices={
+            // Over the map, so they do not move the buttons when they come and go. Without room there,
+            // after the buttons, inside what scrolls. Only the place changes: a live region that is
+            // mounted again may not be read.
+            <div
+              ref={noticesRef}
+              className={
+                areNoticesInPanel
+                  ? "shrink-0 px-4 pb-2"
+                  : "pointer-events-none absolute inset-x-0 mx-auto max-w-xl overflow-y-auto px-3 pt-2"
+              }
+              style={
+                areNoticesInPanel
+                  ? undefined
+                  : { top: layout?.topPx ?? 0, maxHeight: layout?.noticesRoomPx ?? undefined }
+              }
+            >
+              <div role="status">
+                {downloadNotice && (
+                  <div className="pointer-events-auto mb-2 flex items-start gap-2 rounded-base border border-line bg-surface pl-3 leading-snug shadow-float">
+                    <p className="grow py-3">{downloadNotice}</p>
+                    <button
+                      type="button"
+                      className="min-h-12 shrink-0 px-3 font-semibold underline"
+                      aria-label="Cerrar el aviso de la descarga"
+                      onClick={() => {
+                        // This button goes away with the tap, and the focus would go with it.
+                        headingRef.current?.focus();
+                        onDismissDownloadNotice();
+                      }}
+                    >
+                      Cerrar
+                    </button>
+                  </div>
+                )}
+              </div>
+              {/* Not atomic: a new notice must not read the others again. */}
+              <div role="status" aria-atomic="false">
+                {pausedText && <p className={NOTICE}>{pausedText}</p>}
+                {geoText && <p className={NOTICE}>{geoText}</p>}
+                {canScreenTurnOff && (
+                  <p className={NOTICE}>
+                    Tu navegador no puede mantener la pantalla prendida. Tocala cada tanto para que no
+                    se bloquee.
+                  </p>
+                )}
+              </div>
+              {/* Not announced: accuracy comes and goes, and it would repeat all along the walk. */}
+              {accuracyText && <p className={NOTICE}>{accuracyText}</p>}
+            </div>
           }
         >
           <PointList
