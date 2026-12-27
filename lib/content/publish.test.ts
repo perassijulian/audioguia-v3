@@ -3,6 +3,7 @@ import { cp, mkdtemp, readFile, rm, truncate, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { distanceM } from "../geo/distance";
 import type { ClaimsFile } from "./claims";
 import { approvalHash, audioHash, audioPath, reviewHash, tourApprovalHash } from "./hashes";
 import { loadTour } from "./load";
@@ -42,6 +43,17 @@ const editPoint = async (id: string, from: string | RegExp, to: string) => {
 
 const setScript = (id: string, words: number) =>
   editPoint(id, /\n---\n[^]*$/, `\n---\n\n${"palabra ".repeat(words)}\n`);
+
+/** Deja vigente el camino, en línea recta. */
+const retraceRoute = async () => {
+  const { tour } = await loadTour("faro", contentDir);
+  const points = tour!.points.map(({ lat, lng }) => ({ lat, lng }));
+  const legs = points.slice(1).map((to, i) => ({
+    distanceM: distanceM(points[i], to),
+    path: [points[i], to].map(({ lat, lng }) => [lat, lng]),
+  }));
+  await writeFile(tourPath("route.json"), JSON.stringify({ points, walkways: [], legs }));
+};
 
 /** Deja vigentes las revisiones, para ver sola la regla que se rompió. */
 const reviewEverything = async () => {
@@ -114,6 +126,7 @@ describe("published tours", () => {
     await editTour({ order: [] });
     await rm(tourPath("points"), { recursive: true });
     await rm(tourPath("audio.json"));
+    await rm(tourPath("route.json"));
     await editClaims((claims) => {
       claims.claims = claims.claims.filter(({ subject }) => subject === "tour");
       claims.coordinates = {};
@@ -122,11 +135,24 @@ describe("published tours", () => {
     expect(await problems()).toEqual(["tour.json: a published tour needs at least one point"]);
   });
 
+  it("needs the walking route", async () => {
+    await rm(tourPath("route.json"));
+    expect(await problems()).toEqual([
+      "route.json: a published tour needs its walking route: run pnpm content:route faro",
+    ]);
+  });
+
+  it("needs a walking route that is not stale", async () => {
+    await editTour({ order: ["02-muelle", "01-faro"] });
+    expect(await problems()).toEqual([expect.stringMatching(/^route\.json: .* is stale/)]);
+  });
+
   it("still checks the radii", async () => {
     await editPoint("02-muelle", "-68.306", "-68.3045");
     await editClaims((claims) => {
       claims.coordinates["02-muelle"].lng = -68.3045;
     });
+    await retraceRoute();
     await approveEverything();
     expect(await problems()).toEqual([expect.stringContaining("radii overlap")]);
   });
@@ -384,6 +410,7 @@ describe("approvals", () => {
     await editPoint("01-faro", "-68.304", "-68.3039");
     await editClaims((all) => (all.coordinates["01-faro"].lng = -68.3039));
     await reviewEverything();
+    await retraceRoute();
     expect(await problems()).toEqual([
       "approvals.json: 01-faro: the approval expired, the content changed",
     ]);

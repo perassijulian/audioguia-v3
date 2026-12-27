@@ -1,7 +1,7 @@
 ---
 id: "042"
 title: Camino a pie entre los puntos
-status: todo
+status: review
 depends_on: ["041"]
 ---
 
@@ -24,3 +24,17 @@ La línea y la distancia unen los puntos en recta. En un recorrido real eso cruz
 - CI, con la caminata simulada.
 
 ## Evidencia
+
+**Pruebas.** Rojo antes del código: `expected '2 puntos · 130 m · 3 min' to be '2 puntos · 1,5 km · 21 min'` y, para el corte de la respuesta, `to contain 'no hubo respuesta del servicio de rut…'`. Corrida final de `pnpm exec vitest run lib/route lib/content lib/audio/generate.test.ts`: 13 archivos, 478 pruebas, todas verdes. `pnpm content:validate`: `2 tours, no problems`. Ninguna aprobación venció.
+
+**Barcos y naufragios:** 2.416 m a pie contra 1.500 m en recta. El camino pasa a 16 m o menos de cada punto.
+
+**Revisión adversarial.** Sin errores de comportamiento. Resueltos: ninguna prueba miraba que la línea llegara al mapa; un corte de red se informaba como falta de camino; un comentario prometía de más.
+
+**Paso confirmado.** OpenStreetMap marca con `foot=no` el paso Luis Pedro Fique, entre los puntos 1 y 2, y la ruta rodeaba la Bahía Encerrada: 2.372 m. Julián confirmó el 2026-12-27 que se puede caminar. Quedó declarado en `walkways.json` y el tramo mide 1.113 m. Después de ese cambio: 24 archivos, 608 pruebas, todas verdes.
+
+**Límite conocido.** Si un paso es la única conexión entre dos zonas, el servicio no da la vuelta que se descarta y el comando falla con un error, sin guardar nada.
+
+**Desvíos**
+- `dev-test` sigue en línea recta: otra rama está moviendo sus puntos.
+- La ficha nombra a OpenStreetMap y FOSSGIS, como pide el servicio de rutas.

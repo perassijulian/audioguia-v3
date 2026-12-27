@@ -9,6 +9,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { audioDurationLabel, tourFacts } from "@/lib/content/labels";
 import type { Tour } from "@/lib/content/schema";
 import { listVisibleTours } from "@/lib/content/visibility";
+import { pathLines } from "@/lib/content/walking-route";
 
 export const dynamicParams = false;
 
@@ -31,9 +32,8 @@ export async function generateMetadata({
 }
 
 export default async function TourPage({ params }: PageProps<"/recorridos/[slug]">) {
-  const { slug, title, description, image, points, audio, claims } = await findVisibleTour(
-    (await params).slug,
-  );
+  const tour = await findVisibleTour((await params).slug);
+  const { slug, title, description, image, points, audio } = tour;
 
   return (
     <>
@@ -64,11 +64,15 @@ export default async function TourPage({ params }: PageProps<"/recorridos/[slug]
 
         <div className="flex flex-col gap-2">
           <h1 className="text-3xl leading-tight font-bold">{title}</h1>
-          <p className="text-lg font-medium text-muted">{tourFacts({ points, audio })}</p>
+          <p className="text-lg font-medium text-muted">{tourFacts(tour)}</p>
           <p className="text-lg">{description}</p>
         </div>
 
-        <TourMap label="Mapa con los puntos del recorrido" markers={points.map(toMarker)} showPath />
+        <TourMap
+          label="Mapa con los puntos del recorrido"
+          markers={points.map(toMarker)}
+          path={pathLines(tour)}
+        />
 
         <section aria-labelledby="puntos" className="flex flex-col gap-3">
           <h2 id="puntos" className="text-2xl font-bold">
@@ -94,7 +98,7 @@ export default async function TourPage({ params }: PageProps<"/recorridos/[slug]
           </ol>
         </section>
 
-        <AboutTour audio={audio} claims={claims} points={points} />
+        <AboutTour tour={tour} />
 
         <div className="sticky bottom-0 -mx-4 border-t border-line bg-background p-4">
           <ButtonLink

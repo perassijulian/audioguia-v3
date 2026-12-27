@@ -170,7 +170,7 @@ Por cada sujeto que no está limpio:
 - **Clase equivocada:** corregila en la fuente y comprobá que las que quedan alcancen.
 - **Sin declarar:** agregá la entrada con su fuente, o sacá la frase.
 - **Dice de más o copia:** reescribí la frase.
-- **Coordenadas:** cambialas a la vez en `points/<id>.md` y en `claims.json`, con sus fuentes.
+- **Coordenadas:** cambialas a la vez en `points/<id>.md` y en `claims.json`, con sus fuentes. Si el recorrido tiene `route.json`, corré `pnpm content:route <slug>`: el camino a pie venció.
 
 Seguí las reglas de "Datos" y "Guion" de `.claude/skills/nuevo-recorrido/SKILL.md`. Buscá el dato corregido en los demás textos del recorrido: puede repetirse en un título, un resumen u otro punto. Commiteá la corrección (`chore: correct <slug>, run R round N`) y volvé al paso 2 con todos los sujetos que tocaste o reabriste, y solo esos.
 

@@ -17,6 +17,7 @@
     "content:review": "tsx scripts/review-content.ts",
     "content:approve": "tsx scripts/approve-content.ts",
     "content:audio": "tsx scripts/generate-audio.ts",
+    "content:route": "tsx scripts/generate-route.ts",
     "content:test-tones": "tsx scripts/make-test-tones.ts"
   },
   "dependencies": {

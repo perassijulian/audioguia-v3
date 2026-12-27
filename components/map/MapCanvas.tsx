@@ -38,6 +38,8 @@ export interface MapMarker {
   href?: string;
 }
 
+export type PathLines = [lat: number, lng: number][][];
+
 export interface MapPosition {
   lat: number;
   lng: number;
@@ -52,7 +54,8 @@ export interface MapInsets {
 
 export interface MapCanvasProps {
   markers: MapMarker[];
-  showPath?: boolean;
+  /** Las líneas que unen los puntos. Vacío, sin líneas. */
+  path: PathLines;
   /** El que nombra el encabezado: suena ahora o es el próximo. */
   highlightedId?: string | null;
   /** El del audio activo. */
@@ -231,7 +234,7 @@ const PositionLayer = memo(function PositionLayer({ lat, lng, accuracyM }: MapPo
 
 export default function MapCanvas({
   markers,
-  showPath = false,
+  path,
   highlightedId = null,
   currentId = null,
   heardIds = [],
@@ -239,10 +242,8 @@ export default function MapCanvas({
   insets = NO_INSETS,
 }: MapCanvasProps) {
   const mapRef = useRef<LeafletMap>(null);
-  const positions = useMemo(
-    () => markers.map(({ lat, lng }): [number, number] => [lat, lng]),
-    [markers],
-  );
+  // Solo cuentan al crear el mapa. Con el camino, que puede dar una vuelta por afuera de los puntos.
+  const bounds = [...markers.map(({ lat, lng }): [number, number] => [lat, lng]), ...path.flat()];
   // El mapa sigue por arriba de la pantalla lo que haga falta para que su centro sea el de la parte
   // libre. Así centrar, acercar y alejar no necesitan saber que hay un panel.
   const raisedPx = Math.max(0, insets.bottomPx - insets.topPx);
@@ -254,7 +255,7 @@ export default function MapCanvas({
       <div className="absolute inset-x-0 bottom-0" style={{ top: -raisedPx }}>
         <MapContainer
           ref={mapRef}
-          bounds={positions}
+          bounds={bounds}
           boundsOptions={{
             // Todavía no hay mapa que medir. Los demás mapas no tienen nada tapado.
             padding: paddingFor(coveredPx, window.innerHeight + raisedPx),
@@ -278,9 +279,9 @@ export default function MapCanvas({
               coveredPx={coveredPx}
             />
           )}
-          {showPath && (
+          {path.length > 0 && (
             <Polyline
-              positions={positions}
+              positions={path}
               className="stroke-channel"
               weight={4}
               dashArray="1 9"

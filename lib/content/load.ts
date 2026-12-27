@@ -14,6 +14,13 @@ import {
   tourFileSchema,
   type TourPoint,
 } from "./schema";
+import {
+  ROUTE_FILE,
+  walkingRouteSchema,
+  type Walkway,
+  WALKWAYS_FILE,
+  walkwaysFileSchema,
+} from "./walking-route";
 
 const POINT_FILE = /^\d{2}-[a-z0-9-]+\.md$/;
 const AUDIO_EXTENSIONS = ["mp3", "wav"];
@@ -164,6 +171,33 @@ async function loadClaims(tourDir: string, pointIds: Set<string>, report: Report
   return claims;
 }
 
+async function loadWalkways(
+  tourDir: string,
+  order: string[],
+  pointIds: Set<string>,
+  report: Report,
+): Promise<Walkway[]> {
+  const file = WALKWAYS_FILE;
+  const { walkways } = (await loadOptionalJson(walkwaysFileSchema, tourDir, file, report)) ?? {
+    walkways: [],
+  };
+  const seen = new Set<string>();
+  for (const { from, to } of walkways) {
+    const next = order[order.indexOf(from) + 1];
+    if (seen.has(from)) {
+      report(file, `"${from}" has more than one walkway`);
+    } else if (!pointIds.has(from)) {
+      report(file, `"${from}" is not a point of this tour`);
+    } else if (from === order.at(-1)) {
+      report(file, `"${from}" is the last point, no leg starts there`);
+    } else if (to !== next) {
+      report(file, `the walkway from "${from}" goes to "${to}", but the next point is "${next}"`);
+    }
+    seen.add(from);
+  }
+  return walkways;
+}
+
 export async function listTourSlugs(contentDir = defaultContentDir()): Promise<string[]> {
   const entries = await readdir(contentDir, { withFileTypes: true });
   return entries
@@ -188,9 +222,11 @@ export async function loadTour(
   const { order, ...details } = tourFile;
   const { points, fileIds } = await loadPoints(tourDir, order, report);
   const audio = await loadAudio(slug, tourDir, fileIds, report);
+  const walkways = await loadWalkways(tourDir, order, fileIds, report);
+  const route = await loadOptionalJson(walkingRouteSchema, tourDir, ROUTE_FILE, report);
   const claims = await loadClaims(tourDir, fileIds, report);
   // Una aprobación de un punto borrado no es un problema: solo el comando de aprobación la quita.
   const approvals =
     (await loadOptionalJson(approvalsFileSchema, tourDir, "approvals.json", report)) ?? NO_APPROVALS;
-  return { tour: { slug, ...details, points, audio, claims, approvals }, issues };
+  return { tour: { slug, ...details, points, audio, walkways, route, claims, approvals }, issues };
 }

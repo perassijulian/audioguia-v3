@@ -1,7 +1,7 @@
 ---
 id: "041"
 title: Mapa vectorial con los colores de la app
-status: review
+status: done
 depends_on: ["039"]
 ---
 

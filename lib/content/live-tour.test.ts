@@ -34,12 +34,41 @@ const tour: Tour = {
   },
   claims: EMPTY_CLAIMS,
   approvals: NO_APPROVALS,
+  walkways: [],
+  route: null,
+};
+
+const route: Tour["route"] = {
+  points: tour.points.map(({ lat, lng }) => ({ lat, lng })),
+  walkways: [],
+  legs: [
+    {
+      distanceM: 1500,
+      path: [
+        [-54.8, -68.301],
+        [-54.81, -68.301],
+      ],
+    },
+  ],
 };
 
 const versionOf = (changed: Partial<Tour>, debug = false) =>
   liveTourVersion(toLiveTourData({ ...tour, ...changed }, debug));
 const withFirstPoint = (changed: Partial<Tour["points"][number]>) => ({
   points: [{ ...tour.points[0], ...changed }, tour.points[1]],
+});
+
+describe("toLiveTourData", () => {
+  it("carries the walking path, which has to be drawn without connection", () => {
+    expect(toLiveTourData({ ...tour, route }, false).path).toEqual([
+      [
+        [-54.8, -68.3],
+        [-54.8, -68.301],
+        [-54.81, -68.301],
+        [-54.81, -68.3],
+      ],
+    ]);
+  });
 });
 
 describe("liveTourVersion", () => {
@@ -54,6 +83,7 @@ describe("liveTourVersion", () => {
     { name: "a radius", changed: withFirstPoint({ radiusM: 40 }) },
     { name: "the title of a point", changed: withFirstPoint({ title: "Otro" }) },
     { name: "the order", changed: { points: [...tour.points].reverse() } },
+    { name: "the walking route", changed: { route } },
     { name: "an audio", changed: { audio: {} } },
   ])("changes with $name", ({ changed }) => {
     expect(versionOf(changed)).not.toBe(versionOf({}));

@@ -31,7 +31,7 @@ curl -sSL -A 'tour-research/1.0' 'https://nominatim.openstreetmap.org/search?q=<
 curl -sSL -A 'tour-research/1.0' 'https://nominatim.openstreetmap.org/lookup?osm_ids=W<id>&format=json'
 ```
 
-**El punto va donde la persona se puede parar**, no en el centro del objeto. Si es un edificio grande, un predio cerrado o algo en el agua, corrélo a la vereda, el acceso o el sendero desde donde se ve, sobre un `node` de esa vía (en Overpass, `way(around:100,LAT,LNG)[highway];node(w)(around:100,LAT,LNG);out;`).
+**El punto va donde la persona se puede parar**, no en el centro del objeto. Si es un edificio grande, un predio cerrado o algo en el agua, correlo a la vereda, el acceso o el sendero desde donde se ve, sobre un `node` de esa vía (en Overpass, `way(around:100,LAT,LNG)[highway];node(w)(around:100,LAT,LNG);out;`).
 
 ## 2. Proponer y frenar
 
@@ -60,7 +60,7 @@ Agregá el título, el slug y qué tarea de `tasks/` cubre este recorrido, con s
 
 ## 4. Escribir
 
-Solo los puntos elegidos, en el orden de caminata. Tres clases de archivo y ninguna más: ni `approvals.json`, ni `audio.json`, ni `image`.
+Solo los puntos elegidos, en el orden de caminata. Tres clases de archivo, más el `route.json` que genera el paso 5, y ninguna otra: ni `approvals.json`, ni `audio.json`, ni `image`.
 
 `tour.json`:
 
@@ -173,7 +173,7 @@ Mal:
      const { claims, coordinates, reviews } = tour.claims;
      if (tour.status !== "draft") console.log("status is", tour.status);
      if (Object.keys(reviews).length > 0) console.log("claims.json has reviews");
-     for (const file of fs.readdirSync(`content/tours/${slug}`)) if (!["tour.json", "claims.json", "points"].includes(file)) console.log("unexpected file", file);
+     for (const file of fs.readdirSync(`content/tours/${slug}`)) if (!["tour.json", "claims.json", "points", "route.json"].includes(file)) console.log("unexpected file", file);
      for (const { statement, verdict } of [...claims, ...Object.entries(coordinates).map(([id, location]) => ({ statement: id, ...location }))]) if (verdict.status !== "pendiente") console.log("verdict", verdict.status, statement);
      const issues = [...publish.tourContentIssues(tour), ...tour.points.flatMap((point) => publish.pointContentIssues(tour, point))];
      for (const { path, message } of issues) if (!/ the verdict "|was not verified|verify it again/.test(message)) console.log(path, message);
@@ -184,6 +184,7 @@ Mal:
    Tiene que imprimir solo el conteo de palabras.
 3. Leé cada título, resumen, descripción y guion frase por frase, con `claims.json` al lado. A cada dato sin entrada, agregale una con fuente o sacalo. A cada entrada que ya no se dice, borrala.
 4. Volvé a tus notas: cada `statement` tiene que salir de la frase textual que anotaste.
+5. `pnpm content:route <slug>`: guarda el camino a pie en `route.json`, que no se edita a mano. Usa un servicio público: correlo una vez, con los puntos ya definitivos, y de nuevo solo si cambian de lugar o de orden. Un tramo mucho más largo que la recta, o un punto a más de 35 m del camino, puede ser un punto mal ubicado: revisalo. No escribas `walkways.json`: los pasos que el servicio esquiva solo los declara una persona que los confirmó en el lugar.
 
 ## 6. Entregar
 
@@ -192,5 +193,6 @@ Commiteá solo `content/tours/<slug>/` en la rama. Antes de pushear y abrir el P
 Informale a Julián, y repetilo en el PR:
 
 - la lista de puntos con su link de OpenStreetMap, para que mire cada ubicación, y cuáles corriste;
+- la distancia de cada tramo, a pie y en recta, y cuánto se aparta el camino de cada punto, para que revise el trazado;
 - los datos `disputado` y `leyenda`, y los que dejaste afuera por falta de fuentes;
 - el paso que sigue: `/verificar-guion <slug>`.

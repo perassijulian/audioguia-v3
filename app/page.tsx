@@ -53,7 +53,7 @@ export default async function Home() {
           <h2 id="mapa" className="text-2xl font-bold">
             En el mapa
           </h2>
-          <TourMap label="Mapa con el inicio de cada recorrido" markers={tourStarts} />
+          <TourMap label="Mapa con el inicio de cada recorrido" markers={tourStarts} path={[]} />
         </section>
       )}
     </main>

@@ -25,6 +25,7 @@ interface LiveViewProps {
   slug: string;
   title: string;
   points: LiveTourData["points"];
+  path: LiveTourData["path"];
   debug: boolean;
   state: EngineState;
   outcomes: PointOutcomes;
@@ -42,6 +43,7 @@ export function LiveView({
   slug,
   title,
   points,
+  path,
   debug,
   state,
   outcomes,
@@ -129,7 +131,7 @@ export function LiveView({
           <TourMap
             label="Mapa con los puntos y tu posición"
             markers={markers}
-            showPath
+            path={path}
             highlightedId={shownId}
             currentId={currentPointId(state)}
             heardIds={heardIds}
