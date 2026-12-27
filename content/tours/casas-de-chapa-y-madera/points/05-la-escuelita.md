@@ -14,13 +14,13 @@ Ushuaia tenía una base naval, y La Escuelita funcionaba para los marineros.
 
 Eva Giberti la conoció, y mucho después lo contó en un diario. Según su relato, el ministro de Salud la había enviado a Ushuaia por un trabajo sobre maternidad e infancia. Fue alrededor de mil novecientos sesenta. Le llamó la atención una casa, y le dijeron que era el prostíbulo y que pertenecía a la Base Naval. Entonces pidió entrar, y pasó cuatro días con esas mujeres.
 
-Giberti escribió que, cuando llegaban los barcos, se armaban filas en la puerta, y que la policía naval cuidaba el orden. Que el apodo había nacido para darles alguna explicación a los chicos. Y que a las mujeres las llevaban al hospital en un auto con cortinas, que las ocultaban. También escribió que las vigilaban y que no podían escapar.
+Giberti escribió que afuera se hacía fila, y que la policía naval la vigilaba. Que el apodo había nacido para darles alguna explicación a los chicos. Y que a las mujeres las llevaban al hospital en un auto con cortinas, que las ocultaban. También escribió que las vigilaban y que no podían escapar.
 
 Pasaron años hasta que le puso nombre a lo que había visto: trata de personas. En su relato dice que esas mujeres no habían elegido estar ahí, y las compara con esclavas.
 
-En todo el país, los prostíbulos autorizados se habían terminado en mil novecientos treinta y seis. En mil novecientos cuarenta y cuatro, un gobierno militar volvió a permitirlos cerca de los cuarteles. Esa excepción se hizo ley, y duró hasta mil novecientos sesenta y cinco. Si La Escuelita funcionó con ese permiso, no lo sabemos.
+Una ley de mil novecientos treinta y seis había puesto fin al sistema de prostíbulos autorizados. En mil novecientos cuarenta y cuatro, un gobierno militar volvió a permitirlos cerca de los cuarteles. Esa excepción se hizo ley, y duró hasta mil novecientos sesenta y cinco. Si La Escuelita funcionó con ese permiso, no lo sabemos.
 
-La investigadora Patricia Halvorsen habla de toda la Patagonia, no de esta casa en particular. Sostiene que ahí el principal proxeneta fue el Estado.
+La investigadora Patricia Halvorsen habla de toda la Patagonia, no de esta casa en particular. Para ella, en esa región nadie explotó la prostitución más que el Estado.
 
 Giberti cuenta que, décadas después, creó una oficina para rescatar y acompañar a víctimas de trata. Y que, para armarla, se apoyó en el recuerdo de Ushuaia.
 

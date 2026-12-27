@@ -40,7 +40,7 @@
     },
     {
       "subject": "tour",
-      "statement": "El edificio de la antigua Biblioteca Sarmiento cambió de lugar en 1981.",
+      "statement": "La antigua Biblioteca Sarmiento cambió de lugar en 1981.",
       "type": "hecho",
       "sources": [
         {
@@ -59,9 +59,7 @@
         }
       ],
       "verdict": {
-        "status": "sin-respaldo",
-        "note": "Una de las dos fuentes habla de la mudanza de la institución, no del edificio.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -448,7 +446,7 @@
     },
     {
       "subject": "01-casa-ramos",
-      "statement": "El edificio de la antigua Biblioteca Sarmiento no estuvo siempre en su esquina actual.",
+      "statement": "La antigua Biblioteca Sarmiento no estuvo siempre en su esquina actual.",
       "type": "hecho",
       "sources": [
         {
@@ -467,9 +465,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el traslado de 1981.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -765,7 +761,7 @@
     },
     {
       "subject": "02-biblioteca-sarmiento",
-      "statement": "En 1981 el edificio fue trasladado a San Martín y Juana Fadul.",
+      "statement": "En 1981 la biblioteca fue trasladada a San Martín y Juana Fadul.",
       "type": "hecho",
       "sources": [
         {
@@ -784,9 +780,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre 1981: la construcción original fue trasladada.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -1751,7 +1745,7 @@
     },
     {
       "subject": "04-iglesia-parroquial",
-      "statement": "Eva Giberti pasó cuatro días en La Escuelita y años después entendió que había estado en un núcleo de trata.",
+      "statement": "Eva Giberti contó que pasó cuatro días en La Escuelita y que años después entendió que había estado en un núcleo de trata.",
       "type": "hecho",
       "sources": [
         {
@@ -1763,9 +1757,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Tercer párrafo.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {
@@ -1796,7 +1788,7 @@
     },
     {
       "subject": "05-la-escuelita",
-      "statement": "El sistema argentino de burdeles autorizados terminó en 1936.",
+      "statement": "Una ley de 1936 puso fin al sistema argentino de burdeles autorizados.",
       "type": "hecho",
       "sources": [
         {
@@ -1808,9 +1800,7 @@
         }
       ],
       "verdict": {
-        "status": "respaldado",
-        "note": "Cada fuente citada abrió y sostiene el dato. Nota 1 y párrafo sobre la ley de 1936.",
-        "date": "2026-12-27"
+        "status": "pendiente"
       }
     },
     {

@@ -14,7 +14,7 @@ La más grande es la Casa Beban. Fue la primera en llegar, en mil novecientos no
 
 Después está la Casa Pena. Es de mil novecientos veintiocho. Funcionó como juzgado de paz y como aduana. En mil novecientos noventa y ocho la declararon patrimonio de la ciudad. Con eso no alcanzó: hubo varios intentos de demolerla.
 
-En dos mil seis el caso llegó a la justicia, y hubo una medida cautelar, es decir, provisoria. Al final, la casa igual salió de su terreno, y la llevaron hacia la costa. Hubo reclamos del Colegio de Arquitectos y denuncias de especialistas. Y hubo un gesto más raro. Un grupo de estudiantes investigaba el patrimonio destruido de la ciudad. Como parte de ese trabajo, le dieron a la casa un abrazo simbólico.
+En dos mil seis el caso llegó a la justicia, y hubo una medida cautelar, es decir, provisoria. Al final, la casa igual salió de su terreno, y la llevaron hacia la costa. El Colegio de Arquitectos protestó. Especialistas en el tema, también. Y hubo un gesto más raro. Un grupo de estudiantes hacía un trabajo sobre el patrimonio destruido de la ciudad. Como parte de ese trabajo, le dieron a la casa un abrazo simbólico.
 
 En dos mil nueve la casa quedó instalada acá, restaurada, y se convirtió en el Museo de la Ciudad.
 

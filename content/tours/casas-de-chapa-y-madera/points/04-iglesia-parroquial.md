@@ -16,8 +16,8 @@ El tiempo la fue gastando. En la década de mil novecientos cuarenta estaba en m
 
 Tuvo otra oportunidad. El edificio cumplió cien años en mil novecientos noventa y ocho. Lo arreglaron, y otra vez fue iglesia. Según la Comisión Nacional de Monumentos, fue por decisión de la comunidad de Ushuaia. Al año siguiente la declararon monumento histórico nacional.
 
-En el arreglo se siguieron los planos originales, otra vez con madera y chapa. El campanario, en cambio, es nuevo. Así que la torre que ves no es la primera. Mide catorce metros y medio, y arriba de todo tiene una cruz.
+En el arreglo se siguieron los planos originales, otra vez con madera y chapa. El campanario se hizo nuevo. Mide catorce metros y medio, y arriba de todo tiene una cruz.
 
-Hay edificios que se conservan porque nadie los toca. Este perdió su función, la recuperó y estrenó torre.
+Hay edificios que se conservan porque nadie los toca. Este perdió su función y la recuperó.
 
 La Escuelita no era una escuela. Su historia es dura, y la contó una mujer que pasó ahí cuatro días y tardó años en ponerle nombre a lo que había visto.
