@@ -2,6 +2,7 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { distanceM } from "../geo/distance";
 import { fileHash } from "./hashes";
+import { currentMapImage, MAP_FILE, mapImagePath } from "./map-image";
 import { publishIssues } from "./publish";
 import type { ContentIssue, Tour } from "./schema";
 import { visible } from "./visible";
@@ -28,6 +29,12 @@ function findStaleRoute(tour: Tour): ContentIssue[] {
   return [{ tour: tour.slug, path: ROUTE_FILE, message }];
 }
 
+function findStaleMapImage(tour: Tour): ContentIssue[] {
+  if (tour.mapImage === null || currentMapImage(tour) !== null) return [];
+  const message = `the image of the walk is stale, the points or the route changed: run pnpm content:map ${tour.slug}`;
+  return [{ tour: tour.slug, path: MAP_FILE, message }];
+}
+
 async function isNonEmptyFile(file: string): Promise<boolean> {
   try {
     const stats = await stat(file);
@@ -37,20 +44,34 @@ async function isNonEmptyFile(file: string): Promise<boolean> {
   }
 }
 
+async function generatedFileProblem(
+  publicDir: string,
+  file: string,
+  savedHash: string,
+): Promise<string | null> {
+  const fullPath = path.join(publicDir, file);
+  if (!(await isNonEmptyFile(fullPath))) return `${file} is missing or empty in public/`;
+  if (fileHash(await readFile(fullPath)) === savedHash) return null;
+  return `${file} is not the file that was generated, its content changed`;
+}
+
 async function findBrokenAudio(tour: Tour, publicDir: string): Promise<ContentIssue[]> {
   const issues: ContentIssue[] = [];
-  const report = (message: string) =>
-    issues.push({ tour: tour.slug, path: "audio.json", message });
-
   for (const [id, entry] of Object.entries(tour.audio)) {
-    const file = path.join(publicDir, entry.file);
-    if (!(await isNonEmptyFile(file))) {
-      report(`${id}: ${entry.file} is missing or empty in public/`);
-    } else if (fileHash(await readFile(file)) !== entry.fileHash) {
-      report(`${id}: ${entry.file} is not the file that was generated, its content changed`);
-    }
+    const problem = await generatedFileProblem(publicDir, entry.file, entry.fileHash);
+    if (problem === null) continue;
+    issues.push({ tour: tour.slug, path: "audio.json", message: `${id}: ${problem}` });
   }
   return issues;
+}
+
+export async function findBrokenMapImage(
+  { slug, mapImage }: Tour,
+  publicDir: string,
+): Promise<ContentIssue[]> {
+  if (mapImage === null) return [];
+  const problem = await generatedFileProblem(publicDir, mapImagePath(slug), mapImage.fileHash);
+  return problem === null ? [] : [{ tour: slug, path: MAP_FILE, message: problem }];
 }
 
 async function findMissingImage(tour: Tour, publicDir: string): Promise<ContentIssue[]> {
@@ -66,7 +87,9 @@ export async function validateTour(
   return [
     ...findOverlaps(tour),
     ...findStaleRoute(tour),
+    ...findStaleMapImage(tour),
     ...(await findBrokenAudio(tour, publicDir)),
+    ...(await findBrokenMapImage(tour, publicDir)),
     ...(await findMissingImage(tour, publicDir)),
     ...(tour.status === "published" ? publishIssues(tour) : []),
   ];

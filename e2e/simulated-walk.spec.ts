@@ -714,18 +714,17 @@ test.describe(() => {
           .toBe(count);
       await prepare(page);
 
-      // Three screens have a map, and each one tries once.
+      // The home page has no map. The other two screens do, and each one tries once.
       await page.goto("/");
       const hasWebGl = await page.evaluate(
         () => document.createElement("canvas").getContext("webgl2") !== null,
       );
-      await expectFailures(1);
       await page.locator('a[href="/recorridos/dev-test"]').click();
-      await expectFailures(2);
+      await expectFailures(1);
       await page.getByRole("link", { name: "Hacer el recorrido", exact: true }).click();
       await button(page, "Empezar").click();
       // Before the location moves anything: a map that moves tries again after a few seconds.
-      await expectFailures(3);
+      await expectFailures(2);
       await walk.waitForFix(FAR_AWAY);
       const isServerDown = name === "the server of the map" && hasWebGl;
       const layer = page.locator(".leaflet-gl-layer");
@@ -744,7 +743,7 @@ test.describe(() => {
       await walk.expectSounding(ONE);
 
       // Each map warns once: one mounted again, by the location or the panel, would warn too.
-      if (name !== "the server of the map") expect(warnings).toHaveLength(3);
+      if (name !== "the server of the map") expect(warnings).toHaveLength(2);
       if (name === "WebGL") {
         expect(asksToMapServer(), "without WebGL it asks for nothing").toBe(0);
       } else if (hasWebGl) {

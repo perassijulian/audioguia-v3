@@ -1,91 +1,87 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
 import { readPosition } from "@/lib/browser/geolocation";
 import type { LatLng } from "@/lib/geo/distance";
 import { locationNotice } from "@/lib/home/location-notice";
 import type { LocationStatus } from "@/lib/home/location-notice";
-import { groupTours } from "@/lib/home/tour-groups";
+import { ALL, cityFilters, groupNearby, NEARBY, shownGroups } from "@/lib/home/tour-groups";
 import type { PlacedTour } from "@/lib/home/tour-groups";
-import { StartsMap } from "./StartsMap";
+import type { RouteDrawing } from "@/lib/map/route-drawing";
 import { TourCard } from "./TourCard";
+import { TourFilters } from "./TourFilters";
 
 export interface HomeTour extends PlacedTour {
   slug: string;
   title: string;
   description: string;
   facts: string;
-  image?: { src: string; alt: string };
+  drawing: RouteDrawing;
+  background: string | null;
 }
 
-interface View {
+interface Location {
   status: LocationStatus;
   position: LatLng | null;
-  /** The city chosen for the map. */
-  mapPlace: string | null;
 }
 
-const BY_CITY: View = { status: "idle", position: null, mapPlace: null };
-
 export function HomeTours({ tours }: { tours: HomeTour[] }) {
-  const [{ status, position, mapPlace }, setView] = useState(BY_CITY);
+  const [filter, setFilter] = useState(ALL);
+  const [{ status, position }, setLocation] = useState<Location>({ status: "idle", position: null });
   // Not in the state: a second tap can come before React renders the first one.
   const isLocatingRef = useRef(false);
 
-  const groups = groupTours(tours, position);
-  const nearbyCount = groups.find(({ kind }) => kind === "nearby")?.tours.length ?? 0;
+  const nearby = position === null ? [] : groupNearby(tours, position);
+  const nearbyCount = nearby.reduce((total, group) => total + group.tours.length, 0);
+  const notice = filter === NEARBY ? locationNotice(status, nearbyCount) : null;
 
   function locate() {
     if (isLocatingRef.current) return;
     isLocatingRef.current = true;
-    setView((view) => ({ ...view, status: "locating" }));
+    // The list of the previous position stays while there is no answer.
+    setLocation((previous) => ({ ...previous, status: "locating" }));
 
-    const settle = (answer: Partial<View>) => {
+    const settle = (answer: Location) => {
       isLocatingRef.current = false;
-      setView((view) => ({ ...view, ...answer }));
+      setLocation(answer);
     };
     readPosition(
-      (found) => settle({ status: "located", position: found, mapPlace: null }),
-      (error) => settle({ status: error }),
+      (found) => settle({ status: "located", position: found }),
+      (error) => settle({ status: error, position: null }),
     );
+  }
+
+  function choose(chosen: string) {
+    setFilter(chosen);
+    // Coming back from another filter uses the position it had, and a second tap reads it again.
+    if (chosen === NEARBY && (filter === NEARBY || position === null)) locate();
   }
 
   return (
     <>
-      <div className="flex flex-col gap-3">
-        <p role="status" className="text-lg">
-          {locationNotice(status, nearbyCount)}
-        </p>
-        {/* Always the same button and never disabled, so it keeps the focus. */}
-        <Button variant="secondary" onClick={status === "located" ? () => setView(BY_CITY) : locate}>
-          {status === "located" ? "Ver por ciudad" : "Ver los que tengo cerca"}
-        </Button>
+      <div>
+        <TourFilters cities={cityFilters(tours)} chosen={filter} onChoose={choose} />
+        {/* Always there, so that a screen reader announces what appears in it. */}
+        <div role="status">{notice && <p className="px-4 pt-2 text-muted">{notice}</p>}</div>
       </div>
 
-      {groups.map(({ kind, title, tours: grouped }, i) => (
-        <section key={title} aria-labelledby={`grupo-${i + 1}`} className="flex flex-col gap-3">
-          <h2 id={`grupo-${i + 1}`} className="text-2xl font-bold">
-            {title}
-          </h2>
-          <ol start={grouped[0].number} className="flex flex-col gap-3">
-            {grouped.map((tour) => (
-              <TourCard
-                key={tour.slug}
-                tour={tour}
-                isFeatured={tour.number === 1}
-                showsPlace={kind !== "city"}
-              />
-            ))}
-          </ol>
-        </section>
-      ))}
-
-      <StartsMap
-        tours={groups.flatMap((group) => group.tours)}
-        chosenPlace={mapPlace}
-        onChoose={(place) => setView((view) => ({ ...view, mapPlace: place }))}
-      />
+      <div className="flex flex-col gap-8 px-4">
+        {shownGroups(tours, filter, position).map(({ place, title, tours: grouped }, i) => (
+          <section key={place} aria-labelledby={`grupo-${i + 1}`} className="flex flex-col gap-3">
+            <h2
+              id={`grupo-${i + 1}`}
+              className="text-[0.9375rem] leading-5 font-semibold text-muted"
+            >
+              {title}
+            </h2>
+            <ol className="flex flex-col gap-7">
+              {grouped.map((tour, j) => (
+                <TourCard key={tour.slug} tour={tour} isFirst={i === 0 && j === 0} />
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
     </>
   );
 }

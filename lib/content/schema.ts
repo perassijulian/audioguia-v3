@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ApprovalsFile } from "./approvals";
 import type { ClaimsFile } from "./claims";
 import { sha256, text } from "./fields";
+import type { MapImage } from "./map-image";
 import type { WalkingRoute, Walkway } from "./walking-route";
 
 export const DEFAULT_RADIUS_M = 35;
@@ -60,6 +61,8 @@ export interface Tour {
   walkways: Walkway[];
   /** El camino guardado, que puede estar vencido: ver `currentRoute`. */
   route: WalkingRoute | null;
+  /** La imagen guardada, que puede estar vencida: ver `currentMapImage`. */
+  mapImage: MapImage | null;
   claims: ClaimsFile;
   approvals: ApprovalsFile;
 }

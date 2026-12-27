@@ -6,6 +6,7 @@ import {
 } from "./approvals";
 import { type Claim, claimsOf, hasEnoughSources, TOUR_SUBJECT } from "./claims";
 import { audioHash } from "./hashes";
+import { MAP_FILE } from "./map-image";
 import { type ContentIssue, FAKE_VOICE, TEST_TONE_VOICE, type Tour, type TourPoint } from "./schema";
 import { INVISIBLE, visible } from "./visible";
 import { ROUTE_FILE } from "./walking-route";
@@ -152,6 +153,13 @@ function missingRoute({ slug, points, route }: Tour): ContentIssue[] {
   return [{ tour: slug, path: ROUTE_FILE, message }];
 }
 
+/** Una vencida, o sin su archivo, la informa la validación de cualquier recorrido. */
+function missingMapImage({ slug, mapImage }: Tour): ContentIssue[] {
+  if (mapImage !== null) return [];
+  const message = `a published tour needs the image of its walk: run pnpm content:map ${slug}`;
+  return [{ tour: slug, path: MAP_FILE, message }];
+}
+
 /** Lo que exige un recorrido publicado, además de las reglas de cualquier recorrido. */
 export function publishIssues(tour: Tour): ContentIssue[] {
   if (tour.points.length === 0) {
@@ -160,6 +168,7 @@ export function publishIssues(tour: Tour): ContentIssue[] {
   }
   return [
     ...missingRoute(tour),
+    ...missingMapImage(tour),
     ...tourContentIssues(tour),
     ...issuesIn(tour, "approvals.json", TOUR_SUBJECT, APPROVAL_PROBLEMS[tourApprovalStatus(tour)]),
     ...tour.points.flatMap((point) => [
