@@ -89,6 +89,13 @@ describe("map.json", () => {
     expect(await problems()).toEqual([STALE]);
   });
 
+  it("can be deleted with its image in a draft, when it is stale", async () => {
+    await saveCurrent();
+    await rm(path.join(contentDir, "ok/map.json"));
+    await rm(imageFile());
+    expect(await problems()).toEqual([]);
+  });
+
   it("needs its file", async () => {
     await saveCurrent();
     await rm(imageFile());

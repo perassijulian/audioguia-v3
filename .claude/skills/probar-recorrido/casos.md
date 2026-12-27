@@ -10,6 +10,7 @@ Incumplir algo de acá alcanza para que el caso sea FAIL, aunque su propio PASS 
 
 - **PASS:** la pastilla de arriba, el panel, la lista y el mapa cuentan lo mismo, y es lo que dice el registro en ese momento. Los textos se leen completos y los botones se pueden tocar.
 - **FAIL:** dos partes de la pantalla se contradicen, un dato no es el del contenido, algo se corta, se pisa o queda tapado sin poder desplazarlo (el mapa bajo el panel abierto no cuenta), aparece un error o un texto técnico (salvo el panel `Debug`), o hay un `error de la página` en el registro.
+- **No es un hallazgo:** en Inicio, la descripción cortada a dos renglones y la fila de filtros que sigue fuera de la pantalla, porque se desliza.
 
 ## 1-camino (los de audio, 1 o más)
 
