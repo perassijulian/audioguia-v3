@@ -1,7 +1,7 @@
 ---
 id: "037"
 title: Rediseño del inicio y de la ficha del recorrido
-status: todo
+status: doing
 depends_on: ["035"]
 ---
 
