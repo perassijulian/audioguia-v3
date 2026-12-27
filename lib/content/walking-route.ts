@@ -96,8 +96,9 @@ export function routeGapsM({ points, legs }: WalkingRoute): number[] {
 const isSameVertex = (a: Vertex, b: Vertex) => a[0] === b[0] && a[1] === b[1];
 
 /**
- * Lo que se dibuja: el camino vigente, que llega hasta cada punto, o la recta entre ellos. Lo que se
- * camina dos veces va una sola: dos líneas de puntos encimadas se ven como una mancha.
+ * Lo que se dibuja: el camino vigente, que llega hasta cada punto, o la recta entre ellos. Un tramo
+ * entre los mismos dos vértices va una sola vez, en cualquier sentido: dos líneas de puntos encimadas
+ * se ven como una mancha. Los que se enciman con otros vértices quedan repetidos.
  */
 export function pathLines({ points, route }: RoutedPoints): Vertex[][] {
   const legs = currentRoute({ points, route })?.legs ?? [];

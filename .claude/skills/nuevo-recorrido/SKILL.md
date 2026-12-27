@@ -184,7 +184,7 @@ Mal:
    Tiene que imprimir solo el conteo de palabras.
 3. Leé cada título, resumen, descripción y guion frase por frase, con `claims.json` al lado. A cada dato sin entrada, agregale una con fuente o sacalo. A cada entrada que ya no se dice, borrala.
 4. Volvé a tus notas: cada `statement` tiene que salir de la frase textual que anotaste.
-5. `pnpm content:route <slug>`: guarda el camino a pie en `route.json`, que no se edita a mano. Usa un servicio público: corrélo una vez, con los puntos ya definitivos, y de nuevo solo si cambian de lugar o de orden. Un tramo mucho más largo que la recta, o un punto a más de 35 m del camino, puede ser un punto mal ubicado: revisalo.
+5. `pnpm content:route <slug>`: guarda el camino a pie en `route.json`, que no se edita a mano. Usa un servicio público: correlo una vez, con los puntos ya definitivos, y de nuevo solo si cambian de lugar o de orden. Un tramo mucho más largo que la recta, o un punto a más de 35 m del camino, puede ser un punto mal ubicado: revisalo.
 
 ## 6. Entregar
 
