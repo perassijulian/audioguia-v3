@@ -3,7 +3,7 @@
   "model": "eleven_v4",
   "settings": {},
   "budgetUsd": 15,
-  "subscriptionPaidUsd": 0,
+  "subscriptionPaidUsd": 1,
   "pricing": {
     "source": "https://elevenlabs.io/pricing/api",
     "checkedOn": "2026-12-26",

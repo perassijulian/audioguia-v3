@@ -41,4 +41,4 @@ Requisitos previos, todos de Julián: crear la cuenta, leer los términos, contr
 
 **Julián, 2026-12-27:** confirmó que el proyecto es no comercial y dio el OK para generar los 7.003 caracteres del recorrido.
 
-Falta: comprobar que la cuenta permite generar por la API con la voz elegida.
+**Starter, 2026-12-27:** el plan gratis no deja usar por la API una voz de la biblioteca (respondió 402, sin cobrar). Julián pagó un mes de Starter: US$1 por la promoción del primer mes; después cuesta US$6. Incluye 30.000 créditos por mes y licencia comercial. Con ese plan, la voz elegida funciona por la API.

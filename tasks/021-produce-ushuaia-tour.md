@@ -44,4 +44,6 @@ Los 6 guiones suman 7.003 caracteres. Entran una vez en los 10.000 créditos del
 
 El mismo día aprobó la presentación y los 6 guiones con `pnpm content:approve`, en su terminal.
 
-Falta: los audios.
+**Audios, 2026-12-27:** los 6 generados con la voz elegida y `eleven_v4`, 7.003 caracteres. Gasto contado: US$1 de la suscripción más US$0,56 estimado a precio de API, de un tope de US$15.
+
+Falta: que Julián escuche los audios en el preview.
