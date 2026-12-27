@@ -6,6 +6,7 @@ import {
   EMPTY_CLAIMS,
   hasEnoughSources,
   type Source,
+  sourceGroups,
 } from "./claims";
 import { sourceSite } from "./source-site";
 
@@ -219,5 +220,39 @@ describe("claimEntries", () => {
   it("is empty when nothing has sources", () => {
     expect(claimEntries(EMPTY_CLAIMS, "01-uno")).toEqual([]);
     expect(claimEntries({ ...EMPTY_CLAIMS, claims: [claim({ sources: [] })] }, "01-uno")).toEqual([]);
+  });
+});
+
+describe("sourceGroups", () => {
+  const points = [
+    { id: "01-uno", title: "Faro" },
+    { id: "02-dos", title: "Muelle" },
+    { id: "03-tres", title: "Plaza" },
+  ];
+  const place = { lat: -54.8, lng: -68.3, sources: [source()], verdict: { status: "pendiente" } } as const;
+
+  it("keeps the sources of the tour and of every point, in the order of the walk", () => {
+    const claims = {
+      ...EMPTY_CLAIMS,
+      claims: [
+        claim({ statement: "C", subject: "03-tres" }),
+        claim({ statement: "A" }),
+        claim({ statement: "T", subject: "tour" }),
+      ],
+      coordinates: { "03-tres": { ...place, sources: [source()] } },
+    };
+    const groups = sourceGroups(claims, points).map(({ title, entries }) => [
+      title,
+      entries.map(({ text }) => text),
+    ]);
+    expect(groups).toEqual([
+      ["Sobre el recorrido", ["T"]],
+      ["Faro", ["A"]],
+      ["Plaza", ["C", "Ubicación en el mapa"]],
+    ]);
+  });
+
+  it("is empty when nothing has sources", () => {
+    expect(sourceGroups(EMPTY_CLAIMS, points)).toEqual([]);
   });
 });
