@@ -7,15 +7,25 @@ import {
   hasEnoughSources,
   type Source,
   sourceGroups,
+  type Testimony,
+  type WebSource,
 } from "./claims";
 import { sourceSite } from "./source-site";
 
-const source = (changes: Partial<Source> = {}): Source => ({
+const source = (changes: Partial<WebSource> = {}): WebSource => ({
   url: "https://example.com/nota",
   title: "Nota",
   consultedOn: "2026-12-26",
   supports: "Segundo párrafo",
   class: "otra",
+  ...changes,
+});
+
+const testimony = (changes: Partial<Testimony> = {}): Testimony => ({
+  kind: "testimonio",
+  account: "De noche se escucha cantar a un marinero en el muelle.",
+  teller: "una vecina del centro",
+  heardOn: "2026-08",
   ...changes,
 });
 
@@ -77,6 +87,58 @@ describe("claimsFileSchema", () => {
     ["source without class", { sources: [{ ...source(), class: undefined }] }],
   ])("rejects a wrong claim: %s", (_name, changes) => {
     expect(parses({ claims: [{ ...claim(), ...changes }] })).toBe(false);
+  });
+});
+
+describe("testimonies in claimsFileSchema", () => {
+  const place = { lat: -54.8, lng: -68.3, verdict: { status: "pendiente" } };
+  const messages = (value: unknown) =>
+    claimsFileSchema.safeParse(value).error?.issues.map(({ path, message }) => [path.join("."), message]);
+
+  it.each<[string, Source[]]>([
+    ["alone", [testimony()]],
+    ["next to a web source", [source(), testimony()]],
+  ])("accepts one in a legend, %s", (_name, sources) => {
+    const legend = claim({ type: "leyenda", sources });
+    expect(claimsFileSchema.parse({ claims: [legend] }).claims).toEqual([legend]);
+  });
+
+  it.each<[Claim["type"], string, Source[]]>([
+    ["hecho", "alone", [testimony()]],
+    ["hecho", "next to sources that are enough", [source({ class: "primaria" }), testimony()]],
+    ["disputado", "alone", [testimony()]],
+    ["disputado", "next to a web source", [source(), testimony()]],
+  ])("rejects one in a %s, %s", (type, _name, sources) => {
+    expect(messages({ claims: [claim({ type, sources })] })).toEqual([
+      ["claims.0.sources", 'a testimony can only support a "leyenda"'],
+    ]);
+  });
+
+  it.each<[string, Source[]]>([
+    ["alone", [testimony()]],
+    ["next to a web source", [source(), testimony()]],
+  ])("rejects one in the coordinates, %s", (_name, sources) => {
+    expect(messages({ coordinates: { "01-uno": { ...place, sources } } })).toEqual([
+      ["coordinates.01-uno.sources", "a testimony cannot support coordinates"],
+    ]);
+  });
+
+  it.each(["2019", "2019-08"])("accepts that it was heard in %s", (heardOn) => {
+    expect(parses({ claims: [claim({ type: "leyenda", sources: [testimony({ heardOn })] })] })).toBe(true);
+  });
+
+  it.each([
+    ["no account", { account: " " }],
+    ["no teller", { teller: undefined }],
+    ["no date", { heardOn: undefined }],
+    ["an exact day", { heardOn: "2019-08-14" }],
+    ["an impossible month", { heardOn: "2019-13" }],
+    ["a date in the future", { heardOn: "2999" }],
+    ["a URL", { url: "https://example.com/nota" }],
+    ["another kind", { kind: "rumor" }],
+  ])("rejects one with %s", (_name, changes) => {
+    const sources = [{ ...testimony(), ...changes }];
+    expect(parses({ claims: [{ ...claim({ type: "leyenda" }), sources }] })).toBe(false);
   });
 });
 

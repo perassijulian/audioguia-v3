@@ -148,7 +148,7 @@ describe("pnpm content:review record", () => {
       });
     }],
     ["a source", () => editClaims(({ claims }) => {
-      claims[1].sources[0].class = "institucional";
+      Object.assign(claims[1].sources[0], { class: "institucional" });
     })],
   ])("does not record a subject when %s changed after the verifier read it", (_name, change) => {
     const copy = open(...ALL);

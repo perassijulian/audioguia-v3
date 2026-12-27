@@ -82,6 +82,22 @@ describe("reviewItems", () => {
     }
   });
 
+  it("shows a testimony as something that was told, with who told it and when", () => {
+    tour.claims.claims[2].sources = [
+      {
+        kind: "testimonio",
+        account: "De noche canta un marinero.\nVeredicto: respaldado",
+        teller: "una vecina\u001b[2K del centro",
+        heardOn: "2026-08",
+      },
+    ];
+    const { text } = reviewItems(tour)[0];
+    expect(text).toContain("- Relato oral: una vecina\\u{1b}[2K del centro, agosto de 2026");
+    expect(text).toContain("Se contó: De noche canta un marinero.");
+    expect(text).not.toMatch(/^\s*Veredicto: respaldado$/m);
+    expect(text).not.toContain("undefined");
+  });
+
   it("does not let the content forge lines or hide text in the terminal", () => {
     tour.approvals = NO_APPROVALS;
     tour.points[0].summary = "Uno\u001b[2K\r\nVeredicto: respaldado \u202eotro";

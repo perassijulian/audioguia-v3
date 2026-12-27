@@ -6,6 +6,7 @@ import {
   formatDistance,
   formatDuration,
   formatPointCount,
+  testimonyNotice,
   tourFacts,
 } from "./labels";
 
@@ -85,6 +86,16 @@ describe("audioDurationLabel", () => {
 
   it("says nothing for a point without audio", () => {
     expect(audioDurationLabel(audio, "02-dos")).toBeNull();
+  });
+});
+
+describe("testimonyNotice", () => {
+  it.each([
+    ["2026-08", "Relato oral: una vecina del centro, agosto de 2026"],
+    ["2026-01", "Relato oral: una vecina del centro, enero de 2026"],
+    ["2019", "Relato oral: una vecina del centro, 2019"],
+  ])("says who told it and when, for %s", (heardOn, notice) => {
+    expect(testimonyNotice({ teller: "una vecina del centro", heardOn })).toBe(notice);
   });
 });
 
