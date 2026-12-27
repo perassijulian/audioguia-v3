@@ -1,0 +1,32 @@
+{
+  "points": {
+    "01-towora": {
+      "hash": "0733581d3266fce061491b3c8333825f806044fe3a9b67b3d1f766c9a94cda46",
+      "date": "2026-12-27"
+    },
+    "02-saint-christopher": {
+      "hash": "db2a9390b2e8567ececdda73869c200e0ec21303ec49225edfc0318d75ba6fbd",
+      "date": "2026-12-27"
+    },
+    "03-plaza-25-de-mayo": {
+      "hash": "983503582f2c9450f5b95b38a995246f167be2d082f051998aaa09cffbddcb9a",
+      "date": "2026-12-27"
+    },
+    "04-casa-de-gobierno": {
+      "hash": "1ede5c5eea476c1477719c0647be284d8d01e342a8e3638dbed02b9f8586cc65",
+      "date": "2026-12-27"
+    },
+    "05-museo-del-fin-del-mundo": {
+      "hash": "24b27e53c31e2bdaa1cfca061fabba50bacecd806453b2c711febd41d925cca5",
+      "date": "2026-12-27"
+    },
+    "06-ara-fournier": {
+      "hash": "bcc7974f1f7c2fc2ffc42b7c96e8276df4b1de08fa451ac0a560f7d866b2ed8f",
+      "date": "2026-12-27"
+    }
+  },
+  "tour": {
+    "hash": "63849a0e9faf4b4c8611d0ad05fb8106f352c8d59410c04bd7f1f3f7312a6048",
+    "date": "2026-12-27"
+  }
+}

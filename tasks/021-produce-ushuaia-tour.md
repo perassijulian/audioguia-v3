@@ -42,4 +42,6 @@ El test `check-offline-build` fallaba con cualquier recorrido nuevo: ahora usa s
 
 Los 6 guiones suman 7.003 caracteres. Entran una vez en los 10.000 créditos del plan gratis, si cada carácter gasta un crédito, y no alcanza para rehacerlos todos en el mismo mes.
 
-Falta: la aprobación de los guiones y los audios.
+El mismo día aprobó la presentación y los 6 guiones con `pnpm content:approve`, en su terminal.
+
+Falta: los audios.
