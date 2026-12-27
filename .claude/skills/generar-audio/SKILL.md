@@ -2,6 +2,7 @@
 name: generar-audio
 description: Usar cuando Julián pide generar, regenerar o actualizar los audios de un recorrido, o saber cuánto costarían ("generá los audios de X", "cuánto sale la voz de X", "/generar-audio X").
 argument-hint: "<slug>"
+model: sonnet
 ---
 
 # Generar los audios de un recorrido

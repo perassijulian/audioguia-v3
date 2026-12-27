@@ -2,6 +2,7 @@
 name: verificar-guion
 description: Usar cuando Julián pide verificar los datos de un recorrido de la audioguía contra sus fuentes ("verificá el recorrido del presidio", "/verificar-guion casco-historico"), o después de cambiar un guion ya verificado.
 argument-hint: "<slug>"
+model: sonnet
 ---
 
 # Verificar un guion
@@ -37,7 +38,7 @@ Deja esos sujetos en `pendiente`, borra su revisión anterior e imprime los suje
 
 ## 3. Lanzar el verificador
 
-Un agente **nuevo** de uso general en cada pasada, con acceso a la web. Pasale esta plantilla completa y nada más: ni la conversación, ni tus notas, ni quién lo escribió, ni qué encontró la pasada anterior, ni qué esperás que encuentre.
+Un agente **nuevo** de uso general en cada pasada, con `model: sonnet` y acceso a la web. Pasale esta plantilla completa y nada más: ni la conversación, ni tus notas, ni quién lo escribió, ni qué encontró la pasada anterior, ni qué esperás que encuentre.
 
 ```text
 Verificá los datos de una audioguía contra sus fuentes. Carpeta: <carpeta copiada>
