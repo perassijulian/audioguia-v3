@@ -425,8 +425,8 @@ for (const viewport of [
       const mapButtons = [
         button(page, "Centrar en mí"),
         page.locator(".leaflet-control-zoom"),
-        page.locator(".leaflet-control-attribution"),
       ];
+      const attribution = page.locator(".leaflet-control-attribution");
       for (const element of mapButtons) await expect(element).toBeVisible();
 
       await openPoints(page);
@@ -445,6 +445,9 @@ for (const viewport of [
         await openPoints(page);
         // Without room for all of them, none shows by halves.
         for (const element of mapButtons) await expect(element).toBeHidden();
+        await expect(attribution).toBeVisible();
+        await expect(attribution).toBeInViewport({ ratio: 0.99 });
+        await expectApart(page.getByRole("banner"), panelOf(page), attribution);
         await expectToReachLastPoint(page);
         await closePoints(page);
         for (const element of mapButtons) await expect(element).toBeVisible();
