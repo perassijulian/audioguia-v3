@@ -2742,7 +2742,7 @@
           "url": "https://nominatim.openstreetmap.org/search?q=Avenida+Maip%C3%BA+363,+Ushuaia&format=json",
           "title": "Avenida Maipú 363, Ushuaia — Nominatim, OpenStreetMap",
           "consultedOn": "2026-12-27",
-          "supports": "Posición calculada por la numeración de la cuadra, no por el edificio: -54.8067051, -68.3026405. El punto se corrió 45 m al sudoeste, a la punta del sendero peatonal que está del otro lado de Maipú, para ver la fachada fuera de la calzada",
+          "supports": "Posición calculada por la numeración de la cuadra, no por el edificio: -54.8067051, -68.3026405. El punto se corrió 45 m al sudoeste, a la punta del sendero peatonal que está del otro lado de Maipú, para ver la fachada fuera de la calzada. Julián confirmó en el lugar, el 2026-12-27, que desde ahí se ven las figuras de madera",
           "class": "otra"
         },
         {

@@ -1,0 +1,15 @@
+{
+  "walkways": [
+    {
+      "from": "01-casa-ramos",
+      "to": "02-biblioteca-sarmiento",
+      "path": [
+        [-54.8070211, -68.3030851],
+        [-54.8070603, -68.303155]
+      ],
+      "reason": "Es la salida del sendero (way 745788850) a la calle, en la esquina de Maipú y General Roca. OpenStreetMap no une la punta del sendero con la calle (way 183724273), pero se camina directo.",
+      "confirmedBy": "Julián",
+      "confirmedOn": "2026-12-27"
+    }
+  ]
+}
