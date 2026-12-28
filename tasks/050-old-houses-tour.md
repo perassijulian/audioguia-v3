@@ -1,7 +1,7 @@
 ---
 id: "050"
 title: Recorrido por las casas antiguas del centro de Ushuaia
-status: proposed
+status: review
 depends_on: ["046", "049"]
 ---
 
@@ -34,3 +34,14 @@ Hay víctimas de trata en causas recientes: el tema se cuenta con respeto, sin p
 - La caminata y el pase a `published` van en una tarea aparte.
 
 ## Evidencia
+
+El 2026-12-27, sobre el recorrido `casas-de-chapa-y-madera`, en `draft`:
+
+- **Contenido:** seis puntos. `pnpm content:validate`: "4 tours, no problems". `pnpm content:review status`: "Sin revisión vigente: ninguno".
+- **Observación aceptada por Julián:** en Casa Ramos, "el techo termina en puntas de madera torneada". La fuente las ubica en las dos mansardas del frente.
+- **Aprobación:** Julián aprobó la descripción y los seis puntos.
+- **Camino:** 1.730 m a pie. El paso entre el sendero y la calle, en Maipú y General Roca, lo confirmó Julián en el lugar.
+- **Audios:** seis, 10,5 minutos en total, de 93 a 118 segundos cada uno. Costo estimado de US$0,87; el gasto acumulado quedó en US$2,43.
+- **Imagen del inicio:** generada con el código de `content:map`, 27 KB, con el Chromium ya instalado en la máquina.
+
+Falta que Julián escuche los audios y diga si la duración y los cierres funcionan. Para publicar falta, además, la caminata en el lugar, con la vista desde el punto de la iglesia.

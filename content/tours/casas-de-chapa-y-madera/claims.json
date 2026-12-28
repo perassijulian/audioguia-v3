@@ -1,0 +1,2908 @@
+{
+  "claims": [
+    {
+      "subject": "tour",
+      "statement": "La chapa y la madera son los materiales típicos de las casas antiguas de Ushuaia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Nota ii: construcciones livianas con estructura de madera y cerramientos de madera o de chapa de zinc",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Nota ii: construcciones livianas con estructura de madera y cerramientos de madera o de chapa de zinc.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "tour",
+      "statement": "Las tallas de la Casa Ramos se hicieron en la carpintería del penal.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/antigua-residencia-de-la-familia-ramos",
+          "title": "Antigua Residencia de la Familia Ramos | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la fachada principal: figuras de madera talladas en la carpintería del penal",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la fachada principal: figuras de madera talladas en la carpintería del penal.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "tour",
+      "statement": "La antigua Biblioteca Sarmiento cambió de lugar.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre 1981: la construcción original fue trasladada",
+          "class": "otra"
+        },
+        {
+          "url": "https://legistdf.gob.ar/lp/despacho/Resoluciones%20Presidencia/2021/565.pdf",
+          "title": "Resolución de Presidencia 565/2021 — Legislatura de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Considerando sobre el primer emplazamiento: el edificio original, que estaba en 25 de Mayo, se trasladó a San Martín y Fadul",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "El diario cuenta el traslado de la construcción original; la resolución de la Legislatura, el del edificio original a San Martín y Fadul.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "tour",
+      "statement": "El Almacén de Ramos Generales estuvo décadas cerrado.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.lanacion.com.ar/sociedad/ramos-generales-el-almacen-del-fin-del-mundo-que-abrio-en-1906-y-donde-leo-di-caprio-comio-con-sus-nid31052025/",
+          "title": "Ramos Generales, el almacén del fin del mundo que abrió en 1906 - LA NACION",
+          "consultedOn": "2026-12-27",
+          "supports": "Bajada: estuvo cerrado 40 años",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la reapertura: cerrado durante unas cuatro décadas",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Bajada: estuvo cerrado 40 años.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "tour",
+      "statement": "La antigua iglesia parroquial dejó de usarse como iglesia y después volvió a serlo.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/iglesia-parroquial-de-ushuaia",
+          "title": "Iglesia Parroquial de Ushuaia | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Último párrafo: volvió a su función originaria",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Último párrafo: volvió a su función originaria.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "tour",
+      "statement": "En Pueblo Viejo hay casas que fueron trasladadas desde otros lugares de la ciudad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Introducción y pp. 7-8: casas retiradas de sus terrenos y llevadas a Pueblo Viejo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Introducción y pp. 7-8: casas retiradas de sus terrenos y llevadas a Pueblo Viejo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "Las figuras de madera de las puertas y ventanas de la Casa Ramos se tallaron en la carpintería del penal de Ushuaia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/antigua-residencia-de-la-familia-ramos",
+          "title": "Antigua Residencia de la Familia Ramos | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la fachada principal: ornamentadas con figuras de madera talladas en la carpintería del histórico penal",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la fachada principal: ornamentadas con figuras de madera talladas en la carpintería del histórico penal.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "La Casa Ramos está en la avenida Maipú 363.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-64-1999-55843/texto",
+          "title": "Decreto 64/1999 | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Artículo 2°",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Artículo 2°.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "La familia Ramos inició la construcción alrededor de 1920.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/antigua-residencia-de-la-familia-ramos",
+          "title": "Antigua Residencia de la Familia Ramos | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "El primer párrafo de la ficha dice que la familia inició la obra alrededor de 1920.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "La casa tiene dos plantas, está construida en madera y revestida con chapa de hierro lisa y placas de fibrocemento.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/antigua-residencia-de-la-familia-ramos",
+          "title": "Antigua Residencia de la Familia Ramos | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "Sobre la puerta central tiene un bow-window, un mirador cerrado que sobresale.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/antigua-residencia-de-la-familia-ramos",
+          "title": "Antigua Residencia de la Familia Ramos | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la fachada principal",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la fachada principal.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "El techo tiene mansardas que rematan en pináculos de madera torneada.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/antigua-residencia-de-la-familia-ramos",
+          "title": "Antigua Residencia de la Familia Ramos | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo, descripción de las cubiertas",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo, descripción de las cubiertas.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "El penal llegó a tener 30 sectores de trabajo, algunos fuera del edificio, y sus talleres prestaban servicios a toda la ciudad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/es/museo-del-presidio-de-ushuaia",
+          "title": "Museo del Presidio de Ushuaia — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo «El penal tuvo 30 sectores de trabajo»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo «El penal tuvo 30 sectores de trabajo».",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "En el presidio funcionaron la primera imprenta, el teléfono y la electricidad de la ciudad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/es/museo-del-presidio-de-ushuaia",
+          "title": "Museo del Presidio de Ushuaia — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafos sobre los talleres y los servicios",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafos sobre los talleres y los servicios.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "Los presos construyeron calles y puentes y trabajaron en la explotación de los bosques.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/es/museo-del-presidio-de-ushuaia",
+          "title": "Museo del Presidio de Ushuaia — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo «Fuera de la cárcel los penados fueron utilizados»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo «Fuera de la cárcel los penados fueron utilizados».",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "El trabajo de los presos era retribuido y el régimen, de disciplina severa.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/es/museo-del-presidio-de-ushuaia",
+          "title": "Museo del Presidio de Ushuaia — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el régimen aplicado",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el régimen aplicado.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "Un tren llevaba al bosque y corría al costado de la calle Maipú.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/es/museo-del-presidio-de-ushuaia",
+          "title": "Museo del Presidio de Ushuaia — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafos sobre el tren, habilitado con los penados en 1910",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafos sobre el tren, habilitado con los penados en 1910.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "La cárcel se cerró en marzo de 1947.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/es/museo-del-presidio-de-ushuaia",
+          "title": "Museo del Presidio de Ushuaia — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el cierre por decreto presidencial",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el cierre por decreto presidencial.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "La ficha oficial del monumento no nombra a quien talló las figuras.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/antigua-residencia-de-la-familia-ramos",
+          "title": "Antigua Residencia de la Familia Ramos | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Texto completo de la ficha: menciona la carpintería y no da nombres",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Texto completo de la ficha: menciona la carpintería y no da nombres.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "La casa quedó en manos de la gobernación del territorio, que la destinó a dependencias de la policía.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/antigua-residencia-de-la-familia-ramos",
+          "title": "Antigua Residencia de la Familia Ramos | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Final del primer párrafo",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-64-1999-55843/texto",
+          "title": "Decreto 64/1999 | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Considerando sobre la transferencia a la Gobernación",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Final del primer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "La Casa Ramos fue declarada monumento histórico nacional en 1999.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-64-1999-55843/texto",
+          "title": "Decreto 64/1999 | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Artículo 2°",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Artículo 2°.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "El edificio de la antigua Biblioteca Sarmiento se construyó con ayuda de los presos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://aniversario150.conabip.gob.ar/bibliotecas/biblioteca-popular-sarmiento-ushuaia-tierra-del-fuego/",
+          "title": "Biblioteca Popular Sarmiento, Ushuaia — Aniversario CONABIP",
+          "consultedOn": "2026-12-27",
+          "supports": "Línea de tiempo, 1927",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Línea de tiempo, 1927.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "01-casa-ramos",
+      "statement": "La antigua Biblioteca Sarmiento no estuvo siempre en su esquina actual.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el traslado de 1981",
+          "class": "otra"
+        },
+        {
+          "url": "https://legistdf.gob.ar/lp/despacho/Resoluciones%20Presidencia/2021/565.pdf",
+          "title": "Resolución de Presidencia 565/2021 — Legislatura de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Considerando sobre el primer emplazamiento: el edificio original, que estaba en 25 de Mayo, se trasladó a San Martín y Fadul",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "El diario cuenta el traslado de la construcción a la esquina; la resolución ubica el primer lugar en 25 de Mayo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "La antigua sede de la biblioteca está en la esquina de San Martín y Juana Fadul.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2024/11/05/108546-la-biblioteca-popular-sarmiento-celebra-su-98-aniversario-con-numerosas-actividades",
+          "title": "La Biblioteca Popular Sarmiento celebra su 98º aniversario con numerosas actividades | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-27",
+          "supports": "Palabras de Alejandra Palmaz, de la comisión directiva",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el traslado: esquina sudeste, donde permanece",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Palabras de Alejandra Palmaz, de la comisión directiva.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "La Biblioteca Popular Sarmiento fue fundada en 1926 por un grupo de vecinos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.minutofueguino.com.ar/locales/ushuaia/2019/11/8/la-biblioteca-popular-sarmiento-celebra-su-93-aniversario-35361.html",
+          "title": "La Biblioteca Popular Sarmiento celebra su 93° Aniversario - Minuto Fueguino",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la fundación: iniciativa de un grupo de vecinos, 8 de noviembre de 1926",
+          "class": "otra"
+        },
+        {
+          "url": "https://ushuaia-info.com.ar/efemerides/es-fundada-la-biblioteca-popular-sarmiento.php",
+          "title": "Es fundada la Biblioteca Popular Sarmiento - Efemérides - Ushuaia-Info",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo: un grupo de vecinos la fundó el 8 de noviembre de 1926",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la fundación: iniciativa de un grupo de vecinos, 8 de noviembre de 1926.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "Jorge Reynoso fue el primer presidente de la biblioteca.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Integrantes de la comisión de 1926: Reynoso, presidente",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2026/11/04/118550-",
+          "title": "Cien años con 45.000 obras | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la Sala Tesoro: Jorge Reynoso, primer presidente de la institución",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Integrantes de la comisión de 1926: Reynoso, presidente.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "Se recurrió a la cárcel para que aportara mano de obra a la biblioteca.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2026/11/05/118565-el-maestro-que-impulso-la-biblioteca-sarmiento",
+          "title": "El maestro que impulsó la Biblioteca Sarmiento | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el pedido al director del Presidio: mano de obra",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Resolución de septiembre de 1926: la cárcel, autorizada a colaborar con la mano de obra",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el pedido al director del Presidio: mano de obra.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "El edificio se construyó en 1927 con ayuda de los presos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://aniversario150.conabip.gob.ar/bibliotecas/biblioteca-popular-sarmiento-ushuaia-tierra-del-fuego/",
+          "title": "Biblioteca Popular Sarmiento, Ushuaia — Aniversario CONABIP",
+          "consultedOn": "2026-12-27",
+          "supports": "Línea de tiempo, 1927",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Línea de tiempo, 1927.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "También se recurrió a la cárcel para los muebles de la biblioteca.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2026/11/05/118565-el-maestro-que-impulso-la-biblioteca-sarmiento",
+          "title": "El maestro que impulsó la Biblioteca Sarmiento | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el pedido al director del Presidio: mobiliario",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Resolución de septiembre de 1926: la cárcel, autorizada a colaborar con la elaboración del mobiliario",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el pedido al director del Presidio: mobiliario.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "En 1930 la biblioteca alojó a náufragos del crucero Monte Cervantes.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://aniversario150.conabip.gob.ar/bibliotecas/biblioteca-popular-sarmiento-ushuaia-tierra-del-fuego/",
+          "title": "Biblioteca Popular Sarmiento, Ushuaia — Aniversario CONABIP",
+          "consultedOn": "2026-12-27",
+          "supports": "Línea de tiempo, 1930",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el edificio como escenario de acontecimientos",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Línea de tiempo, 1930.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "Ricardo Rojas estuvo confinado en Ushuaia por razones políticas en 1934.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/3873/387361141001/387361141001.pdf",
+          "title": "Un confinamiento en los confines: Archipiélago de Ricardo Rojas (A. Mailhe, Trabajo y Sociedad 33, 2019)",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el traslado en enero de 1934 y la estadía hasta mayo",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre Ricardo Rojas, confinado político",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el traslado en enero de 1934 y la estadía hasta mayo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "Rojas vivió fuera del penal, en una casa precaria, y debía presentarse a diario ante la policía.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/3873/387361141001/387361141001.pdf",
+          "title": "Un confinamiento en los confines: Archipiélago de Ricardo Rojas (A. Mailhe, Trabajo y Sociedad 33, 2019)",
+          "consultedOn": "2026-12-27",
+          "supports": "Mismo párrafo: casa muy precaria, fuera del Penal, y registro policial diario",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Mismo párrafo: casa muy precaria, fuera del Penal, y registro policial diario.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "Durante el confinamiento se concentró en escribir un libro sobre Tierra del Fuego.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/3873/387361141001/387361141001.pdf",
+          "title": "Un confinamiento en los confines: Archipiélago de Ricardo Rojas (A. Mailhe, Trabajo y Sociedad 33, 2019)",
+          "consultedOn": "2026-12-27",
+          "supports": "Mismo párrafo: escritura de Archipiélago. Tierra del Fuego",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Mismo párrafo: escritura de Archipiélago. Tierra del Fuego.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "Rojas dejó un texto escrito en el libro de visitas de la biblioteca.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://aniversario150.conabip.gob.ar/bibliotecas/biblioteca-popular-sarmiento-ushuaia-tierra-del-fuego/",
+          "title": "Biblioteca Popular Sarmiento, Ushuaia — Aniversario CONABIP",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre los hitos fundacionales: agradecimiento en el Libro de Visitas",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre Ricardo Rojas: reflexión en el libro de visitas",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre los hitos fundacionales: agradecimiento en el Libro de Visitas.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "El primer emplazamiento estaba cerca de San Martín y 25 de Mayo.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el solar 1 de la manzana 8, próximo a esa esquina",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2021/11/09/93953-la-biblioteca-popular-sarmiento-festejo-su-95-aniversario-con-milonga-y-musica-en-vivo",
+          "title": "La Biblioteca Popular Sarmiento festejó su 95º Aniversario con milonga y música en vivo | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-27",
+          "supports": "Palabras de la presidenta: 25 de Mayo, entre San Martín y Maipú",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el solar 1 de la manzana 8, próximo a esa esquina.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "En 1981 la biblioteca fue trasladada a San Martín y Juana Fadul.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre 1981: la construcción original fue trasladada",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2021/11/09/93953-la-biblioteca-popular-sarmiento-festejo-su-95-aniversario-con-milonga-y-musica-en-vivo",
+          "title": "La Biblioteca Popular Sarmiento festejó su 95º Aniversario con milonga y música en vivo | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-27",
+          "supports": "Palabras de la presidenta de la biblioteca",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre 1981: la construcción original fue trasladada.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "En Ushuaia se trasladaron varias casas antiguas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Pp. 6-8: traslados de varias casas",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Pp. 6-8: traslados de varias casas.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "Las casas antiguas típicas de Ushuaia son livianas, con estructura de madera y cerramientos de madera o chapa.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Nota ii",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Nota ii.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "La construcción en seco permitió retirar casas antiguas de sus terrenos y trasladarlas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Introducción y p. 8",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Introducción y p. 8.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "En 1996 la biblioteca inauguró un edificio nuevo.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://aniversario150.conabip.gob.ar/bibliotecas/biblioteca-popular-sarmiento-ushuaia-tierra-del-fuego/",
+          "title": "Biblioteca Popular Sarmiento, Ushuaia — Aniversario CONABIP",
+          "consultedOn": "2026-12-27",
+          "supports": "Línea de tiempo, 1996",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Línea de tiempo, 1996.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "La sede nueva está sobre la calle San Martín.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.eldiariodelfindelmundo.com/noticias/2024/11/05/108546-la-biblioteca-popular-sarmiento-celebra-su-98-aniversario-con-numerosas-actividades",
+          "title": "La Biblioteca Popular Sarmiento celebra su 98º aniversario con numerosas actividades | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-27",
+          "supports": "Sede actual en San Martín 1589",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la sede nueva, en la calle San Martín",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Sede actual en San Martín 1589.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "En la antigua sede funciona la Secretaría de Turismo municipal.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.diarioprensa.com.ar/la-biblioteca-popular-sarmiento-conmemoro-sus-100-anos-con-una-placa-historica/",
+          "title": "La Biblioteca Popular Sarmiento conmemoró sus 100 años con una placa histórica - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Bajada y primer párrafo, 2026",
+          "class": "otra"
+        },
+        {
+          "url": "http://www.eldiariodelfindelmundo.com/noticias/2012/11/12/45172-la-biblioteca-popular-sarmiento-cumplio-86-anos",
+          "title": "La Biblioteca Popular Sarmiento cumplió 86 años | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la casa donde funcionó la biblioteca",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Bajada y primer párrafo, 2026.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "En el Almacén de Ramos Generales se vendía todo tipo de mercadería a los vecinos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.infobae.com/sociedad/2023/10/25/el-restaurante-museo-de-ushuaia-que-enamoro-a-bill-gates-y-leo-di-caprio-agradecio-me-hizo-sentir-una-persona/",
+          "title": "El restaurante-museo de Ushuaia que enamoró a Bill Gates y Leo Di Caprio - Infobae",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre José Salomón como comerciante",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre las estanterías del almacén",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre José Salomón como comerciante.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "El almacén abastecía a la cárcel de Ushuaia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://ushuaiapatrimonio.blogspot.com/2013/10/100-anos-de-la-familia-salomon-en.html",
+          "title": "100 años de la familia Salomón en Ushuaia — ushuaiapatrimonio (L. Lupiano)",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo: proveyó al presidio local",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/sociedad/ramos-generales-el-almacen-del-fin-del-mundo-que-abrio-en-1906-y-donde-leo-di-caprio-comio-con-sus-nid31052025/",
+          "title": "Ramos Generales, el almacén del fin del mundo que abrió en 1906 - LA NACION",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el almacén como punto de abastecimiento y proveedor del presidio",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo: proveyó al presidio local.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "02-biblioteca-sarmiento",
+      "statement": "La cárcel alojó a cientos de presos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/es/museo-del-presidio-de-ushuaia",
+          "title": "Museo del Presidio de Ushuaia — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre 1920: 386 celdas y más de 600 penados",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre 1920: 386 celdas y más de 600 penados.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "El almacén estuvo cerrado unas cuatro décadas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.lanacion.com.ar/sociedad/ramos-generales-el-almacen-del-fin-del-mundo-que-abrio-en-1906-y-donde-leo-di-caprio-comio-con-sus-nid31052025/",
+          "title": "Ramos Generales, el almacén del fin del mundo que abrió en 1906 - LA NACION",
+          "consultedOn": "2026-12-27",
+          "supports": "Bajada y párrafo sobre la muerte de Salomón",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la reapertura: aproximadamente cuatro décadas",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Bajada y párrafo sobre la muerte de Salomón.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "José Salomón era un inmigrante libanés y comerciante.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://ushuaiapatrimonio.blogspot.com/2013/10/100-anos-de-la-familia-salomon-en.html",
+          "title": "100 años de la familia Salomón en Ushuaia — ushuaiapatrimonio (L. Lupiano)",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo",
+          "class": "otra"
+        },
+        {
+          "url": "https://tanuambiental.com/wp-content/uploads/2025/06/CASAS_MEMORIAS_Ushuaia.pdf",
+          "title": "Memorias arquitectónicas de Ushuaia (M. Esperón y E. Peralta, 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Ficha «Casa Salomón», p. 23",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Bajada",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "En 1917 Salomón compró el edificio.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://tanuambiental.com/wp-content/uploads/2025/06/CASAS_MEMORIAS_Ushuaia.pdf",
+          "title": "Memorias arquitectónicas de Ushuaia (M. Esperón y E. Peralta, 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Ficha «Casa Salomón», p. 23",
+          "class": "otra"
+        },
+        {
+          "url": "https://ushuaiapatrimonio.blogspot.com/2013/10/100-anos-de-la-familia-salomon-en.html",
+          "title": "100 años de la familia Salomón en Ushuaia — ushuaiapatrimonio (L. Lupiano)",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo",
+          "class": "otra"
+        },
+        {
+          "url": "https://ramosgeneralesush.com.ar/historia/",
+          "title": "Historia - Ramos Generales",
+          "consultedOn": "2026-12-27",
+          "supports": "Cronología, 1913/17: Salomón adquirió el lugar en 1917",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Ficha «Casa Salomón», p. 23.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "El edificio es de chapa y madera.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://ushuaiapatrimonio.blogspot.com/2013/10/100-anos-de-la-familia-salomon-en.html",
+          "title": "100 años de la familia Salomón en Ushuaia — ushuaiapatrimonio (L. Lupiano)",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo: antiguo edificio de chapa y madera",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la casona de chapa y madera",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo: antiguo edificio de chapa y madera.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "En el edificio también estaba la vivienda familiar.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://ushuaiapatrimonio.blogspot.com/2013/10/100-anos-de-la-familia-salomon-en.html",
+          "title": "100 años de la familia Salomón en Ushuaia — ushuaiapatrimonio (L. Lupiano)",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo y descripción de la fachada",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la vivienda familiar",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo y descripción de la fachada.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "El almacén vendía alimentos, ropa y herramientas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://tanuambiental.com/wp-content/uploads/2025/06/CASAS_MEMORIAS_Ushuaia.pdf",
+          "title": "Memorias arquitectónicas de Ushuaia (M. Esperón y E. Peralta, 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Ficha «Casa Salomón», p. 23",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.infobae.com/sociedad/2023/10/25/el-restaurante-museo-de-ushuaia-que-enamoro-a-bill-gates-y-leo-di-caprio-agradecio-me-hizo-sentir-una-persona/",
+          "title": "El restaurante-museo de Ushuaia que enamoró a Bill Gates y Leo Di Caprio - Infobae",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre José Salomón como comerciante",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Ficha «Casa Salomón», p. 23.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "El almacén abastecía a la cárcel de Ushuaia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://ushuaiapatrimonio.blogspot.com/2013/10/100-anos-de-la-familia-salomon-en.html",
+          "title": "100 años de la familia Salomón en Ushuaia — ushuaiapatrimonio (L. Lupiano)",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo: proveyó al presidio local",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/sociedad/ramos-generales-el-almacen-del-fin-del-mundo-que-abrio-en-1906-y-donde-leo-di-caprio-comio-con-sus-nid31052025/",
+          "title": "Ramos Generales, el almacén del fin del mundo que abrió en 1906 - LA NACION",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el almacén como proveedor del presidio",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo: proveyó al presidio local.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "La cárcel alojó a cientos de presos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/es/museo-del-presidio-de-ushuaia",
+          "title": "Museo del Presidio de Ushuaia — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre 1920: 386 celdas y más de 600 penados",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre 1920: 386 celdas y más de 600 penados.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "El almacén era un lugar de encuentro de los vecinos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://tanuambiental.com/wp-content/uploads/2025/06/CASAS_MEMORIAS_Ushuaia.pdf",
+          "title": "Memorias arquitectónicas de Ushuaia (M. Esperón y E. Peralta, 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Ficha «Casa Salomón», p. 23",
+          "class": "otra"
+        },
+        {
+          "url": "https://ramosgeneralesush.com.ar/historia/",
+          "title": "Historia - Ramos Generales",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el encuentro social y cultural",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Ficha «Casa Salomón», p. 23.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "El almacén hacía reparto a domicilio.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.infobae.com/sociedad/2023/10/25/el-restaurante-museo-de-ushuaia-que-enamoro-a-bill-gates-y-leo-di-caprio-agradecio-me-hizo-sentir-una-persona/",
+          "title": "El restaurante-museo de Ushuaia que enamoró a Bill Gates y Leo Di Caprio - Infobae",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre José Salomón y epígrafe de su foto",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el sistema de reparto",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre José Salomón y epígrafe de su foto.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "José Salomón murió en 1965.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.lanacion.com.ar/sociedad/ramos-generales-el-almacen-del-fin-del-mundo-que-abrio-en-1906-y-donde-leo-di-caprio-comio-con-sus-nid31052025/",
+          "title": "Ramos Generales, el almacén del fin del mundo que abrió en 1906 - LA NACION",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre su muerte",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el final de una etapa",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre su muerte.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "No hay acuerdo sobre cuándo cerró el almacén: con la muerte de Salomón, en 1965, o en 1970.",
+      "type": "disputado",
+      "sources": [
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "El negocio dejó de funcionar con su muerte, en 1965",
+          "class": "otra"
+        },
+        {
+          "url": "https://ushuaiapatrimonio.blogspot.com/2013/10/100-anos-de-la-familia-salomon-en.html",
+          "title": "100 años de la familia Salomón en Ushuaia — ushuaiapatrimonio (L. Lupiano)",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el interior: funcionó hasta 1970",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. El negocio dejó de funcionar con su muerte, en 1965.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "La familia conservó el lugar con sus objetos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la conservación del establecimiento",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.infobae.com/sociedad/2023/10/25/el-restaurante-museo-de-ushuaia-que-enamoro-a-bill-gates-y-leo-di-caprio-agradecio-me-hizo-sentir-una-persona/",
+          "title": "El restaurante-museo de Ushuaia que enamoró a Bill Gates y Leo Di Caprio - Infobae",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre los objetos que dejó la familia",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la conservación del establecimiento.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "El mostrador antiguo del almacén se conservó.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la conservación: los antiguos mostradores permanecieron en su lugar",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.infobae.com/sociedad/2023/10/25/el-restaurante-museo-de-ushuaia-que-enamoro-a-bill-gates-y-leo-di-caprio-agradecio-me-hizo-sentir-una-persona/",
+          "title": "El restaurante-museo de Ushuaia que enamoró a Bill Gates y Leo Di Caprio - Infobae",
+          "consultedOn": "2026-12-27",
+          "supports": "Epígrafe de la foto de tiempos de José Salomón: el mostrador sigue intacto",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la conservación: los antiguos mostradores permanecieron en su lugar.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "Reabrió en octubre de 2006 como local gastronómico.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.diarioprensa.com.ar/almacen-ramos-generales-veinte-anos-manteniendo-viva-la-historia-de-ushuaia/",
+          "title": "Almacén Ramos Generales: veinte años manteniendo viva la historia de Ushuaia - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la reapertura",
+          "class": "otra"
+        },
+        {
+          "url": "https://ushuaiapatrimonio.blogspot.com/2013/10/100-anos-de-la-familia-salomon-en.html",
+          "title": "100 años de la familia Salomón en Ushuaia — ushuaiapatrimonio (L. Lupiano)",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la reapertura de octubre de 2006",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre la reapertura.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "En el local se exhiben juguetes, carteles y una caja registradora antiguos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.lanacion.com.ar/sociedad/ramos-generales-el-almacen-del-fin-del-mundo-que-abrio-en-1906-y-donde-leo-di-caprio-comio-con-sus-nid31052025/",
+          "title": "Ramos Generales, el almacén del fin del mundo que abrió en 1906 - LA NACION",
+          "consultedOn": "2026-12-27",
+          "supports": "Descripción del salón",
+          "class": "otra"
+        },
+        {
+          "url": "https://ramosgeneralesush.com.ar/historia/",
+          "title": "Historia - Ramos Generales",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafos sobre los objetos y la caja registradora",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Descripción del salón.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "03-ramos-generales",
+      "statement": "En la década de 1940 se gestionaron fondos para reconstruir la iglesia parroquial y se terminó construyendo otra iglesia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.tierradelfuego.gob.ar/espejo-retrovisor-30/",
+          "title": "Espejo Retrovisor — Gobierno de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo: gestión de fondos en los años 40 y construcción de Nuestra Señora de la Merced",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo: gestión de fondos en los años 40 y construcción de Nuestra Señora de la Merced.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "El edificio dejó de usarse como iglesia y en 1998 volvió a su función originaria.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/iglesia-parroquial-de-ushuaia",
+          "title": "Iglesia Parroquial de Ushuaia | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Último párrafo: restaurada y vuelta a su función originaria",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Último párrafo: restaurada y vuelta a su función originaria.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "Antes de esta iglesia, en la ciudad solo había lugares de culto anglicano, de una misión llegada antes que los salesianos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.tierradelfuego.gob.ar/espejo-retrovisor-30/",
+          "title": "Espejo Retrovisor — Gobierno de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "No había sacerdotes católicos estables y el gobernador Godoy impulsó la construcción de una capilla.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/iglesia-parroquial-de-ushuaia",
+          "title": "Iglesia Parroquial de Ushuaia | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "El gobierno nacional autorizó invertir 3.850 pesos en materiales.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/iglesia-parroquial-de-ushuaia",
+          "title": "Iglesia Parroquial de Ushuaia | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "La iglesia se inauguró el 24 de diciembre de 1898.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/iglesia-parroquial-de-ushuaia",
+          "title": "Iglesia Parroquial de Ushuaia | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo",
+          "class": "institucional"
+        },
+        {
+          "url": "https://www.tierradelfuego.gob.ar/espejo-retrovisor-30/",
+          "title": "Espejo Retrovisor — Gobierno de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "Fue el primer lugar permanente del culto católico en la ciudad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.tierradelfuego.gob.ar/espejo-retrovisor-30/",
+          "title": "Espejo Retrovisor — Gobierno de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Bajada y primer párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Bajada y primer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "Es de nave única, de madera, revestida con chapa ondulada.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/iglesia-parroquial-de-ushuaia",
+          "title": "Iglesia Parroquial de Ushuaia | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "La madera y la chapa son los materiales típicos de las casas antiguas de Ushuaia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Nota ii",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Nota ii.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "En la década de 1940 estaba en precario estado, y los fondos que se gestionaron para reconstruirla terminaron en una iglesia nueva, en Don Bosco y San Martín.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.tierradelfuego.gob.ar/espejo-retrovisor-30/",
+          "title": "Espejo Retrovisor — Gobierno de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo: estado de conservación, gestión de fondos y construcción de Nuestra Señora de la Merced",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo: estado de conservación, gestión de fondos y construcción de Nuestra Señora de la Merced.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "En 1949 un templo nuevo reemplazó a la iglesia vieja.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://legistdf.gob.ar/lp/novedadesip/Asuntos%20Entrados%202006/As.%20N%c2%ba%20113-06.pdf",
+          "title": "Asunto 113/06 — Legislatura de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Guía de la ciudad adjunta, párrafo sobre la Iglesia Parroquial: funcionó hasta que se construyó el templo nuevo, inaugurado el 7 de diciembre de 1949",
+          "class": "otra"
+        },
+        {
+          "url": "https://misionerosdigitales.com/2021/05/los-salesianos-del-fin-del-mundo-ushuaia-argentina/",
+          "title": "Los Salesianos del fin del mundo - Ushuaia — Misioneros Digitales",
+          "consultedOn": "2026-12-27",
+          "supports": "Sección Historia: la gestión de fondos terminó en 1949 con un templo nuevo, en reemplazo del viejo edificio",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "El documento de la Legislatura dice que funcionó hasta el templo nuevo, inaugurado en diciembre de 1949; la nota salesiana habla de reemplazo en 1949.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "El edificio fue restaurado en 1998.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/iglesia-parroquial-de-ushuaia",
+          "title": "Iglesia Parroquial de Ushuaia | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Último párrafo: restauración de 1998",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Último párrafo: restauración de 1998.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "El campanario actual es nuevo.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.tierradelfuego.gob.ar/espejo-retrovisor-30/",
+          "title": "Espejo Retrovisor — Gobierno de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Final del primer párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "El final del primer párrafo dice que la obra le dio un campanario nuevo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "La torre del campanario mide 14,50 metros y termina en una cruz.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/iglesia-parroquial-de-ushuaia",
+          "title": "Iglesia Parroquial de Ushuaia | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "La restauración de 1998 coincidió con el centenario y, según la Comisión Nacional de Monumentos, volvió a ser iglesia por decisión de la comunidad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/iglesia-parroquial-de-ushuaia",
+          "title": "Iglesia Parroquial de Ushuaia | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Último párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Último párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "Fue declarada monumento histórico nacional en 1999.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-64-1999-55843/texto",
+          "title": "Decreto 64/1999 | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Artículo 5°",
+          "class": "primaria"
+        },
+        {
+          "url": "https://www.tierradelfuego.gob.ar/espejo-retrovisor-30/",
+          "title": "Espejo Retrovisor — Gobierno de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Final del primer párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Artículo 5°.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "La Escuelita era el apodo de un prostíbulo de Ushuaia, no una escuela.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo",
+          "class": "primaria"
+        },
+        {
+          "url": "https://www.legistdf.gob.ar/lp/resoluciones/2010/Resol.%20276-10.pdf",
+          "title": "Resolución 276/10 de la Legislatura de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Considerando 42°",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "04-iglesia-parroquial",
+      "statement": "Eva Giberti contó que pasó cuatro días en La Escuelita y que años después entendió que había estado en un núcleo de trata.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Tercer párrafo",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Tercer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "En Ushuaia hubo un prostíbulo al que llamaban La Escuelita.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo",
+          "class": "primaria"
+        },
+        {
+          "url": "https://www.legistdf.gob.ar/lp/resoluciones/2010/Resol.%20276-10.pdf",
+          "title": "Resolución 276/10 de la Legislatura de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Considerando 42°",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Una ley de 1936 puso fin al sistema argentino de burdeles autorizados.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/3861/386160323004/html/",
+          "title": "Perón y las visitadoras: Argentina, 1936-1955 — Redalyc",
+          "consultedOn": "2026-12-27",
+          "supports": "Nota 1 y párrafo sobre la ley de 1936",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Nota 1 y párrafo sobre la ley de 1936.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "En 1944 un gobierno militar permitió instalar casas de tolerancia cerca de los cuarteles.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/3861/386160323004/html/",
+          "title": "Perón y las visitadoras: Argentina, 1936-1955 — Redalyc",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el gobierno de Farrell",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el gobierno de Farrell.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "En 1947 esa excepción se convirtió en ley.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/3861/386160323004/html/",
+          "title": "Perón y las visitadoras: Argentina, 1936-1955 — Redalyc",
+          "consultedOn": "2026-12-27",
+          "supports": "Mismo párrafo: el peronismo lo transformó en ley",
+          "class": "institucional"
+        },
+        {
+          "url": "http://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=194964",
+          "title": "Decreto/Ley 10638/1944 — InfoLEG",
+          "consultedOn": "2026-12-27",
+          "supports": "Observaciones: ratificado por la ley 12912",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Mismo párrafo: el peronismo lo transformó en ley.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "La excepción se anuló en 1965.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/3861/386160323004/html/",
+          "title": "Perón y las visitadoras: Argentina, 1936-1955 — Redalyc",
+          "consultedOn": "2026-12-27",
+          "supports": "Mismo párrafo: cancelación por el parlamento",
+          "class": "institucional"
+        },
+        {
+          "url": "http://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=194964",
+          "title": "Decreto/Ley 10638/1944 — InfoLEG",
+          "consultedOn": "2026-12-27",
+          "supports": "Observaciones: abrogado por la ley 16666",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Mismo párrafo: cancelación por el parlamento.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Ushuaia tenía una base naval.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://museomaritimo.com/es/museo-del-presidio-de-ushuaia",
+          "title": "Museo del Presidio de Ushuaia — Museo Marítimo de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafos sobre el traspaso de la cárcel a Marina y la Base Naval, 1947 y 1950",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafos sobre el traspaso de la cárcel a Marina y la Base Naval, 1947 y 1950.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "La Escuelita funcionaba para los marineros.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo, sobre las tripulaciones",
+          "class": "primaria"
+        },
+        {
+          "url": "https://www.legistdf.gob.ar/lp/resoluciones/2010/Resol.%20276-10.pdf",
+          "title": "Resolución 276/10 de la Legislatura de Tierra del Fuego",
+          "consultedOn": "2026-12-27",
+          "supports": "Considerando 42°: instalada originalmente al servicio de los marineros",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo, sobre las tripulaciones.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Giberti contó que la envió a Ushuaia el ministro Noblia, que ejerció entre 1958 y 1962, por una tarea sobre maternidad e infancia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Giberti publicó su relato en el diario Página/12, en 2011.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "La columna misma, firmada por ella y publicada el 4 de agosto de 2011",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. La columna misma, firmada por ella y publicada el 4 de agosto de 2011.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Giberti contó que le dijeron que la casa era el prostíbulo y que pertenecía a la Base Naval.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Giberti contó que pidió entrar y pasó cuatro días con las mujeres.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Tercer párrafo",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Tercer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Giberti escribió que se armaban filas cuando llegaban los barcos y que la policía naval mantenía el orden.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Giberti escribió que el apodo nació para explicarles las filas a los chicos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Giberti escribió que llevaban a las mujeres al hospital en un auto con cortinas, que no dejaban verlas desde afuera.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre los controles médicos",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre los controles médicos.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Giberti escribió que las mujeres estaban vigiladas y no podían escapar.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Mismo párrafo, sobre el equipo de seguridad",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Mismo párrafo, sobre el equipo de seguridad.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Giberti escribió que las mujeres no habían elegido estar ahí y las comparó con esclavas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Final del párrafo sobre los controles médicos",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Final del párrafo sobre los controles médicos.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Años más tarde, Giberti reconoció que había estado en un núcleo de trata de personas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Tercer párrafo",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Tercer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Patricia Halvorsen investigó la historia de la prostitución en Santa Cruz y Tierra del Fuego.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.eldiarionuevodia.com.ar/locales/2018/12/16/esas-mujeres-en-la-patagonia-austral-74363.html",
+          "title": "\"Esas mujeres en la Patagonia Austral\" - Diario Nuevo Día",
+          "consultedOn": "2026-12-27",
+          "supports": "Respuesta sobre el tema del libro",
+          "class": "otra"
+        },
+        {
+          "url": "https://elmediadortv.com.ar/contenido/6320/escritora-patricia-halvorsen-en-la-patagonia-el-mayor-proxeneta-fue-el-estado",
+          "title": "Escritora Patricia Halvorsen: \"En la Patagonia el mayor proxeneta fue el Estado\" - El Mediador",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Respuesta sobre el tema del libro.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Halvorsen sostiene que en la Patagonia el principal proxeneta fue el Estado.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://elmediadortv.com.ar/contenido/6320/escritora-patricia-halvorsen-en-la-patagonia-el-mayor-proxeneta-fue-el-estado",
+          "title": "Escritora Patricia Halvorsen: \"En la Patagonia el mayor proxeneta fue el Estado\" - El Mediador",
+          "consultedOn": "2026-12-27",
+          "supports": "Título y primer párrafo",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.eldiarionuevodia.com.ar/locales/2018/12/16/esas-mujeres-en-la-patagonia-austral-74363.html",
+          "title": "\"Esas mujeres en la Patagonia Austral\" - Diario Nuevo Día",
+          "consultedOn": "2026-12-27",
+          "supports": "Respuesta sobre las zonas de necesidad: el principal proxeneta, desde el inicio de los territorios",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Título y primer párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Giberti contó que creó la Oficina de Rescate y Acompañamiento para víctimas de trata, y que se basó en lo que había vivido décadas antes.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.pagina12.com.ar/diario/contratapa/13-173712-2011-08-04.html",
+          "title": "“La escuelita” no publicaba avisos, por Eva Giberti - Página/12",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre el año 2007",
+          "class": "primaria"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Párrafo sobre el año 2007.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "En Pueblo Viejo hay casas trasladadas desde otros lugares.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Introducción y pp. 7-8",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Introducción y pp. 7-8.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "05-la-escuelita",
+      "statement": "Alumnos de un colegio le dieron un abrazo simbólico a la Casa Pena.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Nota iii: abrazo simbólico en el marco de un trabajo de alumnos del Colegio del Sur",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Nota iii: abrazo simbólico en el marco de un trabajo de alumnos del Colegio del Sur.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "Las casas antiguas de Pueblo Viejo fueron trasladadas desde otros lugares de la ciudad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Introducción y pp. 7-8",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Introducción y pp. 7-8.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "El crecimiento de la ciudad desde la década de 1970 implicó cierta pérdida de su perfil arquitectónico.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "P. 7, párrafo sobre la explosión demográfica",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 7, párrafo sobre la explosión demográfica.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "Las casas se trasladaron para preservarlas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Introducción: preservar el patrimonio arquitectónico",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/actividad/casa-beban/",
+          "title": "Casa Beban - Secretaría de Turismo Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Último párrafo: proyecto de rescate del patrimonio",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Introducción: preservar el patrimonio arquitectónico.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "El paseo está en la zona costera y se llama Pueblo Viejo.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "P. 7, sobre Pueblo Viejo y el Paseo de las Rosas",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 7, sobre Pueblo Viejo y el Paseo de las Rosas.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "El paseo también se llama Paseo de los Antiguos Pobladores.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "P. 7: la zona se promociona como Paseo de los Antiguos Pobladores",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/actividad/museo-de-la-ciudad/",
+          "title": "Museo de la Ciudad - Secretaría de Turismo Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre la ubicación del museo, en la costanera",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 7: la zona se promociona como Paseo de los Antiguos Pobladores.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "La Casa Beban es la más grande del conjunto y fue la primera en mudarse, en 1993.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "P. 7",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 7.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "La Casa Beban se compró por catálogo y vino desde Suecia.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "P. 7: adquirida por catálogo desde Suecia",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 7: adquirida por catálogo desde Suecia.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "La Casa Beban se armó en Ushuaia entre 1911 y 1913.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "P. 7: construida entre 1911 y 1913",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/actividad/casa-beban/",
+          "title": "Casa Beban - Secretaría de Turismo Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo: instalada entre 1911 y 1913",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 7: construida entre 1911 y 1913.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "La Casa Beban vino desarmada y se instaló sobre la avenida Maipú.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/actividad/casa-beban/",
+          "title": "Casa Beban - Secretaría de Turismo Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Primer párrafo, y último párrafo sobre Maipú 857",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primer párrafo, y último párrafo sobre Maipú 857.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "La Casa Beban fue residencia familiar, clínica y hotel.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/actividad/casa-beban/",
+          "title": "Casa Beban - Secretaría de Turismo Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "La Municipalidad decidió recuperar y trasladar la Casa Beban por su deterioro.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/actividad/casa-beban/",
+          "title": "Casa Beban - Secretaría de Turismo Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Último párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Último párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "La Casa Pena es de 1928.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/actividad/museo-de-la-ciudad/",
+          "title": "Museo de la Ciudad - Secretaría de Turismo Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Segundo párrafo",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Casas-Antiguas.pdf",
+          "title": "Casas Antiguas — folleto de la Municipalidad de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Sección «Museo de la Ciudad»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Segundo párrafo.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "La Casa Pena funcionó como juzgado de paz y aduana.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Casas-Antiguas.pdf",
+          "title": "Casas Antiguas — folleto de la Municipalidad de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Sección «Museo de la Ciudad»",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/actividad/museo-de-la-ciudad/",
+          "title": "Museo de la Ciudad - Secretaría de Turismo Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre los usos del edificio",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Sección «Museo de la Ciudad».",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "En 1998 la Casa Pena fue declarada patrimonio cultural de la ciudad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Casas-Antiguas.pdf",
+          "title": "Casas Antiguas — folleto de la Municipalidad de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Sección «Museo de la Ciudad»: resolución del 7/10/98",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Sección «Museo de la Ciudad»: resolución del 7/10/98.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "Hubo varios intentos de demoler la Casa Pena.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://turismoushuaia.com/wp-content/uploads/2018/05/Casas-Antiguas.pdf",
+          "title": "Casas Antiguas — folleto de la Municipalidad de Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Sección «Museo de la Ciudad»",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Sección «Museo de la Ciudad».",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "En 2006 el caso de la Casa Pena llegó a la justicia, con una medida cautelar.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "http://www.eldiariodelfindelmundo.com/noticias/2006/08/29/6109-",
+          "title": "La Justicia ordenó la paralización de los trabajos en la “Casa Pena” | Diario del Fin del Mundo",
+          "consultedOn": "2026-12-27",
+          "supports": "Primeros párrafos: recurso de amparo y medida cautelar, agosto de 2006",
+          "class": "otra"
+        },
+        {
+          "url": "https://ushuaiapatrimonio.blogspot.com/2009/10/casa-pena-restaurada-completando-la.html",
+          "title": "Casa Pena restaurada — ushuaiapatrimonio (L. Lupiano)",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre las acciones en defensa de la casa: presentación judicial de 2006 y medida cautelar, después levantada",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Primeros párrafos: recurso de amparo y medida cautelar, agosto de 2006.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "La Casa Pena fue retirada de su terreno y llevada a la costa antes de llegar a su lugar actual.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "P. 8",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 8.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "Alumnos del Colegio del Sur, que trabajaban sobre el patrimonio destruido, le dieron un abrazo simbólico a la Casa Pena.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Nota iii: trabajo informativo de alumnos y abrazo simbólico",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Nota iii: trabajo informativo de alumnos y abrazo simbólico.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "También hubo denuncias de especialistas y reclamos del Colegio de Arquitectos.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "Nota iii",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. Nota iii.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "En 2009 la Casa Pena se emplazó en Pueblo Viejo, restaurada, y se inauguró como Museo de la Ciudad.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "P. 8",
+          "class": "institucional"
+        },
+        {
+          "url": "https://turismoushuaia.com/actividad/museo-de-la-ciudad/",
+          "title": "Museo de la Ciudad - Secretaría de Turismo Ushuaia",
+          "consultedOn": "2026-12-27",
+          "supports": "Último párrafo",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 8.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "Entre los entrevistados de una investigación, algunos opinan que la mudanza podría llegar a debilitar la historia de las casas y otros valoran que se vean en una zona concurrida.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "P. 13, sobre las posturas de los entrevistados",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 13, sobre las posturas de los entrevistados.",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "subject": "06-pueblo-viejo",
+      "statement": "La mayoría de los entrevistados coincide en que quizás era la única solución para preservarlas.",
+      "type": "hecho",
+      "sources": [
+        {
+          "url": "https://www.redalyc.org/journal/6040/604081846011/604081846011.pdf",
+          "title": "Configuración territorial y patrimonio. Traslados de viviendas históricas en el Cono Sur (L. Enrique y C. Ortiz, PatryTer 8(16), 2025)",
+          "consultedOn": "2026-12-27",
+          "supports": "P. 13",
+          "class": "institucional"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Cada fuente citada abrió y sostiene el dato. P. 13.",
+        "date": "2026-12-27"
+      }
+    }
+  ],
+  "coordinates": {
+    "01-casa-ramos": {
+      "lat": -54.8070211,
+      "lng": -68.3030851,
+      "sources": [
+        {
+          "url": "https://nominatim.openstreetmap.org/search?q=Avenida+Maip%C3%BA+363,+Ushuaia&format=json",
+          "title": "Avenida Maipú 363, Ushuaia — Nominatim, OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Posición calculada por la numeración de la cuadra, no por el edificio: -54.8067051, -68.3026405. El punto se corrió 45 m al sudoeste, a la punta del sendero peatonal que está del otro lado de Maipú, para ver la fachada fuera de la calzada. Julián confirmó en el lugar, el 2026-12-27, que desde ahí se ven las figuras de madera",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q18817128",
+          "title": "Casa Ramos — Wikidata",
+          "consultedOn": "2026-12-27",
+          "supports": "Ubica la Casa Ramos en -54.806667, -68.3025, a unos 10 m de la posición calculada por la numeración",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-64-1999-55843/texto",
+          "title": "Decreto 64/1999 | Argentina.gob.ar",
+          "consultedOn": "2026-12-27",
+          "supports": "Artículo 2°: la casa está en avenida Maipú 363",
+          "class": "primaria"
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/6980284936",
+          "title": "Nodo 6980284936 — OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Punta del sendero peatonal, vía 745788850, donde quedó el punto",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "El nodo es la punta del sendero de la costa, a menos de 2 m del punto y a 45 m de la casa, cruzando Maipú. Wikidata ubica la casa a 10 m de la posición calculada. La vista de las figuras la confirmó Julián en el lugar.",
+        "date": "2026-12-27"
+      }
+    },
+    "02-biblioteca-sarmiento": {
+      "lat": -54.8071839,
+      "lng": -68.307594,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/way/829386855",
+          "title": "Vía 829386855, edificio sin nombre — OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Edificio de la esquina sudeste de San Martín y Juana Fadul, con centro en -54.807187, -68.307373. OpenStreetMap no le pone nombre: se lo identificó por la esquina que da Diario Prensa. El punto se corrió 14 m al oeste, al paseo peatonal",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.diarioprensa.com.ar/1926-2026-un-siglo-de-libros-y-vecinos/",
+          "title": "1926 – 2026. Un siglo de libros y vecinos - Diario Prensa",
+          "consultedOn": "2026-12-27",
+          "supports": "Párrafo sobre 1981: el edificio fue trasladado a la esquina sudeste de San Martín y Juana Fadul, donde permanece",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/7741489793",
+          "title": "Nodo 7741489793 — OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Paseo San Martín, vía peatonal 829426544, donde quedó el punto",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "El edificio está en la esquina sudeste que da la nota. El punto está a 14 m, en una vía peatonal.",
+        "date": "2026-12-27"
+      }
+    },
+    "03-ramos-generales": {
+      "lat": -54.8081277,
+      "lng": -68.3076143,
+      "sources": [
+        {
+          "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=N7741765872&format=json",
+          "title": "Ramos Generales, Avenida Maipú, Ushuaia — OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Ubicación del local: -54.807985, -68.307785. El punto se corrió 19 m al sudeste, a la vereda de enfrente, para ver la fachada sin pararse en la calzada",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/8113700833",
+          "title": "Nodo 8113700833 — OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Vereda de la costa, vía 871039639, donde cruza la entrada a una calle de servicio",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "El nodo tiene nombre y dirección del almacén. El punto está a 19 m, en la vereda de la costa, donde cruza una calle de servicio.",
+        "date": "2026-12-27"
+      }
+    },
+    "04-iglesia-parroquial": {
+      "lat": -54.8086695,
+      "lng": -68.3097732,
+      "sources": [
+        {
+          "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=W829442066&format=json",
+          "title": "Antigua iglesia parroquial, Avenida Maipú 939, Ushuaia — OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Ubicación del edificio: -54.808565, -68.31035. El punto se corrió 39 m al este, al sendero de enfrente, para ver la fachada y el campanario",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/8113700861",
+          "title": "Nodo 8113700861 — OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Sendero de la costa, vía 871039639, en el cruce peatonal marcado donde pasa por el acceso a un estacionamiento",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "El nodo coincide con el punto, a 39 m del edificio y cruzando Maipú. Es un cruce peatonal marcado del sendero de la costa. En el mapa no hay edificios en el medio.",
+        "date": "2026-12-27"
+      }
+    },
+    "05-la-escuelita": {
+      "lat": -54.8106173,
+      "lng": -68.3142059,
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/node/8113701131",
+          "title": "Nodo 8113701131 — OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Es una parada elegida para escuchar, no el lugar donde funcionó La Escuelita, que no conocemos con certeza. Nodo del sendero de la costa, donde quedó el punto",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/871039675",
+          "title": "Vía 871039675, sendero peatonal — OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Sendero peatonal de la costa al que pertenece el nodo",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "Es una parada elegida para escuchar, en un sendero peatonal de la costa. El punto está a 0 m del nodo.",
+        "date": "2026-12-27"
+      }
+    },
+    "06-pueblo-viejo": {
+      "lat": -54.8128468,
+      "lng": -68.3211817,
+      "sources": [
+        {
+          "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=W745518739&format=json",
+          "title": "Antigua Casa Beban, Ushuaia — OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Ubicación de la Casa Beban: -54.812819, -68.320909. El punto se corrió 18 m al oeste, al sendero del paseo",
+          "class": "otra"
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/10587767631",
+          "title": "Nodo 10587767631 — OpenStreetMap",
+          "consultedOn": "2026-12-27",
+          "supports": "Sendero del paseo, vía 1024864597, donde quedó el punto",
+          "class": "otra"
+        }
+      ],
+      "verdict": {
+        "status": "respaldado",
+        "note": "El edificio es la Casa Beban. El punto está a 18 m, en el sendero del paseo.",
+        "date": "2026-12-27"
+      }
+    }
+  },
+  "reviews": {
+    "05-la-escuelita": {
+      "hash": "3f2e7070048f0994680558f938027a11771da69d2673a36d6476680506dd08d0",
+      "date": "2026-12-27"
+    },
+    "02-biblioteca-sarmiento": {
+      "hash": "950abd94eb236b6db5211711227a7a67bd945c4ebe6720989f5f2b6b90113b61",
+      "date": "2026-12-27"
+    },
+    "03-ramos-generales": {
+      "hash": "c5be6b2d5a5bd17d8b2366061993869ff5a02ef893c5b75b67abb8e388e50c39",
+      "date": "2026-12-27"
+    },
+    "06-pueblo-viejo": {
+      "hash": "9c9019de0014370f9cfb13934183657bb4b5911d4b954cd9b71628ff28e1ed0e",
+      "date": "2026-12-27"
+    },
+    "tour": {
+      "hash": "30a89a52fbd0a371339e551142e0e77567ec0800b5f7bd3e29fdf7430b0950f3",
+      "date": "2026-12-27"
+    },
+    "04-iglesia-parroquial": {
+      "hash": "819dcb02cde0be09b5ad1471fbdb5a53138afd63bd2461ddea32de0e3b3cecac",
+      "date": "2026-12-27"
+    },
+    "01-casa-ramos": {
+      "hash": "672de8440c8aa6bd79d019f3e48efcf830f3f7d70b3d89ce46c35fbbf088f7bd",
+      "date": "2026-12-27"
+    }
+  }
+}
