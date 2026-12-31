@@ -144,7 +144,7 @@ Un dato comprobable es todo lo que alguien podría desmentir: fechas, nombres, c
 
 - `disputado` y `leyenda` no son un atajo para un hecho al que le falta fuente: ese dato no se escribe. Una estimación que nadie discute es un `hecho`, contado como estimación ("se calcula que...").
 - Dos sitios que copian el mismo texto son una sola fuente.
-- El guion no dice más que la fuente: si dice "se estima", no lo conviertas en certeza. No unas dos datos con una causa, un orden o una continuidad que la fuente no afirma ("y siguió ahí hasta..."). El remate y el cierre tampoco suman afirmaciones.
+- El guion no dice más que la fuente: si dice "se estima", no lo conviertas en certeza. No unas dos datos con una causa, un orden o una continuidad que la fuente no afirma ("y siguió ahí hasta..."). El remate tampoco suma afirmaciones.
 - La descripción del recorrido no promete nada que los guiones no cuenten.
 - Una `leyenda` no cuenta un delito ni la vida privada de alguien identificable.
 
@@ -171,10 +171,10 @@ Un testimonio es lo que alguien contó y nadie publicó. Va en `sources` de una 
 
 ### Guion
 
-Apuntá a unas 360 palabras, entre 330 y 390 con el cierre incluido: son unos dos minutos. Sin relleno: si las fuentes no alcanzan, dejalo más corto y avisale a Julián. Para publicar se exigen de 150 a 420. Se escucha una sola vez, parado en la calle:
+De 150 a 300 palabras; apuntá a unas 200. Se escucha una sola vez, parado en la calle:
 
 - Español rioplatense neutro con voseo. Frases cortas, una idea por frase. Una historia por punto, no una lista de fechas.
-- El cuerpo, que es todo menos el cierre, se entiende solo: los puntos se pueden escuchar salteados. Nada de "como te conté recién" ni "en la próxima parada".
+- Cada guion se entiende solo: los puntos se pueden escuchar salteados. Nada de "como te conté recién" ni "en la próxima parada".
 - Números, años y siglas escritos como se dicen: "mil novecientos veinte", "catorce metros y medio". En `claims.json`, con cifras.
 - Texto plano: sin títulos, listas, asteriscos, HTML, emojis ni espacios duros. Tampoco paréntesis ni comillas, que no se oyen.
 - Texto propio: contá el dato con tus palabras, sin seguir la redacción de la fuente.
@@ -188,24 +188,6 @@ Bien, con un faro inventado:
 Mal:
 
 > ¡Bienvenidos a este mágico rincón! El emblemático faro (1920) fue testigo mudo de incontables historias. Imaginá al farero, temblando de frío, pensando en su familia.
-
-### Cierre
-
-Las últimas una o dos frases invitan a seguir. Es la única parte que depende del orden: escribilo con `order` ya definitivo.
-
-- Nombra el punto que sigue en `order`, de modo que se lo reconozca por su título, y deja una intriga que ese guion resuelve.
-- No da indicaciones de calle, distancias ni lados: de eso se ocupa el mapa. Tampoco supone que se escucharon los puntos anteriores.
-- Sus datos llevan entrada en `claims.json`, con el `subject` del punto donde se dicen, aunque el punto siguiente ya los tenga. Un `disputado` o una `leyenda` se cuentan como tales también acá.
-- El último punto se despide, sin suponer que se escucharon todos. Invita a dejar una opinión solo si `tasks/047-tour-feedback.md` está en `done`: antes, la app no tiene dónde.
-- Si cambia el orden, o se agrega o se saca un punto, reescribí los cierres afectados. Un guion que cambia se verifica, se aprueba y se paga de nuevo.
-
-Bien, si después del faro sigue "Muelle viejo", también inventado:
-
-> En el muelle viejo quedó amarrado un barco que nadie reclamó. Lo raro es lo que encontraron adentro.
-
-Mal: supone lo anterior, da indicaciones y no nombra el punto:
-
-> Ahora que ya conocés al farero, doblá a la izquierda y caminá doscientos metros. En la próxima parada te espera un misterio increíble.
 
 ## 5. Comprobar
 
@@ -227,8 +209,8 @@ Mal: supone lo anterior, da indicaciones y no nombra el punto:
    })' <slug>
    ```
 
-   Tiene que imprimir solo el conteo de palabras. Si un guion pasa de 390, recortalo; si no llega a 330, anotalo para avisar.
-3. Leé cada título, resumen, descripción y guion frase por frase, con `claims.json` al lado. A cada dato sin entrada, agregale una con fuente o sacalo. A cada entrada que ya no se dice, borrala. Compará cada cierre con `order` y con el guion que sigue.
+   Tiene que imprimir solo el conteo de palabras.
+3. Leé cada título, resumen, descripción y guion frase por frase, con `claims.json` al lado. A cada dato sin entrada, agregale una con fuente o sacalo. A cada entrada que ya no se dice, borrala.
 4. Volvé a tus notas: cada `statement` tiene que salir de la frase textual que anotaste, o del `account` que aprobó Julián.
 5. `pnpm content:route <slug>`: guarda el camino a pie en `route.json`, que no se edita a mano. Usa un servicio público: correlo una vez, con los puntos ya definitivos, y de nuevo solo si cambian de lugar o de orden. Un tramo mucho más largo que la recta, o un punto a más de 35 m del camino, puede ser un punto mal ubicado: revisalo. No escribas `walkways.json`: los pasos que el servicio esquiva solo los declara una persona que los confirmó en el lugar.
 6. `pnpm content:map <slug>`, después del camino: guarda la imagen del inicio en `public/images/<slug>/map.webp` y sus datos en `map.json`. Usa el Chromium de Playwright y un servidor de mapas gratuito: correlo una vez, y de nuevo solo si cambian los puntos o el camino. Mirá la imagen. Si no hay navegador o red, no instales nada: un borrador no la necesita. Si había una y venció, borrá `map.json` y `map.webp`, porque una imagen vencida no valida. Avisale a Julián.
@@ -244,5 +226,4 @@ Informale a Julián, y repetilo en el PR o, si hay testimonios, en el cuerpo del
 - la lista de puntos con su link de OpenStreetMap, para que mire cada ubicación, y cuáles corriste;
 - la distancia de cada tramo, a pie y en recta, y cuánto se aparta el camino de cada punto, para que revise el trazado;
 - los datos `disputado` y `leyenda`, cuáles se apoyan en un testimonio, y los que dejaste afuera por falta de fuentes;
-- los guiones que quedaron por debajo de 330 palabras, y qué faltó;
 - el paso que sigue: `/verificar-guion <slug>`, y si la rama quedó sin pushear por los testimonios.

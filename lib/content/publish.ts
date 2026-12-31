@@ -12,7 +12,10 @@ import { INVISIBLE, visible } from "./visible";
 import { ROUTE_FILE } from "./walking-route";
 
 export const MIN_SCRIPT_WORDS = 150;
-export const MAX_SCRIPT_WORDS = 420;
+export const MAX_SCRIPT_WORDS = 300;
+
+/** Recorridos aprobados y grabados cuando el máximo era mayor. No se suman nuevos. */
+const LONGER_MAX_SCRIPT_WORDS = new Map([["casas-de-chapa-y-madera", 420]]);
 
 const HTML = /<[!?/a-z]|&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i;
 const MARKDOWN = /\*\*|`|\[[^\]]*\]\(|^ {0,3}#{1,6}(?:\s|$)/m;
@@ -34,16 +37,15 @@ function hiddenCharProblems(name: string, text: string): string[] {
   return [`${name} has invisible or control characters: ${[...hidden].map(visible).join(", ")}`];
 }
 
-function pointTextProblems({ title, summary, script }: TourPoint): string[] {
+function pointTextProblems(slug: string, { title, summary, script }: TourPoint): string[] {
+  const maxWords = LONGER_MAX_SCRIPT_WORDS.get(slug) ?? MAX_SCRIPT_WORDS;
   const problems = [
     ...hiddenCharProblems("the title", title),
     ...hiddenCharProblems("the summary", summary),
   ];
   const words = wordCount(script);
-  if (words < MIN_SCRIPT_WORDS || words > MAX_SCRIPT_WORDS) {
-    problems.push(
-      `the script has ${words} words, it needs ${MIN_SCRIPT_WORDS} to ${MAX_SCRIPT_WORDS}`,
-    );
+  if (words < MIN_SCRIPT_WORDS || words > maxWords) {
+    problems.push(`the script has ${words} words, it needs ${MIN_SCRIPT_WORDS} to ${maxWords}`);
   }
   if (HTML.test(script)) problems.push("the script has HTML, it must be plain text");
   if (MARKDOWN.test(script) || EMPHASIS.test(script)) {
@@ -105,7 +107,7 @@ export const tourContentIssues = (tour: Tour): ContentIssue[] => [
 export function pointContentIssues(tour: Tour, point: TourPoint): ContentIssue[] {
   const claims = claimsOf(tour.claims, point.id);
   return [
-    ...pointTextProblems(point).map((message) => ({
+    ...pointTextProblems(tour.slug, point).map((message) => ({
       tour: tour.slug,
       path: `points/${point.id}.md`,
       message,
