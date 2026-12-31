@@ -31,9 +31,9 @@ export interface WalkPoint {
 
 // From content/tours/dev-test.
 export const [ONE, TWO, THREE] = [
-  { id: "01-uno", title: "Punto uno", lat: -54.8075, lng: -68.304 },
-  { id: "02-dos", title: "Punto dos", lat: -54.8075, lng: -68.306 },
-  { id: "03-tres", title: "Punto tres", lat: -54.8075, lng: -68.308 },
+  { id: "01-uno", title: "Punto uno", lat: -54.79697, lng: -68.3111 },
+  { id: "02-dos", title: "Punto dos", lat: -54.79703, lng: -68.31382 },
+  { id: "03-tres", title: "Punto tres", lat: -54.7964, lng: -68.31774 },
 ] as const;
 export const AUDIO_DURATION_S = 20;
 

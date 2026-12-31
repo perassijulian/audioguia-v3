@@ -1,8 +1,8 @@
 ---
 title: Punto tres
-summary: Tercer punto de prueba.
-lat: -54.8075
-lng: -68.3080
+summary: Entrada al sendero del Cerro del Medio.
+lat: -54.79640
+lng: -68.31774
 radiusM: 35
 ---
 

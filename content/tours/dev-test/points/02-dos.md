@@ -1,8 +1,8 @@
 ---
 title: Punto dos
-summary: Segundo punto de prueba.
-lat: -54.8075
-lng: -68.3060
+summary: Las Prímulas Oeste, camino al sendero.
+lat: -54.79703
+lng: -68.31382
 radiusM: 35
 ---
 
