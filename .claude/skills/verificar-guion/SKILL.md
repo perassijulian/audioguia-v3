@@ -178,7 +178,7 @@ pnpm exec tsx -e 'import("./lib/geo/distance.ts").then(({ distanceM }) => consol
 
 **Fallo pasajero.** Un dato no se borra porque se cayó la red. Terminá los pasos 4 y 5 de esta pasada y volvé al paso 2 con ese sujeto, sin corregir nada. Lo que ya se objetó sigue en pie aunque la repetición no lo marque. Si sigue igual, terminá el resto, dejá la entrada en `pendiente` y avisale a Julián: ese sujeto queda sin registrar.
 
-Un sujeto está limpio si todas sus entradas y sus coordenadas quedaron `respaldado` y no aparece en ninguna de las otras secciones. "Casas de chapa y madera" conserva, por decisión de Julián, sus guiones de más de 300 palabras y las frases finales que presentan el punto siguiente: no son una objeción.
+Un sujeto está limpio si todas sus entradas y sus coordenadas quedaron `respaldado` y no aparece en ninguna de las otras secciones. "Casas de chapa y madera" conserva, por decisión de Julián, sus guiones de más de 300 palabras y las frases finales que presentan el punto siguiente. Que estén no es una objeción, y al corregir no se recortan ni se sacan por eso. Lo que se observe de los datos, las fuentes o el texto de esas frases sí cuenta.
 
 ## 5. Registrar los limpios
 

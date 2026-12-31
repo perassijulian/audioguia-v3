@@ -205,10 +205,15 @@ describe("script length", () => {
     );
   });
 
-  it("the old houses tour keeps the longer scripts it was approved with", async () => {
-    const { tour } = await loadTour("casas-de-chapa-y-madera");
-    expect(tour!.points.some(({ script }) => wordCount(script) > 300)).toBe(true);
-    expect(publishIssues(tour!)).toEqual([]);
+  it.each([
+    [420, []],
+    [421, ["the script has 421 words, it needs 150 to 420"]],
+  ])("the old houses tour keeps its longer maximum: %i words", async (words, expected) => {
+    await setScript("01-faro", words);
+    const { tour } = await loadTour("faro", contentDir);
+    const issues = publishIssues({ ...tour!, slug: "casas-de-chapa-y-madera" });
+    const messages = issues.map(({ message }) => message);
+    expect(messages.filter((message) => message.includes("words"))).toEqual(expected);
   });
 
   it("counts words, not loose punctuation", () => {

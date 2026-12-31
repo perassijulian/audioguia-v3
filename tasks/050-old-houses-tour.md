@@ -44,4 +44,6 @@ El 2026-12-27, sobre el recorrido `casas-de-chapa-y-madera`, en `draft`:
 - **Audios:** seis, 10,5 minutos en total, de 93 a 118 segundos cada uno. Costo estimado de US$0,87; el gasto acumulado quedó en US$2,43.
 - **Imagen del inicio:** generada con el código de `content:map`, 27 KB, con el Chromium ya instalado en la máquina.
 
-Falta que Julián escuche los audios y diga si la duración y los cierres funcionan. Para publicar falta, además, la caminata en el lugar, con la vista desde el punto de la iglesia.
+**Duración y cierres:** el 2026-12-31 Julián decidió que este recorrido queda como está y que los próximos vuelven a guiones más cortos y sin cierre (056).
+
+Para publicar falta la caminata en el lugar, con la vista desde el punto de la iglesia.

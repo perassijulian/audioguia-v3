@@ -26,8 +26,8 @@ depends_on: ["046", "050"]
 
 2026-12-31.
 
-- `pnpm exec vitest run lib/content/publish.test.ts`: 107 pasan. La prueba del recorrido exceptuado se vio fallar sin la excepción.
+- `pnpm exec vitest run lib/content/publish.test.ts`: 108 pasan. La prueba del recorrido exceptuado se vio fallar sin la excepción.
 - `pnpm content:validate`: `4 tours, no problems`.
-- Las únicas menciones que quedan a los cierres y al máximo anterior son las de la excepción.
+- En el código, las skills, `CLAUDE.md`, el diseño y el plan, las únicas menciones que quedan a los cierres y al máximo anterior son las de la excepción.
 
-**Sin verificar:** falta la revisión adversarial y CI.
+**Revisión adversarial:** una ronda, cuatro hallazgos corregidos. La prueba de la excepción dependía de un borrador real y no fijaba el límite de 420; la excepción de `/verificar-guion` era demasiado amplia y no cubría las correcciones; una frase de esta evidencia era inexacta; y la 050 seguía pidiendo una respuesta que Julián ya dio.
