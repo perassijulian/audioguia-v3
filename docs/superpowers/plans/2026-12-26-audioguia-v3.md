@@ -20,7 +20,7 @@
 - CI no llama a ElevenLabs.
 - Un único elemento de audio para todo el recorrido. El estado "sonando" sale de los eventos del elemento, no de la intención de reproducir.
 - Motor: ignora lecturas con precisión peor que 50 m; entrar a un punto requiere 2 lecturas seguidas dentro del radio; cada punto se dispara solo una vez.
-- Contenido: radio por defecto 35 m; dos puntos del mismo recorrido no superponen radios; guion de 150 a 420 palabras (se exige al publicar).
+- Contenido: radio por defecto 35 m; dos puntos del mismo recorrido no superponen radios; guion de 150 a 300 palabras (se exige al publicar).
 - Un recorrido `draft` no aparece en producción. Un `published` incompleto hace fallar el build.
 - Mapa: teselas de OpenStreetMap con atribución visible, sin descarga masiva.
 - La IA crea tareas en `proposed`. Solo Julián las pasa a `todo` y solo Julián mergea.
@@ -867,7 +867,7 @@ Cada fase se detalla, con pasos y tests, cuando empieza. Acá va lo que no deber
 | Estructura de `content/`, validación según estado, borradores ocultos en producción | 003, 016 |
 | Duración y distancia calculadas | 003 (duración de tonos), 009, 019 |
 | Radio 35 m por defecto, sin superposición | 003 |
-| Guion de 150 a 420 palabras, voseo, texto propio | 016, 017 |
+| Guion de 150 a 300 palabras, voseo, texto propio | 016, 017 |
 | `claims.json`: tipos, fuentes, veredictos, coordenadas verificadas | 016, 017, 018 |
 | Flujo de 8 pasos | 017, 018, 016, 019, 021, 022 |
 | Proveedor, comparación de voces, tope de US$15, `--dry-run`, hash, negarse sin aprobación | 019, 020 |

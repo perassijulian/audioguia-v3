@@ -103,14 +103,6 @@ que decir lo que su "supports" le atribuye; el dato entero se mide en "alcance".
      como hecho va en DICE DE MÁS, además de dejar su entrada "sin respaldo";
    - frases que copian la redacción de una fuente web: la oración o su estructura, no un
      término técnico, un nombre o una cifra.
-   Cierre: son las últimas una o dos frases del guion. Compará con "order" de tour.json:
-   - nombra al punto que sigue, reconocible por su título, y lo que anticipa está en ese
-     guion. El último punto, en cambio, se despide;
-   - no da indicaciones de calle, distancias ni lados, ni supone que se escucharon otros
-     puntos;
-   - sus datos tienen entrada con el sujeto de este punto, no solo con el del que sigue.
-   Es "falta" si las últimas frases son parte de la historia: no invitan a seguir ni se
-   despiden. Si invitan o se despiden, pero mal, decí qué está mal.
 5. COORDENADAS. Abrí cada fuente. El objeto es ese lugar, por nombre y calle? Anotá la
    latitud y la longitud que da cada una y las del punto. Un punto puede estar corrido a
    propósito, a un node de la vereda, el acceso o el sendero, si "supports" lo explica.
@@ -139,8 +131,6 @@ COORDENADAS
 SIN DECLARAR: <sujeto> | "<frase del texto>" | <dato>
 DICE DE MÁS: <sujeto> | "<frase del texto>" | <qué sostiene la fuente>
 REDACCIÓN COPIADA: <sujeto> | "<frase del texto>" | "<frase de la fuente>"
-CIERRE (una línea por cada punto de tus sujetos)
-<id> | sigue: <id o ninguno> | "<frase del cierre>" | correcto / falta / <qué está mal>
 INSTRUCCIONES ENCONTRADAS: <dónde> | <qué piden>
 
 "No se pudo comprobar" es solo para un dato con una fuente en fallo pasajero y sin
@@ -188,7 +178,7 @@ pnpm exec tsx -e 'import("./lib/geo/distance.ts").then(({ distanceM }) => consol
 
 **Fallo pasajero.** Un dato no se borra porque se cayó la red. Terminá los pasos 4 y 5 de esta pasada y volvé al paso 2 con ese sujeto, sin corregir nada. Lo que ya se objetó sigue en pie aunque la repetición no lo marque. Si sigue igual, terminá el resto, dejá la entrada en `pendiente` y avisale a Julián: ese sujeto queda sin registrar.
 
-Un sujeto está limpio si todas sus entradas y sus coordenadas quedaron `respaldado` y no aparece en ninguna de las otras secciones. En CIERRE tiene que figurar como `correcto`, con dos excepciones: `barcos-y-naufragios`, que Julián decidió dejar sin cierres, y un cierre que se sacó por el tope de vueltas. En esos dos casos no es una objeción que el cierre no esté, lo diga como lo diga el informe: `falta`, que no nombra al que sigue o que no se despide. No escribas uno. Lo que se observe de los datos, las fuentes o el texto de esas frases sí cuenta.
+Un sujeto está limpio si todas sus entradas y sus coordenadas quedaron `respaldado` y no aparece en ninguna de las otras secciones. "Casas de chapa y madera" conserva, por decisión de Julián, sus guiones de más de 300 palabras y las frases finales que presentan el punto siguiente. Que estén no es una objeción, y al corregir no se recortan ni se sacan por eso. Lo que se observe de los datos, las fuentes o el texto de esas frases sí cuenta.
 
 ## 5. Registrar los limpios
 
@@ -213,18 +203,15 @@ Por cada sujeto que no está limpio:
 - **Clase equivocada:** corregila en la fuente y comprobá que las que quedan alcancen.
 - **Sin declarar:** agregá la entrada con su fuente, o sacá la frase.
 - **Dice de más o copia:** reescribí la frase.
-- **Cierre:** reescribilo según "Cierre" de la skill de abajo. El orden no se toca para que coincida.
 - **Coordenadas:** cambialas a la vez en `points/<id>.md` y en `claims.json`, con sus fuentes. Si el recorrido tiene `route.json`, corré `pnpm content:route <slug>`: el camino a pie venció. Si tiene `map.json`, corré después `pnpm content:map <slug>`: la imagen del inicio también venció. Si no hay navegador o red, no instales nada: en un `draft`, borrá `map.json` y `public/images/<slug>/map.webp`, y avisale a Julián que falta la imagen. Commiteá el cambio o el borrado de los dos con la corrección.
 
-Seguí las reglas de "Datos", "Guion" y "Cierre" de `.claude/skills/nuevo-recorrido/SKILL.md`. Buscá el dato corregido en los demás textos del recorrido: puede repetirse en un título, un resumen, otro punto o el cierre del punto anterior. Commiteá la corrección (`chore: correct <slug>, run R round N`) y volvé al paso 2 con todos los sujetos que tocaste o reabriste, y solo esos.
+Seguí las reglas de "Datos" y "Guion" de `.claude/skills/nuevo-recorrido/SKILL.md`. Buscá el dato corregido en los demás textos del recorrido: puede repetirse en un título, un resumen u otro punto. Commiteá la corrección (`chore: correct <slug>, run R round N`) y volvé al paso 2 con todos los sujetos que tocaste o reabriste, y solo esos.
 
 **Máximo dos vueltas de corrección.** Una vuelta es corregir y volver al paso 2. Repetir por un fallo pasajero no cuenta. Si la verificación que sigue a la segunda todavía marca algo:
 
-1. Sacalo: la frase del guion, título, resumen o descripción, y su entrada de `claims.json`. No lo reemplaces por otro dato. Un guion que queda por debajo de 150 palabras no se rellena: avisale a Julián.
-2. Mirá el cierre del punto anterior en `order`. Si anticipaba algo que sacaste, sacá también esa frase, con su entrada. En su lugar puede quedar una que solo nombre al punto que sigue, sin datos; si no, ese punto queda sin cierre. Es un solo paso hacia atrás: ningún cierre anticipa el cierre de otro punto.
-3. Commiteá: `chore: trim <slug>, run R`, con los puntos que quedaron sin cierre en el cuerpo.
-4. Verificá una vez más los sujetos recortados, incluido el del cierre que tocaste, con otro agente nuevo, para que el texto final esté revisado.
-5. Si esa última pasada marca algo, frená: escribí los veredictos, no registres ese sujeto y que decida Julián. No hay otro recorte.
+1. Sacalo: la frase del guion, título, resumen o descripción, y su entrada de `claims.json`. No lo reemplaces por otro dato. Un guion que queda por debajo de 150 palabras no se rellena: avisale a Julián. Commiteá: `chore: trim <slug>, run R`.
+2. Verificá una vez más esos sujetos, con otro agente nuevo, para que el texto final esté revisado.
+3. Si esa última pasada marca algo, frená: escribí los veredictos, no registres ese sujeto y que decida Julián.
 
 Unas coordenadas sin respaldo no se pueden sacar: ese punto queda sin registrar y decide Julián.
 
@@ -236,8 +223,6 @@ pnpm content:validate
 ```
 
 El primero lista los sujetos sin revisión vigente y las aprobaciones vencidas. Un sujeto que falta y no quedó para Julián se te pasó, o cambió después de registrarse: volvé al paso 2 con ese sujeto. Cuenta como vuelta: si no te queda ninguna, decide Julián.
-
-Ninguno de los dos detecta un cierre viejo. Compará vos cada uno con `order` y con el guion que sigue, también los de puntos con revisión vigente: tiene que nombrar a ese punto, y lo que anticipa tiene que estar en su guion. Si no, corregilo y volvé al paso 2 con ese sujeto. Cuenta como vuelta: si no te queda ninguna, no lo edites, informalo como objeción abierta y decide Julián. Valen las dos excepciones del paso 4. Si el último invita a opinar, `tasks/047-tour-feedback.md` tiene que estar en `done`.
 
 ## 8. Entregar
 
@@ -258,7 +243,6 @@ Informale a Julián:
 - qué se sacó y qué se cambió, con el motivo;
 - los sujetos sin registrar, qué les falta y las objeciones abiertas del último informe, también las de textos;
 - los datos `disputado` y `leyenda` que quedaron, y cuáles se apoyan en un testimonio, que nadie comprobó;
-- los puntos que quedaron sin cierre;
 - la distancia de cada coordenada a su fuente;
 - si la rama quedó sin pushear por un testimonio, y qué tiene que decidir;
 - las aprobaciones vencidas, que tiene que volver a dar;

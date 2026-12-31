@@ -8,7 +8,7 @@ import type { Claim, ClaimsFile, Testimony } from "./claims";
 import { approvalHash, audioHash, audioPath, reviewHash, tourApprovalHash } from "./hashes";
 import { loadTour } from "./load";
 import { mapImageHash, walkOf } from "./map-image";
-import { wordCount } from "./publish";
+import { publishIssues, wordCount } from "./publish";
 import type { AudioEntry } from "./schema";
 import { validateTour } from "./validate";
 import { listVisibleTours } from "./visibility";
@@ -194,15 +194,26 @@ describe("script length", () => {
   it.each([
     [149, false],
     [150, true],
-    [420, true],
-    [421, false],
+    [300, true],
+    [301, false],
   ])("%i words is valid: %s", async (words, isValid) => {
     await setScript("01-faro", words);
     await approveEverything();
     await generateAudio("01-faro");
     expect(await problems()).toEqual(
-      isValid ? [] : [`points/01-faro.md: the script has ${words} words, it needs 150 to 420`],
+      isValid ? [] : [`points/01-faro.md: the script has ${words} words, it needs 150 to 300`],
     );
+  });
+
+  it.each([
+    [420, []],
+    [421, ["the script has 421 words, it needs 150 to 420"]],
+  ])("the old houses tour keeps its longer maximum: %i words", async (words, expected) => {
+    await setScript("01-faro", words);
+    const { tour } = await loadTour("faro", contentDir);
+    const issues = publishIssues({ ...tour!, slug: "casas-de-chapa-y-madera" });
+    const messages = issues.map(({ message }) => message);
+    expect(messages.filter((message) => message.includes("words"))).toEqual(expected);
   });
 
   it("counts words, not loose punctuation", () => {
